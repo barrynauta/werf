@@ -1,0 +1,29 @@
+# spec-lifecycle settings for Werf, a dual-pane file manager for macOS. Set up 22 Dec 2026.
+process: Werf
+root: .
+
+# Solution architecture template (SAIL sats/): the Personal App SAT, the macOS app only.
+sat: pna
+channels: [macos]
+
+prefixes:
+  requirement: WRF-R          # WRF-R01, step 1
+  process_step: FLOW          # FLOW.01, step 1 (user flows)
+  decision: AD                # AD-01, step 2
+  interface: I                # I1, step 2
+  story: US                   # US-01, one file per story in step 3
+
+question_letters: [Q, A, S, C, U, V, O]
+
+standards: STANDARDS.md
+adr_folder: adr
+
+folders:
+  requirements: 01-requirements
+  architecture: 02-architecture
+  stories: 03-stories
+  ux: 04-ux-ui
+  code: 05-code
+  testing: 06-testing
+  documentation: 07-documentation
+  validation: validation
