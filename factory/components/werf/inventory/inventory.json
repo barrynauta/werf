@@ -4,7 +4,7 @@
   "stories": 14,
   "stories_replaced": 0,
   "stories_without_ac": 0,
-  "acs_live": 253,
+  "acs_live": 259,
   "acs_struck": 0,
   "acs_label_derived": 0,
   "acs_incomplete": 0,
@@ -3596,6 +3596,105 @@
       "Traces to: WRF-R31"
      ],
      "id": "US-6/AC26"
+    },
+    {
+     "label": "AC27",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC27 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a clash of two folders with the same name on a disk with a Trash",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user picks \"replace\" and presses Enter",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the new folder is in the target with everything in it, and nothing of the old folder is in it",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "the old folder is in the Trash as one item",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R31"
+     ],
+     "id": "US-6/AC27"
+    },
+    {
+     "label": "AC28",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC28 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a clash of two folders with the same name on a disk without a Trash",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the ghost files show",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "\"replace\" is not offered, and Werf says why",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "merge, skip and keep both are offered",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R31"
+     ],
+     "id": "US-6/AC28"
+    },
+    {
+     "label": "AC29",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC29 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a folder \"a\" that lies inside another folder \"a\"",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user moves the inner folder to the folder that holds the outer one",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "\"replace\" is not offered, and Werf says why",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "no file has changed",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R31, WRF-R50"
+     ],
+     "id": "US-6/AC29"
     }
    ],
    "refs": {
@@ -3631,7 +3730,7 @@
      "clauses": [
       {
        "kw": "Given",
-       "text": "a plan that copies a file of 100 MB",
+       "text": "a plan that copies a file of 100 MB to another disk",
        "struck": false
       },
       {
@@ -3697,7 +3796,7 @@
      "clauses": [
       {
        "kw": "Given",
-       "text": "plans for a copy, a move, a replace, a merge and an undo, on APFS, exFAT and a network disk",
+       "text": "plans for a copy, a move, a replace, a merge and an undo, on APFS, on exFAT and on a disk set with `--no-safe-rename`",
        "struck": false
       },
       {
@@ -4266,6 +4365,72 @@
       "Traces to: WRF-R50, I8"
      ],
      "id": "US-7/AC20"
+    },
+    {
+     "label": "AC21",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC21 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a run that was killed after the old item went to the Trash, and a `recover` that was killed after its first call",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "`recover --json` runs again",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the files are the same as after a recovery that was not killed",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "no temporary file of Werf is left",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R50, I8"
+     ],
+     "id": "US-7/AC21"
+    },
+    {
+     "label": "AC22",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC22 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a file with a Finder tag and a link, and a target disk set with `--cannot-keep tags` and `--cannot-keep links`",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "both are moved to that disk",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the file is only on the target, and the result says that its tag was not kept",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "the link is still at its old place and ends as failed with the reason cannot keep",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R50, I1"
+     ],
+     "id": "US-7/AC22"
     }
    ],
    "refs": {
@@ -5405,6 +5570,39 @@
       "Traces to: WRF-R90, WRF-R50"
      ],
      "id": "US-9/AC19"
+    },
+    {
+     "label": "AC20",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC20 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the user moved 200 files, and another program then changed 1 of them",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user presses Cmd-Z",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "199 files are back in their old folder",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "the changed file is unchanged in the new folder, and Werf names it",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R32, WRF-R50"
+     ],
+     "id": "US-9/AC20"
     }
    ],
    "refs": {

@@ -2,12 +2,12 @@
  "summary": {
   "component": "werf",
   "stories": 14,
-  "acs_live": 253,
+  "acs_live": 259,
   "acs_with_a_finding": 11,
   "findings": 15,
-  "info": 253,
+  "info": 259,
   "by_check": {
-   "AC-S10": 253,
+   "AC-S10": 259,
    "AC-W03": 1,
    "AC-W05": 14
   }
@@ -917,6 +917,27 @@
    "level": "info"
   },
   {
+   "id": "US-6/AC27",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R31",
+   "level": "info"
+  },
+  {
+   "id": "US-6/AC28",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R31",
+   "level": "info"
+  },
+  {
+   "id": "US-6/AC29",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R31, WRF-R50",
+   "level": "info"
+  },
+  {
    "id": "US-7/AC1",
    "check": "AC-S10",
    "detail": "1 lines of text outside the clauses (notes, tables, lists)",
@@ -1061,6 +1082,20 @@
    "check": "AC-S10",
    "detail": "1 lines of text outside the clauses (notes, tables, lists)",
    "evidence": "Traces to: WRF-R50, I8",
+   "level": "info"
+  },
+  {
+   "id": "US-7/AC21",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R50, I8",
+   "level": "info"
+  },
+  {
+   "id": "US-7/AC22",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R50, I1",
    "level": "info"
   },
   {
@@ -1327,6 +1362,13 @@
    "check": "AC-S10",
    "detail": "1 lines of text outside the clauses (notes, tables, lists)",
    "evidence": "Traces to: WRF-R90, WRF-R50",
+   "level": "info"
+  },
+  {
+   "id": "US-9/AC20",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R32, WRF-R50",
    "level": "info"
   },
   {

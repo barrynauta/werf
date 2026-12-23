@@ -390,8 +390,10 @@ The core returns one closed set of errors; the texts come in step 4. No error le
 | `listUnreadable` (favorites, sessions) | FLOW.01, FLOW.17, FLOW.18 | last favorites with a note; sessions as `unknown` |
 | `nameClash`, `nameInvalid` | FLOW.03, FLOW.15, FLOW.16 | the plan waits for a choice; a rename is refused and the old name stays; a name that is taken while a run goes on: item `skipped` and listed |
 | `diskFull` | FLOW.03, FLOW.16 | checked before the start and again at each item; temporary file removed, item `failed`, run pauses |
+| `cannotKeep` (a link on a disk that has no links) | FLOW.03 | item `failed`, stays at its old place (D21) |
+| `refusedSource` (the source lies inside the item to replace, or is the same item; a folder into itself) | FLOW.03 | the plan is refused, nothing is changed |
 | `cancelled` | FLOW.03, FLOW.11, FLOW.15, FLOW.17 | before the start: nothing happened; during: 6.2 |
-| `undoImpossible` | FLOW.03 | reason named (place taken, drive gone, item changed); nothing is changed |
+| `undoImpossible` | FLOW.03 | reason named per item (place taken, drive gone, item changed); that item is not changed, the others go back (D21) |
 | `noTrash` | FLOW.03, FLOW.08, FLOW.11, FLOW.15, FLOW.18 | user: "Delete now" with confirmation; plans: nothing deleted, and by putting back and by plans from Claude also nothing replaced, with a list of what stayed |
 | `nothingReceived` (another application stops or gives nothing) | FLOW.03 | said; the temporary folder is removed, nothing is placed |
 | `declined` | FLOW.08, FLOW.15 | nothing happens, nothing is sent |
@@ -570,18 +572,65 @@ Before git runs, Werf checks that Apple's command line tools are installed, so t
 
 ### 5.8 Test program (I8)
 
-`werfcore-test --root <folder> <command>`. It refuses every path outside `--root`, so it can never touch real files (STD-10). Its Trash is a folder inside `--root` too, and `emptyTrash` works only there. The real Trash is tried by hand in phase 0 (9.2).
+`werfcore-test --root <folder> [options] <command>`. It refuses every path outside `--root`, so it can never touch real files (STD-10). It uses the core, the planner, the queue and the real file system of Werf; it adds no rules. Output is JSON lines with `--json`, else text; errors go to stderr; `--help` works on every command (NAT-15).
+
+**Inside `--root`.** `config/` is the data folder, `state/` the state folder. Each disk has its own test Trash, the folder `.werf-test-trash` at its top: in `--root` itself for the start disk, and in the mount point for a disk image that is mounted inside `--root`. The real Trash is never used. All paths in requests and output are relative to `--root`, with `/` between the parts.
+
+| Option | Does |
+|---|---|
+| `--now <time>` | sets the clock (UTC, ISO 8601) |
+| `--no-trash <disk>` | the disk at this mount point has no Trash |
+| `--no-safe-rename <disk>` | the disk cannot rename without replacing, so the check just before is used (6.2) |
+| `--cannot-keep <tags, rights or links> <disk>` | the disk cannot keep these; may be given more than once |
 
 | Command | Does |
 |---|---|
-| `plan <request.json>` | prints the plan with its clashes |
-| `run <plan.json> [--choices <file>] [--stop-after <call or bytes>]` | runs it; the option kills the process after that call, or after that many bytes inside a copy |
-| `recover`, `undo <run>` | as at a start, and as Cmd-Z in one process with `run` |
-| `compare <a> <b>`, `changes <session>` | prints the result |
+| `plan <request.json>` | prints the plan with its clashes, changes nothing |
+| `run <plan.json> [--choices <file>] [--trace] [--stop-after <point>]` | runs an accepted plan |
+| `recover [--trace] [--stop-after <point>]` | what Werf does at a start |
+| `session` | reads one JSON command per line from stdin and answers with JSON lines, until `quit` or the end of stdin. Undo, pause, resume and cancel exist only here, because undo lives in one process |
+| `moves list`, `moves put-back <id>`, `moves clear` | the list of recent moves (WRF-R90); `put-back` prints a plan |
+| `trash list`, `trash empty --confirm` | items and sizes per disk |
 | `data check` | reads the data folder and reports |
-| `check-answer <answer.json>` | runs the checks of 5.6 |
 
-Output is JSON with `--json`, else text; `--now <time>` sets the clock. Exit code 0 done, 1 refused or failed, 2 wrong use; errors on stderr; `--help` on every command (NAT-15).
+`compare`, `changes <session>` and `check-answer <answer.json>` come with the phases that build those parts (8.1).
+
+**Commands of `session`:** `{"do":"plan","request":{...}}`, `{"do":"run","plan":{...},"choices":{...}}`, `{"do":"undo"}` with `"confirm":true` for a copy on a disk without a Trash, `{"do":"pause"}`, `{"do":"resume"}`, `{"do":"cancel"}`, `{"do":"putBack","id":"..."}`, `{"do":"quit"}`. `run`, `undo` and `putBack` also take `"trace":true`, `"stopAfter":"<point>"` and `"pauseAt":"<point>"`. At `pauseAt` the program prints a `held` line and does nothing until the next `{"do":"continue"}`, `pause` or `cancel`; meanwhile a test can change files or fill a disk. More than one `run` may be sent; they go through the queue.
+
+**Request.** `action` is `copy`, `move`, `drop`, `paste`, `rename`, `duplicate`, `makeFolder`, `makeFile`, `trash` or `deleteNow`. `drop` and `paste` choose between copy and move by the rules of 6.1.
+
+```json
+{ "origin": "user", "action": "drop", "items": ["left/a.txt"], "to": "right",
+  "key": "none", "from": "werf", "cut": false, "targetShown": true }
+```
+
+`key` is `none`, `option` or `command`; `from` is `werf`, `finder` or `other`; `cut` belongs to `paste`; `targetShown` says whether the target folder is open in a pane. `rename` takes `name`; `makeFolder` and `makeFile` take `to`, and `name` only when the user typed one. `deleteNow` takes `"confirm": true`.
+
+**Plan.**
+
+```json
+{ "type": "plan", "id": "6f1c0d1e-2f0a-4a53-9d5e-0a5b7f0c1a11", "origin": "user", "showGhosts": true,
+  "steps": [ { "n": 1, "kind": "move", "source": "left/a.txt", "target": "right/a.txt",
+    "clash": { "with": "file", "offers": ["replace", "skip", "keepBoth"] }, "choice": null } ],
+  "warnings": [ { "code": "noTrash", "disk": "usb" } ] }
+```
+
+Fingerprints are in the plan as `fingerprint` and `targetFingerprint`. `showGhosts` is the rule of 6.1. `offers` holds only what is allowed here, with `merge` for two folders. Choices: `{"1": "skip", "2": "keepBoth"}` by step number, or `{"all": "replace"}`. Compare is no choice: it shows facts and the clash stays open.
+
+**Output of a run, an undo or a recovery.** One line per change of state, then one line with the result:
+
+```json
+{ "type": "result", "run": "6f1c0d1e-2f0a-4a53-9d5e-0a5b7f0c1a11", "state": "finished",
+  "items": [ { "n": 1, "source": "left/a.txt", "target": "right/a.txt", "state": "done", "reason": null,
+    "notKept": [], "trashedTo": null, "keptAs": null } ],
+  "bytes": 1200, "seconds": 0.1 }
+```
+
+`state` uses the words of 3.1 and 3.2, `reason` the codes of 4.10. `keptAs` names a second item that recovery left in place. For progress a `progress` line gives `done`, `of`, `bytes` and the working time. An item that was not finished at a crash has the state `interrupted` in the answer of `recover`, and `found` says what recovery did: `cleaned`, `completed`, `putBack`, `bothKept` or `untouched`.
+
+**Points.** Every change on disk and every flushed journal line is one call, numbered from 1 in the order they happen; the test program does one item at a time, so the same plan on the same files has the same numbers. `--trace` prints one line per call: `{"type":"call","n":3,"call":"copy","path":"right/.werf-6f1c-1.partial","bytes":104857600}`. The names are `journal`, `makeFolder`, `makeFile`, `clone`, `copy`, `place`, `rename`, `trash`, `untrash`, `delete`, `setTags`. A point is `<n>`, right after call n (`0` is before the first), or `<n>+<bytes>`, inside copy n after that many bytes of it. At `--stop-after` the process ends itself with the signal KILL, so nothing is cleaned up or flushed. A point that does not exist is wrong use, and nothing runs.
+
+**Exit codes.** 0: done, also when items were skipped and are listed. 1: refused, cancelled, or at least one item failed. 2: wrong use. 137: stopped by `--stop-after`. Outside `session` a run that pauses on a full disk is cancelled and ends with 1; inside `session` it stays paused and waits. `session` ends with 0 when every line was understood.
 
 ## 6. Mechanisms
 
@@ -608,10 +657,13 @@ The queue has two lanes. Long work (copies to another disk, zips) runs one item 
 | Replace with a Trash | copy to the temporary name and flush to disk; check that the item in the target is still the one the user saw; old item to the Trash; a journal line with its place there; final name |
 | Replace without a Trash | copy to the temporary name and flush to disk; the same check; old item to a second temporary name; final name; delete the old one. The warning came before (V1). Putting back (WRF-R84) and plans from Claude (a request, a recipe or a session) never replace here; a sync may |
 | Move on the same disk that replaces | the same check; old item to the Trash or to a second temporary name; one rename of the source; delete the old one when there is no Trash |
-| Merge two folders | one step per item inside; folders themselves are never replaced. The planner reads both trees first, so every clash inside is in the plan before Enter. When the merge is a move, a source folder is removed only when it is empty; otherwise it stays and is listed. Undo makes removed folders again |
+| Merge two folders | one step per item inside; the two folders themselves stay. The planner reads both trees first, so every clash inside is in the plan before Enter. When the merge is a move, a source folder is removed only when it is empty; otherwise it stays and is listed. Undo makes removed folders again |
+| Replace a folder, or by a folder | as a replace with a Trash: the old folder goes to the Trash as one item, so undo brings it back (D21). Not offered on a disk without a Trash. Refused when the source lies inside the item that would be replaced |
 | Trash | macOS moves it and says where it is now |
 
-When the target disk could not keep tags or other attributes of an item, the notice at the end of the run says so. Changes are made through macOS file coordination (NAT-06), so that cloud drives and other apps are told; an item that stays blocked for 30 seconds fails with a reason. Where a disk cannot rename without replacing, which can be so on network disks and older formats, Werf checks the name just before; a small gap remains (section 9).
+On the same APFS disk a copy is a clone, file by file: it is there at once and has no halfway. On another disk it is a copy in blocks.
+
+When the target disk could not keep tags, rights or other attributes of an item, the item still counts as copied: a move deletes the source, and the notice at the end of the run says what was lost. A link that cannot be made on the target ends as `failed` with the reason `cannotKeep`, and stays at its old place (D21). Changes are made through macOS file coordination (NAT-06), so that cloud drives and other apps are told; an item that stays blocked for 30 seconds fails with a reason. Where a disk cannot rename without replacing, which can be so on network disks and older formats, Werf checks the name just before; a small gap remains (section 9).
 
 Recovery after a crash, per item that started and did not end:
 
@@ -626,9 +678,11 @@ Recovery after a crash, per item that started and did not end:
 | Temporary folder for items from another application (6.12) | removes it and says which items did not arrive; the other application still has them |
 | Anything else | touches nothing and names the item |
 
-Whether an item is the one of this run is checked with the fingerprint in the journal; when that is not certain, it counts as another item. The same two rows hold when another program takes the name while a run goes on. Werf removes only temporary files that its own journal names. Each journal line is flushed before the change it announces.
+Whether an item is the one of this run is checked with the fingerprint in the journal; when that is not certain, it counts as another item. For that the journal has, within one item, a line with the fingerprint of the finished temporary copy before it gets its final name, and a line with the new place of the old item. The second temporary name is `.werf-<run>-<n>.old`, so it is never taken for a copy. On exFAT an empty file gets another file id at a rename (T5); there an empty file is known by its name, size and date.
 
-Undo makes a reverse plan from the journal and checks the fingerprints first. Undo of a copy on a volume without a Trash deletes for good, after the confirmation of WRF-R27. There it works as after a move to another disk: it deletes only files that Werf copied and that are unchanged, one by one, and a folder only when it is empty. What is new or changed stays and is listed. For this the journal keeps the fingerprint of every copied file, also inside a folder. It lives in memory for the session; the journal is not used for undo after a restart (Q13). "Put back" from the list of recent moves makes the same kind of reverse plan, always shows ghost files, and checks the fingerprints again. On a volume without a Trash it deletes and replaces nothing: a copy stays there, and Werf says so.
+Recovery can be stopped and run again at any point, and ends in the same state. An undo and a "Put back" are runs with their own journal, and the same table holds for them: a step that had started is finished or taken back, the steps after it are not done, and the items are named. The same two rows hold when another program takes the name while a run goes on. Werf removes only temporary files that its own journal names. Each journal line is flushed before the change it announces.
+
+Undo makes a reverse plan from the journal and checks the fingerprints first. An item that changed, or whose old place is taken, stays where it is and is listed; the others go back (D21). The undo step is then used up. When no item can go back, nothing changes and Werf says why. Undo of a copy on a volume without a Trash deletes for good, after the confirmation of WRF-R27. There it works as after a move to another disk: it deletes only files that Werf copied and that are unchanged, one by one, and a folder only when it is empty. What is new or changed stays and is listed. For this the journal keeps the fingerprint of every copied file, also inside a folder. It lives in memory for the session; the journal is not used for undo after a restart (Q13). "Put back" from the list of recent moves makes the same kind of reverse plan, always shows ghost files, and checks the fingerprints again. On a volume without a Trash it deletes and replaces nothing: a copy stays there, and Werf says so.
 
 ### 6.3 Seeing changes from outside (NAT-07, NAT-12)
 
@@ -771,7 +825,7 @@ Measured on Barry's Mac (Apple M5 Max, 64 GB, macOS 27.2.1; the report names it 
 | long use (WRF-R29) | click to selection; memory | 200 ms; below 500 MB | 7 days, two panes of 10,000 items, sample per minute | sampler during real use, by the user; before that a 1 hour run that opens 5,000 folders and may not grow more than 50 MB after the first 10 minutes |
 | recovery (WRF-R48) | time to restore; data lost | 10 minutes; changes since the last backup | a copy of the data folder is put back | a person, once |
 | fault tolerance (WRF-R49) | each program of I7, each drive and the network missing | every other action works, no wait above the time limit | one at a time | test |
-| data integrity (WRF-R50) | items lost; partial files under a final name | 0; 0 | stop at every step between two calls and halfway through a file, for copy, move, replace, merge and undo, on APFS, exFAT and a network disk | test program with `--stop-after`; a power loss is not measured |
+| data integrity (WRF-R50) | items lost; partial files under a final name | 0; 0 | stop at every step between two calls and halfway through a file, for copy, move, replace, merge and undo, on APFS, exFAT and a disk without a safe rename | test program with `--stop-after`; a real network disk by hand; a power loss is not measured |
 | data integrity (WRF-R50) | outside change shown | 2 s local; when active on network disks | file made, changed, renamed, deleted | test |
 | time (WRF-R51) | dates, ages, marks | within 1 s | sleep, wake, restart, other time zone, DST | test with the clock; one real sleep by a person |
 | sessions (WRF-R85) | change of state shown | 5 s | 10 sessions | test with made-up session files |
@@ -850,6 +904,7 @@ Checks on 23 Dec 2026, with made-up files, except T2, which read the existing qm
 | T1 | zsh follows a folder by a listener on a private channel | works at an empty prompt; does nothing when text is on the line; waits while a command runs and then follows. A folder name that holds a command was not run |
 | T2 | qmd search time | full query 55 and 59 s; meaning only 38 s; without the second ranking 2.2 s. One or two runs each. Not used any more (D7) |
 | T3 | 20,000 files in 200 folders | `clonefile` on the folder 0.17 s, copying file by file as clones 2.2 s. Apple's manual advises against `clonefile` on folders; the limit of 20,000 items is there for that reason |
+| T5 | Two disk images of 60 MB, APFS and exFAT | both keep links and refuse to rename onto a taken name. exFAT cannot rename without replacing (`ENOTSUP`) and cannot clone, and an empty file gets another file id at a rename |
 | T4 | Signature of Claude Code 2.1.357 | hardened, identifier `com.anthropic.claude-code`, a fixed team id |
 
 **Results of phase 0**, 23 Dec 2026, with made-up files. The full record is [trial/RESULTS.md](../trial/RESULTS.md).

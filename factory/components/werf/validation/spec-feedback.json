@@ -1,5 +1,248 @@
 {
  "component": "werf",
- "counts": {},
- "findings": []
+ "counts": {
+  "blocker": 5,
+  "major": 7
+ },
+ "findings": [
+  {
+   "id": "F-001",
+   "target": "cross",
+   "check": "AC-C07",
+   "severity": "blocker",
+   "finding": "The test program has no contract for its files and output: the request, the plan, the choices file, the JSON result, the error codes and the layout inside --root (test Trash, state folder, data folder) are not given. A tester who only has the program cannot write one test without the builder's code.",
+   "evidence": "ARCHITECTURE.md 5.8: \"plan <request.json>\", \"run <plan.json> [--choices <file>]\", \"Output is JSON with --json\". 5.3: \"the data folder, the state folder, the socket and the Trash are then all inside it\".",
+   "question": "Will 5.8 give one example of each file and output, the field names, the error codes (the set of 4.10) and the folder names inside --root?",
+   "ids": [
+    "US-7/AC1",
+    "US-7/AC3",
+    "US-6/AC6",
+    "US-11/AC1"
+   ],
+   "code": "AC-C07",
+   "step": "20b",
+   "theme": "Other"
+  },
+  {
+   "id": "F-002",
+   "target": "cross",
+   "check": "AC-C02",
+   "severity": "blocker",
+   "finding": "Undo, pause, resume, cancel and a change by another program during a run have no usable way in the test program. Each command is its own process, and undo data lives in one process only.",
+   "evidence": "5.8: \"undo <run> ... as Cmd-Z in one process with run\". 6.2: \"It lives in memory for the session; the journal is not used for undo after a restart\". US-7/AC4 \"the user cancels the run\", US-7/AC8 \"all files are copied but not yet deleted\".",
+   "question": "How does a tester call undo, cancel and pause, and hold a run at a chosen point? Proposal: a session mode that reads commands from stdin, and --pause-at.",
+   "options": [
+    "session mode on stdin with --pause-at",
+    "undo reads the journal in the test program only, and pause stays untested"
+   ],
+   "ids": [
+    "US-7/AC3",
+    "US-7/AC4",
+    "US-7/AC5",
+    "US-7/AC8",
+    "US-9/AC1",
+    "US-9/AC16"
+   ],
+   "code": "AC-C02",
+   "step": "20b",
+   "theme": "Error cases and testability"
+  },
+  {
+   "id": "F-003",
+   "target": "cross",
+   "check": "AC-C03",
+   "severity": "blocker",
+   "finding": "\"Stop at every step\" cannot be run as written. The calls are not named or numbered, a tester cannot learn how many a plan has, before or after the call is open, bytes may be per file or per run, and undo and recover have no --stop-after. A second stop during recovery is not described.",
+   "evidence": "5.8: \"--stop-after <call or bytes>\" on run only. US-7/AC3: \"each plan is run once per step and killed after that step, and once more killed halfway through a file\". WRF-R50 names undo.",
+   "question": "Which calls count (file calls of 5.1, each journal line, each flush), how are they listed, and do undo and recover take the same option? Must recovery give the same end state when it is stopped and run again?",
+   "options": [
+    "calls numbered in order, `run --trace` prints them, --stop-after also on undo and recover",
+    "named calls only, listed in 5.8"
+   ],
+   "ids": [
+    "US-7/AC1",
+    "US-7/AC3",
+    "US-7/AC10",
+    "US-7/AC20"
+   ],
+   "from_20a": [
+    "AC-W03"
+   ],
+   "code": "AC-C03",
+   "step": "20b",
+   "theme": "Behaviour and interactions"
+  },
+  {
+   "id": "F-004",
+   "target": "cross",
+   "check": "AC-C03",
+   "severity": "blocker",
+   "finding": "The test Trash is one folder inside --root, but tests use several disk images. Trashing from a disk image to one folder is then a copy to another disk, not the atomic step the design relies on. There is also no way to say that a disk has no Trash, and macOS can give an image a Trash.",
+   "evidence": "5.8: \"Its Trash is a folder inside --root too\". 5.1: trash is atomic, \"volume(path) gives has Trash\". US-7/AC20: \"a disk without a Trash that is mounted inside the test folder\".",
+   "question": "Has each disk in the test program its own Trash folder on that disk, and which option marks a disk as without a Trash?",
+   "options": [
+    "a Trash folder per disk, and --no-trash <folder>",
+    "one Trash folder, only for the start disk; other disks have none"
+   ],
+   "ids": [
+    "US-7/AC3",
+    "US-7/AC10",
+    "US-7/AC20",
+    "US-11/AC4",
+    "US-11/AC5",
+    "US-6/AC13"
+   ],
+   "code": "AC-C03",
+   "step": "20b",
+   "theme": "Behaviour and interactions"
+  },
+  {
+   "id": "F-005",
+   "target": "cross",
+   "check": "AC-C01",
+   "severity": "blocker",
+   "finding": "Replace with a folder is open, and one case can lose the source. The merge row says folders are never replaced, the requirement offers replace at any clash. No rule refuses a replace when the source lies inside the item that is replaced (move x/a/a into x): the old folder goes to the Trash or is deleted with the source in it.",
+   "evidence": "6.2: \"folders themselves are never replaced\". WRF-R31: \"replace, skip, keep both or compare, and for two folders also merge\". US-7/AC17 refuses only a file replaced by itself and a folder moved into its own subfolder.",
+   "question": "May a folder be replaced (or a file by a folder, or a folder by a file)? Is a step refused when the source is inside the target item?",
+   "options": [
+    "no replace when either side is a folder",
+    "replace of a folder allowed, and refused when the source is inside it"
+   ],
+   "ids": [
+    "US-6/AC9",
+    "US-6/AC12",
+    "US-7/AC17"
+   ],
+   "code": "AC-C01",
+   "step": "20b",
+   "theme": "Error cases and testability"
+  },
+  {
+   "id": "F-006",
+   "target": "US-7/AC3",
+   "check": "AC-C01",
+   "severity": "major",
+   "finding": "Recovery cannot always tell which item is its own, so a temporary file can stay. The journal has one line at item start and end; the fingerprint of the new copy is not written before the final rename. A stop after the rename and before the delete of the old item then reads as \"another item\". The second temporary name has no stated form, so it may be taken for a temporary copy and removed. File ids on exFAT may change at a rename (not tested).",
+   "evidence": "6.2: \"Whether an item is the one of this run is checked with the fingerprint in the journal; when that is not certain, it counts as another item\", \"old item to a second temporary name\". 5.3: \"one line per item start and end\". US-7/AC3: \"no temporary file of Werf is left\".",
+   "question": "Which journal lines are written inside one item (copy complete with its fingerprint, old item moved with its new name), and how does the second temporary name differ from .partial?",
+   "options": [
+    "a line with the fingerprint before each rename, and a second name ending .old",
+    "keep two lines and allow the old item to stay, named in the output"
+   ],
+   "code": "AC-C01",
+   "step": "20b",
+   "theme": "Error cases and testability"
+  },
+  {
+   "id": "F-007",
+   "target": "US-7/AC3",
+   "check": "AC-C01",
+   "severity": "major",
+   "finding": "Recovery after a stopped undo is not described. The recovery table speaks of copy, move and replace. Undo of a replace has two moves, one of them out of the Trash, and undo of a copy deletes.",
+   "evidence": "6.2 table \"Recovery after a crash\"; \"Undo makes a reverse plan from the journal\". US-7/AC3: \"for a copy, a move, a replace, a merge and an undo\".",
+   "question": "Is an undo a journaled run like any other, and which end state does recover give for each undo step: finish it, or put it back as before the undo?",
+   "options": [
+    "finish the step that had started",
+    "return to the state before the undo step"
+   ],
+   "code": "AC-C01",
+   "step": "20b",
+   "theme": "Error cases and testability"
+  },
+  {
+   "id": "F-008",
+   "target": "cross",
+   "check": "AC-C04",
+   "severity": "major",
+   "finding": "Undo of many items with one changed or blocked item has two readings: nothing changes, or the rest is undone.",
+   "evidence": "4.10 undoImpossible: \"nothing is changed\"; US-9/AC5. US-9/AC12 and the text \"Undone, except {n} items\" give a partial undo.",
+   "question": "When 1 of 200 items changed since the run, are 199 undone or none? Does the undo step stay for a second try?",
+   "options": [
+    "partial, the rest listed",
+    "all or nothing for moves and renames; partial only for deleting copies"
+   ],
+   "ids": [
+    "US-9/AC1",
+    "US-9/AC5",
+    "US-9/AC12"
+   ],
+   "code": "AC-C04",
+   "step": "20b",
+   "theme": "Behaviour and interactions"
+  },
+  {
+   "id": "F-009",
+   "target": "US-7/AC1",
+   "check": "AC-C03",
+   "severity": "major",
+   "finding": "On one APFS disk macOS can clone a file in one step. Then a copy has no halfway point, and AC1 cannot pass as written. The copy method and its progress are not fixed.",
+   "evidence": "US-7/AC1: \"run is killed after 50 MB\". 5.1: copy has progress. AC1 does not say that the target is another disk.",
+   "question": "Does a same disk copy clone or copy bytes, and is AC1 meant for a copy to another disk?",
+   "options": [
+    "clone on the same disk; test halfway between two images only",
+    "always copy in blocks"
+   ],
+   "code": "AC-C03",
+   "step": "20b",
+   "theme": "Behaviour and interactions"
+  },
+  {
+   "id": "F-010",
+   "target": "US-7/AC3",
+   "check": "AC-C02",
+   "severity": "major",
+   "finding": "AC3 and the data integrity target include a network disk. A black-box test in run 1 has disk images only, so the no-safe-rename path has no test.",
+   "evidence": "US-7/AC3: \"on APFS, exFAT and a network disk\". 9.2: \"Rename without replacing and Trash on a network disk | not tested\".",
+   "question": "Is the network disk part moved to a later run, or does the test program get a switch that acts as a disk without safe rename and Trash?",
+   "options": [
+    "switch in run 1, real disk by hand later",
+    "real network disk in run 2 only"
+   ],
+   "code": "AC-C02",
+   "step": "20b",
+   "theme": "Error cases and testability"
+  },
+  {
+   "id": "F-011",
+   "target": "cross",
+   "check": "AC-C01",
+   "severity": "major",
+   "finding": "A move to a disk that cannot keep something does not say whether the source is still deleted. For tags or rights a notice is given. For a link that cannot be made on the target, deleting the source loses the link.",
+   "evidence": "5.1: copy keeps attributes \"as far as the target disk can, and reports what it could not keep\". 6.2: \"deletes only files that were copied\". US-7/AC12, AC19.",
+   "question": "After a move, when something could not be kept, is the source deleted? For a link that cannot be made, does the item fail?",
+   "options": [
+    "delete the source and report lost tags and rights; fail the item for a link",
+    "keep the source whenever anything was not kept"
+   ],
+   "ids": [
+    "US-7/AC12",
+    "US-7/AC19"
+   ],
+   "code": "AC-C01",
+   "step": "20b",
+   "theme": "Error cases and testability"
+  },
+  {
+   "id": "F-012",
+   "target": "cross",
+   "check": "AC-C01",
+   "severity": "major",
+   "finding": "The exit code and the end of the process are open for a run with skipped items and for a run that pauses on a full disk. A test cannot tell pass from fail.",
+   "evidence": "5.8: \"Exit code 0 done, 1 refused or failed\". US-7/AC7: \"the item is skipped and listed\". US-7/AC5: \"the run is paused\".",
+   "question": "Is a run with skipped items exit 0 or 1? Does a paused run end the process, with which code, and can it be resumed or cancelled?",
+   "options": [
+    "skipped is 0; paused waits for resume or cancel on stdin",
+    "paused ends with 1 and is cancelled"
+   ],
+   "ids": [
+    "US-7/AC5",
+    "US-7/AC7",
+    "US-7/AC9",
+    "US-7/AC16"
+   ],
+   "code": "AC-C01",
+   "step": "20b",
+   "theme": "Error cases and testability"
+  }
+ ]
 }

@@ -3,7 +3,7 @@
 component: Werf
 local_source:
   process: ../../..
-  commit: e5471c9
+  commit: 64fe3d7
   approvals: validation/approvals.json
 stories: {source: local, path: 03-stories}
 api: []                     # no HTTP API (Personal App SAT)

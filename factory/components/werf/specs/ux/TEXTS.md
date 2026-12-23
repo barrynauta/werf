@@ -1,6 +1,6 @@
 # Werf: texts (step 4, build phase 1)
 
-The same 453 texts as [texts.json](texts.json), with the place where each one is shown. English only. The build takes them from the JSON file, so change both.
+The same 456 texts as [texts.json](texts.json), with the place where each one is shown. English only. The build takes them from the JSON file, so change both.
 
 - `{...}` is filled in by Werf. `{what}` is a name in quotes for one item, else "3 items".
 - A key that ends in `.one` is the form for one, in `.many` for several. A key that ends in `.aria` is read by VoiceOver and not shown.
@@ -348,6 +348,8 @@ The same 453 texts as [texts.json](texts.json), with the place where each one is
 | `ghost.compare` | Compare | button, C |
 | `ghost.forAll` | For all {n} | tick box, Option-A |
 | `ghost.noTrash` | {disk} has no Trash. A replaced item is gone for good. | warning in the ghost line |
+| `ghost.folderNoTrash` | {disk} has no Trash, so a whole folder cannot be replaced there. | line under the choices |
+| `ghost.sourceInside` | {name} holds the item you want to move or copy, so it cannot be replaced. | line under the choices |
 | `ghost.row.new` | new | size column of a ghost file |
 | `ghost.row.clash` | choose | size column of a ghost file |
 | `ghost.row.replaces` | replaces | size column of a ghost file |
@@ -427,6 +429,7 @@ The same 453 texts as [texts.json](texts.json), with the place where each one is
 | `reason.blocked` | another program is using it | reason |
 | `reason.notDownloaded` | it could not be downloaded | reason |
 | `reason.noTrash` | {disk} has no Trash, so Werf deletes nothing there | reason |
+| `reason.linkNotKept` | {disk} cannot keep links, so the link stays where it was | reason |
 | `reason.trashEmptied` | the Trash was emptied | reason |
 | `reason.deletedNow` | it was deleted for good | reason |
 | `reason.newInside` | it was added later | reason |

@@ -121,3 +121,10 @@ Feature: US-9 [macOS] Undo, and find a wrong move back later
     Given a copy in the list, made on a disk without a Trash
     When the user picks "Put back"
     Then the copy is still there, and Werf says why
+
+  @AC_US-9_AC20 @corner @WRF-R32 @WRF-R50
+  Scenario: US-9 AC20 (corner)
+    Given the user moved 200 files, and another program then changed 1 of them
+    When the user presses Cmd-Z
+    Then 199 files are back in their old folder
+    And the changed file is unchanged in the new folder, and Werf names it
