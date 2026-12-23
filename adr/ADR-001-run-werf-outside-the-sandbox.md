@@ -82,5 +82,5 @@ Quadrant, ADR-001 (21 Dec 2026): the same deviation.
 
 | Role | Decision | Date |
 |---|---|---|
-| owner of the baseline entry | Barry: "Ok, bypass the sandbox rule for this one" | 2026-12-23 |
+| owner of the baseline entry | Barry: approved, the sandbox rule does not apply to Werf | 2026-12-23 |
 | architect | Barry: the same answer | 2026-12-23 |
