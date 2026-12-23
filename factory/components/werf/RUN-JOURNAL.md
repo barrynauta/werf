@@ -33,3 +33,4 @@
 - Gate passed, dry run complete. Before the start: put the wider driver of the Quadrant suite in `tests/work/support/` of the new run.
 - Waiting for the owner: approval of the changed steps 1 to 4, and the start of run 2. Estimate: 90 to 130 USD, a repair round 40 to 65 USD more.
 - Barry approved the changed steps 1 to 4 and the start of run 2 ("yes", 23 Dec 2026): 255 criteria, 90 to 130 USD.
+- Started 17:31 with engine cc0452a, as an extension of run 1; the wider driver of the Quadrant suite is in `tests/work/support/`.
