@@ -125,3 +125,7 @@ One entry per event, newest last. Entries are never rewritten; a correction is a
 - Added: WRF-R82 to WRF-R88, FLOW.17 to FLOW.19, Q34 to Q38 (open). Taken out: WRF-R22, WRF-R23, WRF-R40, FLOW.13; their ids are not used again.
 - Counts: 85 requirements, 18 process steps, 42 questions answered, 5 open.
 - Next: validation round 2, on the new and changed parts only (one reviewer, one verifier).
+
+## Q34 to Q38 answered (23 Dec 2026)
+
+- Barry: "yes" to all five. The answers go into the requirement texts together with the results of validation round 2, so the text does not change under the reviewer.
