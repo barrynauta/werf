@@ -206,3 +206,4 @@ One entry per event, newest last. Entries are never rewritten; a correction is a
 - Drag and drop with other applications is not tested yet; four tests are added to phase 0.
 - D13: Barry wants to change the size of the panes by dragging. New: WRF-R92, also in the mock-up. Filled in for his approval: the minimum sizes, and what a double click does on the other edges.
 - Counts: 89 requirements, 18 process steps, 0 open questions. Steps 1 and 2 wait for Barry's approval.
+- Barry tried the mock-up and missed two things: adding a folder to the favorites by dragging, and the contents of text files in the preview. Both are in now. WRF-R66 also names the title and the space below the list as a place to drop, for his approval.
