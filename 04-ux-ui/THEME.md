@@ -100,4 +100,4 @@ Grey buttons have 2.5 to 1. The rule does not count for controls that cannot be 
 | Picture | Where | File |
 |---|---|---|
 | Duck with the barrel | D3, left of the text, 96 high; VoiceOver skips it, because it only decorates | [art/trash-duck.png](art/trash-duck.png), transparent |
-| Barrel closed, barrel open | SC3, the Trash, 40 high; VoiceOver reads the name and size of the Trash, not the picture | still to come from the owner; until then the SF Symbols `trash` and `trash.fill` |
+| Barrel closed, barrel open | SC3, the Trash, 40 high; VoiceOver reads the name and size of the Trash, not the picture | [art/trash-barrel-closed.png](art/trash-barrel-closed.png), [art/trash-barrel-open.png](art/trash-barrel-open.png), transparent; both have the same size and the barrel at the same spot, so one replaces the other |

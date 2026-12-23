@@ -239,3 +239,4 @@ One entry per event, newest last. Entries are never rewritten; a correction is a
 - Barry answered U1 to U4 (D18). U2 went against the proposal: folders always on top. Counts of step 3: 246 criteria (178 main, 68 corner).
 - Validation round 1 of step 4: 14 findings (10 major, 4 minor), all worked in; 445 texts. The Trash gets a barrel and a duck (D19). Open for Barry: 04-r1 V1 to V4.
 - Barry accepted 04-r1 V1 to V4 (D20). Counts: 253 criteria (183 main, 70 corner), 453 texts. Steps 1 to 4 wait for one approval.
+- The two barrels for the Trash are in `04-ux-ui/art/`, cut out from the pictures of the owner.
