@@ -18,7 +18,7 @@ Written once; SCREENS.md points here. Baseline: STD-01, STD-04, STD-06, STD-14, 
 ## P2 Left out, or grey with a reason
 
 - What belongs to a later phase is **left out**.
-- What cannot be done just now is **grey**. Pointing at it says why, and the one bar shows it grey with the same reason.
+- What cannot be done just now is **grey**. Pointing at it says why, and the one bar shows it grey with the same reason. The reasons: `msg.selectFirst`, `msg.nothingToPaste`, `msg.undoNothing`, `msg.oneToRename`, `msg.noBack`, `msg.noForward`; in the Trash `trash.noNew`; for Empty the word under the Trash; for "Make it real" `ghost.choose`.
 - One exception, from WRF-R27: on a disk without a Trash, "Move to Trash" is left out and "Delete Now" is there.
 
 ## P3 Ask only when there is no way back
@@ -30,7 +30,7 @@ Written once; SCREENS.md points here. Baseline: STD-01, STD-04, STD-06, STD-14, 
 
 ## P4 When a part did not work
 
-The rest goes on. One item: a notice with its name and reason. More items: D7, with a reason per item. The reasons are the `reason.*` texts, the same everywhere. The originals of failed items are untouched, and the title says how many are done.
+The rest goes on. One item: the notice `msg.itemFailed`, with its name and reason. More items: D7, with a reason per item. The reasons are the `reason.*` texts, the same everywhere. The originals of failed items are untouched, and the title says how many are done.
 
 ## P5 Long work
 
@@ -54,7 +54,7 @@ The rest goes on. One item: a notice with its name and reason. More items: D7, w
 | Row in hand | yellow | an outline |
 | Ghost file | none | dashed outline and a word |
 | Leaves its folder | dimmed | struck through |
-| Online only, no access, missing | dimmed | a mark, or struck through |
+| Online only, no access, missing | `color.textDim`, in the sidebar `color.sidebar.textDim` | a mark, or struck through |
 | Drop target | yellow | dashed outline, or a line with a dot |
 
 - Text sizes are the text styles of macOS, so they follow the system where macOS offers that; rows grow with them.

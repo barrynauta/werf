@@ -21,7 +21,7 @@ Traces to: US-1 to US-14, D10, D13, D15, D16, D17. Baseline: STD-01 to STD-04, S
 | Compare button and marks on the divider | 4 | a plain divider that resizes |
 | Lens buttons Size, Age, Git | 4 | the right end of the status line has "Recent Moves" and the running copy |
 | Marks for "changed since your last visit" and "Claude is writing" | 4 | left out |
-| Ducks | 4 | an empty folder shows only its text; a long copy shows a plain bar |
+| Ducks in an empty folder and next to a long copy | 4 | an empty folder shows only its text; a long copy shows a plain bar. The duck in D3 is a still picture and is there from phase 1 |
 | Other themes, own picture, comfortable rows | 3 | Harbour with compact rows |
 | "Put on the boat", Get Info, Ask Claude, Open in Warp in the right-click menu | 2, 3, 5 | left out |
 
@@ -112,7 +112,7 @@ The columns give way from the right: Created, Added, Kind, Changed, then Size. T
 | Folder protected by macOS | the old folder stays; a notice with a button | `msg.noAccess`, `common.openPrivacy` |
 | No rights | the old folder stays | `msg.noRights` |
 | Folder deleted, or disk gone | the nearest folder that exists, else Home; also for Back, a tab at the start, and the second pane when it comes back | `msg.folderGone`, `msg.diskGone` |
-| The Trash (see SC3) | the items of all Trash folders; New, Paste, Rename and Duplicate are grey | `trash.name`, `trash.paneEmpty`, `trash.noNew` |
+| The Trash (see SC3) | the items of all Trash folders; New, Paste, Rename, Duplicate and Move to Trash are grey. As the target of F6 or a drop it does Move to Trash; a copy into it is refused with `trash.noNew` | `trash.name`, `trash.paneEmpty`, `trash.noNew` |
 | Name refused | the field stays open with the reason under it; Esc keeps the old name | `name.taken`, `name.slash`, `name.empty`, `name.dots`, `name.long` |
 
 **Right-click menu.** On empty space: `cmd.newFolder`, `cmd.newTextFile`, `cmd.newMarkdownFile`, `cmd.paste`. On items: `cmd.open`, `cmd.openWith` (its last line is `cmd.openWithOther`), `cmd.quickLook`; `cmd.copyAcross`, `cmd.moveAcross`; `cmd.rename`, `cmd.duplicate`, `cmd.cut`, `cmd.copy`, `cmd.paste`, `cmd.copyPath`; for a folder `cmd.addPlace`, `cmd.addFavorite`; `cmd.share`; `cmd.trash`, `cmd.deleteNow`. On a disk without a Trash, `cmd.trash` is not in the menu. Rename is grey for more than one item.
@@ -126,9 +126,9 @@ The columns give way from the right: Created, Added, Kind, Changed, then Size. T
 | Rename, Duplicate | plan `rename`, `duplicate` | `msg.renamed`, `name.renameFailed`; `name.copy` |
 | Copy Path | clipboard | `msg.pathCopied` |
 | Share | the share menu of macOS | nothing is sent by Werf |
-| Move to Trash | plan `trash` | `msg.trashed`; what stayed is in D7 |
+| Move to Trash | plan `trash` | `msg.trashed`; what stayed is in D7. For items on a disk without a Trash, the key and a drop on the Trash change nothing and give `msg.noTrash` |
 | Delete Now | plan `deleteNow` | D2 |
-| Undo | UndoStack | `msg.undone`, `msg.undoNothing`, `undo.failed`; D4 for a copy on a disk without a Trash; D7 with `undo.part` when something stayed |
+| Undo | UndoStack | `msg.undone`, `msg.undoNothing`, `undo.failed`; D4 for a copy on a disk without a Trash; `undo.replacedGone` when the run had replaced an item there, in D4 or else as a notice after the undo; D7 with `undo.part` when something stayed |
 | No selection | none | `msg.selectFirst`, `msg.nothingToPaste` |
 | Drag out to another app | macOS | `msg.downloading` while an online only file comes in, `msg.downloadFailed` when it does not |
 | Drop from another app | queue, 6.12 | the items, or `msg.nothingArrived`, `msg.notAFile` |
@@ -143,7 +143,7 @@ The columns give way from the right: Created, Added, Kind, Changed, then Size. T
 | Section titles | `side.favorites`, `side.devices`, `side.shared`, `side.cloud`, `side.recent` | in this order, see U3. An empty section is not shown, except Favorites and Recent |
 | Recent | `side.recentEmpty` | folders first, then documents, each with its own icon |
 | Eject | `side.eject.aria` | behind each disk that can be ejected |
-| Trash, fixed at the bottom | `trash.name`, `trash.size`, `trash.emptyButton` | does not scroll away; Empty is grey when the Trash is empty (U4) |
+| Trash, fixed at the bottom | `trash.name`, `trash.size`, `trash.emptyButton` | does not scroll away; a small barrel, closed when the Trash is empty and open with paper when it is not (D19); Empty is grey when the Trash is empty, while it is counted and when it cannot be read (U4) |
 
 | State | What the user sees | Text keys |
 |---|---|---|
@@ -308,16 +308,16 @@ D1 to D4 and D8 are plain macOS alerts. D5 to D7 are panels in the look of SC7. 
 
 | Dialog | Shown when | Texts | Buttons and what they do |
 |---|---|---|---|
-| D1 Quit while copying ([sketch](wireframes/quit-running.svg)) | quit, log out or shut down while a run is in the queue; again when the disk gets full after "Finish" | `quit.title`, `quit.titleMove`, `quit.body` per run, `quit.explain`, `quit.full` | `quit.finish`: no new work, ends when all is done. `quit.now`: stops as a cancel does (6.11). `common.cancel`: Werf goes on |
+| D1 Quit while copying ([sketch](wireframes/quit-running.svg)) | quit, log out or shut down while a run is in the queue; again when the disk gets full after "Finish", and when the user quits once more after "Finish", so that Cancel can still keep Werf open | `quit.title`, `quit.titleMove`, `quit.body` per run, `quit.explain`, `quit.full` | `quit.finish`: no new work, ends when all is done. `quit.now`: stops as a cancel does (6.11). `common.cancel`: Werf goes on |
 | D2 Delete Now | `cmd.deleteNow` | `delete.title`, `delete.body`, `delete.bodyNoTrash` | `delete.go`: deletes for good. `common.cancel` |
 | D3 Empty the Trash ([sketch](wireframes/empty-trash.svg)) | `trash.emptyButton`, `cmd.emptyTrash` | `empty.title`, `empty.body`, `empty.disks` | `empty.go`: deletes only what was counted, then `empty.done`, or D7 with `empty.left`. `common.cancel` |
-| D4 Undo a copy without a Trash | Cmd-Z after a copy to such a disk | `undoCopy.title`, `undoCopy.body` | `undoCopy.go`. `common.cancel` |
+| D4 Undo a copy without a Trash | Cmd-Z after a copy to such a disk | `undoCopy.title`, `undoCopy.body`, and `undo.replacedGone` when an item was replaced | `undoCopy.go`. `common.cancel` |
 | D5 Compare ([sketch](wireframes/compare.svg)) | "Compare" in SC5 | `compare.title`, `compare.new` or `compare.newMove`, `compare.old`; rows `compare.size`, `compare.changed`, `compare.created`, `compare.folder`; marks `compare.newer`, `compare.larger`, `compare.same`; `compare.noContents` | the choices of SC5 for this item, then back to SC5. `common.close`: the choice stays open |
-| D6 Not finished ([sketch](wireframes/recovery.svg)) | first start after a crash or a stop by macOS, once | `recover.title`, `recover.body`, `recover.waitDisk`; per item `recover.state.*` | `common.show`: the item in the active pane. `result.copyList`. `common.ok` |
+| D6 Not finished ([sketch](wireframes/recovery.svg)) | first start after a crash or a stop by macOS, once; and again at the start that finishes what waited for a disk | `recover.title`, `recover.body`, `recover.waitDisk`; per item `recover.state.*` | `common.show`: the item in the active pane. `result.copyList`. `common.ok` |
 | D7 Result with problems | a run or undo ends and items were left | `result.title`, `result.left`, `undo.part`, `empty.left`; per item a `reason.*`; `common.moreItems` | `common.show`, `result.copyList`, `common.ok` |
 | D8 Empty the list of recent moves | "Empty List" in SC7 | `forget.title`, `forget.body` | `forget.go`. `common.cancel` |
 
-One failed item needs no panel: the notice names it with its reason. `msg.attributes` tells what a disk could not keep.
+One failed item needs no panel: the notice `msg.itemFailed` names it with its reason, for each kind of run that has no text of its own. `msg.attributes` tells what a disk could not keep.
 
 ## 5. Chosen by AI, can be changed
 
@@ -335,7 +335,7 @@ One failed item needs no panel: the notice names it with its reason. `msg.attrib
 | 10 | Messages go away by themselves after 4 seconds; problems stay until closed (P1) |
 | 11 | "Changed" stays the name of the column for the date modified, as in the mock-up |
 | 12 | Emptying the list of recent moves asks first |
-| 13 | A new file or folder can be undone too; it then goes to the Trash. WRF-R32 does not name it, but otherwise Cmd-Z would undo the action before it |
+| 13 | A new file or folder can be undone too; it then goes to the Trash; on a disk without a Trash it stays, with `undo.failed` and `reason.noTrash`. WRF-R32 does not name it, but otherwise Cmd-Z would undo the action before it |
 | 14 | Copy and move to the other pane, and Add to Favorites, are also in the right-click menu, as in the mock-up |
 
 ## 6. Criteria mapped to screens

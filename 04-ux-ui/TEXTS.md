@@ -1,6 +1,6 @@
 # Werf: texts (step 4, build phase 1)
 
-The same 439 texts as [texts.json](texts.json), with the place where each one is shown. English only. The build takes them from the JSON file, so change both.
+The same 445 texts as [texts.json](texts.json), with the place where each one is shown. English only. The build takes them from the JSON file, so change both.
 
 - `{...}` is filled in by Werf. `{what}` is a name in quotes for one item, else "3 items".
 - A key that ends in `.one` is the form for one, in `.many` for several. A key that ends in `.aria` is read by VoiceOver and not shown.
@@ -168,7 +168,7 @@ The same 439 texts as [texts.json](texts.json), with the place where each one is
 | `trash.unreadable` | Cannot read the Trash | under Trash, without Full Disk Access |
 | `trash.emptyButton` | Empty | button |
 | `trash.emptyButton.aria` | Empty the Trash | VoiceOver |
-| `trash.noNew` | You cannot make or paste items in the Trash. | message |
+| `trash.noNew` | In the Trash you can only look, take items out, or delete them for good. | message |
 | `trash.paneEmpty` | The Trash is empty | pane |
 
 ## Panes
@@ -241,7 +241,7 @@ The same 439 texts as [texts.json](texts.json), with the place where each one is
 | `msg.pathCopied` | Path copied | message |
 | `msg.pathCopied.many` | {n} paths copied | message |
 | `msg.nothingToPaste` | There are no files to paste. | message |
-| `msg.attributes` | {name} is copied, but {disk} cannot keep its {what}. | notice |
+| `msg.attributes` | {name} is copied, but {disk} cannot keep all its details, such as tags. | notice |
 | `msg.attributes.many` | {n} items are copied, but {disk} cannot keep all their details, such as tags. | notice |
 | `msg.notAFile` | That is a web address, not a file. Nothing was added. | message |
 | `msg.nothingArrived` | {app} did not deliver the file. Nothing was added. Save it in {app} first, then drag it from there. | notice |
@@ -249,6 +249,11 @@ The same 439 texts as [texts.json](texts.json), with the place where each one is
 | `msg.downloadFailed` | {name} could not be downloaded. It is still online only. Check the network and try again. | notice |
 | `msg.noProgram` | No app can open {name}. Choose one with Open With. | notice |
 | `msg.quitting` | Werf is finishing the copies and then quits. It takes no new work. | message, notice while it runs |
+| `msg.noTrash` | {disk} has no Trash. Nothing has changed. To delete for good, choose Delete Now. | message |
+| `msg.itemFailed` | {name} is not done: {reason}. | notice, one failed item of a run |
+| `msg.oneToRename` | Select one item to rename it. | reason for grey Rename |
+| `msg.noBack` | There is no earlier folder in this tab. | reason for grey Back |
+| `msg.noForward` | There is no later folder in this tab. | reason for grey Forward |
 | `msg.planOpen` | Decide on the open plan first: Enter or Esc. | message |
 
 ## Names
@@ -429,6 +434,7 @@ The same 439 texts as [texts.json](texts.json), with the place where each one is
 | Key | Text | Where |
 |---|---|---|
 | `undo.failed` | Cannot undo this: {reason}. Nothing has changed. | notice |
+| `undo.replacedGone` | The item that was replaced does not come back, because {disk} has no Trash. | D4, or a notice after the undo |
 | `undo.part.one` | Undone, except 1 item. | D7 title |
 | `undo.part` | Undone, except {n} items. | D7 title |
 
@@ -454,7 +460,7 @@ The same 439 texts as [texts.json](texts.json), with the place where each one is
 | `moves.putBack.aria` | Put Back {name} | VoiceOver |
 | `moves.show` | Show Where It Is | button |
 | `moves.notNow` | {name} stays where it is: {reason}. | notice |
-| `moves.cannotShow` | {name} is not there any more. It was moved or deleted outside Werf. | notice |
+| `moves.cannotShow` | {name} is not there any more. It was moved or deleted later. | notice |
 | `moves.emptyButton` | Empty List… | button |
 
 ## Quick Look
@@ -479,7 +485,7 @@ The same 439 texts as [texts.json](texts.json), with the place where each one is
 | `empty.title` | Empty the Trash? | D3 |
 | `empty.body` | {n} items ({size}) from {disks} are deleted. This cannot be undone. | D3 |
 | `empty.body.one` | 1 item ({size}) from {disks} is deleted. This cannot be undone. | D3 |
-| `empty.disks` | the Trash of all connected disks | D3, when there is more than one |
+| `empty.disks` | the Trash of all connected disks and of iCloud Drive | D3, always, also with one disk |
 | `empty.go` | Empty Trash | D3, button |
 | `empty.done` | The Trash is empty. | message |
 | `empty.left.one` | 1 item is still in the Trash. | D7 title |
@@ -513,7 +519,7 @@ The same 439 texts as [texts.json](texts.json), with the place where each one is
 | `recover.state.twoItems` | two items want this name. Both are kept, the old one as {name} | D6 |
 | `recover.state.notArrived` | did not arrive. {app} still has it | D6 |
 | `recover.state.unknown` | not certain. Look at it yourself in {folder} | D6 |
-| `recover.waitDisk` | {disk} is not connected. Werf finishes this when it is back. | D6 |
+| `recover.waitDisk` | {disk} is not connected. Connect it and start Werf again, then Werf finishes this. | D6 |
 
 ## Own data
 

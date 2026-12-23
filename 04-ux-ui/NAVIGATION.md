@@ -32,13 +32,14 @@ flowchart LR
 
 ## 2. Areas
 
-Ctrl-Cmd-Down goes to the next area and Ctrl-Cmd-Up to the previous one, in this order: toolbar, places, sidebar, left pane, right pane, status line. An open panel or the ghost line comes last. A hidden area is skipped. From phase 2 the lower area follows the right pane; the key works out of a terminal too, because a terminal does not use Cmd.
+Ctrl-Cmd-Down goes to the next area and Ctrl-Cmd-Up to the previous one, in this order: toolbar, places, sidebar, left pane, right pane, notices, status line. An open panel or the ghost line comes last. A hidden area is skipped, and so are the notices when there are none. From phase 2 the lower area follows the right pane; the key works out of a terminal too, because a terminal does not use Cmd.
 
 | In | Arrows | Enter or Space | Tab |
 |---|---|---|---|
-| Toolbar, places, status line | Left and Right to the next button | presses it | back to the active pane |
+| Toolbar, places, notices, status line | Left and Right to the next button, also from one notice to the next | presses it | back to the active pane |
 | Sidebar | Up and Down | opens it in the active pane | back to the active pane |
 | Pane | Up and Down through the rows | Enter renames, Space is Quick Look | the other pane |
+| One bar | Up and Down through the lines or results. After `/` or `>` and with results the first one is in hand; after other text none is, until Down | Enter runs the line in hand; with none in hand it keeps the filter. A space is text | the switch and the menus above the results, then the field again |
 | Ghost line, panel, dialog | through the rows or clashes | Space presses the control in hand; Enter as in P3 or SC5 | next control |
 
 The right-click menu opens from the keyboard with the key of macOS, Ctrl-Enter.
@@ -74,7 +75,7 @@ Every action has a line in the menu bar and in the one bar (`>`), so every actio
 | Empty Trash | Cmd-Shift-Backspace | window | Finder |
 | New Folder | Cmd-Shift-N | pane | WRF-R36, Finder |
 | Add to Favorites | Ctrl-Cmd-T | pane | Finder |
-| Eject | Cmd-E | window | Finder |
+| Eject: the disk in hand in the sidebar, else the disk of the active pane; grey when that one cannot be ejected | Cmd-E | window | Finder |
 | Enclosing Folder | Cmd-Up | pane | WRF-R36, Finder |
 | Back | Cmd-[ | window | WRF-R70, Finder |
 | Forward | Cmd-] | window | WRF-R70, Finder |
@@ -89,7 +90,7 @@ Every action has a line in the menu bar and in the one bar (`>`), so every actio
 
 **Without a key at the start** (a key can be given in SC9): New Text File, New Markdown File, Open With, Share, Add to Places, Find in Files, Folder Sizes, Columns, Sort By, Reverse Order, Sidebar Sections, Places, Make Both Panes Equally Wide, Make Active Pane Wider, Make Active Pane Narrower, Show Copies and Moves, Trash, Share Log, and Remove, Move Earlier and Move Later of a place or favorite.
 
-**Fixed keys**, which are not settings:
+**Fixed keys**, which are not settings. The keys for ghost files and clashes count only while the ghost files are in view and a pane or the ghost line has the keyboard. In the toolbar, places, sidebar, status line, one bar, a panel or a dialog, a key does what it does there. When ghost files appear, also after "Put Back", the keyboard goes to the active pane, unless a pane has it already.
 
 | Key | Where | Does |
 |---|---|---|

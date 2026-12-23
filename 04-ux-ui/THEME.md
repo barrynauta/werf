@@ -18,7 +18,7 @@ One table of design tokens (NAT-19). The build uses the names and no literal val
 | `color.control` | #253446 | pills, places, ghost line |
 | `color.hover` | white at 7% | row or button under the pointer |
 | `color.sidebar.text` | #FFFFFF | names in the sidebar |
-| `color.sidebar.textDim` | #D3E4F3 | section titles, sizes; on the chosen row use white |
+| `color.sidebar.textDim` | #D3E4F3 | section titles, sizes; on the chosen row and on the line under the pointer use white |
 | `color.sidebar.top`, `.middle`, `.bottom` | #0C2F55, #1F6EA8 (at 60%), #58B0DC | the water, top to bottom |
 | `color.sidebar.wave` | #BFE6FF at 35% | wave lines |
 | `color.sidebar.veil` | #0B2B4A at **70%** | layer over the water. The mock-up has 55% |
@@ -32,7 +32,7 @@ A warning has no colour of its own: a warning mark in `color.accent` and a text.
 
 | Token | Value | Used for |
 |---|---|---|
-| `strength.inactive` | 70% | list of the inactive pane (WRF-R04; the mock-up has 80%) |
+| `strength.inactive` | 70% | list of the inactive pane (WRF-R04; the mock-up has 80%). Never on top of another strength: ghost files and items that would move away keep only their own |
 | `strength.leaving` | 70% | items that would move away, also struck through (the mock-up has 60%) |
 | `strength.ghost` | 75% to 100%, slowly | ghost files; still at 100% with "Reduce motion" |
 | `strength.disabled` | 45% | grey buttons |
@@ -86,8 +86,18 @@ WCAG 2.1 formula, see-through colours mixed first. The minimum for text is 4.5 t
 | inactive pane, 70%: textDim | hover | **4.1**, so details under the pointer use `color.text` (6.8) |
 | leaving, 70%: text; textDim | window | 7.8; 4.7 (at the 60% of the mock-up: 3.8) |
 | ghost at its weakest, 75%: textDim | window | 5.2 |
+| ghost 75%, leaving 70%: textDim | hover | **4.4**, **4.1**, so details under the pointer use `color.text` (7.4, 6.7) |
+| ghost at 75% and dimmed again to 70%: textDim | window | **3.3**, so the two are never combined |
+| sidebar textDim | hover, veil 70% | **4.3**, so it is white there (5.5) |
 | sidebar text; textDim | veil 70% | 7.4; 5.7 |
 | sidebar text | chosen row, veil 70% | 4.5 |
 | sidebar text; textDim; text on the chosen row | veil 55%, the mock-up | 5.3; **4.1**; **3.6** |
 
 Grey buttons have 2.5 to 1. The rule does not count for controls that cannot be used, and pointing at one says why (P2).
+
+## Pictures
+
+| Picture | Where | File |
+|---|---|---|
+| Duck with the barrel | D3, left of the text, 96 high; VoiceOver skips it, because it only decorates | [art/trash-duck.png](art/trash-duck.png), transparent |
+| Barrel closed, barrel open | SC3, the Trash, 40 high; VoiceOver reads the name and size of the Trash, not the picture | still to come from the owner; until then the SF Symbols `trash` and `trash.fill` |
