@@ -52,16 +52,16 @@ Feature: US-10 [macOS] Drag files to and from other apps
 
   @AC_US-10_AC8 @main @WRF-R91
   Scenario: US-10 AC8 (main)
-    Given an online only file in a pane
-    When the user drags it to another application
-    Then Werf shows that it is busy while the file is downloaded
-    And the other application never gets an incomplete file
+    Given an online only file of 3 MB in a pane, and a web page with an upload field
+    When the user drags the file onto that field
+    Then the web page has the complete file
+    And Werf shows that it is busy while the file is downloaded
 
   @AC_US-10_AC9 @main @FLOW.06 @WRF-R91
   Scenario: US-10 AC9 (main)
     Given an online only file in a pane, and the Mac has no network
     When the user drags it to another application
-    Then Werf says that the download failed
+    Then Werf says that the file could not be downloaded
     And the file is still online only in its folder
 
   @AC_US-10_AC10 @corner @WRF-R31 @WRF-R91

@@ -225,3 +225,5 @@ One entry per event, newest last. Entries are never rewritten; a correction is a
 - The trial app answers the open tests of section 9.2; results are in [trial/RESULTS.md](trial/RESULTS.md). Two designs use their fallback: Quick Look loads web content for a web page, and git status downloads online only files.
 - Step 3 for build phase 1: 14 stories with 207 criteria (151 main, 56 corner), ordered by the user's day. The main criteria come from the approved texts; the corner cases are AI's.
 - Open for Barry: S1 to S4. S2 would change the approved build order.
+
+- Barry accepted S1 to S4 (D15). The floating Quick Look moves to phase 1. Counts of step 3: 14 stories, 211 criteria (155 main, 56 corner). Step 2 waits for approval of D15, together with step 3.

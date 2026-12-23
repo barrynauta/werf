@@ -85,3 +85,24 @@ Feature: US-2 [macOS] Find a file whose name I forgot
     When the results are shown
     Then the result has the mark for online only
     And the file is still online only on disk
+
+  @AC_US-2_AC14 @main @WRF-R11
+  Scenario: US-2 AC14 (main)
+    Given a found PDF file is selected in the active pane
+    When the user presses the space bar
+    Then the Quick Look window shows that file
+    And the space bar closes it again
+
+  @AC_US-2_AC15 @main @WRF-R11 @WRF-R19
+  Scenario: US-2 AC15 (main)
+    Given a selected file that is only online
+    When the user presses the space bar
+    Then its name, size and date are shown
+    And the file is still online only on disk
+
+  @AC_US-2_AC16 @main @WRF-R11 @WRF-R53
+  Scenario: US-2 AC16 (main)
+    Given a selected web page file that points to a picture on a test server
+    When the user presses the space bar
+    Then the text of the file is shown
+    And the test server counts 0 connections

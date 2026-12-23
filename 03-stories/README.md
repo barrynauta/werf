@@ -13,11 +13,11 @@ Status: draft, 23 Dec 2026. Approver: product owner. This is **phase 1 only**, t
 | Story | Group | Title | Priority | Main | Corner |
 |---|---|---|---|---|---|
 | [US-1](US-1.md) | The two situations of the walkthrough | A download goes to a cloud folder | P1 | 10 | 3 |
-| [US-2](US-2.md) | The two situations of the walkthrough | Find a file whose name I forgot | P1 | 8 | 5 |
+| [US-2](US-2.md) | The two situations of the walkthrough | Find a file whose name I forgot | P1 | 11 | 5 |
 | [US-3](US-3.md) | Browsing and the window | Browse in two panes | P1 | 17 | 4 |
 | [US-4](US-4.md) | Browsing and the window | Arrange the window and the tabs | P2 | 10 | 3 |
 | [US-5](US-5.md) | Browsing and the window | Make the places and the sidebar my own | P2 | 14 | 3 |
-| [US-6](US-6.md) | Changing files safely | Copy and move between the panes and see it first | P1 | 14 | 4 |
+| [US-6](US-6.md) | Changing files safely | Copy and move between the panes and see it first | P1 | 15 | 4 |
 | [US-7](US-7.md) | Changing files safely | No file is ever lost | P1 | 8 | 7 |
 | [US-8](US-8.md) | Changing files safely | Big copies in the background, and quitting safely | P1 | 10 | 4 |
 | [US-9](US-9.md) | Changing files safely | Undo, and find a wrong move back later | P1 | 11 | 4 |
@@ -26,7 +26,7 @@ Status: draft, 23 Dec 2026. Approver: product owner. This is **phase 1 only**, t
 | [US-12](US-12.md) | Working fast | Go anywhere and do anything from the keyboard | P1 | 10 | 4 |
 | [US-13](US-13.md) | Working fast | Make, open and rename items | P1 | 11 | 5 |
 | [US-14](US-14.md) | Settings and quality | My settings, my data and an app I can rely on | P2 | 12 | 3 |
-| 14 stories | | | | 151 | 56 |
+| 14 stories | | | | 155 | 56 |
 
 US-7 is a story of the shared core, tested with the test program. The others are about the app. Open points: [QUESTIONS.md](QUESTIONS.md).
 
@@ -43,13 +43,15 @@ US-7 is a story of the shared core, tested with the test program. The others are
 | WRF-R08 | US-5 (AC2, AC3, AC4, AC5, AC15, AC16) |
 | WRF-R09 | US-3 (AC10, AC11, AC20) |
 | WRF-R10 | US-3 (AC12) |
+| WRF-R11 | US-2 (AC14, AC15, AC16), the floating Quick Look only |
 | WRF-R17 | US-1 (AC2, AC8, AC10) |
 | WRF-R18 | US-1 (AC9); US-2 (AC13); US-3 (AC20) |
+| WRF-R19 | US-2 (AC15), nothing is downloaded |
 | WRF-R21 | US-1 (AC8) |
 | WRF-R27 | US-11 (AC1, AC2, AC3, AC4, AC9, AC10) |
 | WRF-R28 | US-11 (AC5, AC6, AC7, AC8) |
 | WRF-R30 | US-7 (AC4); US-8 (AC1, AC2, AC3, AC4, AC5, AC6, AC7, AC8, AC9, AC10, AC11, AC12, AC13, AC14) |
-| WRF-R31 | US-1 (AC5, AC13); US-6 (AC8, AC9, AC10, AC11, AC12, AC13, AC15, AC17); US-7 (AC7, AC9); US-10 (AC10) |
+| WRF-R31 | US-1 (AC5, AC13); US-6 (AC8, AC9, AC10, AC11, AC12, AC13, AC15, AC17, AC19); US-7 (AC7, AC9); US-10 (AC10) |
 | WRF-R32 | US-1 (AC7); US-9 (AC1, AC2, AC3, AC4, AC5, AC6, AC12); US-11 (AC9) |
 | WRF-R33 | US-12 (AC8) |
 | WRF-R34 | US-12 (AC2, AC3, AC4, AC12, AC14) |
@@ -65,7 +67,7 @@ US-7 is a story of the shared core, tested with the test program. The others are
 | WRF-R50 | US-1 (AC12); US-3 (AC13, AC19); US-6 (AC16); US-7 (AC1, AC2, AC3, AC7, AC8, AC9, AC10, AC12, AC14); US-8 (AC10); US-9 (AC12, AC13); US-14 (AC13) |
 | WRF-R51 | US-7 (AC14); US-9 (AC15); US-14 (AC12) |
 | WRF-R52 | US-2 (AC10); US-5 (AC17); US-7 (AC11); US-10 (AC11, AC12); US-13 (AC14, AC16); US-14 (AC15) |
-| WRF-R53 | US-2 (AC6); US-13 (AC11); US-14 (AC7) |
+| WRF-R53 | US-2 (AC6, AC16); US-13 (AC11); US-14 (AC7) |
 | WRF-R54 | US-3 (AC16); US-14 (AC11) |
 | WRF-R55 | US-14 (AC9) |
 | WRF-R56 | US-14 (AC8) |
@@ -104,7 +106,7 @@ Every requirement of phase 1 has at least one criterion.
 | WRF-R60 | the columns for tags and git status | 3, 4 |
 | WRF-R61, WRF-R92 | the lower area and the preview area | 2, 3 |
 | WRF-R66 | Claude sessions, the stack and tags | 2, 3 |
-| WRF-R67 | Open in the terminal, Add to Stack, Quick Look, Get Info, Tags, Zip, Ask Claude | 2 to 5 |
+| WRF-R67 | Open in the terminal, Add to Stack, Get Info, Tags, Zip, Ask Claude | 2 to 5 |
 | WRF-R71, WRF-R86 | `?` and "Ask Claude" | 5 |
 
 ## Coverage of the flows

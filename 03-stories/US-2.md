@@ -10,7 +10,7 @@
 **I want** to find a file by a few words I remember, also words inside the file,
 **so that** I find a file whose name I forgot.
 
-Traces to: WRF-R49, WRF-R53, WRF-R71, WRF-R86, FLOW.09, AD-19, I7
+Traces to: WRF-R11, WRF-R19, WRF-R49, WRF-R53, WRF-R71, WRF-R86, FLOW.09, AD-19, I7
 
 ### How
 
@@ -19,7 +19,7 @@ The second walkthrough situation. The one bar asks Spotlight (5.7): the open fol
 ### Notes
 
 - *Build order:* "Ask Claude" and the nearest matches after it come in phase 5. In phase 1 a search without a result says so.
-- *S2:* how to look at a found file before opening it waits for the answer to S2.
+- *S2:* the space bar shows a found file in the floating Quick Look of macOS. The preview area follows in phase 3.
 
 Priority: P1
 
@@ -107,3 +107,24 @@ Traces to: WRF-R86, WRF-R18
 **When** the results are shown  
 **Then** the result has the mark for online only  
 **And** the file is still online only on disk
+
+**AC14 (main)**
+Traces to: WRF-R11
+**Given** a found PDF file is selected in the active pane
+**When** the user presses the space bar
+**Then** the Quick Look window shows that file
+**And** the space bar closes it again
+
+**AC15 (main)**
+Traces to: WRF-R11, WRF-R19
+**Given** a selected file that is only online
+**When** the user presses the space bar
+**Then** its name, size and date are shown
+**And** the file is still online only on disk
+
+**AC16 (main)**
+Traces to: WRF-R11, WRF-R53
+**Given** a selected web page file that points to a picture on a test server
+**When** the user presses the space bar
+**Then** the text of the file is shown
+**And** the test server counts 0 connections
