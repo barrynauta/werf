@@ -41,3 +41,8 @@ One entry per event, newest last. Entries are never rewritten; a correction is a
 
 - Barry accepted Claude's proposal of 23 Dec 2026: WRF-R63 (split lower part), WRF-R64 (thumbnail size slider), WRF-R65 (preview follows the selection, filmstrip for images). A separate image browser is out of scope.
 - Counts: 65 requirements, 14 process steps, 22 questions answered, 3 open.
+
+## Step 1: sidebar added (23 Dec 2026)
+
+- Barry's sixth message of 23 Dec 2026: WRF-R66 (sidebar that follows Finder's favorites and recent items). New question Q26; the proposal in Q24 now has the sidebar on at the start.
+- Counts: 66 requirements, 14 process steps, 22 questions answered, 4 open.
