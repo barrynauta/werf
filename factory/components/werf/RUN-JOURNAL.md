@@ -32,3 +32,4 @@
 - A second reader (Sonnet) checked 149 criteria against 5.9: 136 testable, 8 with a gap, 5 for a person; 15 unclear points. All worked in; `build.yaml` has 255 criteria in scope and 8 for a person.
 - Gate passed, dry run complete. Before the start: put the wider driver of the Quadrant suite in `tests/work/support/` of the new run.
 - Waiting for the owner: approval of the changed steps 1 to 4, and the start of run 2. Estimate: 90 to 130 USD, a repair round 40 to 65 USD more.
+- Barry approved the changed steps 1 to 4 and the start of run 2 ("yes", 23 Dec 2026): 255 criteria, 90 to 130 USD.

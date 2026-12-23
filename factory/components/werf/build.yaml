@@ -1,4 +1,4 @@
-# Build profile of werf, run 2 (the app). Proposed 23 Dec 2026; waits for the owner's yes. Run 2 extends run 1
+# Build profile of werf, run 2 (the app). Confirmed by the owner on 23 Dec 2026 ("yes"). Run 2 extends run 1
 # (`./factory extend werf run1 run2`). The run 1 profile is in git and in the export of run 1.
 component: werf
 start: bash stack.sh up
