@@ -129,3 +129,12 @@ One entry per event, newest last. Entries are never rewritten; a correction is a
 ## Q34 to Q38 answered (23 Dec 2026)
 
 - Barry: "yes" to all five. The answers go into the requirement texts together with the results of validation round 2, so the text does not change under the reviewer.
+
+## Validation round 2 of step 1 carried (23 Dec 2026)
+
+- One reviewer (both lenses) and one verifier on the Claude parts: 20 findings in, 18 clusters kept (0 blocker, 9 major, 9 minor), 0 refuted.
+- Barry: "yes to all, including the corrections". Q34 to Q38, K1 to K18 and V10 to V12 are worked in.
+- The repository is on GitHub, private: https://github.com/barrynauta/werf. The history was cleaned first (author address and session links). Changes go through a branch and a pull request.
+- The mock-up follows: a tab that Claude opens waits behind, a plan of a session waits as a notice, a session outside Werf asks first.
+- Counts: 85 requirements, 18 process steps, 50 questions answered, 0 open.
+- Next: Barry's approval of step 1, then step 2 (architecture), which starts with the tests under "For later steps" in both VERIFIED.md files.
