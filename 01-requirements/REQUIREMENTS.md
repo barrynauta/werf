@@ -1,6 +1,6 @@
 # Werf: requirements (step 1)
 
-Status: draft. Approver: business owner (Barry). "People write" means human-dictated: the business owner decides what each requirement says; AI may help to write it down, word it and check it. Nothing here is invented by AI. Baseline: STANDARDS.md (approved 22 Dec 2026, Q1). The answers to Q1 to Q27 are worked in (23 Dec 2026); a requirement that an answer changed names the question.
+Status: draft. Approver: business owner (Barry). "People write" means human-dictated: the business owner decides what each requirement says; AI may help to write it down, word it and check it. Nothing here is invented by AI. Baseline: STANDARDS.md (approved 22 Dec 2026, Q1). The answers to Q1 to Q28 are worked in (23 Dec 2026); a requirement that an answer changed names the question.
 
 Sources: "business owner, dictated 22 Dec 2026" is Barry's own word. "(accepted proposal)" is a proposal Claude made on 22 Dec 2026 to which Barry answered "Yes to all". "SAT default" is the default of the Personal App SAT, used because the dictation says nothing.
 
@@ -87,7 +87,7 @@ Werf is a dual-pane file manager for macOS, an alternative to Forklift and Path 
 | WRF-R66 | Werf has a sidebar that follows Finder's favorites and recent items. It also shows devices, shared locations, cloud drives, tags and plugin sources (Q24). Werf picks up changes made in Finder's favorites and never changes Finder's list. If the list cannot be read, Werf keeps the last one it read, says so, and the user can add favorites in Werf. Recent items are the last 10 documents and the last 10 folders, a setting (Q26). | business owner, dictated 23 Dec 2026 (devices and shared locations from the screenshot) | The user keeps one list of favorites, in Finder. Finder's file has an undocumented format, so step 2 tests the reading first. |
 | WRF-R67 | A right-click opens a menu. On the empty space of a folder: New Folder, New Text File, New Markdown File, Paste, Open in terminal, Get Info. On an item or a selection: Open, Open With, Quick Look, Rename, Duplicate, Cut, Copy, Paste, Copy Path, Zip, Tags, Add to Stack, Share, Get Info, Move to Trash, Delete Now (WRF-R27). A new file or folder gets a free name and is ready to rename at once. Plugins can add actions (Q27). | business owner, dictated 23 Dec 2026 | Expected of any file browser. |
 | WRF-R68 | An Arrange button in the toolbar groups the items of a pane by kind, date, size or tag. It is off at the start (Q25). | business owner, dictated 23 Dec 2026 (accepted proposal) | Barry likes this toolbar row in Path Finder. |
-| WRF-R69 | A panel shows the size of the selected item as soon as the user clicks it. | business owner, dictated 23 Dec 2026 | Barry likes the Size panel in Path Finder. All metadata in the same panel: Q28. |
+| WRF-R69 | Werf has one built-in Info panel, a tab next to the preview, that follows the selection. It shows the size at the top, then dates, kind, path, tags and permissions. A section "All metadata" opens to everything macOS knows about the file, for example camera data of a photo, pages of a PDF or the download address. Each value can be copied. For a selection of several items it shows the total size. Get Info (WRF-R67) opens this panel (Q28). | business owner, dictated 23 Dec 2026 | Barry likes the Size panel in Path Finder and asked for all metadata; one panel is simpler than two. |
 | WRF-R70 | Back and Forward buttons go through the folders visited before. Each pane tab has its own history, the buttons work on the active pane, and a button that cannot be used is grey. Shortcuts are Cmd-[ and Cmd-] by default, as in Finder (a setting). | business owner, dictated 23 Dec 2026 (history per tab and the shortcuts added by Claude) | Barry likes these buttons in Path Finder. |
 
 ## 5. Process steps (user flows)
@@ -139,4 +139,4 @@ Dictated: WRF-R29. The others are the Personal App SAT's NFR catalogue; the SAT 
 
 ## 8. Open questions
 
-In [QUESTIONS.md](QUESTIONS.md), ids Q1, Q2, ... Each with a proposed answer from the AI check; the business owner decides. Q1 to Q27 are answered (Q6 and Q23 to Q27 on 23 Dec 2026, the others on 22 Dec 2026); Q28 is open.
+In [QUESTIONS.md](QUESTIONS.md), ids Q1, Q2, ... Each with a proposed answer from the AI check; the business owner decides. All 28 are answered (Q6 and Q23 to Q28 on 23 Dec 2026, the others on 22 Dec 2026).

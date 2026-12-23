@@ -71,3 +71,9 @@ One entry per event, newest last. Entries are never rewritten; a correction is a
 
 - Barry's tenth message of 23 Dec 2026: WRF-R70 (Back and Forward).
 - Counts: 70 requirements, 14 process steps, 27 questions answered, 1 open (Q28).
+
+## Step 1: Q28 answered and carried (23 Dec 2026)
+
+- Barry: "yes, one built-in info panel". Carried into WRF-R69.
+- Counts: 70 requirements, 14 process steps, 28 questions answered, 0 open.
+- Not done yet: the independent validation round of step 1, and Barry's approval of the step.
