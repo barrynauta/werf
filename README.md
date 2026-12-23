@@ -10,9 +10,26 @@ A small dual-pane file manager for macOS, built for my own use.
 
 ## Why
 
-Path Finder has more features than I use, and after about two days of running it stops responding (a memory leak is suspected, not yet confirmed). ForkLift is the other candidate; Werf only makes sense for what neither does well.
+[Path Finder](https://cocoatech.io/) has more features than I use, and after about two days of running it stops responding. It has a memory leak: its memory grows while I use it and hardly comes down again. That is the most likely cause.
 
-## Wish list (27 Nov 2026, to be confirmed)
+Measured with the version I use, 26.1.10 (build 2669), on macOS 27.2.1: one run without a restart, a reading every 10 minutes.
+
+| Running for | Memory |
+|---|---|
+| 10 minutes | 157 MB |
+| 6 hours | 467 MB |
+| 12 hours | 666 MB |
+| 21 hours, after a quiet night | 724 MB |
+| 27 hours | 1,653 MB |
+| 31 hours | 2,013 MB |
+
+This is one Mac and one way of working, so your numbers can differ. "Memory" is the memory footprint that macOS reports. The measurement runs until 25 Dec 2026.
+
+ForkLift is the other candidate; Werf only makes sense for what neither does well.
+
+## First wish list (27 Nov 2026)
+
+It has grown into the [requirements](01-requirements/REQUIREMENTS.md).
 
 - Two panes side by side
 - A drop stack: a place to collect files from several folders before moving or copying them
@@ -27,14 +44,16 @@ Path Finder has more features than I use, and after about two days of running it
 
 ## Status
 
-Name chosen on 22 Dec 2026. Step 1 (requirements) is approved (23 Dec 2026), see [README-steps.md](README-steps.md). No code yet. Open before building:
+23 Dec 2026: there is no app to try yet.
 
-1. The ForkLift trial: what is missing?
-2. The Path Finder memory log (`~/src/pathfinder-memlog/memory.csv`, runs until 25 Dec 2026, 12:00): is it a leak?
-3. A keep-or-drop pass over Path Finder's features.
+- The requirements, the architecture, the stories and the screens of the first version are approved, see [README-steps.md](README-steps.md).
+- The core is built: copying, moving, renaming, the Trash, undo, and recovery after a crash. It passes 104 of its 111 criteria, see the [run journal](factory/components/werf/RUN-JOURNAL.md).
+- The app with its window is being built on top of that core. The terminal and Claude come after it.
+
+Still open: what the ForkLift trial shows to be missing.
 
 ## What it will look like
 
-The clickable mock-up, as it was on 23 Dec 2026. All folders and files in it are made up; the app itself does not exist yet.
+The clickable mock-up, as it was on 23 Dec 2026. All folders and files in it are made up; the app itself is being built, and its first version has fewer parts than this picture.
 
 <img src="docs/mockup.png" alt="Mock-up of Werf: a sidebar with favorites, recent folders, cloud drives and Claude sessions, a wooden boat to drop files on, and two panes side by side with a project folder and its backup" width="900">
