@@ -55,3 +55,9 @@ One entry per event, newest last. Entries are never rewritten; a correction is a
 
 - Barry's eighth message of 23 Dec 2026: WRF-R67 (right-click menu, with new folder and new text file). New question Q27 for the full list.
 - Counts: 67 requirements, 14 process steps, 22 questions answered, 5 open.
+
+## Step 1: Q23 to Q27 answered and carried (23 Dec 2026)
+
+- Barry: "yes to all". Carried into WRF-R11, R59, R60, R61, R66 and R67; new WRF-R68 (Arrange) from Q25.
+- Counts: 68 requirements, 14 process steps, 27 questions answered, 0 open.
+- Not done yet: the independent validation round of step 1, and Barry's approval of the step.
