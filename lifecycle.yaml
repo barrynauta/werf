@@ -6,6 +6,9 @@ root: .
 sat: pna
 channels: [macos]
 
+# Accepted by Barry, 23 Dec 2026.
+walkthrough_skipped: "The owner walked through the mock-up on 23 Dec 2026, before this file existed; the results are decision D10."
+
 prefixes:
   requirement: WRF-R          # WRF-R01, step 1
   process_step: FLOW          # FLOW.01, step 1 (user flows)
