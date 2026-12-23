@@ -1,0 +1,11 @@
+# Spec factory project: Werf. Steps 1 to 4 are approved in the parent folder (spec-lifecycle); this folder is
+# the factory side: steps 5 to 7 (handover, build, test).
+name: Werf
+engine:
+  path: ~/src/spec-factory
+  commit: cc0452a         # pinned 23 Dec 2026; ./factory warns when it differs
+sat: pna                   # Personal App SAT: rule pack core plus the native app rules
+channels: [macos]          # as in lifecycle.yaml; run 1 is tested through the test program werfcore-test
+story_key: [US]            # local stories US-1 to US-14 (step 3)
+components:
+  - werf

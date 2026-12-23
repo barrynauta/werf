@@ -1,0 +1,19 @@
+# Step 10 manifest: where the input set comes from. Local files only: the approved steps 1 to 4 in the parent
+# folder, copied into specs/ (sha256 in specs/SOURCES.json).
+component: Werf
+local_source:
+  process: ../../..
+  commit: 64fe3d7
+  approvals: validation/approvals.json
+stories: {source: local, path: 03-stories}
+api: []                     # no HTTP API (Personal App SAT)
+functional: []              # user flows are in step 1
+other:
+  - {path: 01-requirements, to: specs/requirements}
+  - {path: 02-architecture, to: specs/architecture}
+  - {path: 04-ux-ui, to: specs/ux}
+  - {path: adr, to: specs/adr}
+  - {path: DECISIONS.md, to: specs/DECISIONS.md}
+  - {path: STANDARDS.md, to: specs/STANDARDS.md}
+  - {path: RULES.md, to: specs/RULES.md}
+  - {path: RULES.json, to: specs/RULES.json}

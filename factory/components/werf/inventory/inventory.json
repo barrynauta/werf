@@ -1,0 +1,8073 @@
+{
+ "summary": {
+  "component": "werf",
+  "stories": 14,
+  "stories_replaced": 0,
+  "stories_without_ac": 0,
+  "acs_live": 259,
+  "acs_struck": 0,
+  "acs_label_derived": 0,
+  "acs_incomplete": 0,
+  "apis": 0,
+  "operations": 0,
+  "processes": 0,
+  "bp_requirements": 0,
+  "stories_naming_an_operation": 0,
+  "processes_naming_a_story": 0,
+  "extraction_issues": 0
+ },
+ "stories": [
+  {
+   "key": "US-1",
+   "title": "[macOS] A download goes to a cloud folder",
+   "kind": "",
+   "replaced": false,
+   "status": "Draft",
+   "type": "Story",
+   "source": "step 3 of Werf",
+   "file": "components/werf/specs/stories/US-1.md",
+   "user_story": {
+    "as a": "user",
+    "i want": "to drag a file from Downloads onto a place or a folder in the sidebar",
+    "so that": "the file is where it belongs without opening that folder first."
+   },
+   "acs": [
+    {
+     "label": "AC1",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC1 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the user has not changed the sort order of Downloads",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "Downloads holds a file added 2 days ago and a file added 1 minute ago",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user opens Downloads with a click on its place",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the file added 1 minute ago is the first file of the list, below the folders",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R81"
+     ],
+     "id": "US-1/AC1"
+    },
+    {
+     "label": "AC2",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC2 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a file in Downloads and a cloud drive on the same disk with a button in the places row",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "no item with that name is in the top folder of the drive",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user drops the file on that button",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the file is in the top folder of the drive",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "it is no longer in Downloads",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "both panes still show the folders they showed before",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R06, WRF-R07, WRF-R17"
+     ],
+     "id": "US-1/AC2"
+    },
+    {
+     "label": "AC3",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC3 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a file in the active pane and a favorite in the sidebar for a folder on the same disk",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user drops the file on that favorite",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the file is in that folder and no longer in the first one",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "the list of favorites has not changed",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R06, WRF-R66"
+     ],
+     "id": "US-1/AC3"
+    },
+    {
+     "label": "AC4",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC4 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a file on the internal disk and a place for a folder on another disk",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user drops the file on that place",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the file is in both folders",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R06"
+     ],
+     "id": "US-1/AC4"
+    },
+    {
+     "label": "AC5",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC5 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the folder of a place already has an item with the name of the dragged file",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "that folder is not open in a pane",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user drops the file on that place",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the folder opens in a new tab in the other pane with the ghost file and the name clash marked",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "no file has changed on disk",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R06, WRF-R31, WRF-R73"
+     ],
+     "id": "US-1/AC5"
+    },
+    {
+     "label": "AC6",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC6 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the setting for ghost files is 10 items and 11 items are selected",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "the folder of a place is not open in a pane",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user drops the selection on that place",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the folder opens in a new tab in the other pane with 11 ghost files",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "no file has changed on disk",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R06, WRF-R73"
+     ],
+     "id": "US-1/AC6"
+    },
+    {
+     "label": "AC7",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC7 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the user has just moved a file by a drop on a place",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user presses Cmd-Z",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the file is back in the folder it came from and no longer in the folder of the place",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R32"
+     ],
+     "id": "US-1/AC7"
+    },
+    {
+     "label": "AC8",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC8 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the apps of 3 cloud drives, one of them pCloud Drive, have their folders on the Mac",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user opens Werf",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the sidebar shows 3 cloud drives, and a click on each one opens its top folder",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R17, WRF-R21, WRF-R66"
+     ],
+     "id": "US-1/AC8"
+    },
+    {
+     "label": "AC9",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC9 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a cloud folder with 1 file that is only online and 1 file that is on the Mac",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user opens that folder",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the first file has the mark for online only and the second has not",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "the first file is still online only on disk",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R18"
+     ],
+     "id": "US-1/AC9"
+    },
+    {
+     "label": "AC10",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC10 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a cloud drive in the sidebar whose folder is not available, because its app does not run",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user clicks on that drive",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the sidebar shows the drive as unavailable, and Werf still runs",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R17, FLOW.06"
+     ],
+     "id": "US-1/AC10"
+    },
+    {
+     "label": "AC11",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC11 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a file in the active pane and a place for the folder that the file is already in",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user drops the file on that place",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "no file has changed",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "Werf says that the file is already in that folder",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R06"
+     ],
+     "id": "US-1/AC11"
+    },
+    {
+     "label": "AC12",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC12 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the second pane is hidden, and a drop needs ghost files in a folder that is not in view",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user drops the file on the place of that folder",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the second pane comes back and shows that folder with the ghost files",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R06, WRF-R50"
+     ],
+     "id": "US-1/AC12"
+    },
+    {
+     "label": "AC13",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC13 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the user drags a folder over a place inside that same folder",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user drops it there",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "no file has changed",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "Werf says that a folder cannot go into itself",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R06, WRF-R31"
+     ],
+     "id": "US-1/AC13"
+    }
+   ],
+   "refs": {
+    "stories": [],
+    "paths": [],
+    "method_paths": [],
+    "bp_steps": [],
+    "api_method_paths": [],
+    "operations": []
+   }
+  },
+  {
+   "key": "US-2",
+   "title": "[macOS] Find a file whose name I forgot",
+   "kind": "",
+   "replaced": false,
+   "status": "Draft",
+   "type": "Story",
+   "source": "step 3 of Werf",
+   "file": "components/werf/specs/stories/US-2.md",
+   "user_story": {
+    "as a": "user",
+    "i want": "to find a file by a few words I remember, also words inside the file",
+    "so that": "I find a file whose name I forgot."
+   },
+   "acs": [
+    {
+     "label": "AC1",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC1 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a text file named a7.txt in a subfolder of the open folder, with the words \"notice period\" in it, indexed by Spotlight",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user types \"notice period\" in the one bar and picks \"Find in files\"",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "a7.txt is in the results with its folder",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R86"
+     ],
+     "id": "US-2/AC1"
+    },
+    {
+     "label": "AC2",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC2 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a file that matches is outside the open folder",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "the results show the open folder only",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user switches the search to the whole Mac",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "that file is in the results",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R86"
+     ],
+     "id": "US-2/AC2"
+    },
+    {
+     "label": "AC3",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC3 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "2 PDF files and 1 text file match the words, and one PDF was changed in the last 7 days",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user limits the search to PDF files changed in the last 7 days",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the results show only that one PDF file",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R86"
+     ],
+     "id": "US-2/AC3"
+    },
+    {
+     "label": "AC4",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC4 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a result in the one bar",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user presses Enter on it",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the active pane shows the folder of that file with the file selected",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R71, WRF-R86"
+     ],
+     "id": "US-2/AC4"
+    },
+    {
+     "label": "AC5",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC5 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a typed text that matches 5 items in the open folder",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the one bar shows the matches",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the line \"Find in files\" is under them",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R71, WRF-R86"
+     ],
+     "id": "US-2/AC5"
+    },
+    {
+     "label": "AC6",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC6 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a connection monitor that counts the network connections of Werf",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user runs 5 searches",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the monitor counts 0 connections of Werf",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R53, WRF-R86"
+     ],
+     "id": "US-2/AC6"
+    },
+    {
+     "label": "AC7",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC7 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the open folder is on a disk that Spotlight does not index",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user picks \"Find in files\"",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "Werf says that this disk is not indexed",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R86, FLOW.09"
+     ],
+     "id": "US-2/AC7"
+    },
+    {
+     "label": "AC8",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC8 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "Spotlight gives no answer for 10 seconds",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user picks \"Find in files\"",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "after 10 seconds Werf says that Spotlight does not answer",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "filter, go to folder and commands in the one bar work",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R49, FLOW.09"
+     ],
+     "id": "US-2/AC8"
+    },
+    {
+     "label": "AC9",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC9 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "no file matches the words",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user picks \"Find in files\"",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "Werf says that nothing was found and shows the words it searched for",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R86, FLOW.09"
+     ],
+     "id": "US-2/AC9"
+    },
+    {
+     "label": "AC10",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC10 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a file named made-up.txt that does not hold the text below",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user searches for: x\" || kMDItemFSName == \"*",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the text is searched as plain words, and made-up.txt is not in the results",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R52, WRF-R86"
+     ],
+     "id": "US-2/AC10"
+    },
+    {
+     "label": "AC11",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC11 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "250 files match the words",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user picks \"Find in files\"",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "200 results are shown, and Werf says that there are 50 more",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R86"
+     ],
+     "id": "US-2/AC11"
+    },
+    {
+     "label": "AC12",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC12 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a result whose file was deleted after the search",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user presses Enter on it",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "Werf says that the file is gone, and the pane keeps its folder",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R86"
+     ],
+     "id": "US-2/AC12"
+    },
+    {
+     "label": "AC13",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC13 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a result that is an online only file",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the results are shown",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the result has the mark for online only",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "the file is still online only on disk",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R86, WRF-R18"
+     ],
+     "id": "US-2/AC13"
+    },
+    {
+     "label": "AC14",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC14 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a found PDF file is selected in the active pane",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user presses the space bar",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the Quick Look window shows that file",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "the space bar closes it again",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R11"
+     ],
+     "id": "US-2/AC14"
+    },
+    {
+     "label": "AC15",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC15 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a selected file that is only online",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user presses the space bar",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "its name, size and date are shown",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "the file is still online only on disk",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R11, WRF-R19"
+     ],
+     "id": "US-2/AC15"
+    },
+    {
+     "label": "AC16",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC16 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a selected web page file that points to a picture on a test server",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user presses the space bar",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the text of the file is shown",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "the test server counts 0 connections",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R11, WRF-R53"
+     ],
+     "id": "US-2/AC16"
+    },
+    {
+     "label": "AC17",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC17 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a selected file",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user picks \"Quick Look\" in the right-click menu",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the Quick Look window shows that file",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R11, WRF-R67"
+     ],
+     "id": "US-2/AC17"
+    }
+   ],
+   "refs": {
+    "stories": [],
+    "paths": [],
+    "method_paths": [],
+    "bp_steps": [],
+    "api_method_paths": [],
+    "operations": []
+   }
+  },
+  {
+   "key": "US-3",
+   "title": "[macOS] Browse in two panes",
+   "kind": "",
+   "replaced": false,
+   "status": "Draft",
+   "type": "Story",
+   "source": "step 3 of Werf",
+   "file": "components/werf/specs/stories/US-3.md",
+   "user_story": {
+    "as a": "user",
+    "i want": "to see two folders next to each other and go through folders in both",
+    "so that": "I see source and target at the same time."
+   },
+   "acs": [
+    {
+     "label": "AC1",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC1 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "Werf has never run on this Mac",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user opens Werf",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "one window shows two panes side by side, each with a folder",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R01, WRF-R02"
+     ],
+     "id": "US-3/AC1"
+    },
+    {
+     "label": "AC2",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC2 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "an item is selected in the left pane",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user selects 2 items in the right pane",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the left pane still has 1 selected item and the right pane has 2",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R01"
+     ],
+     "id": "US-3/AC2"
+    },
+    {
+     "label": "AC3",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC3 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the left pane is active",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user presses Tab",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the right pane has the coloured header and the bold title",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "the left pane is shown at 70% strength, or stronger where the contrast of 4.5 to 1 needs it",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R04, WRF-R05"
+     ],
+     "id": "US-3/AC3"
+    },
+    {
+     "label": "AC4",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC4 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the active pane shows a folder 4 levels deep",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user clicks on the second part of the path",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the pane shows that folder, and the breadcrumbs end with it, highlighted",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R62"
+     ],
+     "id": "US-3/AC4"
+    },
+    {
+     "label": "AC5",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC5 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the user went from folder A to B to C in one tab of the left pane and opened D in the right pane",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "the left pane is active",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user presses Cmd-[",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the left pane shows B, and the right pane still shows D",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R70"
+     ],
+     "id": "US-3/AC5"
+    },
+    {
+     "label": "AC6",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC6 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a new tab in which only one folder was opened",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user looks at the buttons Back and Forward",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "both are grey",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R70"
+     ],
+     "id": "US-3/AC6"
+    },
+    {
+     "label": "AC7",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC7 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a list sorted by name",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user clicks on the header of the size column",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the list is sorted by size",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "after a restart of Werf this folder is still sorted by size, and another folder by name",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R81"
+     ],
+     "id": "US-3/AC7"
+    },
+    {
+     "label": "AC8",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC8 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a list sorted by size",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user clicks on the header of the size column again",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the order is reversed",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R81"
+     ],
+     "id": "US-3/AC8"
+    },
+    {
+     "label": "AC9",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC9 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a folder that shows name, size, date modified and kind",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user switches on date added for this pane",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the list shows the column date added",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "the same folder shows it again after a restart of Werf",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R60"
+     ],
+     "id": "US-3/AC9"
+    },
+    {
+     "label": "AC10",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC10 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a folder with a subfolder of 5,000 files",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user opens the folder",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the names are shown while the size of the subfolder still has the mark for counting",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "when the count ends, the size of the subfolder is shown",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R09"
+     ],
+     "id": "US-3/AC10"
+    },
+    {
+     "label": "AC11",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC11 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a folder with a subfolder, and folder sizes on",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user switches folder sizes off",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the subfolder is shown without a size",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R09"
+     ],
+     "id": "US-3/AC11"
+    },
+    {
+     "label": "AC12",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC12 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a folder with 1 hidden and 3 other files, and hidden files off",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user presses the button for hidden files",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the list shows 4 files, and the button shows that hidden files are on",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R10"
+     ],
+     "id": "US-3/AC12"
+    },
+    {
+     "label": "AC13",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC13 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a folder on a local disk is open",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "another program makes a file in it, renames a second one and deletes a third",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the list shows the three changes within 2 seconds",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R50"
+     ],
+     "id": "US-3/AC13"
+    },
+    {
+     "label": "AC14",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC14 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "two folders of 1,000 items were open when Werf was closed",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user opens Werf",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the user can select an item within 2 seconds",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R45"
+     ],
+     "id": "US-3/AC14"
+    },
+    {
+     "label": "AC15",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC15 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a folder of 10,000 items and a folder of 20,000 items",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user opens each one",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the names and dates of the first are shown within 1 second and those of the second within 3 seconds",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "a click in the second shows its selection within 200 milliseconds",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R45, WRF-R46"
+     ],
+     "id": "US-3/AC15"
+    },
+    {
+     "label": "AC16",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC16 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the user did not give Werf Full Disk Access",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user opens a folder that macOS protects",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "Werf says why it cannot show the folder, with a button that opens the system setting",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "the pane keeps the folder it showed",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R54, FLOW.01"
+     ],
+     "id": "US-3/AC16"
+    },
+    {
+     "label": "AC17",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC17 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a folder on an external disk is open in the left pane",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the disk is ejected",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the left pane shows the nearest folder above it that exists, else the home folder, and says so",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: FLOW.01"
+     ],
+     "id": "US-3/AC17"
+    },
+    {
+     "label": "AC18",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC18 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a folder of 100,000 items",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user opens it",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "all 100,000 items are in the list, and Werf still runs",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R46"
+     ],
+     "id": "US-3/AC18"
+    },
+    {
+     "label": "AC19",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC19 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a list sorted by size with 2 selected items",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "another program changes the size of one of them so that its place in the order changes",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the same 2 items are still selected",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R50, WRF-R81"
+     ],
+     "id": "US-3/AC19"
+    },
+    {
+     "label": "AC20",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC20 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a folder with 3 online only files of 10 MB each",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "Werf counts the size of the folder",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the size shown is 30 MB, and the 3 files are still online only on disk",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R09, WRF-R18"
+     ],
+     "id": "US-3/AC20"
+    },
+    {
+     "label": "AC21",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC21 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the folder that Back leads to was deleted",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user presses Cmd-[",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the pane shows the nearest folder above it that exists, and says so",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R70"
+     ],
+     "id": "US-3/AC21"
+    },
+    {
+     "label": "AC22",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC22 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a folder on a network disk is open in the pane that is not active",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "another computer made one file in it and deleted another",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user makes that pane active",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the list shows the new file and not the deleted one",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R50"
+     ],
+     "id": "US-3/AC22"
+    },
+    {
+     "label": "AC23",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC23 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a folder that holds the folders B and D and the files a.txt and c.txt",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user sorts the list by name, by size and by date, each also reversed",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "B and D stand above a.txt and c.txt every time",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R81"
+     ],
+     "id": "US-3/AC23"
+    }
+   ],
+   "refs": {
+    "stories": [],
+    "paths": [],
+    "method_paths": [],
+    "bp_steps": [],
+    "api_method_paths": [],
+    "operations": []
+   }
+  },
+  {
+   "key": "US-4",
+   "title": "[macOS] Arrange the window and the tabs",
+   "kind": "",
+   "replaced": false,
+   "status": "Draft",
+   "type": "Story",
+   "source": "step 3 of Werf",
+   "file": "components/werf/specs/stories/US-4.md",
+   "user_story": {
+    "as a": "user",
+    "i want": "to resize, hide and bring back the parts of the window, and to keep folders open in tabs",
+    "so that": "the window fits what I am doing and is the same the next time."
+   },
+   "acs": [
+    {
+     "label": "AC1",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC1 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "two panes of equal width",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user drags the divider to the right",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the left pane is wider and the right pane is narrower",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "no file has changed",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R92"
+     ],
+     "id": "US-4/AC1"
+    },
+    {
+     "label": "AC2",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC2 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "two panes of unequal width",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user double-clicks on the divider",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "both panes are equally wide",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R92"
+     ],
+     "id": "US-4/AC2"
+    },
+    {
+     "label": "AC3",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC3 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the edge of the sidebar was dragged",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user double-clicks on that edge",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the sidebar has the width of the first start",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R92"
+     ],
+     "id": "US-4/AC3"
+    },
+    {
+     "label": "AC4",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC4 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the user drags the divider as far to the right as the screen goes",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user lets go",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the right pane is 280 points wide and still shown",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R92"
+     ],
+     "id": "US-4/AC4"
+    },
+    {
+     "label": "AC5",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC5 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a pane of 280 points with the columns name, size, date modified and kind",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user looks at the list",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the name column is shown, and at least one of the other columns is not",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R92"
+     ],
+     "id": "US-4/AC5"
+    },
+    {
+     "label": "AC6",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC6 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "two panes, the right one shows folder B",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user presses the key Cmd-\\ twice",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "after the first press one pane is shown",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "after the second press the right pane is back and shows folder B",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R02"
+     ],
+     "id": "US-4/AC6"
+    },
+    {
+     "label": "AC7",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC7 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the sidebar is shown",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user presses its button in the toolbar",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the sidebar is hidden, and the button shows that it is off",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R61"
+     ],
+     "id": "US-4/AC7"
+    },
+    {
+     "label": "AC8",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC8 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the left pane has 3 tabs with folders A, B and C, and B is in front",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user quits Werf and opens it again",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the left pane has the tabs A, B and C, and B is in front",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R37, FLOW.10"
+     ],
+     "id": "US-4/AC8"
+    },
+    {
+     "label": "AC9",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC9 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the sidebar is hidden and the left pane takes 70% of the width of both panes",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user quits Werf and opens it again",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the sidebar is hidden and the left pane takes 70% of the width of both panes",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R61, WRF-R92"
+     ],
+     "id": "US-4/AC9"
+    },
+    {
+     "label": "AC10",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC10 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the second pane is hidden, and its folder was deleted",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user presses Cmd-\\ once",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the second pane shows the nearest folder above it that exists",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: FLOW.02"
+     ],
+     "id": "US-4/AC10"
+    },
+    {
+     "label": "AC11",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC11 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a wide sidebar and two panes in a window of 1,400 points",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user makes the window as narrow as it goes",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "each pane is still at least 280 points wide and the sidebar at least 160",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R92"
+     ],
+     "id": "US-4/AC11"
+    },
+    {
+     "label": "AC12",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC12 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "two panes of unequal width",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user runs the command for equal panes in the one bar",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "both panes are equally wide",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R36, WRF-R92"
+     ],
+     "id": "US-4/AC12"
+    },
+    {
+     "label": "AC13",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC13 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a tab whose folder is on a disk that is not connected",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user opens Werf",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the tab shows the nearest folder that exists, else the home folder, and says so",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "the other tabs show their own folders",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R37, WRF-R48, FLOW.10"
+     ],
+     "id": "US-4/AC13"
+    },
+    {
+     "label": "AC14",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC14 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the left pane has one tab, with folder A",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user opens a second tab in it and goes to folder B there",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the left pane has two tabs, B is in front, and the first tab still shows A",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R37"
+     ],
+     "id": "US-4/AC14"
+    },
+    {
+     "label": "AC15",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC15 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a folder B in the active pane",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user picks \"Open in New Tab\" in the right-click menu of B",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the same pane has one more tab, in front, that shows B",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R67"
+     ],
+     "id": "US-4/AC15"
+    },
+    {
+     "label": "AC16",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC16 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a folder B in the active pane, and the second pane is hidden",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user picks \"Open in Other Pane\" in the right-click menu of B",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the second pane is shown with B in a new tab",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "its other tabs show their own folders",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R67"
+     ],
+     "id": "US-4/AC16"
+    }
+   ],
+   "refs": {
+    "stories": [],
+    "paths": [],
+    "method_paths": [],
+    "bp_steps": [],
+    "api_method_paths": [],
+    "operations": []
+   }
+  },
+  {
+   "key": "US-5",
+   "title": "[macOS] Make the places and the sidebar my own",
+   "kind": "",
+   "replaced": false,
+   "status": "Draft",
+   "type": "Story",
+   "source": "step 3 of Werf",
+   "file": "components/werf/specs/stories/US-5.md",
+   "user_story": {
+    "as a": "user",
+    "i want": "to add, remove and order places and favorites, and to hide sections I do not use",
+    "so that": "the folders I use are one click away and nothing else is in the way."
+   },
+   "acs": [
+    {
+     "label": "AC1",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC1 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "Werf has never run on this Mac, and 1 cloud drive is found",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user opens Werf",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the places row shows Home, Downloads, Documents, Desktop, Applications and that cloud drive",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R07"
+     ],
+     "id": "US-5/AC1"
+    },
+    {
+     "label": "AC2",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC2 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a folder in the active pane that is not a place",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user drops it between two buttons of the places row",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the row has a button for the folder at that spot",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "the folder itself has not moved",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R08"
+     ],
+     "id": "US-5/AC2"
+    },
+    {
+     "label": "AC3",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC3 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a folder that is not a place",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user picks \"Add to Places\" in its right-click menu",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the row has a button for the folder",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R08, WRF-R67"
+     ],
+     "id": "US-5/AC3"
+    },
+    {
+     "label": "AC4",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC4 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a place that the user added",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user removes it from the row",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the button is gone, and the folder and its contents are still on disk",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R08"
+     ],
+     "id": "US-5/AC4"
+    },
+    {
+     "label": "AC5",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC5 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the places row has the buttons A, B and C",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user drags button C to the front",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the order is C, A, B, also after a restart of Werf",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R08"
+     ],
+     "id": "US-5/AC5"
+    },
+    {
+     "label": "AC6",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC6 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "an external disk and a shared location are connected",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user looks at the sidebar",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the disk is in the section with devices, and the shared location in its own section",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R66"
+     ],
+     "id": "US-5/AC6"
+    },
+    {
+     "label": "AC7",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC7 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "Finder has the favorites A, B and C",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user adds D to the favorites in Finder",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "Werf shows A, B, C and D",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R66"
+     ],
+     "id": "US-5/AC7"
+    },
+    {
+     "label": "AC8",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC8 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the favorites A and B, and a folder in the active pane",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user drags the folder between A and B",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "a line shows the spot before the drop",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "after the drop the folder is a favorite between A and B",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "Finder's own list has not changed",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R66"
+     ],
+     "id": "US-5/AC8"
+    },
+    {
+     "label": "AC9",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC9 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "an own favorite in Werf",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user removes it",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "it is gone from the sidebar, and the folder is still on disk",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R66"
+     ],
+     "id": "US-5/AC9"
+    },
+    {
+     "label": "AC10",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC10 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "Werf has read Finder's favorites before, and now cannot read them",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user opens Werf",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the sidebar shows the last list it read, and Werf says so",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R66, FLOW.01"
+     ],
+     "id": "US-5/AC10"
+    },
+    {
+     "label": "AC11",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC11 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the section with recent items is shown",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user picks \"Hide\" in the right-click menu of its title",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the section is hidden, also after a restart of Werf",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R66"
+     ],
+     "id": "US-5/AC11"
+    },
+    {
+     "label": "AC12",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC12 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "all sections of the sidebar are hidden",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user right-clicks on the empty sidebar and shows the favorites",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the favorites are back",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R66"
+     ],
+     "id": "US-5/AC12"
+    },
+    {
+     "label": "AC13",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC13 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the user opened 12 folders in Werf",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user looks at the recent items",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the last 10 of those folders are shown",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R66"
+     ],
+     "id": "US-5/AC13"
+    },
+    {
+     "label": "AC14",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC14 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a place whose folder does not exist any more",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user looks at the places row",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the button is still there and shown as missing",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R44, FLOW.14"
+     ],
+     "id": "US-5/AC14"
+    },
+    {
+     "label": "AC15",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC15 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a file in the active pane",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user drops it between two buttons of the places row",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "no button is added and no file has changed",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "Werf says that only a folder can be a place",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R08"
+     ],
+     "id": "US-5/AC15"
+    },
+    {
+     "label": "AC16",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC16 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a folder that is already a favorite",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user drops it between two favorites",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the folder is in the list once, and Werf says so",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R08, WRF-R66"
+     ],
+     "id": "US-5/AC16"
+    },
+    {
+     "label": "AC17",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC17 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "favorites.json holds text that is not JSON",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user opens Werf",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "Werf runs with Finder's favorites and says that its own list could not be read",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "the broken file is kept under another name",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R48, WRF-R52"
+     ],
+     "id": "US-5/AC17"
+    },
+    {
+     "label": "AC18",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC18 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "an external disk in the sidebar that no program uses",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user clicks its eject button",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the disk is ejected and gone from the sidebar",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R66"
+     ],
+     "id": "US-5/AC18"
+    },
+    {
+     "label": "AC19",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC19 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "Werf copies files to an external disk",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user clicks the eject button of that disk",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the disk stays connected, and Werf says that it is still copying",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "the copy goes on",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R66, FLOW.01"
+     ],
+     "id": "US-5/AC19"
+    },
+    {
+     "label": "AC20",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC20 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "another program has a file open on an external disk",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user clicks the eject button of that disk",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the disk stays connected, and Werf says that another program uses it",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R66, FLOW.01"
+     ],
+     "id": "US-5/AC20"
+    }
+   ],
+   "refs": {
+    "stories": [],
+    "paths": [],
+    "method_paths": [],
+    "bp_steps": [],
+    "api_method_paths": [],
+    "operations": []
+   }
+  },
+  {
+   "key": "US-6",
+   "title": "[macOS] Copy and move between the panes and see it first",
+   "kind": "",
+   "replaced": false,
+   "status": "Draft",
+   "type": "Story",
+   "source": "step 3 of Werf",
+   "file": "components/werf/specs/stories/US-6.md",
+   "user_story": {
+    "as a": "user",
+    "i want": "to copy or move a selection to the other pane and see what happens before anything is replaced",
+    "so that": "nothing disappears without my seeing it."
+   },
+   "acs": [
+    {
+     "label": "AC1",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC1 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "3 files are selected in the active pane, and none of their names is in the other pane",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user presses F5",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the 3 files are in both folders, without ghost files first",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R05"
+     ],
+     "id": "US-6/AC1"
+    },
+    {
+     "label": "AC2",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC2 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "1 folder is selected, and its name is not in the other pane",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user presses F6",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the folder is only in the other pane's folder",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R05"
+     ],
+     "id": "US-6/AC2"
+    },
+    {
+     "label": "AC3",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC3 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "both panes show folders on the same disk",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user drags a file to the other pane",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the file is only in the folder of the other pane",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R06"
+     ],
+     "id": "US-6/AC3"
+    },
+    {
+     "label": "AC4",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC4 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the panes show folders on two disks",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user drags a file to the other pane",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the file is in both folders",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R06"
+     ],
+     "id": "US-6/AC4"
+    },
+    {
+     "label": "AC5",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC5 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "11 files are selected and the setting for ghost files is 10",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user presses F5",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the other pane shows 11 ghost files, and no file has changed on disk",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R73"
+     ],
+     "id": "US-6/AC5"
+    },
+    {
+     "label": "AC6",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC6 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "ghost files are shown, and every name clash has a choice",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user presses Enter",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the plan runs, and the result on disk is what the ghost files showed",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R73"
+     ],
+     "id": "US-6/AC6"
+    },
+    {
+     "label": "AC7",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC7 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "ghost files are shown",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user presses Esc",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the ghost files are gone, and no file has changed on disk",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R73, FLOW.03"
+     ],
+     "id": "US-6/AC7"
+    },
+    {
+     "label": "AC8",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC8 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a copy of 2 files whose names are both in the target",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user presses F5",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "both ghost files are marked as a clash",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "Enter does nothing until both have a choice",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R31"
+     ],
+     "id": "US-6/AC8"
+    },
+    {
+     "label": "AC9",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC9 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a clash of file a.txt, on a disk with a Trash",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user picks \"replace\" and presses Enter",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the new a.txt is in the target, and the old one is in the Trash",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R31"
+     ],
+     "id": "US-6/AC9"
+    },
+    {
+     "label": "AC10",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC10 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a clash of file a.txt",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user picks \"keep both\" and presses Enter",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the target has the old a.txt unchanged and the new file under a free name",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R31"
+     ],
+     "id": "US-6/AC10"
+    },
+    {
+     "label": "AC11",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC11 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "5 clashes",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user picks \"skip\" for all",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "all 5 are marked as skipped with one choice",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R31"
+     ],
+     "id": "US-6/AC11"
+    },
+    {
+     "label": "AC12",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC12 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "two folders with the same name, each with 1 file that the other has not",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user picks \"merge\" and presses Enter",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the folder in the target has both files",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R31"
+     ],
+     "id": "US-6/AC12"
+    },
+    {
+     "label": "AC13",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC13 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a clash on a disk without a Trash",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user picks \"replace\"",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "Werf warns that this cannot be undone, before Enter",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R31"
+     ],
+     "id": "US-6/AC13"
+    },
+    {
+     "label": "AC14",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC14 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the second pane is hidden and 1 file is selected",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user presses F6",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the second pane comes back with 1 ghost file, and no file has changed on disk",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R05"
+     ],
+     "id": "US-6/AC14"
+    },
+    {
+     "label": "AC15",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC15 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a folder is moved with \"merge\", and 3 clashing files inside it are marked \"skip\"",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user presses Enter",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the 3 files are still in the source folder, and Werf lists them",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R31"
+     ],
+     "id": "US-6/AC15"
+    },
+    {
+     "label": "AC16",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC16 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "ghost files are shown for 11 files",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "another program changes 1 of the source files before Enter",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the ghost file of that item is marked as changed",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "after Enter 10 files are copied, and the changed one is listed as skipped",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R50, WRF-R73"
+     ],
+     "id": "US-6/AC16"
+    },
+    {
+     "label": "AC17",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC17 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a target disk that does not tell capitals apart holds Photo.jpg",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user copies photo.jpg to it",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the ghost file is marked as a clash",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R31"
+     ],
+     "id": "US-6/AC17"
+    },
+    {
+     "label": "AC18",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC18 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the user starts a drag of a file",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user presses Esc before letting go",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "no file has changed on disk",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R06"
+     ],
+     "id": "US-6/AC18"
+    },
+    {
+     "label": "AC19",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC19 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a clash of file a.txt, where the one in the active pane was changed 1 day later",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user picks \"compare\"",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "both items are shown next to each other with size, date and folder",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "the one in the active pane is marked as newer",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "no file has changed on disk",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R31"
+     ],
+     "id": "US-6/AC19"
+    },
+    {
+     "label": "AC20",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC20 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "both panes show the same folder, and 1 file is selected",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user presses F5",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "no file has changed, and no ghost file is shown",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "Werf says that the file is already in that folder",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R05, WRF-R31, WRF-R50"
+     ],
+     "id": "US-6/AC20"
+    },
+    {
+     "label": "AC21",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC21 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "an online only file is selected, the other pane shows a folder on another disk, and the Mac has no network",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user presses F6",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "Werf names the file and says that it could not be downloaded",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "the file is still online only in its folder, and no file with its name is in the other folder",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R18, WRF-R50, FLOW.06"
+     ],
+     "id": "US-6/AC21"
+    },
+    {
+     "label": "AC22",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC22 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "ghost files with a choice for every clash are in the other pane",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "the user then opened another folder in that pane, so that they are out of view",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user presses Enter",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the plan does not run, and no file has changed on disk",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R73, WRF-R81"
+     ],
+     "id": "US-6/AC22"
+    },
+    {
+     "label": "AC23",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC23 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a file and a folder B in the list of the same pane",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user drags the file over folder B and drops it there",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "folder B lights up before the drop",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "the file is only in folder B",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R06"
+     ],
+     "id": "US-6/AC23"
+    },
+    {
+     "label": "AC24",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC24 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a file and a folder B on the same disk",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user drops the file on folder B while holding Option",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the file is in both folders",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R06"
+     ],
+     "id": "US-6/AC24"
+    },
+    {
+     "label": "AC25",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC25 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the panes show folders on two disks",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user drags a file to the other pane while holding Cmd",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the file is only in the folder of the other pane",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R06"
+     ],
+     "id": "US-6/AC25"
+    },
+    {
+     "label": "AC26",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC26 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a clash of two files that waits for a choice",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user types the letters \"a\" and \"r\" without another key, and presses Enter",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "no choice is made, and no file has changed",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R31"
+     ],
+     "id": "US-6/AC26"
+    },
+    {
+     "label": "AC27",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC27 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a clash of two folders with the same name on a disk with a Trash",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user picks \"replace\" and presses Enter",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the new folder is in the target with everything in it, and nothing of the old folder is in it",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "the old folder is in the Trash as one item",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R31"
+     ],
+     "id": "US-6/AC27"
+    },
+    {
+     "label": "AC28",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC28 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a clash of two folders with the same name on a disk without a Trash",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the ghost files show",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "\"replace\" is not offered, and Werf says why",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "merge, skip and keep both are offered",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R31"
+     ],
+     "id": "US-6/AC28"
+    },
+    {
+     "label": "AC29",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC29 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a folder \"a\" that lies inside another folder \"a\"",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user moves the inner folder to the folder that holds the outer one",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "\"replace\" is not offered, and Werf says why",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "no file has changed",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R31, WRF-R50"
+     ],
+     "id": "US-6/AC29"
+    }
+   ],
+   "refs": {
+    "stories": [],
+    "paths": [],
+    "method_paths": [],
+    "bp_steps": [],
+    "api_method_paths": [],
+    "operations": []
+   }
+  },
+  {
+   "key": "US-7",
+   "title": "[Core] No file is ever lost",
+   "kind": "",
+   "replaced": false,
+   "status": "Draft",
+   "type": "Story",
+   "source": "step 3 of Werf",
+   "file": "components/werf/specs/stories/US-7.md",
+   "user_story": {
+    "as a": "user",
+    "i want": "every copy and move to end either complete or with my original untouched",
+    "so that": "I can trust Werf with my files, also when something goes wrong."
+   },
+   "acs": [
+    {
+     "label": "AC1",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC1 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a plan that copies a file of 100 MB to another disk",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "`run` is killed after 50 MB with `--stop-after`",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the source has the same content as before",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "no file with the final name is in the target",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R50, I8"
+     ],
+     "id": "US-7/AC1"
+    },
+    {
+     "label": "AC2",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC2 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a run that was killed halfway through a copy",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "`recover --json` runs",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the temporary file is gone from the target",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "the output names the item as not finished, and the exit code is 0",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R50, I8"
+     ],
+     "id": "US-7/AC2"
+    },
+    {
+     "label": "AC3",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC3 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "plans for a copy, a move, a replace, a merge and an undo, on APFS, on exFAT and on a disk set with `--no-safe-rename`",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "each plan is run once per step and killed after that step, and once more killed halfway through a file that is copied, each time followed by `recover`",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "every file of the start is present with its content, at its old place, its new place or in the Trash, and no final name holds a part of a file. On a disk without a Trash only two files may be gone: the old item of a replace, once the new one is complete under the final name, and a copy that the undo deletes while its original is present",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "no temporary file of Werf is left",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R50, I8"
+     ],
+     "id": "US-7/AC3"
+    },
+    {
+     "label": "AC4",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC4 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a run of 5 files of which 2 are done and the third is being copied",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user cancels the run",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the 2 files are in the target",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "the third has no file in the target, and its source is unchanged",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R30, FLOW.03"
+     ],
+     "id": "US-7/AC4"
+    },
+    {
+     "label": "AC5",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC5 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a run that copies 3 files, for which the target disk had room at the start",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "1 file is done",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "another program fills the target disk",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the second item ends as failed with the reason \"disk full\", and the run is paused",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "the first file is in the target, no temporary file is left, and the 3 source files are unchanged",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: FLOW.03"
+     ],
+     "id": "US-7/AC5"
+    },
+    {
+     "label": "AC6",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC6 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a target folder in which the user may not write",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "`run --json` runs a move of 1 file to it",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the item ends as failed with the reason no access, and the exit code is 1",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "the source file is unchanged",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: FLOW.03"
+     ],
+     "id": "US-7/AC6"
+    },
+    {
+     "label": "AC7",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC7 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "another program makes a file with the final name after the plan was accepted",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the queue reaches that item",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the item is skipped and listed",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "the file of the other program is unchanged",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R31, WRF-R50"
+     ],
+     "id": "US-7/AC7"
+    },
+    {
+     "label": "AC8",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC8 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a folder with 100 files moves to another disk, and all files are copied but not yet deleted",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "another program saves a new version of 1 file in the source folder",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "that new version is still in the source folder at the end of the run",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "the item ends as failed with the reason that the source changed",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R50"
+     ],
+     "id": "US-7/AC8"
+    },
+    {
+     "label": "AC9",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC9 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a merge by move of a folder with 10 files, of which 3 have the choice \"skip\"",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the plan runs",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the source folder still has exactly those 3 files",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R31, WRF-R50"
+     ],
+     "id": "US-7/AC9"
+    },
+    {
+     "label": "AC10",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC10 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a replace on a disk without a Trash, killed when the old item has its second temporary name",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "another program then makes a file with the final name",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "`recover --json` runs",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the old item and the file of the other program are both still on the disk",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "the output names both with their place",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R50, I8"
+     ],
+     "id": "US-7/AC10"
+    },
+    {
+     "label": "AC11",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC11 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a plan with a target outside the folder of `--root`",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "`run` starts",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the exit code is 1, and no file has changed",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R52, I8"
+     ],
+     "id": "US-7/AC11"
+    },
+    {
+     "label": "AC12",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC12 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the source folder holds a link to a folder outside it",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the folder is moved to another disk",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the link is moved as a link, and the folder it points to is unchanged",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R50"
+     ],
+     "id": "US-7/AC12"
+    },
+    {
+     "label": "AC13",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC13 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a plan of 2,000 files of 1 KB",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the plan runs",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "2,000 files are in the target with the content of their source",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R46"
+     ],
+     "id": "US-7/AC13"
+    },
+    {
+     "label": "AC14",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC14 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a copy to another disk is running",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the Mac sleeps for 5 minutes and wakes",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the run ends with every file complete in the target",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "the working time of the run leaves out those 5 minutes",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R50, WRF-R51"
+     ],
+     "id": "US-7/AC14"
+    },
+    {
+     "label": "AC15",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC15 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the code of the shared core",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the tests of the core run in the build",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "line coverage is at least 80% and the mutation score is at least 80%",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "the strict concurrency check gives 0 errors",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R57"
+     ],
+     "id": "US-7/AC15"
+    },
+    {
+     "label": "AC16",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC16 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "an accepted plan that replaces a.txt in the target",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "another program then saves a new version of that a.txt",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the queue reaches that item",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the item is skipped and listed",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "the new version in the target and the source file are both unchanged",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R31, WRF-R50"
+     ],
+     "id": "US-7/AC16"
+    },
+    {
+     "label": "AC17",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC17 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "one plan that replaces a file by itself, where the target folder is reached through a link, and one that moves a folder into its own subfolder",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "`run` starts with each plan",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the exit code is 1 each time, and no file has changed",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R31, WRF-R50"
+     ],
+     "id": "US-7/AC17"
+    },
+    {
+     "label": "AC18",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC18 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a file with a modification date of last year, a Finder tag and rights for the user only",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "it is copied to another APFS disk",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the copy has the same content, modification date, tag and rights",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R50, I1"
+     ],
+     "id": "US-7/AC18"
+    },
+    {
+     "label": "AC19",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC19 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a file with a Finder tag, and the storage in memory set as a disk that cannot keep tags",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the file is copied to it",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the content is complete, and the result of the run names the file and says that its tag was not kept",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R50, I1"
+     ],
+     "id": "US-7/AC19"
+    },
+    {
+     "label": "AC20",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC20 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a replace on a disk without a Trash that is mounted inside the test folder, killed when the old item has its second temporary name",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "`recover` ran once while that disk was not mounted",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the disk is mounted again and `recover --json` runs",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the final name holds the complete old or the complete new item",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "no temporary file of Werf is left on that disk",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R50, I8"
+     ],
+     "id": "US-7/AC20"
+    },
+    {
+     "label": "AC21",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC21 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a run that was killed after the old item went to the Trash, and a `recover` that was killed after its first call",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "`recover --json` runs again",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the files are the same as after a recovery that was not killed",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "no temporary file of Werf is left",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R50, I8"
+     ],
+     "id": "US-7/AC21"
+    },
+    {
+     "label": "AC22",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC22 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a file with a Finder tag and a link, and a target disk set with `--cannot-keep tags` and `--cannot-keep links`",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "both are moved to that disk",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the file is only on the target, and the result says that its tag was not kept",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "the link is still at its old place and ends as failed with the reason cannot keep",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R50, I1"
+     ],
+     "id": "US-7/AC22"
+    }
+   ],
+   "refs": {
+    "stories": [],
+    "paths": [],
+    "method_paths": [],
+    "bp_steps": [],
+    "api_method_paths": [],
+    "operations": []
+   }
+  },
+  {
+   "key": "US-8",
+   "title": "[macOS] Big copies in the background, and quitting safely",
+   "kind": "",
+   "replaced": false,
+   "status": "Draft",
+   "type": "Story",
+   "source": "step 3 of Werf",
+   "file": "components/werf/specs/stories/US-8.md",
+   "user_story": {
+    "as a": "user",
+    "i want": "to go on working while files are copied, and to be asked before a running copy is stopped",
+    "so that": "the window stays usable during big copies."
+   },
+   "acs": [
+    {
+     "label": "AC1",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC1 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a copy of 5 GB to another disk is running",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user opens another folder",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the folder is shown within 1 second, and the copy goes on",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R30"
+     ],
+     "id": "US-8/AC1"
+    },
+    {
+     "label": "AC2",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC2 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a copy is running",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user looks at the queue",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "it shows the progress of the run and a button to pause it",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R30"
+     ],
+     "id": "US-8/AC2"
+    },
+    {
+     "label": "AC3",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC3 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a copy is running",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user presses pause",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the amount copied is the same after 5 seconds, and the button offers to go on",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R30"
+     ],
+     "id": "US-8/AC3"
+    },
+    {
+     "label": "AC4",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC4 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a copy is running",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user closes the window",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the copy goes on, and a click in the Dock brings the window back with its progress",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R30"
+     ],
+     "id": "US-8/AC4"
+    },
+    {
+     "label": "AC5",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC5 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "nothing is running",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user quits",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "Werf ends without a question",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R30"
+     ],
+     "id": "US-8/AC5"
+    },
+    {
+     "label": "AC6",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC6 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a copy is running",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user quits",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "Werf shows one question that names the copy, with three choices: finish and then quit, quit now, cancel",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R30"
+     ],
+     "id": "US-8/AC6"
+    },
+    {
+     "label": "AC7",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC7 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the quit question is shown during a copy of 3 files",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user picks \"finish and then quit\"",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the 3 files are complete in the target, and then Werf ends",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R30"
+     ],
+     "id": "US-8/AC7"
+    },
+    {
+     "label": "AC8",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC8 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the quit question is shown, with 1 of 3 files done",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user picks \"quit now\"",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "Werf ends, 1 file is in the target, and there is no temporary file of Werf",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R30, FLOW.03"
+     ],
+     "id": "US-8/AC8"
+    },
+    {
+     "label": "AC9",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC9 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a copy is running",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user logs out of the Mac",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "Werf shows the same question",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R30"
+     ],
+     "id": "US-8/AC9"
+    },
+    {
+     "label": "AC10",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC10 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "Werf was stopped by a crash during a copy",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user opens Werf",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "Werf names the items that were not finished",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R30, WRF-R50"
+     ],
+     "id": "US-8/AC10"
+    },
+    {
+     "label": "AC11",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC11 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a copy of 5 GB to another disk is running",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user renames a file in a folder outside that copy",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the file has its new name before the copy ends",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R30"
+     ],
+     "id": "US-8/AC11"
+    },
+    {
+     "label": "AC12",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC12 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the user picked \"finish and then quit\"",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the target disk becomes full",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the run pauses, and the quit question is shown again",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R30"
+     ],
+     "id": "US-8/AC12"
+    },
+    {
+     "label": "AC13",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC13 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the user picked \"finish and then quit\"",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user presses F5 on another selection",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "no new run starts, and Werf says why",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R30"
+     ],
+     "id": "US-8/AC13"
+    },
+    {
+     "label": "AC14",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC14 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a copy to an external disk is running",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the disk is pulled out",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the item ends as failed with the reason, and its source is unchanged",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "Werf still runs",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R30, FLOW.03"
+     ],
+     "id": "US-8/AC14"
+    },
+    {
+     "label": "AC15",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC15 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a copy of 3 files that was paused halfway through the second file",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user picks the button to go on",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "at the end of the run the 3 files are in the target with the content of their source",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R30, WRF-R50"
+     ],
+     "id": "US-8/AC15"
+    },
+    {
+     "label": "AC16",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC16 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a move of 5 files to another disk is running, and 2 files are done",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user cancels the run in the queue",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the 2 files are in the target, and the other 3 are unchanged in their old folder",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "there is no temporary file of Werf",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R30, FLOW.03"
+     ],
+     "id": "US-8/AC16"
+    },
+    {
+     "label": "AC17",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC17 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a copy of 3 files that takes 15 seconds, and another application is in front",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the copy ends",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "macOS shows one notification that names 3 items and no file name",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R30"
+     ],
+     "id": "US-8/AC17"
+    },
+    {
+     "label": "AC18",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC18 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a copy that already ran for 15 seconds, and the window of Werf is closed",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the copy pauses because the disk is full",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "macOS shows a notification that it is paused",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R30"
+     ],
+     "id": "US-8/AC18"
+    },
+    {
+     "label": "AC19",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC19 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "Werf is in front, or the setting for notifications is off",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "a copy of 15 seconds ends",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "macOS shows no notification of Werf",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R30"
+     ],
+     "id": "US-8/AC19"
+    }
+   ],
+   "refs": {
+    "stories": [],
+    "paths": [],
+    "method_paths": [],
+    "bp_steps": [],
+    "api_method_paths": [],
+    "operations": []
+   }
+  },
+  {
+   "key": "US-9",
+   "title": "[macOS] Undo, and find a wrong move back later",
+   "kind": "",
+   "replaced": false,
+   "status": "Draft",
+   "type": "Story",
+   "source": "step 3 of Werf",
+   "file": "components/werf/specs/stories/US-9.md",
+   "user_story": {
+    "as a": "user",
+    "i want": "to undo what I just did, and to find a wrong move back the next day",
+    "so that": "a mistake costs me nothing."
+   },
+   "acs": [
+    {
+     "label": "AC1",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC1 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the user has just moved 200 files with one action",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user presses Cmd-Z",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "all 200 files are back in their old folder",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R32"
+     ],
+     "id": "US-9/AC1"
+    },
+    {
+     "label": "AC2",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC2 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the user has just copied 3 files on a disk with a Trash",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user presses Cmd-Z",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the 3 copies are in the Trash, and the originals are unchanged",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R32"
+     ],
+     "id": "US-9/AC2"
+    },
+    {
+     "label": "AC3",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC3 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "on a disk with a Trash the user has just moved a file a.txt to a folder that had an a.txt, with \"replace\"",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user presses Cmd-Z",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the old a.txt is back under its name, and the moved a.txt is back in the folder it came from",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R32"
+     ],
+     "id": "US-9/AC3"
+    },
+    {
+     "label": "AC4",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC4 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the user renamed a file and then moved another one to the Trash",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user presses Cmd-Z twice",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "first the second file is back in its folder, then the first file has its old name",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R32"
+     ],
+     "id": "US-9/AC4"
+    },
+    {
+     "label": "AC5",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC5 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the user moved a file, and another file now has its old name and place",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user presses Cmd-Z",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "Werf says why it cannot undo",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "both files are unchanged",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R32, FLOW.03"
+     ],
+     "id": "US-9/AC5"
+    },
+    {
+     "label": "AC6",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC6 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the user moved a file and restarted Werf",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user presses Cmd-Z",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "no file has changed",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R32"
+     ],
+     "id": "US-9/AC6"
+    },
+    {
+     "label": "AC7",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC7 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "yesterday the user moved, copied and renamed a file and moved one to the Trash, and restarted Werf since",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user opens the list of recent moves",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the 4 actions are in the list, each with its time, the item, the old and the new place",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R90"
+     ],
+     "id": "US-9/AC7"
+    },
+    {
+     "label": "AC8",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC8 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a move in the list whose file is still in its new place",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user clicks on it",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the active pane shows the folder where the file is now, with the file selected",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R90"
+     ],
+     "id": "US-9/AC8"
+    },
+    {
+     "label": "AC9",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC9 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a move in the list whose file has not changed",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user picks \"Put back\"",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "ghost files show the file in its old folder, and no file has changed on disk",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R73, WRF-R90"
+     ],
+     "id": "US-9/AC9"
+    },
+    {
+     "label": "AC10",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC10 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a move in the list whose file was changed after the move",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user picks \"Put back\"",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the file stays where it is, and Werf says why",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R90"
+     ],
+     "id": "US-9/AC10"
+    },
+    {
+     "label": "AC11",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC11 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the list holds a move of 29 days ago and one of 31 days ago by the fake clock",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user opens the list",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "it shows only the move of 29 days ago",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R90"
+     ],
+     "id": "US-9/AC11"
+    },
+    {
+     "label": "AC12",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC12 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a folder was copied to a disk without a Trash, and another program then saved a new file inside the copy",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user presses Cmd-Z and confirms",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the new file is still there, and Werf lists it",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "the other files of the copy are gone",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R32, WRF-R50"
+     ],
+     "id": "US-9/AC12"
+    },
+    {
+     "label": "AC13",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC13 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "Werf is killed during a move of 5 files, after the third",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user opens Werf and the list of recent moves",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the 3 finished files are in the list",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R50, WRF-R90"
+     ],
+     "id": "US-9/AC13"
+    },
+    {
+     "label": "AC14",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC14 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the list of recent moves has entries",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user empties the list",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the list is empty, also after a restart",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "the files themselves are unchanged",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R48, WRF-R90"
+     ],
+     "id": "US-9/AC14"
+    },
+    {
+     "label": "AC15",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC15 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a move at 23:59 in the list",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the time zone of the Mac changes by 6 hours",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the list shows the same moment in the new time zone",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R51, WRF-R90"
+     ],
+     "id": "US-9/AC15"
+    },
+    {
+     "label": "AC16",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC16 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the user cancelled a move of 5 files after 2 were done",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user presses Cmd-Z",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "all 5 files are complete in their old folder",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R30, WRF-R32"
+     ],
+     "id": "US-9/AC16"
+    },
+    {
+     "label": "AC17",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC17 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "after a restart, \"Put back\" shows a ghost file for a file that was moved the day before",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user presses Enter",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the file is in its old folder and no longer in the new one",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R90"
+     ],
+     "id": "US-9/AC17"
+    },
+    {
+     "label": "AC18",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC18 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a move in the list, and another file now has the old name and place",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user picks \"Put back\"",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "both files are unchanged, and Werf says why",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R90"
+     ],
+     "id": "US-9/AC18"
+    },
+    {
+     "label": "AC19",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC19 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a copy in the list, made on a disk without a Trash",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user picks \"Put back\"",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the copy is still there, and Werf says why",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R90, WRF-R50"
+     ],
+     "id": "US-9/AC19"
+    },
+    {
+     "label": "AC20",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC20 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the user moved 200 files, and another program then changed 1 of them",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user presses Cmd-Z",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "199 files are back in their old folder",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "the changed file is unchanged in the new folder, and Werf names it",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R32, WRF-R50"
+     ],
+     "id": "US-9/AC20"
+    }
+   ],
+   "refs": {
+    "stories": [],
+    "paths": [],
+    "method_paths": [],
+    "bp_steps": [],
+    "api_method_paths": [],
+    "operations": []
+   }
+  },
+  {
+   "key": "US-10",
+   "title": "[macOS] Drag files to and from other apps",
+   "kind": "",
+   "replaced": false,
+   "status": "Draft",
+   "type": "Story",
+   "source": "step 3 of Werf",
+   "file": "components/werf/specs/stories/US-10.md",
+   "user_story": {
+    "as a": "user",
+    "i want": "to drag files from Werf into a mail or a web page, and from other apps into Werf",
+    "so that": "Werf works together with every other app."
+   },
+   "acs": [
+    {
+     "label": "AC1",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC1 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "3 files are selected in a pane, and a web page with an upload field is open in a browser",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user drags them onto that field",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the web page has the 3 files",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "the 3 files are still in their folder, and the list of recent moves does not name them, also when the web page reports a move",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R91"
+     ],
+     "id": "US-10/AC1"
+    },
+    {
+     "label": "AC2",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC2 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a file in a pane and a folder on the same disk open in Finder",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user drags the file to that Finder window",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the file is in the Finder folder, and the pane does not show it any more within 2 seconds",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R91"
+     ],
+     "id": "US-10/AC2"
+    },
+    {
+     "label": "AC3",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC3 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a file in Finder on the same disk as the folder of the active pane",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user drags it into that pane",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the file is in the folder of the pane and no longer in the first one",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R06, WRF-R91"
+     ],
+     "id": "US-10/AC3"
+    },
+    {
+     "label": "AC4",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC4 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a file that an application other than Finder offers, on the same disk as the folder of the pane",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user drags it into the pane",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "a copy is in the folder of the pane",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "the original is still in its place",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R91"
+     ],
+     "id": "US-10/AC4"
+    },
+    {
+     "label": "AC5",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC5 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a mail with an attachment",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user drags the attachment onto a place",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the complete file is in the folder of that place",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R91"
+     ],
+     "id": "US-10/AC5"
+    },
+    {
+     "label": "AC6",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC6 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a web page with a picture",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user drags the picture into a pane",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the complete picture file is in the folder of the pane",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R91"
+     ],
+     "id": "US-10/AC6"
+    },
+    {
+     "label": "AC7",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC7 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "another application offers a file and then does not deliver it",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user drops it in a pane",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "Werf says that nothing arrived",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "no temporary file or folder of Werf is left in the target",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: FLOW.03, WRF-R91"
+     ],
+     "id": "US-10/AC7"
+    },
+    {
+     "label": "AC8",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC8 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "an online only file of 3 MB in a pane, and a web page with an upload field",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user drags the file onto that field",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the web page has the complete file",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "Werf shows that it is busy while the file is downloaded",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R91"
+     ],
+     "id": "US-10/AC8"
+    },
+    {
+     "label": "AC9",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC9 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "an online only file in a pane, and the Mac has no network",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user drags it to another application",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "Werf says that the file could not be downloaded",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "the file is still online only in its folder",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: FLOW.06, WRF-R91"
+     ],
+     "id": "US-10/AC9"
+    },
+    {
+     "label": "AC10",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC10 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a file from Finder whose name is already in the folder of the pane",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user drops it in the pane",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "a ghost file with the clash is shown, and no file has changed on disk",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R31, WRF-R91"
+     ],
+     "id": "US-10/AC10"
+    },
+    {
+     "label": "AC11",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC11 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "another application offers a file with the name ../../made-up.txt",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user drops it in a pane",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the file is in the folder of the pane under the name made-up.txt",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "no file is written outside that folder",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R52, WRF-R91"
+     ],
+     "id": "US-10/AC11"
+    },
+    {
+     "label": "AC12",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC12 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a browser offers a file that gets the download mark of macOS",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user drops it in a pane",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the file in the folder has the download mark",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R52, WRF-R91"
+     ],
+     "id": "US-10/AC12"
+    },
+    {
+     "label": "AC13",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC13 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a web address without a file",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user drops it in a pane",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "Werf says that it is not a file, and no file is made",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R91"
+     ],
+     "id": "US-10/AC13"
+    },
+    {
+     "label": "AC14",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC14 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the user copied a file in Finder with Cmd-C",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user presses Cmd-V in a pane",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the file is in both folders",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R67"
+     ],
+     "id": "US-10/AC14"
+    },
+    {
+     "label": "AC15",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC15 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the user copied a file in Werf with Cmd-C",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user pastes it in a Finder window",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the file is in both folders",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R67"
+     ],
+     "id": "US-10/AC15"
+    }
+   ],
+   "refs": {
+    "stories": [],
+    "paths": [
+     "/made-up"
+    ],
+    "method_paths": [],
+    "bp_steps": [],
+    "api_method_paths": [],
+    "operations": []
+   }
+  },
+  {
+   "key": "US-11",
+   "title": "[macOS] Delete with a way back",
+   "kind": "",
+   "replaced": false,
+   "status": "Draft",
+   "type": "Story",
+   "source": "step 3 of Werf",
+   "file": "components/werf/specs/stories/US-11.md",
+   "user_story": {
+    "as a": "user",
+    "i want": "to put items in the Trash, see what is in it, and empty it when I choose",
+    "so that": "I never delete something for good by accident."
+   },
+   "acs": [
+    {
+     "label": "AC1",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC1 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "2 items are selected on a disk with a Trash",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user picks \"Move to Trash\" in the right-click menu",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the 2 items are in the Trash, without a question first",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R27"
+     ],
+     "id": "US-11/AC1"
+    },
+    {
+     "label": "AC2",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC2 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "an item is selected",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user picks \"Delete Now\"",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "Werf asks for a confirmation, and the item is still there",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R27"
+     ],
+     "id": "US-11/AC2"
+    },
+    {
+     "label": "AC3",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC3 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the confirmation of \"Delete Now\" is shown",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user declines",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the item is still there",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R27, FLOW.08"
+     ],
+     "id": "US-11/AC3"
+    },
+    {
+     "label": "AC4",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC4 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "an item on a disk without a Trash",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user opens its right-click menu",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "\"Move to Trash\" is not offered, and \"Delete Now\" is",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "its confirmation says that it cannot be undone",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R27, FLOW.08"
+     ],
+     "id": "US-11/AC4"
+    },
+    {
+     "label": "AC5",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC5 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the Trash of the internal disk holds 3 items of 1 MB each, and that of an external disk 1 item of 1 MB",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user looks at the Trash in Werf",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "it shows 4 MB",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R28"
+     ],
+     "id": "US-11/AC5"
+    },
+    {
+     "label": "AC6",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC6 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the Trash holds 4 items",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user presses \"Empty\"",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the question names 4 items and their size and says that it cannot be undone",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "the 4 items are still in the Trash",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R28"
+     ],
+     "id": "US-11/AC6"
+    },
+    {
+     "label": "AC7",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC7 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the question of \"Empty\" is shown",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user declines",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the Trash still holds the 4 items",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R28, FLOW.08"
+     ],
+     "id": "US-11/AC7"
+    },
+    {
+     "label": "AC8",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC8 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the question of \"Empty\" names 4 items, and a fifth item then reaches the Trash",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user confirms",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the 4 items are gone, and the fifth is still in the Trash",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R28"
+     ],
+     "id": "US-11/AC8"
+    },
+    {
+     "label": "AC9",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC9 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the user moved a file to the Trash and emptied the Trash",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user presses Cmd-Z",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "Werf says that this cannot be undone, and no file has changed",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R27, WRF-R32"
+     ],
+     "id": "US-11/AC9"
+    },
+    {
+     "label": "AC10",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC10 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "3 items are selected, and 1 of them is locked by another user",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user picks \"Move to Trash\"",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "2 items are in the Trash, and Werf names the third with the reason",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R27"
+     ],
+     "id": "US-11/AC10"
+    },
+    {
+     "label": "AC11",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC11 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a folder with 3 items, and the confirmation of \"Delete Now\" for 1 of them is shown",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user confirms",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "that item is gone and is not in the Trash",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "the other 2 items are still in the folder",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R27"
+     ],
+     "id": "US-11/AC11"
+    },
+    {
+     "label": "AC12",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC12 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the confirmation of \"Delete Now\" is shown for a link to a folder with 2 files",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user confirms",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the link is gone, and the folder still has its 2 files",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R27, WRF-R50"
+     ],
+     "id": "US-11/AC12"
+    },
+    {
+     "label": "AC13",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC13 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "3 items in the Trash of the user and 1 in the Trash of an external disk",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user clicks on the Trash in Werf",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the active pane shows the 4 items",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R28, FLOW.08"
+     ],
+     "id": "US-11/AC13"
+    },
+    {
+     "label": "AC14",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC14 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the active pane shows the Trash with a file in it",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user drags that file to the other pane",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the file is in the folder of the other pane and no longer in the Trash",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R28, FLOW.08"
+     ],
+     "id": "US-11/AC14"
+    }
+   ],
+   "refs": {
+    "stories": [],
+    "paths": [],
+    "method_paths": [],
+    "bp_steps": [],
+    "api_method_paths": [],
+    "operations": []
+   }
+  },
+  {
+   "key": "US-12",
+   "title": "[macOS] Go anywhere and do anything from the keyboard",
+   "kind": "",
+   "replaced": false,
+   "status": "Draft",
+   "type": "Story",
+   "source": "step 3 of Werf",
+   "file": "components/werf/specs/stories/US-12.md",
+   "user_story": {
+    "as a": "user",
+    "i want": "one bar in which I type to filter, go to a folder or run a command",
+    "so that": "I learn one place instead of three."
+   },
+   "acs": [
+    {
+     "label": "AC1",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC1 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a pane is active",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user presses Cmd-K",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the one bar is open over the files, with the cursor in it",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R71"
+     ],
+     "id": "US-12/AC1"
+    },
+    {
+     "label": "AC2",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC2 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a folder with 20 items of which 3 have \"inv\" in their name",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user types \"inv\" in the pane",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the one bar is open, and the list shows those 3 items",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R34, WRF-R71"
+     ],
+     "id": "US-12/AC2"
+    },
+    {
+     "label": "AC3",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC3 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "5 items are selected, and a filter hides 2 of them",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user presses F5",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "only the 3 visible items are copied",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R34"
+     ],
+     "id": "US-12/AC3"
+    },
+    {
+     "label": "AC4",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC4 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a filter is active",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user presses Esc",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the list shows all items of the folder",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R34"
+     ],
+     "id": "US-12/AC4"
+    },
+    {
+     "label": "AC5",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC5 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "Werf is open",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user presses Cmd-Shift-G",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the one bar is open with `/` filled in",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R35"
+     ],
+     "id": "US-12/AC5"
+    },
+    {
+     "label": "AC6",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC6 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the folder /made-up/target exists",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user types its path in the one bar and presses Enter",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the active pane shows that folder",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R35"
+     ],
+     "id": "US-12/AC6"
+    },
+    {
+     "label": "AC7",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC7 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "no folder with the typed path exists",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user presses Enter",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "Werf says so, and the pane keeps its folder",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R35, FLOW.09"
+     ],
+     "id": "US-12/AC7"
+    },
+    {
+     "label": "AC8",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC8 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the sidebar is shown",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user types `>` and a part of the command that hides it, and presses Enter",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the sidebar is hidden",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R33, WRF-R71"
+     ],
+     "id": "US-12/AC8"
+    },
+    {
+     "label": "AC9",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC9 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a typed text that matches no item, folder or command",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the one bar shows its result",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "it says that nothing matches, and the line \"Find in files\" is there",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R71, FLOW.09"
+     ],
+     "id": "US-12/AC9"
+    },
+    {
+     "label": "AC10",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC10 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the list of all actions of the menus and the toolbar in phase 1",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "a test runs each one with the keyboard only",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "every action of the list was reached",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R36"
+     ],
+     "id": "US-12/AC10"
+    },
+    {
+     "label": "AC11",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC11 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a folder of 20,000 items",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user types one letter in the one bar",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the filtered list is shown within 200 milliseconds in 95% of 20 runs",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R45"
+     ],
+     "id": "US-12/AC11"
+    },
+    {
+     "label": "AC12",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC12 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a filter is active in the left pane",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user opens another folder in that pane",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the new folder shows all its items",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R34"
+     ],
+     "id": "US-12/AC12"
+    },
+    {
+     "label": "AC13",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC13 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the user types a path that is a file",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user presses Enter",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the active pane shows the folder of that file with the file selected",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R35"
+     ],
+     "id": "US-12/AC13"
+    },
+    {
+     "label": "AC14",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC14 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a folder with a file named \"Déjà vu.txt\", stored with separate accents",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user filters on \"déjà\"",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the file is in the list",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R34"
+     ],
+     "id": "US-12/AC14"
+    },
+    {
+     "label": "AC15",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC15 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the shortcuts have not been changed",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user presses Cmd-A, Cmd-C, Cmd-X, Cmd-V, Cmd-Backspace, Cmd-Shift-N, Cmd-D, Cmd-Up and Cmd-T, each in a fresh test folder",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "each key does its action of WRF-R36",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "each of them is in the settings for shortcuts",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R36, WRF-R44"
+     ],
+     "id": "US-12/AC15"
+    },
+    {
+     "label": "AC16",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC16 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the active pane has two tabs",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user presses Cmd-W",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "that tab is closed and the other one is in front",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R36, WRF-R37"
+     ],
+     "id": "US-12/AC16"
+    }
+   ],
+   "refs": {
+    "stories": [],
+    "paths": [
+     "/made-up/target"
+    ],
+    "method_paths": [],
+    "bp_steps": [],
+    "api_method_paths": [],
+    "operations": []
+   }
+  },
+  {
+   "key": "US-13",
+   "title": "[macOS] Make, open and rename items",
+   "kind": "",
+   "replaced": false,
+   "status": "Draft",
+   "type": "Story",
+   "source": "step 3 of Werf",
+   "file": "components/werf/specs/stories/US-13.md",
+   "user_story": {
+    "as a": "user",
+    "i want": "the usual actions of a file browser in a right-click menu and on the keys I know from Finder",
+    "so that": "I do not have to learn new habits."
+   },
+   "acs": [
+    {
+     "label": "AC1",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC1 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a folder without an item named as a new folder would be",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user picks \"New Folder\" in the right-click menu of the empty space",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "a new folder is in the list, and its name is ready to be typed",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R67"
+     ],
+     "id": "US-13/AC1"
+    },
+    {
+     "label": "AC2",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC2 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a folder that already has an item with the name of a new text file",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user picks \"New Text File\"",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "a new empty file with a free name is there, and the first item is unchanged",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R67"
+     ],
+     "id": "US-13/AC2"
+    },
+    {
+     "label": "AC3",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC3 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a selected text file",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user presses Cmd-Down",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the file is open in its default app",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R81"
+     ],
+     "id": "US-13/AC3"
+    },
+    {
+     "label": "AC4",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC4 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a selected folder",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user double-clicks on it",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the pane shows that folder",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R81"
+     ],
+     "id": "US-13/AC4"
+    },
+    {
+     "label": "AC5",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC5 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a selected file and no ghost files",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user presses Enter",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the name of the file is ready to be typed, and the file is not opened",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R81"
+     ],
+     "id": "US-13/AC5"
+    },
+    {
+     "label": "AC6",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC6 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "ghost files with a choice for every clash are shown in the other pane, and a file is selected in the active pane",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user presses Enter",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the plan runs, and no name is opened for typing",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R73, WRF-R81"
+     ],
+     "id": "US-13/AC6"
+    },
+    {
+     "label": "AC7",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC7 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the files a.txt and b.txt in one folder",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user renames a.txt to b.txt",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "Werf refuses it with the reason",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "both files have their old name and content",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: FLOW.16"
+     ],
+     "id": "US-13/AC7"
+    },
+    {
+     "label": "AC8",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC8 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a selected file a.txt",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user picks \"Duplicate\"",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the folder has a.txt and a copy with a free name and the same content",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R67"
+     ],
+     "id": "US-13/AC8"
+    },
+    {
+     "label": "AC9",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC9 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "2 selected items",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user picks \"Copy Path\" and pastes in a text field",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the text has the 2 full paths",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R67"
+     ],
+     "id": "US-13/AC9"
+    },
+    {
+     "label": "AC10",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC10 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a folder in which the user may not write",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user picks \"New Folder\"",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "Werf says why it cannot, and the folder is unchanged",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: FLOW.16"
+     ],
+     "id": "US-13/AC10"
+    },
+    {
+     "label": "AC11",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC11 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a selected file",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user picks \"Share\"",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the share menu of macOS is shown for that file, and nothing was sent",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R53, WRF-R67"
+     ],
+     "id": "US-13/AC11"
+    },
+    {
+     "label": "AC12",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC12 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the user picked \"Cut\" for a file",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user picks \"Paste\" in another folder on the same disk",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the file is only in the second folder",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R67"
+     ],
+     "id": "US-13/AC12"
+    },
+    {
+     "label": "AC13",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC13 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the user picked \"Cut\" for a file and never pasted it",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user quits Werf",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the file is still in its folder",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R67"
+     ],
+     "id": "US-13/AC13"
+    },
+    {
+     "label": "AC14",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC14 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a file whose name is being typed",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user types a name with a \"/\" and presses Enter",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "Werf refuses it with the reason",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "the file has its old name and place",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: FLOW.16, WRF-R52"
+     ],
+     "id": "US-13/AC14"
+    },
+    {
+     "label": "AC15",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC15 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a file photo.jpg",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user presses Enter",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the part \"photo\" is selected, and \".jpg\" is not",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R81"
+     ],
+     "id": "US-13/AC15"
+    },
+    {
+     "label": "AC16",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC16 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a file named \"$(touch made-up).txt\"",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user opens it with a double click",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the file is open in its default app, and no file named made-up exists",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R52, WRF-R81"
+     ],
+     "id": "US-13/AC16"
+    },
+    {
+     "label": "AC17",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC17 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the user has just moved a file, and is now typing the new name of another file",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user presses Cmd-Z",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "only the typed text changes, and the moved file stays in its new place",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R32, WRF-R81"
+     ],
+     "id": "US-13/AC17"
+    },
+    {
+     "label": "AC18",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC18 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the user picked \"Copy\" for a file",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user picks \"Paste\" in another folder",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the file is in both folders with the same content",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R67"
+     ],
+     "id": "US-13/AC18"
+    },
+    {
+     "label": "AC19",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC19 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "an app in the folder Applications, which on disk is a folder",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user double-clicks on it",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the app is started, and the pane keeps its folder",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R81"
+     ],
+     "id": "US-13/AC19"
+    },
+    {
+     "label": "AC20",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC20 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a selected file in a pane",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user picks \"Show in Finder\" in the right-click menu",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "a Finder window shows the folder with that file selected",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R67"
+     ],
+     "id": "US-13/AC20"
+    }
+   ],
+   "refs": {
+    "stories": [
+     "US-2"
+    ],
+    "paths": [],
+    "method_paths": [],
+    "bp_steps": [],
+    "api_method_paths": [],
+    "operations": []
+   }
+  },
+  {
+   "key": "US-14",
+   "title": "[macOS] My settings, my data and an app I can rely on",
+   "kind": "",
+   "replaced": false,
+   "status": "Draft",
+   "type": "Story",
+   "source": "step 3 of Werf",
+   "file": "components/werf/specs/stories/US-14.md",
+   "user_story": {
+    "as a": "user",
+    "i want": "to change how Werf works, get my settings back from a copy, and know that it is light, private and usable for everyone",
+    "so that": "Werf adapts to me and never gets in the way."
+   },
+   "acs": [
+    {
+     "label": "AC1",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC1 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the second pane has the key Cmd-\\ as its shortcut",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user changes it to a free key in the settings",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the new key hides the second pane, also after a restart",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "the old key does nothing",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R44, WRF-R02"
+     ],
+     "id": "US-14/AC1"
+    },
+    {
+     "label": "AC2",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC2 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a key that another action already has",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user sets it for the second pane",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "Werf refuses it, names the other action, and the old key still works",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R44, FLOW.14"
+     ],
+     "id": "US-14/AC2"
+    },
+    {
+     "label": "AC3",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC3 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the setting for ghost files is 10 items",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user changes it to 3",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "a copy of 4 items shows ghost files first",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R44, WRF-R73"
+     ],
+     "id": "US-14/AC3"
+    },
+    {
+     "label": "AC4",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC4 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a copy of the data folder made before the user added 1 place",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "a person puts the copy back and opens Werf",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the settings, places, favorites and tabs are those of the copy",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "the restore took at most 10 minutes",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R48"
+     ],
+     "id": "US-14/AC4"
+    },
+    {
+     "label": "AC5",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC5 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "two folders of 1,000 items are open, with no input and nothing running for 60 seconds",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "Werf is measured for 5 minutes",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the average is below 1% CPU and below 300 MB of memory",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R47"
+     ],
+     "id": "US-14/AC5"
+    },
+    {
+     "label": "AC6",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC6 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the Mac has no network",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user browses, copies, moves, filters and undoes on a local disk",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "each action ends with the same result as with a network",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R49"
+     ],
+     "id": "US-14/AC6"
+    },
+    {
+     "label": "AC7",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC7 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a connection monitor, and 1 hour of use without a share action or a cloud folder, with Quick Look of a web page file and a mail file that point to a test server",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the hour ends",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the monitor counts 0 network connections of Werf and of the macOS processes that draw its previews, and the test server counts 0",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R53"
+     ],
+     "id": "US-14/AC7"
+    },
+    {
+     "label": "AC8",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC8 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "every control of phase 1",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the accessibility test runs",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "each control has a VoiceOver label",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "each state that is shown by colour is also shown by a shape or text",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R56"
+     ],
+     "id": "US-14/AC8"
+    },
+    {
+     "label": "AC9",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC9 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the list of main tasks and a person without a manual",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the person does each task once",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "each task is done, and each error met on the way said what to do",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R55"
+     ],
+     "id": "US-14/AC9"
+    },
+    {
+     "label": "AC10",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC10 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "test files with known odd names were copied, renamed and deleted",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "a person searches the log for those names and paths",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the log has 0 of them, and it has the kind and the result of each action",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R58"
+     ],
+     "id": "US-14/AC10"
+    },
+    {
+     "label": "AC11",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC11 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a built app",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "a person checks its properties",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the minimum version is macOS 27.0, and it has a valid local signature",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R54"
+     ],
+     "id": "US-14/AC11"
+    },
+    {
+     "label": "AC12",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC12 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a file changed at 14:00 and the fake clock at 14:10",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the time zone changes by 1 hour",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the list shows the time of the file in the new zone, right to 1 second",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R51"
+     ],
+     "id": "US-14/AC12"
+    },
+    {
+     "label": "AC13",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC13 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "Werf is killed while it saves the settings",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user opens Werf",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the settings are those of before or after the change, complete",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R48, WRF-R50"
+     ],
+     "id": "US-14/AC13"
+    },
+    {
+     "label": "AC14",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC14 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "Werf is open and has a changed setting that is not saved yet",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "a sync app replaces places.json with a version that has 1 more place",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "Werf reads the file",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the row shows the new place, and the changed setting is still there",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R48"
+     ],
+     "id": "US-14/AC14"
+    },
+    {
+     "label": "AC15",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC15 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the data folder and the state folder of Werf",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "a test reads the rights of both folders and of their files",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "only the user can read them",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R52"
+     ],
+     "id": "US-14/AC15"
+    }
+   ],
+   "refs": {
+    "stories": [],
+    "paths": [],
+    "method_paths": [],
+    "bp_steps": [],
+    "api_method_paths": [],
+    "operations": []
+   }
+  }
+ ],
+ "apis": [],
+ "processes": [],
+ "bp_requirements": [],
+ "extraction_issues": []
+}

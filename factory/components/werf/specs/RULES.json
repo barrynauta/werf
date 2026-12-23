@@ -1,0 +1,1471 @@
+[
+ {
+  "id": "DDD-01",
+  "source": "ddd.md#Ubiquitous language",
+  "quote": "A concept must have exactly one term inside a bounded context.",
+  "rule": "Inside one component, each concept has one term across stories, ACs, business process, CDM, API and events.",
+  "level": "MUST",
+  "applies_to": [
+   "api-spec",
+   "data-model",
+   "docs",
+   "process"
+  ],
+  "check": "review",
+  "check_hint": "Compare the vocabulary of step 12b with CDM classes and API schemas; list concepts with more than one term.",
+  "steps": [
+   23,
+   70
+  ],
+  "notes": "Synonym pairs from step 12b are the starting point.",
+  "pack": "core",
+  "origin": "engine"
+ },
+ {
+  "id": "DDD-02",
+  "source": "ddd.md#Ubiquitous language",
+  "quote": "One term must not name two different concepts inside a bounded context.",
+  "rule": "No term names two different concepts inside one component.",
+  "level": "MUST",
+  "applies_to": [
+   "api-spec",
+   "data-model",
+   "docs",
+   "process"
+  ],
+  "check": "review",
+  "check_hint": "Look for one term with two meanings across stories, API and CDM.",
+  "steps": [
+   23
+  ],
+  "notes": "",
+  "pack": "core",
+  "origin": "engine"
+ },
+ {
+  "id": "DDD-03",
+  "source": "ddd.md#Ubiquitous language",
+  "quote": "The terms must be listed in a glossary per bounded context, with a one-line definition and the CDM class they map to.",
+  "rule": "A glossary per component lists each term, a one-line definition and its CDM class.",
+  "level": "MUST",
+  "applies_to": [
+   "docs",
+   "data-model"
+  ],
+  "check": "review",
+  "check_hint": "A glossary file exists; every CDM class and exposed API schema appears in it.",
+  "steps": [
+   23,
+   50,
+   70
+  ],
+  "notes": "Often missing in practice; step 23 drafts it.",
+  "pack": "core",
+  "origin": "engine"
+ },
+ {
+  "id": "DDD-04",
+  "source": "ddd.md#Ubiquitous language",
+  "quote": "Status and other value sets must use the same values everywhere: the CDM, the API enum, the acceptance criteria and the UI labels.",
+  "rule": "Status and value sets have the same values in the CDM, the API enums and the acceptance criteria.",
+  "level": "MUST",
+  "applies_to": [
+   "api-spec",
+   "data-model",
+   "ui"
+  ],
+  "check": "tool",
+  "check_hint": "Compare enum values in the OpenAPI with CDM value sets and with status words in the ACs.",
+  "steps": [
+   23,
+   40,
+   50
+  ],
+  "notes": "",
+  "pack": "core",
+  "origin": "engine"
+ },
+ {
+  "id": "DDD-05",
+  "source": "ddd.md#Ubiquitous language",
+  "quote": "If the UI shows a label that differs from the value, the mapping must be written down.",
+  "rule": "A UI label that differs from the stored value has a written mapping.",
+  "level": "MUST",
+  "applies_to": [
+   "ui",
+   "docs"
+  ],
+  "check": "review",
+  "check_hint": "For each status shown in a UI story, find the value and the documented mapping.",
+  "steps": [
+   23,
+   60
+  ],
+  "notes": "",
+  "pack": "core",
+  "origin": "engine"
+ },
+ {
+  "id": "DDD-06",
+  "source": "ddd.md#Entities in the APIs",
+  "quote": "Every resource or schema an API exposes as a business object must map to a CDM entity or value object of the same name.",
+  "rule": "Every business object an API exposes maps to a CDM entity or value object with the same name.",
+  "level": "MUST",
+  "applies_to": [
+   "api-spec",
+   "data-model"
+  ],
+  "check": "tool",
+  "check_hint": "Match OpenAPI schema names to CDM class names; list unmatched business schemas.",
+  "steps": [
+   23,
+   50,
+   70
+  ],
+  "notes": "Request and response wrappers are allowed (DDD-07).",
+  "pack": "core",
+  "origin": "engine"
+ },
+ {
+  "id": "DDD-07",
+  "source": "ddd.md#Entities in the APIs",
+  "quote": "Request and response wrappers are allowed, but they must be recognisable as such and must not introduce a business concept the CDM lacks.",
+  "rule": "API wrappers (requests, responses, pages, errors) do not introduce business concepts missing from the CDM.",
+  "level": "MUST",
+  "applies_to": [
+   "api-spec",
+   "data-model"
+  ],
+  "check": "review",
+  "check_hint": "For each unmatched schema, decide wrapper or missing concept.",
+  "steps": [
+   23
+  ],
+  "notes": "",
+  "pack": "core",
+  "origin": "engine"
+ },
+ {
+  "id": "DDD-08",
+  "source": "ddd.md#Entities in the APIs",
+  "quote": "Every attribute of an exposed business object should map to a CDM attribute of the same name.",
+  "rule": "Each attribute of an exposed business object maps to a CDM attribute with the same name.",
+  "level": "SHOULD",
+  "applies_to": [
+   "api-spec",
+   "data-model"
+  ],
+  "check": "tool",
+  "check_hint": "Match schema properties to CDM attributes per matched class.",
+  "steps": [
+   23,
+   50
+  ],
+  "notes": "",
+  "pack": "core",
+  "origin": "engine"
+ },
+ {
+  "id": "DDD-09",
+  "source": "ddd.md#Entities in the APIs",
+  "quote": "the API must expose that identity under one name",
+  "rule": "An entity's identity has one name in every API path, schema and event.",
+  "level": "MUST",
+  "applies_to": [
+   "api-spec",
+   "data-model"
+  ],
+  "check": "tool",
+  "check_hint": "Collect id-like parameters and properties per entity; flag different names.",
+  "steps": [
+   23,
+   50
+  ],
+  "notes": "",
+  "pack": "core",
+  "origin": "engine"
+ },
+ {
+  "id": "DDD-10",
+  "source": "ddd.md#Entities in the APIs",
+  "quote": "A value object (no identity of its own, compared by value) should not get its own id in the API.",
+  "rule": "A value object has no id of its own in the API.",
+  "level": "SHOULD",
+  "applies_to": [
+   "api-spec",
+   "data-model"
+  ],
+  "check": "review",
+  "check_hint": "Check CDM value objects against API schemas with an id field.",
+  "steps": [
+   23
+  ],
+  "notes": "Many CDMs do not mark value objects; step 23 flags it.",
+  "pack": "core",
+  "origin": "engine"
+ },
+ {
+  "id": "DDD-11",
+  "source": "ddd.md#Entities in the APIs",
+  "quote": "Changes to an aggregate should go through its root",
+  "rule": "Operations change an aggregate only through its root.",
+  "level": "SHOULD",
+  "applies_to": [
+   "api-spec",
+   "code"
+  ],
+  "check": "review",
+  "check_hint": "For each write operation, name the aggregate root it acts on.",
+  "steps": [
+   23,
+   50
+  ],
+  "notes": "",
+  "pack": "core",
+  "origin": "engine"
+ },
+ {
+  "id": "DDD-12",
+  "source": "ddd.md#Entities in the APIs",
+  "quote": "An entity's lifecycle (its states and allowed transitions) must be defined once, in the CDM or next to it, and the API operations that change state must match those transitions.",
+  "rule": "Each entity's states and transitions are defined once, and state-changing operations match them.",
+  "level": "MUST",
+  "applies_to": [
+   "api-spec",
+   "data-model",
+   "code"
+  ],
+  "check": "review",
+  "check_hint": "Find the state set and transitions; map each state-changing operation and AC to a transition.",
+  "steps": [
+   23,
+   40,
+   50
+  ],
+  "notes": "",
+  "pack": "core",
+  "origin": "engine"
+ },
+ {
+  "id": "DDD-13",
+  "source": "ddd.md#Boundaries between contexts",
+  "quote": "Concepts owned by another bounded context must be marked as external in the CDM (`<<external>>`) and referenced by their owner's name and identity, not redefined.",
+  "rule": "Concepts owned elsewhere are marked external in the CDM and not redefined.",
+  "level": "MUST",
+  "applies_to": [
+   "data-model"
+  ],
+  "check": "tool",
+  "check_hint": "Classes with attributes that also appear as classes in another CDM; external classes without an owner.",
+  "steps": [
+   23
+  ],
+  "notes": "",
+  "pack": "core",
+  "origin": "engine"
+ },
+ {
+  "id": "DDD-14",
+  "source": "ddd.md#Boundaries between contexts",
+  "quote": "the translation must sit in one place (an anti-corruption layer), and the API of the component must use its own language, not the other context's.",
+  "rule": "Translation to another context's model sits in one place, and the component's API uses its own language.",
+  "level": "MUST",
+  "applies_to": [
+   "api-spec",
+   "code"
+  ],
+  "check": "review",
+  "check_hint": "Look for the other context's terms (for example EDC terms) in the component's API.",
+  "steps": [
+   23,
+   50,
+   70
+  ],
+  "notes": "",
+  "pack": "core",
+  "origin": "engine"
+ },
+ {
+  "id": "DDD-15",
+  "source": "ddd.md#Boundaries between contexts",
+  "quote": "The relations between contexts (who depends on whom, who owns which concept) should be shown in a context map.",
+  "rule": "A context map shows the dependencies and concept ownership between components.",
+  "level": "SHOULD",
+  "applies_to": [
+   "docs",
+   "data-model"
+  ],
+  "check": "review",
+  "check_hint": "A context map exists and agrees with the CDM external references.",
+  "steps": [
+   23
+  ],
+  "notes": "The CDM register's concept reference index would serve, but it is missing (17 Nov 2026).",
+  "pack": "core",
+  "origin": "engine"
+ },
+ {
+  "id": "OWT-A01",
+  "source": "authored-rules.yaml#A01:2025 Broken Access Control",
+  "quote": "Every operation states who may call it (role or scope), and every operation on an object states whose objects the caller may reach.",
+  "rule": "Every operation states who may call it (role or scope), and every operation on an object states whose objects the caller may reach.",
+  "level": "MUST",
+  "applies_to": [
+   "api-spec",
+   "process"
+  ],
+  "check": "review",
+  "check_hint": "Operations without a role; object ids in paths without an ownership rule; see OWA-API1 and OWA-API5.",
+  "steps": [
+   20,
+   21,
+   30,
+   70
+  ],
+  "notes": "Reference: OWASP Top 10:2025, https://top10.owasp.org/2025/ (CC BY 3.0). Category ids and titles from OWASP; the rule wording is the factory's",
+  "pack": "core",
+  "origin": "engine"
+ },
+ {
+  "id": "OWT-A02",
+  "source": "authored-rules.yaml#A02:2025 Security Misconfiguration",
+  "quote": "Defaults are secure: no debug or admin endpoints exposed, cross-origin access limited, and error responses that do not reveal internals.",
+  "rule": "Defaults are secure: no debug or admin endpoints exposed, cross-origin access limited, and error responses that do not reveal internals.",
+  "level": "MUST",
+  "applies_to": [
+   "config",
+   "api-spec"
+  ],
+  "check": "review",
+  "check_hint": "Debug or actuator operations in the API; stack traces or class names in error examples.",
+  "steps": [
+   21,
+   50,
+   70
+  ],
+  "notes": "Reference: OWASP Top 10:2025, https://top10.owasp.org/2025/ (CC BY 3.0). Category ids and titles from OWASP; the rule wording is the factory's",
+  "pack": "core",
+  "origin": "engine"
+ },
+ {
+  "id": "OWT-A03",
+  "source": "authored-rules.yaml#A03:2025 Software Supply Chain Failures",
+  "quote": "Dependencies are pinned, listed in a software bill of materials, and scanned for known vulnerabilities in the pipeline, with the scan blocking on high findings.",
+  "rule": "Dependencies are pinned, listed in a software bill of materials, and scanned for known vulnerabilities in the pipeline, with the scan blocking on high findings.",
+  "level": "MUST",
+  "applies_to": [
+   "pipeline",
+   "code"
+  ],
+  "check": "tool",
+  "check_hint": "Lock files, SBOM, dependency and container scans that fail the build.",
+  "steps": [
+   50,
+   70
+  ],
+  "notes": "Reference: OWASP Top 10:2025, https://top10.owasp.org/2025/ (CC BY 3.0). Category ids and titles from OWASP; the rule wording is the factory's",
+  "pack": "core",
+  "origin": "engine"
+ },
+ {
+  "id": "OWT-A04",
+  "source": "authored-rules.yaml#A04:2025 Cryptographic Failures",
+  "quote": "Data in transit uses TLS, sensitive data at rest is encrypted, standard libraries are used for cryptography, and keys and secrets are never in code or logs.",
+  "rule": "Data in transit uses TLS, sensitive data at rest is encrypted, standard libraries are used for cryptography, and keys and secrets are never in code or logs.",
+  "level": "MUST",
+  "applies_to": [
+   "api-spec",
+   "config",
+   "code"
+  ],
+  "check": "review",
+  "check_hint": "http server URLs; secrets in examples; home-made signing.",
+  "steps": [
+   21,
+   50,
+   70
+  ],
+  "notes": "Reference: OWASP Top 10:2025, https://top10.owasp.org/2025/ (CC BY 3.0). Category ids and titles from OWASP; the rule wording is the factory's",
+  "pack": "core",
+  "origin": "engine"
+ },
+ {
+  "id": "OWT-A05",
+  "source": "authored-rules.yaml#A05:2025 Injection",
+  "quote": "All input is validated against a schema with types, formats and limits, queries are parameterised, and content from another party is encoded or sanitised before it is shown or stored.",
+  "rule": "All input is validated against a schema with types, formats and limits, queries are parameterised, and content from another party is encoded or sanitised before it is shown or stored.",
+  "level": "MUST",
+  "applies_to": [
+   "api-spec",
+   "code"
+  ],
+  "check": "review",
+  "check_hint": "Free strings without maxLength or pattern; HTML or markup received from another party (see the run 1 miss on offer HTML).",
+  "steps": [
+   20,
+   21,
+   30,
+   50
+  ],
+  "notes": "Reference: OWASP Top 10:2025, https://top10.owasp.org/2025/ (CC BY 3.0). Category ids and titles from OWASP; the rule wording is the factory's",
+  "pack": "core",
+  "origin": "engine"
+ },
+ {
+  "id": "OWT-A06",
+  "source": "authored-rules.yaml#A06:2025 Insecure Design",
+  "quote": "The main business flows have their abuse cases written down as acceptance criteria or decisions, next to the normal cases.",
+  "rule": "The main business flows have their abuse cases written down as acceptance criteria or decisions, next to the normal cases.",
+  "level": "SHOULD",
+  "applies_to": [
+   "process",
+   "tests"
+  ],
+  "check": "review",
+  "check_hint": "Stories with only happy and validation paths; no criterion on misuse.",
+  "steps": [
+   20,
+   30
+  ],
+  "notes": "Reference: OWASP Top 10:2025, https://top10.owasp.org/2025/ (CC BY 3.0). Category ids and titles from OWASP; the rule wording is the factory's",
+  "pack": "core",
+  "origin": "engine"
+ },
+ {
+  "id": "OWT-A08",
+  "source": "authored-rules.yaml#A08:2025 Software or Data Integrity Failures",
+  "quote": "Data and artefacts from outside are verified before use (signatures, checksums), and untrusted data is never deserialised into code objects.",
+  "rule": "Data and artefacts from outside are verified before use (signatures, checksums), and untrusted data is never deserialised into code objects.",
+  "level": "MUST",
+  "applies_to": [
+   "process",
+   "code",
+   "pipeline"
+  ],
+  "check": "review",
+  "check_hint": "Signed credentials or documents that are stored without verifying the signature; unsigned images.",
+  "steps": [
+   20,
+   30,
+   50,
+   70
+  ],
+  "notes": "Reference: OWASP Top 10:2025, https://top10.owasp.org/2025/ (CC BY 3.0). Category ids and titles from OWASP; the rule wording is the factory's",
+  "pack": "core",
+  "origin": "engine"
+ },
+ {
+  "id": "OWT-A09",
+  "source": "authored-rules.yaml#A09:2025 Security Logging and Alerting Failures",
+  "quote": "Security-relevant events (login failures, access denied, administrative changes) are logged without sensitive data and can raise an alert.",
+  "rule": "Security-relevant events (login failures, access denied, administrative changes) are logged without sensitive data and can raise an alert.",
+  "level": "MUST",
+  "applies_to": [
+   "process",
+   "code"
+  ],
+  "check": "review",
+  "check_hint": "Audit stories; logging decisions; personal data in log examples.",
+  "steps": [
+   20,
+   30,
+   50,
+   70
+  ],
+  "notes": "Reference: OWASP Top 10:2025, https://top10.owasp.org/2025/ (CC BY 3.0). Category ids and titles from OWASP; the rule wording is the factory's",
+  "pack": "core",
+  "origin": "engine"
+ },
+ {
+  "id": "OWT-A10",
+  "source": "authored-rules.yaml#A10:2025 Mishandling of Exceptional Conditions",
+  "quote": "Errors and unexpected states have defined outcomes, the system fails closed (denies when unsure), and no error leaves a half-done change behind.",
+  "rule": "Errors and unexpected states have defined outcomes, the system fails closed (denies when unsure), and no error leaves a half-done change behind.",
+  "level": "MUST",
+  "applies_to": [
+   "process",
+   "api-spec",
+   "code"
+  ],
+  "check": "review",
+  "check_hint": "Criteria for technical failures; what state remains after a failed step; see MSV-08.",
+  "steps": [
+   20,
+   30,
+   50,
+   70
+  ],
+  "notes": "Reference: OWASP Top 10:2025, https://top10.owasp.org/2025/ (CC BY 3.0). Category ids and titles from OWASP; the rule wording is the factory's",
+  "pack": "core",
+  "origin": "engine"
+ },
+ {
+  "id": "REUSE-01",
+  "source": "authored-rules.yaml#Security functions",
+  "quote": "Security functions (authentication, token validation, cryptography, password and secret handling) use an established, maintained library or product; the component does not implement them itself.",
+  "rule": "Security functions (authentication, token validation, cryptography, password and secret handling) use an established, maintained library or product; the component does not implement them itself.",
+  "level": "MUST",
+  "applies_to": [
+   "code"
+  ],
+  "check": "review",
+  "check_hint": "Own JWT parsing or signature checks, own hashing or encryption code, own login handling.",
+  "steps": [
+   50,
+   70
+  ],
+  "notes": "Reference: the factory's own rules; background in ISO/IEC 25010:2023 (maintainability: reusability, modularity), T. Erl, SOA Principles of Service Design (2007, service reusability), and the EU Interoperability Framework (2017, recommendation on reuse)",
+  "pack": "core",
+  "origin": "engine"
+ },
+ {
+  "id": "REUSE-02",
+  "source": "authored-rules.yaml#Standard formats",
+  "quote": "Standard formats (JSON, XML, RDF, CSV, dates and times, URIs, multipart) are read and written with established libraries, not with hand-written parsers or string building.",
+  "rule": "Standard formats (JSON, XML, RDF, CSV, dates and times, URIs, multipart) are read and written with established libraries, not with hand-written parsers or string building.",
+  "level": "SHOULD",
+  "applies_to": [
+   "code"
+  ],
+  "check": "review",
+  "check_hint": "Regular expressions or string concatenation that parse or produce a standard format.",
+  "steps": [
+   50,
+   70
+  ],
+  "notes": "Reference: the factory's own rules; background in ISO/IEC 25010:2023 (maintainability: reusability, modularity), T. Erl, SOA Principles of Service Design (2007, service reusability), and the EU Interoperability Framework (2017, recommendation on reuse)",
+  "pack": "core",
+  "origin": "engine"
+ },
+ {
+  "id": "REUSE-03",
+  "source": "authored-rules.yaml#Infrastructure",
+  "quote": "Infrastructure capabilities (data store, identity provider, message broker, cache, scheduler, search, gateway) are existing products configured for the component, not built inside it.",
+  "rule": "Infrastructure capabilities (data store, identity provider, message broker, cache, scheduler, search, gateway) are existing products configured for the component, not built inside it.",
+  "level": "SHOULD",
+  "applies_to": [
+   "code",
+   "config"
+  ],
+  "check": "review",
+  "check_hint": "Own storage engine, own queue, own scheduler or own token issuer inside the component.",
+  "steps": [
+   30,
+   50,
+   70
+  ],
+  "notes": "Reference: the factory's own rules; background in ISO/IEC 25010:2023 (maintainability: reusability, modularity), T. Erl, SOA Principles of Service Design (2007, service reusability), and the EU Interoperability Framework (2017, recommendation on reuse)",
+  "pack": "core",
+  "origin": "engine"
+ },
+ {
+  "id": "REUSE-04",
+  "source": "authored-rules.yaml#Standard protocols",
+  "quote": "Interfaces use the standard protocol or format where one exists (HTTP with OpenAPI, OAuth 2.0 and OpenID Connect, JSON, RFC 9457 problem details, AsyncAPI and CloudEvents for events); no own protocol or envelope.",
+  "rule": "Interfaces use the standard protocol or format where one exists (HTTP with OpenAPI, OAuth 2.0 and OpenID Connect, JSON, RFC 9457 problem details, AsyncAPI and CloudEvents for events); no own protocol or envelope.",
+  "level": "MUST",
+  "applies_to": [
+   "api-spec",
+   "code"
+  ],
+  "check": "review",
+  "check_hint": "Custom authentication headers, own error envelopes, own message framing.",
+  "steps": [
+   21,
+   30,
+   50,
+   70
+  ],
+  "notes": "Overlaps the Belgif rules (BLG-) for HTTP details; this rule is about the choice of protocol.",
+  "pack": "core",
+  "origin": "engine"
+ },
+ {
+  "id": "REUSE-05",
+  "source": "authored-rules.yaml#Project reuse catalogue",
+  "quote": "Before a capability is built, the project's reuse catalogue is checked; a capability the catalogue offers is reused, or the reason not to reuse it is recorded.",
+  "rule": "Before a capability is built, the project's reuse catalogue is checked; a capability the catalogue offers is reused, or the reason not to reuse it is recorded.",
+  "level": "SHOULD",
+  "applies_to": [
+   "process",
+   "code"
+  ],
+  "check": "review",
+  "check_hint": "Compare REUSE.md of the build with the project's reuse catalogue (project.yaml reuse_catalogue).",
+  "steps": [
+   30,
+   50,
+   70
+  ],
+  "notes": "Needs a reuse catalogue in the project. Without one, the rule applies to the build profile only.",
+  "pack": "core",
+  "origin": "engine"
+ },
+ {
+  "id": "REUSE-06",
+  "source": "authored-rules.yaml#Named patterns",
+  "quote": "A recurring design problem is solved with a known, named pattern (design, integration or architecture pattern), and the design notes name the pattern and where it is used.",
+  "rule": "A recurring design problem is solved with a known, named pattern (design, integration or architecture pattern), and the design notes name the pattern and where it is used.",
+  "level": "SHOULD",
+  "applies_to": [
+   "code",
+   "docs"
+  ],
+  "check": "review",
+  "check_hint": "Design notes that name no pattern; home-grown solutions to problems with a well-known pattern.",
+  "steps": [
+   50,
+   70
+  ],
+  "notes": "A pattern is used only for the problem it solves; a pattern without that problem is a finding too (see GOF rules when present).",
+  "pack": "core",
+  "origin": "engine"
+ },
+ {
+  "id": "REUSE-07",
+  "source": "authored-rules.yaml#Reuse record",
+  "quote": "Every build records its reuse decisions in REUSE.md: per capability, the framework, product, protocol or pattern reused, or why it was built instead.",
+  "rule": "Every build records its reuse decisions in REUSE.md: per capability, the framework, product, protocol or pattern reused, or why it was built instead.",
+  "level": "MUST",
+  "applies_to": [
+   "docs"
+  ],
+  "check": "review",
+  "check_hint": "REUSE.md present and complete against the capabilities the decisions name.",
+  "steps": [
+   50,
+   70
+  ],
+  "notes": "Reference: the factory's own rules; background in ISO/IEC 25010:2023 (maintainability: reusability, modularity), T. Erl, SOA Principles of Service Design (2007, service reusability), and the EU Interoperability Framework (2017, recommendation on reuse)",
+  "pack": "core",
+  "origin": "engine"
+ },
+ {
+  "id": "REUSE-08",
+  "source": "authored-rules.yaml#Library health",
+  "quote": "Reused libraries and images are mainstream and maintained: a release in the last 12 months, a licence compatible with the project licence, and no known CRITICAL vulnerability without a recorded reason.",
+  "rule": "Reused libraries and images are mainstream and maintained: a release in the last 12 months, a licence compatible with the project licence, and no known CRITICAL vulnerability without a recorded reason.",
+  "level": "SHOULD",
+  "applies_to": [
+   "code",
+   "pipeline"
+  ],
+  "check": "tool",
+  "check_hint": "SBOM plus a vulnerability scan (for example Trivy) and a licence check of the SBOM.",
+  "steps": [
+   50,
+   70
+  ],
+  "notes": "See OWT-A03 for the scan itself.",
+  "pack": "core",
+  "origin": "engine"
+ },
+ {
+  "id": "REUSE-09",
+  "source": "authored-rules.yaml#Framework use",
+  "quote": "Frameworks are extended through their configuration and extension points; framework or library code is not copied, patched or forked into the component.",
+  "rule": "Frameworks are extended through their configuration and extension points; framework or library code is not copied, patched or forked into the component.",
+  "level": "SHOULD",
+  "applies_to": [
+   "code"
+  ],
+  "check": "review",
+  "check_hint": "Vendored library sources, copied framework classes, patches applied at build time.",
+  "steps": [
+   50,
+   70
+  ],
+  "notes": "Reference: the factory's own rules; background in ISO/IEC 25010:2023 (maintainability: reusability, modularity), T. Erl, SOA Principles of Service Design (2007, service reusability), and the EU Interoperability Framework (2017, recommendation on reuse)",
+  "pack": "core",
+  "origin": "engine"
+ },
+ {
+  "id": "REUSE-10",
+  "source": "authored-rules.yaml#Shared code",
+  "quote": "Code that more than one component needs is offered as one shared library or service, not copied between components.",
+  "rule": "Code that more than one component needs is offered as one shared library or service, not copied between components.",
+  "level": "MAY",
+  "applies_to": [
+   "code",
+   "process"
+  ],
+  "check": "review",
+  "check_hint": "The same helper or model code in several components.",
+  "steps": [
+   23,
+   70
+  ],
+  "notes": "Reference: the factory's own rules; background in ISO/IEC 25010:2023 (maintainability: reusability, modularity), T. Erl, SOA Principles of Service Design (2007, service reusability), and the EU Interoperability Framework (2017, recommendation on reuse)",
+  "pack": "core",
+  "origin": "engine"
+ },
+ {
+  "id": "NFR-01",
+  "source": "authored-rules.yaml#Coverage of quality attributes",
+  "quote": "Each component has non-functional requirements for at least performance efficiency, reliability (availability and recovery), capacity and maintainability, each with a measurable target.",
+  "rule": "Each component has non-functional requirements for at least performance efficiency, reliability (availability and recovery), capacity and maintainability, each with a measurable target.",
+  "level": "MUST",
+  "applies_to": [
+   "process"
+  ],
+  "check": "review",
+  "check_hint": "Missing characteristics; targets without a number and a unit.",
+  "steps": [
+   20,
+   30
+  ],
+  "notes": "Security is covered by the OWT- and OWA- rules and the project's own rules; usability by NFR-10.",
+  "pack": "core",
+  "origin": "engine"
+ },
+ {
+  "id": "NFR-02",
+  "source": "authored-rules.yaml#Measurable form",
+  "quote": "An NFR states the measure, the target with its unit, and the condition (load, data volume, environment), for example: 95th percentile response time of the list operation below 300 ms with 50 concurrent users.",
+  "rule": "An NFR states the measure, the target with its unit, and the condition (load, data volume, environment), for example: 95th percentile response time of the list operation below 300 ms with 50 concurrent users.",
+  "level": "MUST",
+  "applies_to": [
+   "process"
+  ],
+  "check": "review",
+  "check_hint": "Words such as fast, scalable, robust or user-friendly without a measure.",
+  "steps": [
+   20,
+   30,
+   40
+  ],
+  "notes": "Reference: ISO/IEC 25010:2023 quality model (characteristic names); L. Bass, P. Clements, R. Kazman, Software Architecture in Practice (4th ed., 2021, quality attribute scenarios). The rule wording is the factory's",
+  "pack": "core",
+  "origin": "engine"
+ },
+ {
+  "id": "NFR-04",
+  "source": "authored-rules.yaml#Limits",
+  "quote": "Limits are stated and enforced (request size, file size, page size, number of items, call rate); beyond a limit the component answers with a defined error, never with a crash or a timeout.",
+  "rule": "Limits are stated and enforced (request size, file size, page size, number of items, call rate); beyond a limit the component answers with a defined error, never with a crash or a timeout.",
+  "level": "MUST",
+  "applies_to": [
+   "api-spec",
+   "code"
+  ],
+  "check": "test",
+  "check_hint": "Tests just above each limit; operations without a stated limit.",
+  "steps": [
+   30,
+   40,
+   50,
+   70
+  ],
+  "notes": "See OWA-API4 for the security side.",
+  "pack": "core",
+  "origin": "engine"
+ },
+ {
+  "id": "NFR-05",
+  "source": "authored-rules.yaml#Bounded resources",
+  "quote": "Resource use is bounded: no unbounded queries, result lists, caches, queues or thread pools, and every container has memory and CPU limits.",
+  "rule": "Resource use is bounded: no unbounded queries, result lists, caches, queues or thread pools, and every container has memory and CPU limits.",
+  "level": "SHOULD",
+  "applies_to": [
+   "code",
+   "config"
+  ],
+  "check": "review",
+  "check_hint": "Queries without a limit, caches without eviction, containers without limits.",
+  "steps": [
+   50,
+   70
+  ],
+  "notes": "Reference: ISO/IEC 25010:2023 quality model (characteristic names); L. Bass, P. Clements, R. Kazman, Software Architecture in Practice (4th ed., 2021, quality attribute scenarios). The rule wording is the factory's",
+  "pack": "core",
+  "origin": "engine"
+ },
+ {
+  "id": "NFR-06",
+  "source": "authored-rules.yaml#Availability and recovery",
+  "quote": "The component states its availability target, recovery time objective and recovery point objective, and how its data is backed up and restored; the restore is tested.",
+  "rule": "The component states its availability target, recovery time objective and recovery point objective, and how its data is backed up and restored; the restore is tested.",
+  "level": "MUST",
+  "applies_to": [
+   "process",
+   "docs"
+  ],
+  "check": "review",
+  "check_hint": "No backup or restore procedure; a restore that was never run.",
+  "steps": [
+   30,
+   50,
+   70
+  ],
+  "notes": "Reference: ISO/IEC 25010:2023 quality model (characteristic names); L. Bass, P. Clements, R. Kazman, Software Architecture in Practice (4th ed., 2021, quality attribute scenarios). The rule wording is the factory's",
+  "pack": "core",
+  "origin": "engine"
+ },
+ {
+  "id": "NFR-09",
+  "source": "authored-rules.yaml#Maintainability",
+  "quote": "Maintainability is measured: own test line coverage at least the project's target (default 80%), a mutation score, static analysis without HIGH findings, and a stated limit on method complexity.",
+  "rule": "Maintainability is measured: own test line coverage at least the project's target (default 80%), a mutation score, static analysis without HIGH findings, and a stated limit on method complexity.",
+  "level": "SHOULD",
+  "applies_to": [
+   "code",
+   "tests"
+  ],
+  "check": "tool",
+  "check_hint": "JaCoCo or equivalent, PIT or equivalent, a static analyser (for example Semgrep, SpotBugs, ESLint).",
+  "steps": [
+   50,
+   70
+  ],
+  "notes": "Reference: ISO/IEC 25010:2023 quality model (characteristic names); L. Bass, P. Clements, R. Kazman, Software Architecture in Practice (4th ed., 2021, quality attribute scenarios). The rule wording is the factory's",
+  "pack": "core",
+  "origin": "engine"
+ },
+ {
+  "id": "NFR-10",
+  "source": "authored-rules.yaml#Usability and accessibility",
+  "quote": "The user interface meets WCAG 2.1 level AA (as EN 301 549 asks for public services in the EU).",
+  "rule": "The user interface meets WCAG 2.1 level AA (as EN 301 549 asks for public services in the EU).",
+  "level": "SHOULD",
+  "applies_to": [
+   "ui"
+  ],
+  "check": "test",
+  "check_hint": "axe checks per main page in step 60; manual check of what axe marks incomplete.",
+  "steps": [
+   40,
+   60,
+   70
+  ],
+  "notes": "Reference: ISO/IEC 25010:2023 quality model (characteristic names); L. Bass, P. Clements, R. Kazman, Software Architecture in Practice (4th ed., 2021, quality attribute scenarios). The rule wording is the factory's",
+  "pack": "core",
+  "origin": "engine"
+ },
+ {
+  "id": "NFR-13",
+  "source": "authored-rules.yaml#Verification of NFRs",
+  "quote": "Every NFR with a target has a test or a measurement in step 70, or is listed as not measured with the reason.",
+  "rule": "Every NFR with a target has a test or a measurement in step 70, or is listed as not measured with the reason.",
+  "level": "MUST",
+  "applies_to": [
+   "process",
+   "tests"
+  ],
+  "check": "review",
+  "check_hint": "Step 70 report: NFR table with target, measured value and verdict.",
+  "steps": [
+   40,
+   70
+  ],
+  "notes": "Reference: ISO/IEC 25010:2023 quality model (characteristic names); L. Bass, P. Clements, R. Kazman, Software Architecture in Practice (4th ed., 2021, quality attribute scenarios). The rule wording is the factory's",
+  "pack": "core",
+  "origin": "engine"
+ },
+ {
+  "id": "BDD-01",
+  "source": "authored-rules.yaml#Stories",
+  "quote": "Every user story states its role, goal and benefit: As a <role>, I want <goal>, so that <benefit>. The benefit comes from the product owner, never invented by a writer.",
+  "rule": "Every user story states its role, goal and benefit: As a <role>, I want <goal>, so that <benefit>. The benefit comes from the product owner, never invented by a writer.",
+  "level": "MUST",
+  "applies_to": [
+   "process",
+   "docs"
+  ],
+  "check": "tool",
+  "check_hint": "check_criteria.py ST-FORM and gherkin.py GH-FORM; a benefit proposed by AI is an open question until the product owner accepts it.",
+  "steps": [
+   12,
+   20
+  ],
+  "notes": "Reference: M. Cohn, User Stories Applied (2004, the As a / I want / so that form, after Connextra); G. Adzic, Specification by Example (2011); the Gherkin reference, https://cucumber.io/docs/gherkin/reference/ . The rule wording is the factory's",
+  "pack": "core",
+  "origin": "engine"
+ },
+ {
+  "id": "BDD-02",
+  "source": "authored-rules.yaml#Executable specifications",
+  "quote": "Every acceptance criterion is a Gherkin scenario: Given, When, Then, one behaviour and one action per criterion, testable as written.",
+  "rule": "Every acceptance criterion is a Gherkin scenario: Given, When, Then, one behaviour and one action per criterion, testable as written.",
+  "level": "MUST",
+  "applies_to": [
+   "process",
+   "tests"
+  ],
+  "check": "tool",
+  "check_hint": "check_criteria.py (AC-GIVEN, AC-WHEN, AC-THEN, AC-1WHEN) and the testability review.",
+  "steps": [
+   12,
+   20,
+   40
+  ],
+  "notes": "Reference: M. Cohn, User Stories Applied (2004, the As a / I want / so that form, after Connextra); G. Adzic, Specification by Example (2011); the Gherkin reference, https://cucumber.io/docs/gherkin/reference/ . The rule wording is the factory's",
+  "pack": "core",
+  "origin": "engine"
+ },
+ {
+  "id": "BDD-03",
+  "source": "authored-rules.yaml#Executable specifications",
+  "quote": "The specification holds one Gherkin feature file per story, generated from the story and its criteria: the story sentence as the Feature, one scenario per criterion tagged with its id; every file parses and matches its story.",
+  "rule": "The specification holds one Gherkin feature file per story, generated from the story and its criteria: the story sentence as the Feature, one scenario per criterion tagged with its id; every file parses and matches its story.",
+  "level": "MUST",
+  "applies_to": [
+   "process",
+   "tests"
+  ],
+  "check": "tool",
+  "check_hint": "gherkin.py --check (GH-MISSING, GH-STALE, GH-PARSE); health.py runs it.",
+  "steps": [
+   12,
+   20,
+   40
+  ],
+  "notes": "Reference: M. Cohn, User Stories Applied (2004, the As a / I want / so that form, after Connextra); G. Adzic, Specification by Example (2011); the Gherkin reference, https://cucumber.io/docs/gherkin/reference/ . The rule wording is the factory's",
+  "pack": "core",
+  "origin": "engine"
+ },
+ {
+  "id": "BDD-04",
+  "source": "authored-rules.yaml#Executable specifications",
+  "quote": "The test suite runs every specified scenario unchanged: it may add scenarios and tags, never change or drop a specified one; a scenario that cannot run yet is tagged @wip with the reason.",
+  "rule": "The test suite runs every specified scenario unchanged: it may add scenarios and tags, never change or drop a specified one; a scenario that cannot run yet is tagged @wip with the reason.",
+  "level": "MUST",
+  "applies_to": [
+   "tests"
+  ],
+  "check": "tool",
+  "check_hint": "gherkin.py --specified ... --compare ... after step 45 (GH-DROPPED, GH-CHANGED); the orchestrator stops the run on an error.",
+  "steps": [
+   40,
+   45,
+   70
+  ],
+  "notes": "Reference: M. Cohn, User Stories Applied (2004, the As a / I want / so that form, after Connextra); G. Adzic, Specification by Example (2011); the Gherkin reference, https://cucumber.io/docs/gherkin/reference/ . The rule wording is the factory's",
+  "pack": "core",
+  "origin": "engine"
+ },
+ {
+  "id": "DOD-01",
+  "source": "authored-rules.yaml#Definition of Done",
+  "quote": "The project states its Definition of Done as an input, next to the guidelines: one item per line, each saying how it is verified (by a SAIL check, by a person, or not yet). Without a project list, the default list of its SAT applies.",
+  "rule": "The project states its Definition of Done as an input, next to the guidelines: one item per line, each saying how it is verified (by a SAIL check, by a person, or not yet). Without a project list, the default list of its SAT applies.",
+  "level": "MUST",
+  "applies_to": [
+   "process",
+   "docs"
+  ],
+  "check": "review",
+  "check_hint": "project.yaml or lifecycle.yaml `dod`, else the SAT's `dod` (sats/<id>/sat.yaml); SAT.md shows the list that applies.",
+  "steps": [
+   11,
+   30
+  ],
+  "notes": "Reference: the factory's own rules (21 December 2026), after the PSO review of the SAIL deck: a programme's Definition of Done is part of the baseline every step follows, as in Scrum (K. Schwaber, J. Sutherland, The Scrum Guide, 2020: the Definition of Done is a formal description of the state of the increment when it meets the quality measures required). The rule wording is the factory's",
+  "pack": "core",
+  "origin": "engine"
+ },
+ {
+  "id": "DOD-02",
+  "source": "authored-rules.yaml#Definition of Done",
+  "quote": "Every run's report maps the run to each Definition of Done item: met, not met, not measured, to confirm by a person, or not checked by SAIL. Good enough is the bar for a run; done is what the Definition of Done says.",
+  "rule": "Every run's report maps the run to each Definition of Done item: met, not met, not measured, to confirm by a person, or not checked by SAIL. Good enough is the bar for a run; done is what the Definition of Done says.",
+  "level": "MUST",
+  "applies_to": [
+   "process",
+   "tests"
+  ],
+  "check": "tool",
+  "check_hint": "acceptance.py writes the Definition of Done table in report/acceptance.md and `dod` in report/acceptance.json; the table never changes the verdict.",
+  "steps": [
+   70
+  ],
+  "notes": "Reference: the factory's own rules (21 December 2026), after the PSO review of the SAIL deck: a programme's Definition of Done is part of the baseline every step follows, as in Scrum (K. Schwaber, J. Sutherland, The Scrum Guide, 2020: the Definition of Done is a formal description of the state of the increment when it meets the quality measures required). The rule wording is the factory's",
+  "pack": "core",
+  "origin": "engine"
+ },
+ {
+  "id": "DOD-03",
+  "source": "authored-rules.yaml#Definition of Done",
+  "quote": "For the Definition of Done an acceptance criterion without a test counts as not met, and the report gives the number of criteria without a test next to the pass rate.",
+  "rule": "For the Definition of Done an acceptance criterion without a test counts as not met, and the report gives the number of criteria without a test next to the pass rate.",
+  "level": "MUST",
+  "applies_to": [
+   "tests"
+  ],
+  "check": "tool",
+  "check_hint": "acceptance.py, item check `all_criteria`.",
+  "steps": [
+   40,
+   70
+  ],
+  "notes": "Reference: the factory's own rules (21 December 2026), after the PSO review of the SAIL deck: a programme's Definition of Done is part of the baseline every step follows, as in Scrum (K. Schwaber, J. Sutherland, The Scrum Guide, 2020: the Definition of Done is a formal description of the state of the increment when it meets the quality measures required). The rule wording is the factory's",
+  "pack": "core",
+  "origin": "engine"
+ },
+ {
+  "id": "PRIN-01",
+  "source": "authored-rules.yaml#Keep it simple",
+  "quote": "The build uses the simplest design that meets its criteria, decisions and rules: no layer, framework, pattern or indirection that no criterion, decision or rule needs.",
+  "rule": "The build uses the simplest design that meets its criteria, decisions and rules: no layer, framework, pattern or indirection that no criterion, decision or rule needs.",
+  "level": "MUST",
+  "applies_to": [
+   "code",
+   "config"
+  ],
+  "check": "review",
+  "check_hint": "Patterns without the recurring problem they solve; wrappers that only forward; layers with one caller; generic engines for one case. A design the decisions ask for is not over-engineering.",
+  "steps": [
+   50,
+   70
+  ],
+  "notes": "Reference: the factory's own rules (21 December 2026, Barry); background: KISS (Kelly Johnson, Lockheed Skunk Works); YAGNI (K. Beck, R. Jeffries, Extreme Programming Explained, 1999); the rule of three (M. Fowler, Refactoring, 1999); the twelve-factor app, III Config (https://12factor.net/config); convention over configuration (D. Heinemeier Hansson, Ruby on Rails). The rule wording is the factory's",
+  "name": "Keep it simple",
+  "rationale": "Every layer, pattern and indirection has to be read, tested and maintained; complexity without a need only adds cost and places for bugs to hide.",
+  "implications": "The code writer chooses the simplest design that meets the criteria and says so in its deviations when it does more; the design review reports a pattern without its problem as a finding.",
+  "pack": "core",
+  "origin": "engine"
+ },
+ {
+  "id": "PRIN-02",
+  "source": "authored-rules.yaml#Build only what is asked",
+  "quote": "Every public type, command, endpoint, setting and file format of the build traces to a story, a criterion, a decision or a rule; nothing is built for a need that no specification states.",
+  "rule": "Every public type, command, endpoint, setting and file format of the build traces to a story, a criterion, a decision or a rule; nothing is built for a need that no specification states.",
+  "level": "MUST",
+  "applies_to": [
+   "code",
+   "config"
+  ],
+  "check": "review",
+  "check_hint": "Commands, options, settings or endpoints with no criterion or decision; extension points and plugin systems nobody asked for; the code writer lists anything extra as a deviation with its reason.",
+  "steps": [
+   50,
+   70
+  ],
+  "notes": "Reference: the factory's own rules (21 December 2026, Barry); background: KISS (Kelly Johnson, Lockheed Skunk Works); YAGNI (K. Beck, R. Jeffries, Extreme Programming Explained, 1999); the rule of three (M. Fowler, Refactoring, 1999); the twelve-factor app, III Config (https://12factor.net/config); convention over configuration (D. Heinemeier Hansson, Ruby on Rails). The rule wording is the factory's",
+  "name": "Build only what is asked",
+  "rationale": "Code that no specification asks for is untested by the suite, unknown to the owners and still has to be maintained (YAGNI); in the first Quadrant run the folder backend was built although out of scope.",
+  "implications": "Everything public traces to a story, criterion, decision or rule; anything extra is a listed deviation; the spec owners, not the code writer, decide to add scope.",
+  "pack": "core",
+  "origin": "engine"
+ },
+ {
+  "id": "PRIN-03",
+  "source": "authored-rules.yaml#Keep it simple",
+  "quote": "An abstraction (an interface, protocol, base class or generic helper) is introduced when it has a second real use, or when a decision or rule asks for it (for example a seam for testing or a second backend); not for an expected future use.",
+  "rule": "An abstraction (an interface, protocol, base class or generic helper) is introduced when it has a second real use, or when a decision or rule asks for it (for example a seam for testing or a second backend); not for an expected future use.",
+  "level": "SHOULD",
+  "applies_to": [
+   "code"
+  ],
+  "check": "review",
+  "check_hint": "Protocols or interfaces with one implementation and no test double or decision behind them; generic helpers with one caller.",
+  "steps": [
+   50,
+   70
+  ],
+  "notes": "Reference: the factory's own rules (21 December 2026, Barry); background: KISS (Kelly Johnson, Lockheed Skunk Works); YAGNI (K. Beck, R. Jeffries, Extreme Programming Explained, 1999); the rule of three (M. Fowler, Refactoring, 1999); the twelve-factor app, III Config (https://12factor.net/config); convention over configuration (D. Heinemeier Hansson, Ruby on Rails). The rule wording is the factory's",
+  "name": "An abstraction needs a second use",
+  "rationale": "An abstraction made for an expected future use is usually wrong for the use that really comes (the rule of three); it costs now and helps later only by chance.",
+  "implications": "An interface, protocol or generic helper comes with a second real use, a test double, or a decision that asks for it; the design review checks single-implementation abstractions.",
+  "pack": "core",
+  "origin": "engine"
+ },
+ {
+  "id": "PRIN-04",
+  "source": "authored-rules.yaml#Keep it simple",
+  "quote": "The size of the build is measured against the criteria it implements (own source lines per criterion with a scenario) and compared across runs; above the project's target it is a finding.",
+  "rule": "The size of the build is measured against the criteria it implements (own source lines per criterion with a scenario) and compared across runs; above the project's target it is a finding.",
+  "level": "SHOULD",
+  "applies_to": [
+   "code"
+  ],
+  "check": "tool",
+  "check_hint": "check_size.py writes report/size.md and size.json; target `quality.loc_per_criterion_max` in build.yaml or project.yaml, without a target the numbers are only reported.",
+  "steps": [
+   70
+  ],
+  "notes": "Reference: the factory's own rules (21 December 2026, Barry); background: KISS (Kelly Johnson, Lockheed Skunk Works); YAGNI (K. Beck, R. Jeffries, Extreme Programming Explained, 1999); the rule of three (M. Fowler, Refactoring, 1999); the twelve-factor app, III Config (https://12factor.net/config); convention over configuration (D. Heinemeier Hansson, Ruby on Rails). The rule wording is the factory's",
+  "name": "Size is measured",
+  "rationale": "A rule nobody measures drifts; a number per criterion makes over-engineering visible and comparable across runs and components.",
+  "implications": "Every run reports own lines per criterion in scope (check_size.py); a project may set a target, above which it is a finding; the first baseline is Quadrant run 1 (19.3).",
+  "pack": "core",
+  "origin": "engine"
+ },
+ {
+  "id": "PRIN-05",
+  "source": "authored-rules.yaml#Configure what varies",
+  "quote": "A value that the specifications say varies per user, environment or deployment (a setting, a path, a limit, a default list) lives in configuration with a documented default, never as a constant in the code.",
+  "rule": "A value that the specifications say varies per user, environment or deployment (a setting, a path, a limit, a default list) lives in configuration with a documented default, never as a constant in the code.",
+  "level": "MUST",
+  "applies_to": [
+   "code",
+   "config"
+  ],
+  "check": "review",
+  "check_hint": "Settings of the specs hard-coded; environment-specific paths or URLs in the code. A value the specs fix is a constant, not a setting (PRIN-02).",
+  "steps": [
+   50,
+   70
+  ],
+  "notes": "Reference: the factory's own rules (21 December 2026, Barry); background: KISS (Kelly Johnson, Lockheed Skunk Works); YAGNI (K. Beck, R. Jeffries, Extreme Programming Explained, 1999); the rule of three (M. Fowler, Refactoring, 1999); the twelve-factor app, III Config (https://12factor.net/config); convention over configuration (D. Heinemeier Hansson, Ruby on Rails). The rule wording is the factory's",
+  "name": "Configure what varies",
+  "rationale": "A value the specifications say varies, kept as a constant, forces a code change and a new build for a setting.",
+  "implications": "Such values live in configuration with a documented default; values the specifications fix stay constants (PRIN-02 keeps settings from growing without a need).",
+  "pack": "core",
+  "origin": "engine"
+ },
+ {
+  "id": "PRIN-06",
+  "source": "authored-rules.yaml#Configure what varies",
+  "quote": "Every setting has a working default (convention over configuration): the build starts and does its job without any configuration file or setting made by the user, unless a specification says a setting must be made first.",
+  "rule": "Every setting has a working default (convention over configuration): the build starts and does its job without any configuration file or setting made by the user, unless a specification says a setting must be made first.",
+  "level": "MUST",
+  "applies_to": [
+   "code",
+   "config"
+  ],
+  "check": "review",
+  "check_hint": "A start that fails without a configuration file; settings without a default; defaults that differ from the ones the specs state.",
+  "steps": [
+   50,
+   70
+  ],
+  "notes": "Reference: the factory's own rules (21 December 2026, Barry); background: KISS (Kelly Johnson, Lockheed Skunk Works); YAGNI (K. Beck, R. Jeffries, Extreme Programming Explained, 1999); the rule of three (M. Fowler, Refactoring, 1999); the twelve-factor app, III Config (https://12factor.net/config); convention over configuration (D. Heinemeier Hansson, Ruby on Rails). The rule wording is the factory's",
+  "name": "Convention over configuration",
+  "rationale": "A component that needs configuration before it works is harder to install, test and run; sensible defaults make the common case free.",
+  "implications": "Every setting has a working default; the build starts and works without a configuration file unless a specification says a setting must be made first.",
+  "pack": "core",
+  "origin": "engine"
+ },
+ {
+  "id": "NAT-01",
+  "level": "MUST",
+  "rule": "Every screen follows the Apple Human Interface Guidelines for its form: menu bar extra, window, widget, notification.",
+  "applies_to": [
+   "ui"
+  ],
+  "check": "review",
+  "steps": [
+   50,
+   70
+  ],
+  "source": "Apple Human Interface Guidelines, https://developer.apple.com/design/human-interface-guidelines/",
+  "origin": "sat (pna)"
+ },
+ {
+  "id": "NAT-02",
+  "level": "SHOULD",
+  "rule": "Types, functions and parameters are named as the Swift API Design Guidelines ask: clarity at the point of use, roles not types, fluent calls.",
+  "applies_to": [
+   "code"
+  ],
+  "check": "review",
+  "steps": [
+   50,
+   70
+  ],
+  "source": "Swift API Design Guidelines, https://www.swift.org/documentation/api-design-guidelines/",
+  "origin": "sat (pna)"
+ },
+ {
+  "id": "NAT-03",
+  "level": "MUST",
+  "rule": "The code compiles in the Swift 6 language mode with complete concurrency checking: no data races; UI state lives on the main actor; slow work runs off it.",
+  "applies_to": [
+   "code"
+  ],
+  "check": "tool",
+  "steps": [
+   50,
+   70
+  ],
+  "source": "The Swift Programming Language, Concurrency; Swift 6 migration guide",
+  "origin": "sat (pna)"
+ },
+ {
+  "id": "NAT-04",
+  "level": "MUST",
+  "rule": "One shared core package holds the domain model, the storage interface and the rules; every front end (app, CLI, widget) uses it and holds no domain logic of its own.",
+  "applies_to": [
+   "code",
+   "data-model"
+  ],
+  "check": "review",
+  "steps": [
+   2,
+   50,
+   70
+  ],
+  "source": "the factory's own; the native counterpart of MACH-10 and MACH-11",
+  "origin": "sat (pna)"
+ },
+ {
+  "id": "NAT-05",
+  "level": "MUST",
+  "rule": "Storage sits behind one protocol, and every backend passes one shared contract test suite.",
+  "applies_to": [
+   "code",
+   "tests"
+  ],
+  "check": "test",
+  "steps": [
+   2,
+   40,
+   50,
+   70
+  ],
+  "source": "the factory's own",
+  "origin": "sat (pna)"
+ },
+ {
+  "id": "NAT-06",
+  "level": "MUST",
+  "rule": "Every write to a file that other processes may read or write is atomic (write a temporary file, then replace) and coordinated (NSFileCoordinator or an equivalent lock); a crash never leaves a half-written file.",
+  "applies_to": [
+   "code",
+   "data-model"
+  ],
+  "check": "test",
+  "steps": [
+   2,
+   50,
+   70
+  ],
+  "source": "Apple File System Programming Guide; NSFileCoordinator and NSFilePresenter documentation",
+  "origin": "sat (pna)"
+ },
+ {
+  "id": "NAT-07",
+  "level": "MUST",
+  "rule": "Changes made by other programs, devices or sync are picked up and merged by a stable item id; no change is lost silently, and a conflict the merge cannot settle is shown to the user. Sync conflict copies (for example iCloud Drive's) are detected.",
+  "applies_to": [
+   "data-model",
+   "code",
+   "tests"
+  ],
+  "check": "test",
+  "steps": [
+   2,
+   40,
+   50,
+   70
+  ],
+  "source": "M. Kleppmann et al., Local-first software (2019), https://www.inkandswitch.com/local-first/",
+  "origin": "sat (pna)"
+ },
+ {
+  "id": "NAT-08",
+  "level": "MUST",
+  "rule": "The app works fully without a network; each network source has a stated fallback and never blocks the user.",
+  "applies_to": [
+   "process",
+   "code"
+  ],
+  "check": "test",
+  "steps": [
+   2,
+   40,
+   50,
+   70
+  ],
+  "source": "Local-first software (2019)",
+  "origin": "sat (pna)"
+ },
+ {
+  "id": "NAT-09",
+  "level": "MUST",
+  "rule": "All time logic sits behind an injectable clock; timers store their end time, not a countdown, and stay right after sleep, wake, a restart, a time zone change and daylight saving time.",
+  "applies_to": [
+   "code",
+   "tests"
+  ],
+  "check": "test",
+  "steps": [
+   2,
+   40,
+   50,
+   70
+  ],
+  "source": "the factory's own",
+  "origin": "sat (pna)"
+ },
+ {
+  "id": "NAT-10",
+  "level": "MUST",
+  "rule": "Werf runs outside the App Sandbox (ADR-001), with the hardened runtime and the fewest entitlements it needs. Each entitlement is listed with its reason. Folder access comes from Full Disk Access, which the user grants in System Settings (WRF-R54).",
+  "applies_to": [
+   "config",
+   "code"
+  ],
+  "check": "review",
+  "steps": [
+   2,
+   50,
+   70
+  ],
+  "source": "Apple App Sandbox and Hardened Runtime documentation",
+  "origin": "own (rules-own.json)"
+ },
+ {
+  "id": "NAT-11",
+  "level": "MUST",
+  "rule": "Secrets live in the Keychain. Logs use unified logging (Logger) with privacy markers; user content is never logged in clear.",
+  "applies_to": [
+   "code"
+  ],
+  "check": "review",
+  "steps": [
+   50,
+   70
+  ],
+  "source": "Apple Keychain Services and Logger documentation",
+  "origin": "sat (pna)"
+ },
+ {
+  "id": "NAT-12",
+  "level": "SHOULD",
+  "rule": "Idle cost is bounded: no polling faster than a stated interval, timers set a tolerance, background work is coalesced; the app states its idle CPU and memory targets.",
+  "applies_to": [
+   "code",
+   "process"
+  ],
+  "check": "review",
+  "steps": [
+   2,
+   50,
+   70
+  ],
+  "source": "Apple Energy Efficiency Guide for Mac Apps",
+  "origin": "sat (pna)"
+ },
+ {
+  "id": "NAT-13",
+  "level": "MUST",
+  "rule": "Every control has an accessibility label that contains its visible text; text follows the system text size where the platform offers it; light and dark mode both work; nothing is shown by colour alone.",
+  "applies_to": [
+   "ui"
+  ],
+  "check": "test",
+  "steps": [
+   4,
+   60,
+   70
+  ],
+  "source": "Apple Accessibility documentation; WCAG 2.1 AA as reference",
+  "origin": "sat (pna)"
+ },
+ {
+  "id": "NAT-14",
+  "level": "SHOULD",
+  "rule": "Apple frameworks come first; each third-party package is listed in REUSE.md with its reason, licence and last release.",
+  "applies_to": [
+   "code"
+  ],
+  "check": "review",
+  "steps": [
+   50,
+   70
+  ],
+  "source": "the factory's own, with REUSE-05 and REUSE-08",
+  "origin": "sat (pna)"
+ },
+ {
+  "id": "NAT-15",
+  "level": "MUST",
+  "rule": "A command line front end follows the Command Line Interface Guidelines: --help on every command, exit code 0 on success and non-zero on failure, errors on stderr, --json for machine output, no prompt when not attached to a terminal.",
+  "applies_to": [
+   "ui",
+   "code"
+  ],
+  "check": "test",
+  "steps": [
+   4,
+   40,
+   50,
+   70
+  ],
+  "source": "Command Line Interface Guidelines, https://clig.dev/",
+  "origin": "sat (pna)"
+ },
+ {
+  "id": "NAT-16",
+  "level": "MUST",
+  "rule": "Each data file format is written down as a grammar with examples and a version; a reader accepts the previous version and never drops what it does not understand.",
+  "applies_to": [
+   "data-model",
+   "docs"
+  ],
+  "check": "review",
+  "steps": [
+   2,
+   50,
+   70
+  ],
+  "source": "the factory's own",
+  "origin": "sat (pna)"
+ },
+ {
+  "id": "NAT-17",
+  "level": "MUST",
+  "rule": "The app states its minimum operating system version and its distribution route (local signing, Developer ID with notarisation, or the App Store), and is signed for that route.",
+  "applies_to": [
+   "config",
+   "process"
+  ],
+  "check": "review",
+  "steps": [
+   2,
+   70
+  ],
+  "source": "Apple code signing and notarisation documentation",
+  "origin": "sat (pna)"
+ },
+ {
+  "id": "NAT-18",
+  "level": "MUST",
+  "rule": "Input from other apps (App Intents, URL schemes, files written by other programs) is validated like user input, and content from them is never sent to a shell or an agent without the user seeing it first.",
+  "applies_to": [
+   "code",
+   "process"
+  ],
+  "check": "review",
+  "steps": [
+   2,
+   50,
+   70
+  ],
+  "source": "the factory's own; with OWT-A05 and OWT-A06",
+  "origin": "sat (pna)"
+ },
+ {
+  "id": "NAT-19",
+  "level": "MUST",
+  "rule": "The look comes from one design tokens file approved in step 4 (colours per appearance, type styles, spacing, corner radii, icon names); UI code refers to token names only and holds no literal colour, font size or spacing value.",
+  "applies_to": [
+   "ui",
+   "code"
+  ],
+  "check": "review",
+  "steps": [
+   50,
+   70
+  ],
+  "source": "the factory's own; STD-14",
+  "origin": "sat (pna)"
+ },
+ {
+  "id": "NAT-20",
+  "level": "MUST",
+  "rule": "Every surface in every state of step 4, in light and dark, has an approved reference screenshot rendered with the fake clock and stand-in data; each build is compared against them, and a differing image fails the build until the designer approves it. The first set is made after the first build whose look the designer approves.",
+  "applies_to": [
+   "ui",
+   "tests"
+  ],
+  "check": "review",
+  "steps": [
+   60,
+   70
+  ],
+  "source": "the factory's own; STD-15",
+  "origin": "sat (pna)"
+ }
+]

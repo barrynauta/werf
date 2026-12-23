@@ -168,3 +168,24 @@ Feature: US-6 [macOS] Copy and move between the panes and see it first
     Given a clash of two files that waits for a choice
     When the user types the letters "a" and "r" without another key, and presses Enter
     Then no choice is made, and no file has changed
+
+  @AC_US-6_AC27 @corner @WRF-R31
+  Scenario: US-6 AC27 (corner)
+    Given a clash of two folders with the same name on a disk with a Trash
+    When the user picks "replace" and presses Enter
+    Then the new folder is in the target with everything in it, and nothing of the old folder is in it
+    And the old folder is in the Trash as one item
+
+  @AC_US-6_AC28 @corner @WRF-R31
+  Scenario: US-6 AC28 (corner)
+    Given a clash of two folders with the same name on a disk without a Trash
+    When the ghost files show
+    Then "replace" is not offered, and Werf says why
+    And merge, skip and keep both are offered
+
+  @AC_US-6_AC29 @corner @WRF-R31 @WRF-R50
+  Scenario: US-6 AC29 (corner)
+    Given a folder "a" that lies inside another folder "a"
+    When the user moves the inner folder to the folder that holds the outer one
+    Then "replace" is not offered, and Werf says why
+    And no file has changed

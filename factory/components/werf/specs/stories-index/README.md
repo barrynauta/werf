@@ -1,0 +1,132 @@
+# Werf: user stories (step 3), build phase 1
+
+Status: approved by Barry (product owner), 23 Dec 2026, with D18 and D20. This is **phase 1 only**, the file manager of the build order (ARCHITECTURE.md 8.1). The stories of phases 2 to 5 follow later.
+
+**Who wrote what.** AI drafted these stories from the approved steps 1 and 2; the product owner decides.
+- **main** criteria say what the approved texts already say: a requirement, a flow or one of its failure exits.
+- **corner** criteria are added by AI, or carried from the validation rounds of step 2 (named in the notes of the story). Each can be refused without a change to step 1 or 2.
+
+**Order.** The stories follow the user's day: first the two situations of the walkthrough, then the rest.
+
+## The stories
+
+| Story | Group | Title | Priority | Main | Corner |
+|---|---|---|---|---|---|
+| [US-1](US-1.md) | The two situations of the walkthrough | A download goes to a cloud folder | P1 | 10 | 3 |
+| [US-2](US-2.md) | The two situations of the walkthrough | Find a file whose name I forgot | P1 | 12 | 5 |
+| [US-3](US-3.md) | Browsing and the window | Browse in two panes | P1 | 19 | 4 |
+| [US-4](US-4.md) | Browsing and the window | Arrange the window and the tabs | P2 | 13 | 3 |
+| [US-5](US-5.md) | Browsing and the window | Make the places and the sidebar my own | P2 | 16 | 4 |
+| [US-6](US-6.md) | Changing files safely | Copy and move between the panes and see it first | P1 | 18 | 8 |
+| [US-7](US-7.md) | Changing files safely | No file is ever lost | P1 | 9 | 11 |
+| [US-8](US-8.md) | Changing files safely | Big copies in the background, and quitting safely | P1 | 14 | 5 |
+| [US-9](US-9.md) | Changing files safely | Undo, and find a wrong move back later | P1 | 14 | 5 |
+| [US-10](US-10.md) | Changing files safely | Drag files to and from other apps | P1 | 11 | 4 |
+| [US-11](US-11.md) | Changing files safely | Delete with a way back | P1 | 10 | 4 |
+| [US-12](US-12.md) | Working fast | Go anywhere and do anything from the keyboard | P1 | 12 | 4 |
+| [US-13](US-13.md) | Working fast | Make, open and rename items | P1 | 13 | 7 |
+| [US-14](US-14.md) | Settings and quality | My settings, my data and an app I can rely on | P2 | 12 | 3 |
+| 14 stories | | | | 183 | 70 |
+
+US-7 is a story of the shared core, tested with the test program. The others are about the app. Open points: [QUESTIONS.md](QUESTIONS.md).
+
+## Coverage of the requirements of phase 1
+
+| Requirement | Criteria |
+|---|---|
+| WRF-R01 | US-3 (AC1, AC2) |
+| WRF-R02 | US-3 (AC1); US-4 (AC6); US-14 (AC1) |
+| WRF-R04 | US-3 (AC3) |
+| WRF-R05 | US-3 (AC3); US-6 (AC1, AC2, AC14, AC20) |
+| WRF-R06 | US-1 (AC2, AC3, AC4, AC5, AC6, AC11, AC12, AC13); US-6 (AC3, AC4, AC18, AC23, AC24, AC25); US-10 (AC3) |
+| WRF-R07 | US-1 (AC2); US-5 (AC1) |
+| WRF-R08 | US-5 (AC2, AC3, AC4, AC5, AC15, AC16) |
+| WRF-R09 | US-3 (AC10, AC11, AC20) |
+| WRF-R10 | US-3 (AC12) |
+| WRF-R11 | US-2 (AC14, AC15, AC16, AC17), the floating Quick Look only |
+| WRF-R17 | US-1 (AC2, AC8, AC10) |
+| WRF-R18 | US-1 (AC9); US-2 (AC13); US-3 (AC20); US-6 (AC21) |
+| WRF-R19 | US-2 (AC15), nothing is downloaded |
+| WRF-R21 | US-1 (AC8) |
+| WRF-R27 | US-11 (AC1, AC2, AC3, AC4, AC9, AC10, AC11, AC12) |
+| WRF-R28 | US-11 (AC5, AC6, AC7, AC8, AC13, AC14) |
+| WRF-R30 | US-7 (AC4); US-8 (AC1, AC2, AC3, AC4, AC5, AC6, AC7, AC8, AC9, AC10, AC11, AC12, AC13, AC14, AC15, AC16, AC17, AC18, AC19); US-9 (AC16) |
+| WRF-R31 | US-1 (AC5, AC13); US-6 (AC8, AC9, AC10, AC11, AC12, AC13, AC15, AC17, AC19, AC20, AC26); US-7 (AC7, AC9, AC16, AC17); US-10 (AC10) |
+| WRF-R32 | US-1 (AC7); US-9 (AC1, AC2, AC3, AC4, AC5, AC6, AC12, AC16); US-11 (AC9); US-13 (AC17) |
+| WRF-R33 | US-12 (AC8) |
+| WRF-R34 | US-12 (AC2, AC3, AC4, AC12, AC14) |
+| WRF-R35 | US-12 (AC5, AC6, AC7, AC13) |
+| WRF-R36 | US-4 (AC12); US-12 (AC10, AC15, AC16) |
+| WRF-R37 | US-4 (AC8, AC13, AC14); US-12 (AC16) |
+| WRF-R44 | US-5 (AC14); US-12 (AC15); US-14 (AC1, AC2, AC3) |
+| WRF-R45 | US-3 (AC14, AC15); US-12 (AC11) |
+| WRF-R46 | US-3 (AC15, AC18); US-7 (AC13) |
+| WRF-R47 | US-14 (AC5) |
+| WRF-R48 | US-4 (AC13); US-5 (AC17); US-9 (AC14); US-14 (AC4, AC13, AC14) |
+| WRF-R49 | US-2 (AC8); US-14 (AC6) |
+| WRF-R50 | US-1 (AC12); US-3 (AC13, AC19, AC22); US-6 (AC16, AC20, AC21); US-7 (AC1, AC2, AC3, AC7, AC8, AC9, AC10, AC12, AC14, AC16, AC17, AC18, AC19, AC20); US-8 (AC10, AC15); US-9 (AC12, AC13, AC19); US-11 (AC12); US-14 (AC13) |
+| WRF-R51 | US-7 (AC14); US-9 (AC15); US-14 (AC12) |
+| WRF-R52 | US-2 (AC10); US-5 (AC17); US-7 (AC11); US-10 (AC11, AC12); US-13 (AC14, AC16); US-14 (AC15) |
+| WRF-R53 | US-2 (AC6, AC16); US-13 (AC11); US-14 (AC7) |
+| WRF-R54 | US-3 (AC16); US-14 (AC11) |
+| WRF-R55 | US-14 (AC9) |
+| WRF-R56 | US-14 (AC8) |
+| WRF-R57 | US-7 (AC15) |
+| WRF-R58 | US-14 (AC10) |
+| WRF-R60 | US-3 (AC9) |
+| WRF-R61 | US-4 (AC7, AC9) |
+| WRF-R62 | US-3 (AC4) |
+| WRF-R66 | US-1 (AC3, AC8); US-5 (AC6, AC7, AC8, AC9, AC10, AC11, AC12, AC13, AC16, AC18, AC19, AC20) |
+| WRF-R67 | US-2 (AC17); US-4 (AC15, AC16); US-5 (AC3); US-10 (AC14, AC15); US-13 (AC1, AC2, AC8, AC9, AC11, AC12, AC13, AC18, AC20) |
+| WRF-R70 | US-3 (AC5, AC6, AC21) |
+| WRF-R71 | US-2 (AC4, AC5); US-12 (AC1, AC2, AC8, AC9) |
+| WRF-R73 | US-1 (AC5, AC6); US-6 (AC5, AC6, AC7, AC16, AC22); US-9 (AC9); US-13 (AC6); US-14 (AC3) |
+| WRF-R81 | US-1 (AC1); US-3 (AC7, AC8, AC19, AC23); US-6 (AC22); US-13 (AC3, AC4, AC5, AC6, AC15, AC16, AC17, AC19) |
+| WRF-R86 | US-2 (AC1, AC2, AC3, AC4, AC5, AC6, AC7, AC9, AC10, AC11, AC12, AC13) |
+| WRF-R90 | US-9 (AC7, AC8, AC9, AC10, AC11, AC13, AC14, AC15, AC17, AC18, AC19) |
+| WRF-R91 | US-10 (AC1, AC2, AC3, AC4, AC5, AC6, AC7, AC8, AC9, AC10, AC11, AC12, AC13) |
+| WRF-R92 | US-4 (AC1, AC2, AC3, AC4, AC5, AC9, AC11, AC12) |
+
+Every requirement of phase 1 has at least one criterion.
+
+**Covered in part, because the rest is a later phase:**
+
+| Requirement | Not in phase 1 | Phase |
+|---|---|---|
+| WRF-R05 | Tab in a terminal tab | 2 |
+| WRF-R30 | terminals and Claude sessions in the quit question | 2 |
+| WRF-R31, WRF-R73 | what holds only for a plan from Claude | 2, 5 |
+| WRF-R32 | undo of putting back what a session changed | 2 |
+| WRF-R44 | the terminal choice and the thresholds of later parts | 2 to 5 |
+| WRF-R45 | the time of the first preview | 3 |
+| WRF-R48 | data that later phases add, such as the stack and recipes | 2 to 5 |
+| WRF-R49, WRF-R54 | git, the external terminal and Claude as outside programs | 2, 4, 5 |
+| WRF-R53 | what is sent to Claude or with AirDrop | 2 to 5 |
+| WRF-R56 | light and dark in the System theme, and the other themes | 3 |
+| WRF-R60 | the columns for tags and git status | 3, 4 |
+| WRF-R61, WRF-R92 | the lower area and the preview area | 2, 3 |
+| WRF-R66 | Claude sessions, the stack and tags | 2, 3 |
+| WRF-R67 | Open in the terminal, Add to Stack, Get Info, Tags, Zip, Ask Claude | 2 to 5 |
+| WRF-R71, WRF-R86 | `?` and "Ask Claude" | 5 |
+
+## Coverage of the flows
+
+| Flow | Criteria that name it | Not in phase 1 |
+|---|---|---|
+| FLOW.01 | US-3 (AC16, AC17); US-5 (AC10) | other views, grouping, tags, git status |
+| FLOW.02 | US-4 (AC10) | the lower and right area |
+| FLOW.03 | US-6 (AC7); US-7 (AC4, AC5, AC6); US-8 (AC8, AC14, AC16); US-9 (AC5); US-10 (AC7) | nothing |
+| FLOW.06 | US-1 (AC10); US-6 (AC21); US-10 (AC9) | keep offline, remove download, a failed download for the preview |
+| FLOW.08 | US-11 (AC3, AC4, AC7) | nothing |
+| FLOW.09 | US-2 (AC7, AC8, AC9); US-12 (AC7, AC9) | "Ask Claude" |
+| FLOW.10 | US-4 (AC8, AC13) | workspaces |
+| FLOW.14 | US-5 (AC14); US-14 (AC2) | terminal choice, theme, row height |
+| FLOW.16 | US-13 (AC7, AC10, AC14) | zip, tags |
+
+FLOW.04, FLOW.05, FLOW.07, FLOW.11, FLOW.12, FLOW.15 and FLOW.17 to FLOW.19 are later phases.
+
+## Not covered on purpose
+
+- **Test program (I8):** `compare`, `changes` and `check-answer` belong to later phases. `data check` and exit code 2 have no criterion yet; they are tested as part of the program itself.
+- **Proposed criteria of the validation rounds that are not in phase 1:** K8 (the mark "leaves the Mac" on a plan from Claude) and K10 (putting back a session's plan after a restart), both phase 2.
+- **check_ids.py** reports the requirements and flows of the later phases as not covered. That is expected until their stories exist.

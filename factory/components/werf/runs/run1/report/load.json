@@ -1,0 +1,244 @@
+[
+ {
+  "description": [
+   "The plan with ghost files, start of the program included, 95 percent of 20 runs."
+  ],
+  "elements": [
+   {
+    "keyword": "Scenario Outline",
+    "location": "load/features/load.feature:13",
+    "name": "Plan with ghost files for 10 items -- @1.1 ",
+    "status": "passed",
+    "steps": [
+     {
+      "keyword": "Given",
+      "location": "load/features/load.feature:6",
+      "match": {
+       "arguments": [
+        {
+         "name": "count",
+         "original": "10",
+         "value": 10
+        }
+       ],
+       "location": "load/features/steps/load_steps.py:13"
+      },
+      "name": "10 made-up files of 1 KB with one name clash in the target",
+      "result": {
+       "duration": 0.0011379718780517578,
+       "status": "passed"
+      },
+      "step_type": "given"
+     },
+     {
+      "keyword": "When",
+      "location": "load/features/load.feature:7",
+      "match": {
+       "arguments": [],
+       "location": "load/features/steps/load_steps.py:24"
+      },
+      "name": "the plan is made 20 times",
+      "result": {
+       "duration": 0.20028901100158691,
+       "status": "passed"
+      },
+      "step_type": "when"
+     },
+     {
+      "keyword": "Then",
+      "location": "load/features/load.feature:8",
+      "match": {
+       "arguments": [
+        {
+         "name": "count",
+         "original": "10",
+         "value": 10
+        }
+       ],
+       "location": "load/features/steps/load_steps.py:35"
+      },
+      "name": "ghost files are needed and every plan lists 10 steps",
+      "result": {
+       "duration": 9.703636169433594e-05,
+       "status": "passed"
+      },
+      "step_type": "then"
+     },
+     {
+      "keyword": "And",
+      "location": "load/features/load.feature:9",
+      "match": {
+       "arguments": [
+        {
+         "name": "limit",
+         "original": "300",
+         "value": 300
+        }
+       ],
+       "location": "load/features/steps/load_steps.py:41"
+      },
+      "name": "19 of the 20 runs take at most 300 ms",
+      "result": {
+       "duration": 0.0002551078796386719,
+       "status": "passed"
+      },
+      "step_type": "then"
+     }
+    ],
+    "tags": [],
+    "type": "scenario"
+   },
+   {
+    "keyword": "Scenario Outline",
+    "location": "load/features/load.feature:14",
+    "name": "Plan with ghost files for 2000 items -- @1.2 ",
+    "status": "passed",
+    "steps": [
+     {
+      "keyword": "Given",
+      "location": "load/features/load.feature:6",
+      "match": {
+       "arguments": [
+        {
+         "name": "count",
+         "original": "2000",
+         "value": 2000
+        }
+       ],
+       "location": "load/features/steps/load_steps.py:13"
+      },
+      "name": "2000 made-up files of 1 KB with one name clash in the target",
+      "result": {
+       "duration": 0.1472933292388916,
+       "status": "passed"
+      },
+      "step_type": "given"
+     },
+     {
+      "keyword": "When",
+      "location": "load/features/load.feature:7",
+      "match": {
+       "arguments": [],
+       "location": "load/features/steps/load_steps.py:24"
+      },
+      "name": "the plan is made 20 times",
+      "result": {
+       "duration": 1.0700700283050537,
+       "status": "passed"
+      },
+      "step_type": "when"
+     },
+     {
+      "keyword": "Then",
+      "location": "load/features/load.feature:8",
+      "match": {
+       "arguments": [
+        {
+         "name": "count",
+         "original": "2000",
+         "value": 2000
+        }
+       ],
+       "location": "load/features/steps/load_steps.py:35"
+      },
+      "name": "ghost files are needed and every plan lists 2000 steps",
+      "result": {
+       "duration": 0.0001590251922607422,
+       "status": "passed"
+      },
+      "step_type": "then"
+     },
+     {
+      "keyword": "And",
+      "location": "load/features/load.feature:9",
+      "match": {
+       "arguments": [
+        {
+         "name": "limit",
+         "original": "2000",
+         "value": 2000
+        }
+       ],
+       "location": "load/features/steps/load_steps.py:41"
+      },
+      "name": "19 of the 20 runs take at most 2000 ms",
+      "result": {
+       "duration": 0.0003058910369873047,
+       "status": "passed"
+      },
+      "step_type": "then"
+     }
+    ],
+    "tags": [],
+    "type": "scenario"
+   }
+  ],
+  "keyword": "Feature",
+  "location": "load/features/load.feature:2",
+  "name": "Times of run 1 (decision Q1)",
+  "status": "passed",
+  "tags": [
+   "NAT-12",
+   "Q1",
+   "WRF-R45"
+  ],
+  "times": [
+   {
+    "items": 10,
+    "limit_ms": 300,
+    "p95_ms": 10.1,
+    "max_ms": 10.3,
+    "times_ms": [
+     10.3,
+     9.2,
+     9.0,
+     9.0,
+     8.7,
+     10.1,
+     9.5,
+     9.8,
+     9.1,
+     9.1,
+     9.6,
+     9.4,
+     9.6,
+     9.3,
+     8.3,
+     8.3,
+     8.3,
+     8.3,
+     8.4,
+     8.6
+    ]
+   },
+   {
+    "items": 2000,
+    "limit_ms": 2000,
+    "p95_ms": 53.6,
+    "max_ms": 55.1,
+    "times_ms": [
+     50.0,
+     50.1,
+     51.8,
+     49.9,
+     49.5,
+     50.3,
+     51.1,
+     50.3,
+     53.6,
+     50.0,
+     51.7,
+     51.5,
+     50.4,
+     50.9,
+     55.1,
+     50.3,
+     50.3,
+     51.2,
+     50.5,
+     50.2
+    ]
+   }
+  ]
+ }
+]

@@ -1,0 +1,266 @@
+[
+ {
+  "id": "FD1",
+  "topic": "Contract of the test program",
+  "closes": [
+   "F-001"
+  ],
+  "decision": "ARCHITECTURE 5.8 gives the request, the plan, the choices, the output, the options, the exit codes and the folders inside --root. Error codes are the names of 4.10. Extra fields are allowed in the output; the named fields are always there. Nothing outside 5.8 may be needed by a test.",
+  "options": [],
+  "basis": "ARCHITECTURE 5.8 (rewritten 23 Dec 2026)",
+  "status": "follows the specs",
+  "owner_question": "",
+  "affects": [
+   "tests",
+   "data"
+  ],
+  "level": "l1",
+  "bp_effect": "none"
+ },
+ {
+  "id": "FD2",
+  "topic": "Undo, pause, resume, cancel and outside changes",
+  "closes": [
+   "F-002"
+  ],
+  "decision": "They are tested in `session`, with `pauseAt` to hold a run at a point. Undo data stays in memory (Q13).",
+  "options": [],
+  "basis": "ARCHITECTURE 5.8, 6.2",
+  "status": "follows the specs",
+  "owner_question": "",
+  "affects": [
+   "tests",
+   "data"
+  ],
+  "level": "l1",
+  "bp_effect": "none"
+ },
+ {
+  "id": "FD3",
+  "topic": "Stop at every step",
+  "closes": [
+   "F-003"
+  ],
+  "decision": "Every change on disk and every flushed journal line is a numbered call; `--trace` lists them; a point is `<n>` or `<n>+<bytes>`. `run`, `recover` and the session commands take it. A recovery that is stopped can be run again and ends in the same state (US-7/AC21).",
+  "options": [],
+  "basis": "ARCHITECTURE 5.8, 6.2",
+  "status": "follows the specs",
+  "owner_question": "",
+  "affects": [
+   "tests",
+   "data"
+  ],
+  "level": "l1",
+  "bp_effect": "none"
+ },
+ {
+  "id": "FD4",
+  "topic": "Test Trash and disks without a Trash",
+  "closes": [
+   "F-004"
+  ],
+  "decision": "Each disk has its own folder `.werf-test-trash` at its top, so trashing stays one rename on the same disk. `--no-trash <disk>` switches it off for a disk. The real Trash is never touched by a test.",
+  "options": [],
+  "basis": "ARCHITECTURE 5.8",
+  "status": "follows the specs",
+  "owner_question": "",
+  "affects": [
+   "tests",
+   "data"
+  ],
+  "level": "l1",
+  "bp_effect": "none"
+ },
+ {
+  "id": "FD5",
+  "topic": "Replace with folders",
+  "closes": [
+   "F-005"
+  ],
+  "decision": "A folder can be replaced, or replace a file, and the old item goes to the Trash as one item. Not offered on a disk without a Trash. Refused when the source lies inside the item to replace (`refusedSource`).",
+  "options": [],
+  "basis": "US-6/AC27 to AC29, ARCHITECTURE 6.2; owner, D21 (23 Dec 2026)",
+  "status": "follows the specs",
+  "owner_question": "",
+  "affects": [
+   "tests",
+   "data"
+  ],
+  "level": "l1",
+  "bp_effect": "none"
+ },
+ {
+  "id": "FD6",
+  "topic": "Journal lines inside one item",
+  "closes": [
+   "F-006"
+  ],
+  "decision": "A line with the fingerprint of the finished temporary copy is flushed before the final rename; a line with the new place of the old item follows its move. Second temporary name: `.werf-<run>-<n>.old`. On exFAT an empty file is known by name, size and date, because its file id changes at a rename.",
+  "options": [],
+  "basis": "ARCHITECTURE 6.2, test T5 in 9.2",
+  "status": "follows the specs",
+  "owner_question": "",
+  "affects": [
+   "tests",
+   "data"
+  ],
+  "level": "l1",
+  "bp_effect": "none"
+ },
+ {
+  "id": "FD7",
+  "topic": "Recovery of an undo",
+  "closes": [
+   "F-007"
+  ],
+  "decision": "An undo and a put back are journaled runs. The recovery table holds for them: a started step is finished or taken back, later steps are not done and are named.",
+  "options": [],
+  "basis": "ARCHITECTURE 6.2",
+  "status": "follows the specs",
+  "owner_question": "",
+  "affects": [
+   "tests",
+   "data"
+  ],
+  "level": "l1",
+  "bp_effect": "none"
+ },
+ {
+  "id": "FD8",
+  "topic": "Undo of many items with one changed",
+  "closes": [
+   "F-008"
+  ],
+  "decision": "What can go back goes back; the changed or blocked item stays and is listed. With only one item, or none that can go back, nothing changes (US-9/AC5).",
+  "options": [],
+  "basis": "US-9/AC20, ARCHITECTURE 4.10; owner, D21 (23 Dec 2026)",
+  "status": "follows the specs",
+  "owner_question": "",
+  "affects": [
+   "tests",
+   "data"
+  ],
+  "level": "l1",
+  "bp_effect": "none"
+ },
+ {
+  "id": "FD9",
+  "topic": "Clone or copy",
+  "closes": [
+   "F-009"
+  ],
+  "decision": "On one APFS disk a copy is a clone per file and has no halfway. Tests that stop halfway through a file copy between two disk images (US-7/AC1).",
+  "options": [],
+  "basis": "ARCHITECTURE 6.2, US-7/AC1",
+  "status": "follows the specs",
+  "owner_question": "",
+  "affects": [
+   "tests",
+   "data"
+  ],
+  "level": "l1",
+  "bp_effect": "none"
+ },
+ {
+  "id": "FD10",
+  "topic": "Network disk",
+  "closes": [
+   "F-010"
+  ],
+  "decision": "Run 1 uses `--no-safe-rename` and `--no-trash` for the paths a network disk takes. A real network disk is tested by hand later.",
+  "options": [],
+  "basis": "US-7/AC3, ARCHITECTURE 9.2",
+  "status": "follows the specs",
+  "owner_question": "",
+  "affects": [
+   "tests",
+   "data"
+  ],
+  "level": "l1",
+  "bp_effect": "none"
+ },
+ {
+  "id": "FD11",
+  "topic": "A target that cannot keep everything",
+  "closes": [
+   "F-011"
+  ],
+  "decision": "Tags, rights and attributes: the item is moved and `notKept` names what was lost. A link that cannot be made: the item fails with `cannotKeep` and stays.",
+  "options": [],
+  "basis": "US-7/AC22, ARCHITECTURE 6.2; owner, D21 (23 Dec 2026)",
+  "status": "follows the specs",
+  "owner_question": "",
+  "affects": [
+   "tests",
+   "data"
+  ],
+  "level": "l1",
+  "bp_effect": "none"
+ },
+ {
+  "id": "FD12",
+  "topic": "Exit codes",
+  "closes": [
+   "F-012"
+  ],
+  "decision": "Skipped items: 0. Refused, cancelled or a failed item: 1. A run that pauses on a full disk outside `session` is cancelled and ends with 1; in `session` it waits.",
+  "options": [],
+  "basis": "ARCHITECTURE 5.8",
+  "status": "follows the specs",
+  "owner_question": "",
+  "affects": [
+   "tests",
+   "data"
+  ],
+  "level": "l1",
+  "bp_effect": "none"
+ },
+ {
+  "id": "E1",
+  "topic": "Disk images in tests",
+  "closes": [],
+  "decision": "The suite makes small disk images with hdiutil, APFS and exFAT, at most 200 MB each, mounts them with -nobrowse inside its own temporary --root, and always detaches them, also after a failure. Images are made once per run and copied or reset per scenario. No scenario touches a folder outside its --root.",
+  "options": [],
+  "basis": "STD-10, ARCHITECTURE 5.8",
+  "status": "follows the specs",
+  "owner_question": "",
+  "affects": [
+   "tests",
+   "data"
+  ],
+  "level": "environment",
+  "bp_effect": "none"
+ },
+ {
+  "id": "E2",
+  "topic": "Large files",
+  "closes": [],
+  "decision": "The 100 MB file of US-7/AC1 is made once per suite run. Tests that stop at every step use small files; one per kind of change uses a file large enough to stop halfway (4 MB).",
+  "options": [],
+  "basis": "time and wear of the disk",
+  "status": "follows the specs",
+  "owner_question": "",
+  "affects": [
+   "tests",
+   "data"
+  ],
+  "level": "environment",
+  "bp_effect": "none"
+ },
+ {
+  "id": "Q1",
+  "topic": "Times measured in run 1",
+  "closes": [],
+  "decision": "Plan with ghost files: 300 ms for 10 items, 2 s for 2,000 items, 95% of 20 runs, start of the program included. The other times of section 7 need the app.",
+  "options": [],
+  "basis": "ARCHITECTURE 7 (A12)",
+  "status": "follows the specs",
+  "owner_question": "",
+  "affects": [
+   "tests",
+   "data"
+  ],
+  "level": "nfr",
+  "bp_effect": "none"
+ }
+]

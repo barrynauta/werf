@@ -7,7 +7,7 @@ Feature: US-7 [Core] No file is ever lost
 
   @AC_US-7_AC1 @main @WRF-R50 @I8
   Scenario: US-7 AC1 (main)
-    Given a plan that copies a file of 100 MB
+    Given a plan that copies a file of 100 MB to another disk
     When `run` is killed after 50 MB with `--stop-after`
     Then the source has the same content as before
     And no file with the final name is in the target
@@ -21,7 +21,7 @@ Feature: US-7 [Core] No file is ever lost
 
   @AC_US-7_AC3 @main @WRF-R50 @I8
   Scenario: US-7 AC3 (main)
-    Given plans for a copy, a move, a replace, a merge and an undo, on APFS, exFAT and a network disk
+    Given plans for a copy, a move, a replace, a merge and an undo, on APFS, on exFAT and on a disk set with `--no-safe-rename`
     When each plan is run once per step and killed after that step, and once more killed halfway through a file that is copied, each time followed by `recover`
     Then every file of the start is present with its content, at its old place, its new place or in the Trash, and no final name holds a part of a file. On a disk without a Trash only two files may be gone: the old item of a replace, once the new one is complete under the final name, and a copy that the undo deletes while its original is present
     And no temporary file of Werf is left
@@ -141,3 +141,17 @@ Feature: US-7 [Core] No file is ever lost
     When the disk is mounted again and `recover --json` runs
     Then the final name holds the complete old or the complete new item
     And no temporary file of Werf is left on that disk
+
+  @AC_US-7_AC21 @corner @WRF-R50 @I8
+  Scenario: US-7 AC21 (corner)
+    Given a run that was killed after the old item went to the Trash, and a `recover` that was killed after its first call
+    When `recover --json` runs again
+    Then the files are the same as after a recovery that was not killed
+    And no temporary file of Werf is left
+
+  @AC_US-7_AC22 @corner @WRF-R50 @I1
+  Scenario: US-7 AC22 (corner)
+    Given a file with a Finder tag and a link, and a target disk set with `--cannot-keep tags` and `--cannot-keep links`
+    When both are moved to that disk
+    Then the file is only on the target, and the result says that its tag was not kept
+    And the link is still at its old place and ends as failed with the reason cannot keep

@@ -1,0 +1,42 @@
+# Build profile of werf, run 1 (the core). Confirmed by the owner on 23 Dec 2026 ("yes").
+component: werf
+start: bash stack.sh up
+agents:
+  models:                 # the strongest model for the code writer (CLI default); cheaper ones for the rest
+    write_tests: sonnet   # also fix_45b
+    review_45a: sonnet
+    design_70c: sonnet
+    report_70b: sonnet
+  max_budget_usd: 30      # per agent call
+scope:
+  run: run 1 = the core of phase 1 (ARCHITECTURE 8.1), without a window
+  build: WerfCore and WerfSystem for file changes (planner, clashes, queue, journal, recovery, undo, Trash, list of recent moves, new file and folder, rename, duplicate), the storage in memory for the contract suite, and the test program werfcore-test of 5.8
+  not_built: the Werf app, WerfLink, lists and sorting, favorites, tabs, settings, search, cloud drives, previews, everything of phases 2 to 5; the app follows in run 2 as an extension of this core
+  stories: [US-1, US-6, US-7, US-8, US-9, US-10, US-11, US-13]
+  left_out:
+    - {reason: "needs the app, a real macOS service or a person (run 2)", criteria: [US-1/AC8, US-1/AC9, US-1/AC10, US-1/AC12, US-6/AC18, US-6/AC21, US-6/AC22, US-6/AC26, US-8/AC1, US-8/AC4, US-8/AC5, US-8/AC6, US-8/AC9, US-8/AC12, US-8/AC17, US-8/AC18, US-8/AC19, US-9/AC15, US-10/AC1, US-10/AC2, US-10/AC5, US-10/AC6, US-10/AC8, US-10/AC9, US-10/AC13, US-10/AC15, US-13/AC3, US-13/AC4, US-13/AC5, US-13/AC6, US-13/AC9, US-13/AC11, US-13/AC13, US-13/AC15, US-13/AC16, US-13/AC17, US-13/AC19, US-13/AC20]}
+    - {reason: "the order of a list, and files that another application delivers, come with the app (run 2)", criteria: [US-1/AC1, US-10/AC7, US-10/AC11]}
+stack:
+  language: Swift 6.4 (Swift 6 language mode, complete concurrency checking, NAT-03), swift-argument-parser for werfcore-test only
+  toolchain: Xcode 27.3, Swift 6.4.4, on macOS 27.2 (Apple M5 Max), minimum macOS 27.0
+  build_system: Swift Package Manager; `swift build -c release`
+  app: none in run 1; `stack.sh up` builds the test program and says that the app is not in scope
+  signing: none needed in run 1
+places:
+  APP_CLI: build/werfcore-test    # relative to work/
+  APP_BUNDLE: none
+tests:
+  harness: Python 3, behave, through werfcore-test with a fresh --root per scenario; the feature files of step 3 run unchanged
+  environment:
+    APP_CLI: ../../build/work/build/werfcore-test   # relative to tests/work, where run.sh runs
+  ui: "none in run 1 ('run.sh ui' exits 0 with an empty report)"
+  reset: every scenario has its own --root; disk images as in decision E1, always detached at the end
+  timing: no scenario waits in real time for more than 5 s; the clock is --now
+  load: the times of decision Q1 with made-up files
+finish_line:
+  - the start command succeeds from a clean state and places the test program at APP_CLI
+  - "smoke.sh: copy, move, replace, undo and one stop with recover in a fresh --root"
+  - swift test green with code coverage on, the report kept; line coverage of WerfCore at least 80 % (WRF-R57)
+  - the contract suite of 5.1 passes on the real storage and on the storage in memory
+  - no program or test writes outside --root or its own temporary folder; the real Trash is never used
+  - Trivy scan of work/ (Package.resolved); HIGH and CRITICAL fixed or listed with a reason in SECURITY-SCAN.md
