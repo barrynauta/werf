@@ -62,9 +62,9 @@ It is the only option that meets the requirements without a second process. Quad
 
 ### 6.3 Consequences
 
-- macOS no longer limits what Werf can reach, so Werf must do it: outside commands, files and plugins are treated as untrusted (WRF-R52), no file is lost silently (STD-14), nothing leaves the Mac without the user's action (WRF-R53).
+- macOS no longer limits what Werf can reach, so Werf must do it: outside commands, files and plugins are treated as untrusted (WRF-R52), no file is lost silently (STD-14), nothing leaves the Mac without the user's action (WRF-R53). (Added 23 Dec 2026: plugins are postponed (D4), so WRF-R23 and FLOW.13 no longer exist. Claude sessions (WRF-R83) are now the outside party to limit.)
 - Tests run on test folders only, never on real files (STD-10).
-- The user grants Full Disk Access once; without it Werf browses what is allowed (Q22).
+- The user grants Full Disk Access once; without it Werf browses what is allowed (Q22). (Added 23 Dec 2026, validation round 2: a program in a Werf terminal, such as `claude`, may get this access too; step 2 tests it.)
 
 ### 6.4 Change to the baseline
 
