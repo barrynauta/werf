@@ -95,3 +95,9 @@ One entry per event, newest last. Entries are never rewritten; a correction is a
 - New questions Q29 to Q32.
 - Counts: 80 requirements, 15 process steps, 28 questions answered, 4 open.
 - Not done yet: the independent validation round of step 1, and Barry's approval of the step.
+
+## Step 1: Q29 to Q33 answered and carried (23 Dec 2026)
+
+- Barry: "yes" to all five choices, with Harbour as the start theme (Q33). Carried into WRF-R53, R59, R73, R75, R78 and R79. Barry's duck picture walks along the long copy in the mock-up.
+- Counts: 80 requirements, 15 process steps, 33 questions answered, 0 open.
+- Next: validation round 1 of step 1 (lenses requirements and consistency, one verifier).
