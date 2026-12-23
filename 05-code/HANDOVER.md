@@ -14,3 +14,15 @@ Prepared 23 Dec 2026. Factory project: `factory/` (engine `~/src/spec-factory`, 
 | Dry run | plan complete, nothing missing |
 
 Run 1 approved by the owner on 23 Dec 2026 ("yes", 111 criteria, 50 to 70 USD). Start: `./factory run werf run1` from `factory/`. The report on the core comes before anything of the app is built.
+
+## Run 2, the app (proposed 23 Dec 2026)
+
+| Item | State |
+|---|---|
+| Run 1 | good enough, 104 of 111 criteria; merged |
+| Changed since | D22, architecture 5.9 (test build of the app), four criteria |
+| Build profile | `build.yaml`: 255 of 263 criteria in scope, 8 checked by a person |
+| Gate and dry run | passed, nothing missing |
+| Approval | waits for the owner |
+
+Start after the yes, from `factory/`: `./factory extend werf run1 run2`, then `./factory run werf run2 --from write`.

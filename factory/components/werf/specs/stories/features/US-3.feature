@@ -150,3 +150,9 @@ Feature: US-3 [macOS] Browse in two panes
     Given a folder that holds the folders B and D and the files a.txt and c.txt
     When the user sorts the list by name, by size and by date, each also reversed
     Then B and D stand above a.txt and c.txt every time
+
+  @AC_US-3_AC24 @corner @WRF-R50 @WRF-R10
+  Scenario: US-3 AC24 (corner)
+    Given an exFAT disk with one file photo.jpg that has a Finder tag, and hidden files on
+    When the user opens that disk
+    Then the list shows photo.jpg and no item ._photo.jpg

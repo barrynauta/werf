@@ -155,3 +155,9 @@ Feature: US-7 [Core] No file is ever lost
     When both are moved to that disk
     Then the file is only on the target, and the result says that its tag was not kept
     And the link is still at its old place and ends as failed with the reason cannot keep
+
+  @AC_US-7_AC23 @corner @WRF-R50
+  Scenario: US-7 AC23 (corner)
+    Given a file without a tag, and a disk that cannot keep rights
+    When the user copies the file to that disk
+    Then the copy has the same content, and nothing is named as lost

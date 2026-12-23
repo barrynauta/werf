@@ -24,3 +24,11 @@
 - Coverage of WerfCore 98.3 %, mutation score 81 % (sample of 107), both measured by the build itself.
 - The two "secrets" of the scan are in build cache files that are not in the repository. The seven in this export are fingerprints of files in RUN.json.
 - For run 2: the 18 choices in `runs/run1/build/DEVIATIONS.md`, a glossary with the build, and the parts of the real Trash.
+
+## 23 Dec 2026: run 2 prepared, the app
+
+- PR 8 merged. The 18 choices of the builder: 14 technical ones confirmed; Barry answered E1 to E4 on the other four: D22. Four new criteria (US-3 AC24, US-7 AC23, US-9 AC21 and AC22): 263 in all.
+- Architecture 5.9 (new): the contract of the test build WerfTest.app. Reason: in Quadrant 90 criteria could not be automated in the first round, because the specs named no way to fake or see something.
+- A second reader (Sonnet) checked 149 criteria against 5.9: 136 testable, 8 with a gap, 5 for a person; 15 unclear points. All worked in; `build.yaml` has 255 criteria in scope and 8 for a person.
+- Gate passed, dry run complete. Before the start: put the wider driver of the Quadrant suite in `tests/work/support/` of the new run.
+- Waiting for the owner: approval of the changed steps 1 to 4, and the start of run 2. Estimate: 90 to 130 USD, a repair round 40 to 65 USD more.

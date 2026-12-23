@@ -1,6 +1,6 @@
 # Werf: user stories (step 3), build phase 1
 
-Status: approved by Barry (product owner), 23 Dec 2026, with D18 and D20. This is **phase 1 only**, the file manager of the build order (ARCHITECTURE.md 8.1). The stories of phases 2 to 5 follow later.
+Status: approved by Barry (product owner), 23 Dec 2026, with D18, D20, D21 and D22. This is **phase 1 only**, the file manager of the build order (ARCHITECTURE.md 8.1). The stories of phases 2 to 5 follow later.
 
 **Who wrote what.** AI drafted these stories from the approved steps 1 and 2; the product owner decides.
 - **main** criteria say what the approved texts already say: a requirement, a flow or one of its failure exits.
@@ -14,13 +14,13 @@ Status: approved by Barry (product owner), 23 Dec 2026, with D18 and D20. This i
 |---|---|---|---|---|---|
 | [US-1](US-1.md) | The two situations of the walkthrough | A download goes to a cloud folder | P1 | 10 | 3 |
 | [US-2](US-2.md) | The two situations of the walkthrough | Find a file whose name I forgot | P1 | 12 | 5 |
-| [US-3](US-3.md) | Browsing and the window | Browse in two panes | P1 | 19 | 4 |
+| [US-3](US-3.md) | Browsing and the window | Browse in two panes | P1 | 19 | 5 |
 | [US-4](US-4.md) | Browsing and the window | Arrange the window and the tabs | P2 | 13 | 3 |
 | [US-5](US-5.md) | Browsing and the window | Make the places and the sidebar my own | P2 | 16 | 4 |
-| [US-6](US-6.md) | Changing files safely | Copy and move between the panes and see it first | P1 | 18 | 8 |
-| [US-7](US-7.md) | Changing files safely | No file is ever lost | P1 | 9 | 11 |
+| [US-6](US-6.md) | Changing files safely | Copy and move between the panes and see it first | P1 | 18 | 11 |
+| [US-7](US-7.md) | Changing files safely | No file is ever lost | P1 | 9 | 14 |
 | [US-8](US-8.md) | Changing files safely | Big copies in the background, and quitting safely | P1 | 14 | 5 |
-| [US-9](US-9.md) | Changing files safely | Undo, and find a wrong move back later | P1 | 14 | 5 |
+| [US-9](US-9.md) | Changing files safely | Undo, and find a wrong move back later | P1 | 14 | 8 |
 | [US-10](US-10.md) | Changing files safely | Drag files to and from other apps | P1 | 11 | 4 |
 | [US-11](US-11.md) | Changing files safely | Delete with a way back | P1 | 10 | 4 |
 | [US-12](US-12.md) | Working fast | Go anywhere and do anything from the keyboard | P1 | 12 | 4 |
@@ -42,7 +42,7 @@ US-7 is a story of the shared core, tested with the test program. The others are
 | WRF-R07 | US-1 (AC2); US-5 (AC1) |
 | WRF-R08 | US-5 (AC2, AC3, AC4, AC5, AC15, AC16) |
 | WRF-R09 | US-3 (AC10, AC11, AC20) |
-| WRF-R10 | US-3 (AC12) |
+| WRF-R10 | US-3 (AC12, AC24) |
 | WRF-R11 | US-2 (AC14, AC15, AC16, AC17), the floating Quick Look only |
 | WRF-R17 | US-1 (AC2, AC8, AC10) |
 | WRF-R18 | US-1 (AC9); US-2 (AC13); US-3 (AC20); US-6 (AC21) |
@@ -51,8 +51,8 @@ US-7 is a story of the shared core, tested with the test program. The others are
 | WRF-R27 | US-11 (AC1, AC2, AC3, AC4, AC9, AC10, AC11, AC12) |
 | WRF-R28 | US-11 (AC5, AC6, AC7, AC8, AC13, AC14) |
 | WRF-R30 | US-7 (AC4); US-8 (AC1, AC2, AC3, AC4, AC5, AC6, AC7, AC8, AC9, AC10, AC11, AC12, AC13, AC14, AC15, AC16, AC17, AC18, AC19); US-9 (AC16) |
-| WRF-R31 | US-1 (AC5, AC13); US-6 (AC8, AC9, AC10, AC11, AC12, AC13, AC15, AC17, AC19, AC20, AC26); US-7 (AC7, AC9, AC16, AC17); US-10 (AC10) |
-| WRF-R32 | US-1 (AC7); US-9 (AC1, AC2, AC3, AC4, AC5, AC6, AC12, AC16); US-11 (AC9); US-13 (AC17) |
+| WRF-R31 | US-1 (AC5, AC13); US-6 (AC8, AC9, AC10, AC11, AC12, AC13, AC15, AC17, AC19, AC20, AC26, AC27, AC28, AC29); US-7 (AC7, AC9, AC16, AC17); US-10 (AC10) |
+| WRF-R32 | US-1 (AC7); US-9 (AC1, AC2, AC3, AC4, AC5, AC6, AC12, AC16, AC20, AC21, AC22); US-11 (AC9); US-13 (AC17) |
 | WRF-R33 | US-12 (AC8) |
 | WRF-R34 | US-12 (AC2, AC3, AC4, AC12, AC14) |
 | WRF-R35 | US-12 (AC5, AC6, AC7, AC13) |
@@ -64,7 +64,7 @@ US-7 is a story of the shared core, tested with the test program. The others are
 | WRF-R47 | US-14 (AC5) |
 | WRF-R48 | US-4 (AC13); US-5 (AC17); US-9 (AC14); US-14 (AC4, AC13, AC14) |
 | WRF-R49 | US-2 (AC8); US-14 (AC6) |
-| WRF-R50 | US-1 (AC12); US-3 (AC13, AC19, AC22); US-6 (AC16, AC20, AC21); US-7 (AC1, AC2, AC3, AC7, AC8, AC9, AC10, AC12, AC14, AC16, AC17, AC18, AC19, AC20); US-8 (AC10, AC15); US-9 (AC12, AC13, AC19); US-11 (AC12); US-14 (AC13) |
+| WRF-R50 | US-1 (AC12); US-3 (AC13, AC19, AC22, AC24); US-6 (AC16, AC20, AC21, AC29); US-7 (AC1, AC2, AC3, AC7, AC8, AC9, AC10, AC12, AC14, AC16, AC17, AC18, AC19, AC20, AC21, AC22, AC23); US-8 (AC10, AC15); US-9 (AC12, AC13, AC19, AC20, AC21); US-11 (AC12); US-14 (AC13) |
 | WRF-R51 | US-7 (AC14); US-9 (AC15); US-14 (AC12) |
 | WRF-R52 | US-2 (AC10); US-5 (AC17); US-7 (AC11); US-10 (AC11, AC12); US-13 (AC14, AC16); US-14 (AC15) |
 | WRF-R53 | US-2 (AC6, AC16); US-13 (AC11); US-14 (AC7) |
@@ -83,7 +83,7 @@ US-7 is a story of the shared core, tested with the test program. The others are
 | WRF-R73 | US-1 (AC5, AC6); US-6 (AC5, AC6, AC7, AC16, AC22); US-9 (AC9); US-13 (AC6); US-14 (AC3) |
 | WRF-R81 | US-1 (AC1); US-3 (AC7, AC8, AC19, AC23); US-6 (AC22); US-13 (AC3, AC4, AC5, AC6, AC15, AC16, AC17, AC19) |
 | WRF-R86 | US-2 (AC1, AC2, AC3, AC4, AC5, AC6, AC7, AC9, AC10, AC11, AC12, AC13) |
-| WRF-R90 | US-9 (AC7, AC8, AC9, AC10, AC11, AC13, AC14, AC15, AC17, AC18, AC19) |
+| WRF-R90 | US-9 (AC7, AC8, AC9, AC10, AC11, AC13, AC14, AC15, AC17, AC18, AC19, AC22) |
 | WRF-R91 | US-10 (AC1, AC2, AC3, AC4, AC5, AC6, AC7, AC8, AC9, AC10, AC11, AC12, AC13) |
 | WRF-R92 | US-4 (AC1, AC2, AC3, AC4, AC5, AC9, AC11, AC12) |
 
@@ -113,11 +113,11 @@ Every requirement of phase 1 has at least one criterion.
 
 | Flow | Criteria that name it | Not in phase 1 |
 |---|---|---|
-| FLOW.01 | US-3 (AC16, AC17); US-5 (AC10) | other views, grouping, tags, git status |
+| FLOW.01 | US-3 (AC16, AC17); US-5 (AC10, AC19, AC20) | other views, grouping, tags, git status |
 | FLOW.02 | US-4 (AC10) | the lower and right area |
 | FLOW.03 | US-6 (AC7); US-7 (AC4, AC5, AC6); US-8 (AC8, AC14, AC16); US-9 (AC5); US-10 (AC7) | nothing |
 | FLOW.06 | US-1 (AC10); US-6 (AC21); US-10 (AC9) | keep offline, remove download, a failed download for the preview |
-| FLOW.08 | US-11 (AC3, AC4, AC7) | nothing |
+| FLOW.08 | US-11 (AC3, AC4, AC7, AC13, AC14) | nothing |
 | FLOW.09 | US-2 (AC7, AC8, AC9); US-12 (AC7, AC9) | "Ask Claude" |
 | FLOW.10 | US-4 (AC8, AC13) | workspaces |
 | FLOW.14 | US-5 (AC14); US-14 (AC2) | terminal choice, theme, row height |

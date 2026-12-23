@@ -1,8 +1,8 @@
 # Werf: architecture (step 2)
 
-Status: approved by Barry (architect), 23 Dec 2026, with D15 to D20. Drafted by AI from the approved step 1, against the Personal App SAT (SAT.md), the rules (RULES.md) and the baseline (STANDARDS.md). The answers to A1 to A14 in [QUESTIONS.md](QUESTIONS.md) are worked in. Test results are in [SPIKE.md](SPIKE.md), cited as S1 to S13.
+Status: approved by Barry (architect), 23 Dec 2026, with D15 to D22. Drafted by AI from the approved step 1, against the Personal App SAT (SAT.md), the rules (RULES.md) and the baseline (STANDARDS.md). The answers to A1 to A14 in [QUESTIONS.md](QUESTIONS.md) are worked in. Test results are in [SPIKE.md](SPIKE.md), cited as S1 to S13.
 
-Traces to: WRF-R01 to WRF-R92 and FLOW.01 to FLOW.19 (section 10), decisions D1 to D20, ADR-001 and ADR-002 (accepted).
+Traces to: WRF-R01 to WRF-R92 and FLOW.01 to FLOW.19 (section 10), decisions D1 to D22, ADR-001 and ADR-002 (accepted).
 
 Baseline applied: STD-01, STD-03, STD-04, STD-06 to STD-14.
 
@@ -422,6 +422,7 @@ The core returns one closed set of errors; the texts come in step 4. No error le
 | I6 | request and answer | app and Claude Code without tools | 5.6 | new, on Claude Code's options (S7) |
 | I7 | readers of other programs | WerfSystem and git, Spotlight, Finder's lists, Claude Code's files | 5.7 | existing |
 | I8 | test program | the factory and the core | 5.8 | new (A5) |
+| I9 | test build of the app | the factory and the app | 5.9 | new |
 
 ### 5.1 File system protocol (I1)
 
@@ -448,7 +449,7 @@ Backends: the real one, and one in memory that can fail at every point. Both pas
 
 ### 5.3 File formats (I3)
 
-Data folder: `~/.config/werf` (A9), rights 0700, files 0600. A launch argument names a test folder; the data folder, the state folder, the socket and the Trash are then all inside it.
+Data folder: `~/.config/werf` (A9), rights 0700, files 0600. In the test build (5.9) a launch argument names a test folder; the data folder, the state folder, the socket and the Trash are then all inside it.
 
 | File | Entries | Identity |
 |---|---|---|
@@ -487,7 +488,7 @@ State folder, on this Mac only, not a part of a restore: `~/Library/Application 
 | `moves.jsonl` | the list of recent moves (WRF-R90): time, kind, old and new place, fingerprint; written when a run ends, also when recovery ends it, and always before the journal of that run is removed | 30 days, a setting |
 | `sessions.json` | sessions seen, with end time | 24 hours after the end |
 | `access.json` | what the user last chose for the values of 6.5 | always |
-| `log/` | events with codes, counts and times; no names, paths or contents | 5 files of 1 MB |
+| `log/werf.log`, then `werf.1.log` and up | one JSON line per event: `{"time":"2026-12-23T14:05:00Z","kind":"copy","result":"done","count":3,"code":null,"ms":120}`; no names, paths or contents. `kind` is a step kind of 3.1, `undo`, `putBack`, `search`, `start`, `quit`, `save`, `eject` or `security`; `result` is `done`, `skipped`, `failed`, `cancelled` or `refused`; `code` is a code of 4.10 | 5 files of 1 MB |
 | `preview/` | items unpacked from a zip for a preview | emptied at start and at quit |
 | `link.sock` | the local socket | while Werf runs |
 
@@ -632,6 +633,106 @@ Fingerprints are in the plan as `fingerprint` and `targetFingerprint`. `showGhos
 
 **Exit codes.** 0: done, also when items were skipped and are listed. 1: refused, cancelled, or at least one item failed. 2: wrong use. 137: stopped by `--stop-after`. Outside `session` a run that pauses on a full disk is cancelled and ends with 1; inside `session` it stays paused and waits. `session` ends with 0 when every line was understood.
 
+### 5.9 Test build of the app (I9)
+
+The suite drives a second app, `WerfTest.app`, made from the same source with the compile flag `WERF_TEST`. Everything of this section exists only there. The release app `Werf.app` holds none of it, and a check of the build searches its program for the names below (OWT-A02). `WerfTest.app` has its own bundle id, `be.nauta.werf.test`, and the same local signature.
+
+**Start.** `WerfTest.app` takes one argument, `--test-folder <folder>`, and ends with code 2 without it. Everything is inside that folder:
+
+| Path | Is |
+|---|---|
+| `home/` | the home folder that Werf shows, with `Downloads`, `Documents`, `Desktop` and `Applications` |
+| `config/`, `state/` | the data folder and the state folder of 5.3. Empty means: Werf has never run |
+| `.werf-test-trash` | the Trash of the start disk, as in 5.8 |
+| `test.json` | what the app is told about the world. The test replaces it as a whole, by a rename; the app reads it at the start and again within 0.2 seconds after a change, and then writes `{"seen":"test"}` |
+| `do.jsonl` | commands of the test, one JSON line each, added at the end while the app runs. Lines that are there at the start are ignored |
+| `seen.jsonl` | what the app did, one JSON line each, written at once. The app adds to it and never empties it, also after a restart |
+
+`test.json` and `do.jsonl` are also read while a menu, a dialog or a drag is open. The app keeps nothing in the defaults or the saved window state of macOS; that holds for the release app too, all it remembers is in 5.3. Werf refuses every change outside `--test-folder` and outside the disks that `test.json` names. Mouse, keys, menus and windows are always real; a test uses `do.jsonl` only for what its table names.
+
+**`test.json`.** Every field may be left out; then the last column holds. Paths are absolute.
+
+| Field | Means | Left out |
+|---|---|---|
+| `now` | the clock (UTC, ISO 8601), standing still until the test changes it. It drives dates, ages, the working time and the limits of 10 and 30 seconds. Drawing, joining of file events and the time that a message stays are always real | the clock of the Mac |
+| `timeZone` | such as `Europe/Brussels` | the zone of the Mac |
+| `network` | `online` or `offline`; `offline` makes every download fail at once | `online` |
+| `finder` | `{"readable": true, "favorites": [paths], "recent": [paths]}`, in place of Finder's own lists | readable, both lists empty |
+| `cloud` | `[{"name", "folder", "available": true, "onlineOnly": [{"path", "bytes"}], "downloadSpeed": null}]`. A file in `onlineOnly` is reported as online only with that size, whatever is on disk. A copy to another disk and `dragOut` download it; `downloadSpeed` is in bytes per second, `0` holds it, `null` is at once. When it is done the file counts as on the Mac | none |
+| `disks` | `[{"name", "path", "kind", "indexed": true, "trash": true, "safeRename": true, "cannotKeep": [], "usedBy": null}]`. `path` is the mount point of a disk image that is really mounted, and macOS says which disk an item is on; the other fields go before what macOS reports. `kind` is `external` (section Devices), `shared` or `network` (both in section Shared; `network` gives no file events). `usedBy` names a program that keeps the disk from ejecting. Taking a disk out of the list is the same as ejecting it from outside. A disk that is not in the list is not shown | the start disk only |
+| `search` | `{"mode": "fixed", "files": [{"path", "text"}]}`, `{"mode": "silent"}` (no answer) or `{"mode": "real"}` (Spotlight). `fixed` looks for the typed words in the text and the name of these files; name, kind and date come from the disk, and "the whole Mac" is all of these files | `fixed`, no files |
+| `protected` | folders that answer as macOS does without Full Disk Access | none |
+| `speed` | bytes per second of a copy between two disks; `0` holds it. A clone and a rename have no speed | full speed |
+| `fullAfter` | `{"disk": name, "bytes": n}`: the disk is full after n more bytes, counted from the moment the field appears. Taking the field out gives room again | none |
+| `inFront` | `false` makes Werf act as if another application is in front | the real state |
+| `holdCounting` | folders whose size stays "counting" while they are in this list | none |
+| `holdSaves` | files of 5.3, such as `settings`, whose changes stay unsaved while they are in this list | none |
+
+While `now` is set, the working time of a run is the sum of the steps that `now` makes while the run works, also when `speed` is `0`.
+
+**`do.jsonl`.** Each line has an `id`, and the app answers with `{"seen":"done","id":"1"}` or `{"seen":"error","id":"1","why":"..."}`. `done` comes when the command has been taken: for a drop, when the ghost files are shown, the run is in the queue or Werf has refused it, not when the run ends.
+
+| Command | Does |
+|---|---|
+| `{"id":"1","do":"drop","from":"other","app":"Mail","items":[...],"onto":{...}}` | a drop from another application, through the same code as a real one. `from` is `finder` or `other`; `app` is the name for the messages. An item is `{"file": path}`, `{"promise": name, "content": text}`, `{"promise": name, "delivers": false}` (fails at once) or `{"url": address}`. `onto` is `{"pane": "left"}`, `{"place": name}` or `{"folder": path}` |
+| `{"id":"2","do":"dragOut","into":folder,"reports":"move"}` | takes what the selected items of the active pane offer to another application, reads it into that folder, and reports the result `copy`, `move` or `none` to Werf |
+| `{"id":"3","do":"logOut"}`, `"sleep"`, `"wake"` | the message that macOS sends at that moment |
+| `{"id":"4","do":"killAtSave","file":"settings","point":"before"}` | ends the app with KILL at the next save of that file, `before` or `after` the new file takes its name |
+| `{"id":"5","do":"state"}` | answers with the state, see below |
+
+**`seen.jsonl`.** For the lines marked with * the app writes the line and does nothing else: nothing opens, starts, is sent or ejected, and macOS is never asked for a permission.
+
+| Line | When |
+|---|---|
+| `{"seen":"opened","path":"...","with":null}` * | a file is opened; `with` is the app that the user picked |
+| `{"seen":"started","path":"..."}` * | an app is started |
+| `{"seen":"revealed","path":"..."}` * | "Show in Finder" |
+| `{"seen":"share","paths":["..."]}` * | the share menu would open |
+| `{"seen":"systemSetting","which":"fullDiskAccess"}` * | also `notifications` |
+| `{"seen":"notification","text":"..."}` * | a notification |
+| `{"seen":"ejected","disk":"..."}` * | the disk is ejected; Werf treats it as gone |
+| `{"seen":"download","path":"...","result":"started"}` | then `done` or `failed` |
+| `{"seen":"search","words":"...","query":"..."}` | a search; `query` is the exact question for Spotlight, also in `fixed` and `silent` |
+| `{"seen":"connection","to":"..."}` | any network connection that Werf's own code starts |
+| `{"seen":"time","what":"folderShown","ms":12}` | measured inside the app from the key or click to the drawn result; `what` is `ready` (from the start of the process), `folderShown`, `selected`, `barShown`, `filterShown` or `ghostsShown` |
+| `{"seen":"ended"}` | the last line of a normal end |
+
+**The state.** For checks that a screen reader cannot make. What a person can read on screen is checked through the accessibility interface.
+
+```json
+{ "seen": "done", "id": "5", "state": {
+  "panes": { "left": { "shown": true, "active": true, "folder": "/x/home/Downloads",
+      "tabs": [ { "folder": "/x/home/Downloads", "front": true } ], "width": 520, "strength": 100,
+      "titleBold": true, "headerColoured": true, "pathHighlight": 3,
+      "columns": ["name", "size", "changed", "kind"], "sort": { "column": "name", "ascending": true },
+      "rows": 12, "selected": ["a.txt"] },
+    "right": { "shown": false } },
+  "window": { "width": 1400, "sidebar": true, "sidebarWidth": 200, "places": true,
+    "dropLine": { "in": "favorites", "before": 2 } } } }
+```
+
+`strength` is the drawing of the pane in percent. `pathHighlight` is the number of the last, highlighted part of the path. `columns` uses the names of the `col.*` texts. `dropLine` is `null` when there is none, else `in` is `places` or `favorites`, and `before` the place in that row, from 1. A pane that is not shown has only `shown`.
+
+**Names for the accessibility interface.** Every control has a visible or VoiceOver text from `texts.json` as its label, and an identifier. A test may rely on both.
+
+- A control with a fixed text has the key of that text as its identifier, without `.aria`: `quit.finish`, `ghost.go`, `ghost.cancel`, `empty.go`, `trash.emptyButton`, `pane.pathMore`. A `cmd.*` or `tool.*` key stands in more than one place, so it gets the place in front: `toolbar:cmd.quickLook`, `toolbar:tool.hidden`, `menu:cmd.copyPath`, `context:cmd.copyPath`. A choice at one clash is `ghost.replace:<name>`, and the choice for all is `ghost.replace`.
+- What stands in both panes gets the pane in front: `left:pane.pathMore`, `right:list`.
+- The rest is in this table.
+
+| Identifier | Element |
+|---|---|
+| `places`, `places:<n>` | the row, and its buttons from 1 |
+| `sidebar`, `sidebar:<section>`, `sidebar:<section>:<n>`, `sidebar:<section>:<n>:eject` | sections are `favorites`, `cloud`, `devices`, `shared`, `recent`, `trash` |
+| `left:list`, `left:row:<name>`, `left:tab:<n>`, `left:path:<n>`, `left:back`, `left:forward`, `left:column:<name>` | a pane and its parts, also with `right`. `path:<n>` counts all parts of the path, also those behind "more", which are then not there |
+| `size`, `changed`, `created`, `added`, `kind`, `onlineOnly` | the parts inside a row |
+| `left:ghost:<name>` | a ghost file |
+| `divider`, `sidebar.edge` | the parts that are dragged |
+| `bar.field`, `bar.line:<n>`, `bar.scope`, `bar.kind`, `bar.date`, `bar.result:<n>` | the one bar: its field, its lines, the switch, the two menus, the results |
+| `notice:<n>`, `message`, `status`, `queue`, `queue:<n>`, `moves`, `moves:<n>`, `quicklook`, `dialog` | the rest |
+| `settings:<setting>` | a setting, with its name in `settings.json`; `settings:key:<command>` for a shortcut |
+
+Rows that are scrolled out of view may be missing from the accessibility interface. A test then scrolls, or asks the state for the number of rows.
+
 ## 6. Mechanisms
 
 ### 6.1 One path for every file change
@@ -657,13 +758,13 @@ The queue has two lanes. Long work (copies to another disk, zips) runs one item 
 | Replace with a Trash | copy to the temporary name and flush to disk; check that the item in the target is still the one the user saw; old item to the Trash; a journal line with its place there; final name |
 | Replace without a Trash | copy to the temporary name and flush to disk; the same check; old item to a second temporary name; final name; delete the old one. The warning came before (V1). Putting back (WRF-R84) and plans from Claude (a request, a recipe or a session) never replace here; a sync may |
 | Move on the same disk that replaces | the same check; old item to the Trash or to a second temporary name; one rename of the source; delete the old one when there is no Trash |
-| Merge two folders | one step per item inside; the two folders themselves stay. The planner reads both trees first, so every clash inside is in the plan before Enter. When the merge is a move, a source folder is removed only when it is empty; otherwise it stays and is listed. Undo makes removed folders again |
+| Merge two folders | one step per item inside; the two folders themselves stay. The planner reads both trees first, so every clash inside is in the plan before Enter. When the merge is a move, a source folder is removed only when it is empty; otherwise it stays and is listed. Undo makes removed folders again, with the dates and tags they had; the journal keeps those before a folder is removed (D22) |
 | Replace a folder, or by a folder | as a replace with a Trash: the old folder goes to the Trash as one item, so undo brings it back (D21). Not offered on a disk without a Trash. Refused when the source lies inside the item that would be replaced |
 | Trash | macOS moves it and says where it is now |
 
 On the same APFS disk a copy is a clone, file by file: it is there at once and has no halfway. On another disk it is a copy in blocks.
 
-When the target disk could not keep tags, rights or other attributes of an item, the item still counts as copied: a move deletes the source, and the notice at the end of the run says what was lost. A link that cannot be made on the target ends as `failed` with the reason `cannotKeep`, and stays at its old place (D21). Changes are made through macOS file coordination (NAT-06), so that cloud drives and other apps are told; an item that stays blocked for 30 seconds fails with a reason. Where a disk cannot rename without replacing, which can be so on network disks and older formats, Werf checks the name just before; a small gap remains (section 9).
+When the target disk could not keep tags, rights or other attributes of an item, the item still counts as copied: a move deletes the source, and the notice at the end of the run says what was lost. Rights that the disk cannot keep are not named, and are not in `notKept` (D22). A link that cannot be made on the target ends as `failed` with the reason `cannotKeep`, and stays at its old place (D21). Changes are made through macOS file coordination (NAT-06), so that cloud drives and other apps are told; an item that stays blocked for 30 seconds fails with a reason. Where a disk cannot rename without replacing, which can be so on network disks and older formats, Werf checks the name just before; a small gap remains (section 9).
 
 Recovery after a crash, per item that started and did not end:
 
@@ -680,13 +781,13 @@ Recovery after a crash, per item that started and did not end:
 
 Whether an item is the one of this run is checked with the fingerprint in the journal; when that is not certain, it counts as another item. For that the journal has, within one item, a line with the fingerprint of the finished temporary copy before it gets its final name, and a line with the new place of the old item. The second temporary name is `.werf-<run>-<n>.old`, so it is never taken for a copy. On exFAT an empty file gets another file id at a rename (T5); there an empty file is known by its name, size and date.
 
-Recovery can be stopped and run again at any point, and ends in the same state. An undo and a "Put back" are runs with their own journal, and the same table holds for them: a step that had started is finished or taken back, the steps after it are not done, and the items are named. The same two rows hold when another program takes the name while a run goes on. Werf removes only temporary files that its own journal names. Each journal line is flushed before the change it announces.
+Recovery can be stopped and run again at any point, and ends in the same state. An undo and a "Put back" are runs with their own journal and their own entry in the list of recent moves (D22), and the same table holds for them: a step that had started is finished or taken back, the steps after it are not done, and the items are named. The same two rows hold when another program takes the name while a run goes on. Werf removes only temporary files that its own journal names. Each journal line is flushed before the change it announces.
 
 Undo makes a reverse plan from the journal and checks the fingerprints first. An item that changed, or whose old place is taken, stays where it is and is listed; the others go back (D21). The undo step is then used up. When no item can go back, nothing changes and Werf says why. Undo of a copy on a volume without a Trash deletes for good, after the confirmation of WRF-R27. There it works as after a move to another disk: it deletes only files that Werf copied and that are unchanged, one by one, and a folder only when it is empty. What is new or changed stays and is listed. For this the journal keeps the fingerprint of every copied file, also inside a folder. It lives in memory for the session; the journal is not used for undo after a restart (Q13). "Put back" from the list of recent moves makes the same kind of reverse plan, always shows ghost files, and checks the fingerprints again. On a volume without a Trash it deletes and replaces nothing: a copy stays there, and Werf says so.
 
 ### 6.3 Seeing changes from outside (NAT-07, NAT-12)
 
-macOS file events cover open folders, the data folder, the sessions folder and Finder's list (S12). Events are joined for 0.2 seconds. Network disks are read again when the pane becomes active and after wake. There is no polling. The end of a session is seen as the end of its process. Marks of WRF-R75 compare the item's dates (modified, added) with the last visit, so no list of old contents is kept.
+macOS file events cover open folders, the data folder, the sessions folder and Finder's list (S12). Events are joined for 0.2 seconds. Network disks are read again when the pane becomes active and after wake. There is no polling. On exFAT and FAT macOS keeps tags and other attributes in a hidden file `._name`; while `name` is there, that file is not shown as an item, is not counted, and macOS moves and deletes it along (D22). The end of a session is seen as the end of its process. Marks of WRF-R75 compare the item's dates (modified, added) with the last visit, so no list of old contents is kept.
 
 "Claude is writing" is shown when a hook report names the folder, or when the session list says `working` for a session in that folder.
 
