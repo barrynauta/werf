@@ -155,3 +155,67 @@ One entry per event, newest last. Entries are never rewritten; a correction is a
 
 - Barry agreed to make Werf public. The screenshots of other apps are not part of the repository; the descriptions in `inputs/ui-references/README.md` stay.
 - Public repository: https://github.com/barrynauta/werf. Pull requests 1 to 3 from before that date are in a private archive.
+
+## Step 2 started: tests on the Mac (23 Dec 2026)
+
+- Barry agreed to start step 2 with small tests. Results in 02-architecture/SPIKE.md: 10 passed or partly passed, 3 not tested yet (pCloud, cloud actions, Full Disk Access in a terminal).
+- Next: the architecture draft.
+
+## Step 2 drafted (23 Dec 2026)
+
+- ARCHITECTURE.md, QUESTIONS.md (A1 to A12) and the proposed ADR-002 (five packages). All 86 requirements are covered.
+- A1 and A8 change an earlier answer (V11, Q26); A3, A4 and A7 sharpen one. Step 1 stays as approved until Barry answers.
+- Next: Barry's answers, then a validation round.
+
+## Answers to A1 to A12 (23 Dec 2026)
+
+- Barry accepted A1 to A12 as proposed. What they change in step 1 is worked in (D6): WRF-R66, R83, R84, R86 and one line of section 7. The approval of step 1 is recorded again on that text.
+- ADR-002 (five packages) is accepted.
+- Cloud test (A6): Dropbox and iCloud Drive passed. The Google Drive app was not running and pCloud was not mounted, so these wait.
+- Barry asked what happens when Werf is closed. Step 1 covered only a running copy, so this became question A13.
+
+## Spotlight instead of qmd (D7, 23 Dec 2026)
+
+- Barry decided in another session that Werf finds files with Spotlight and has no link of its own to a knowledge base. Worked into step 1, the architecture draft and the mock-up. It replaces Q38 and A7.
+- A quick check: a text search in a large folder took 0.2 s with Spotlight, a name search over all source folders 1.7 s.
+- That Claude turns a vague question into Spotlight searches is a proposal only: question A14.
+- Step 1 waits for Barry's approval of this change.
+- Barry accepted A13 (closing Werf): D8, worked into WRF-R30, FLOW.05 and ARCHITECTURE.md 6.11.
+
+## Validation round 1 of step 2, A14 and the walkthrough (23 Dec 2026)
+
+- One reviewer with four lenses, one verifier: 23 findings in, 22 clusters kept (1 blocker, 11 major, 10 minor), 0 refuted. The corrections without a choice are worked in, and come back at the approval.
+- The blocker: a move of a folder to another disk could delete a file that was saved during the copy. Werf now deletes only files that it copied and that did not change.
+- Open for Barry: V1 (drop the folder copy of A1), V2 (old copies go at the next start), V3 (replacing on a disk without a Trash).
+- Barry accepted A14 (D9), and seven changes after a walkthrough of the mock-up (D10). Both came through another session.
+- Added while writing D10 down: "newest" in Downloads means date added, and a name clash on a folder that is not in view opens that folder in the other pane.
+- Step 1 waits for Barry's approval of D7 to D10.
+
+## Six more changes from the owner (D11, 23 Dec 2026)
+
+- After a pass over earlier answers that ruled something out, Barry agreed to six changes. Five are worked in: build order, a list of recent moves, "Always allow for this folder", own favorites, dragging with any application. New: WRF-R90 and WRF-R91.
+- The sixth, a warning when a session starts in a folder without safety copies, waits for 02-r1 V1: when the folder copy is dropped, the warning holds for every folder.
+- Filled in, for Barry's approval: recent moves go back 30 days and can be put back; a folder dropped between two favorites becomes a favorite; WRF-R18 and WRF-R21 move to phase 1 with the cloud drives.
+- Counts: 88 requirements, 18 process steps.
+- Answer to 02-r1 V1: the folder copy stays, as a setting (D12), against the advice of the review. The warning of the sixth change is worked in with it.
+
+## Step 1 approved again (23 Dec 2026)
+
+- Barry accepted 02-r1 V2 and V3, and approved step 1 with D7 to D12.
+- Counts: 88 requirements, 18 process steps, 0 open questions.
+- Next: a short check of the changed parts of the architecture, then Barry's approval of step 2.
+
+## Validation round 2 of step 2 and resizing (23 Dec 2026)
+
+- One fresh agent read only the changed parts: 11 findings (5 major, 6 minor), no questions. All 24 edits are worked in. Two of them make WRF-R06 and WRF-R08 clearer.
+- Drag and drop with other applications is not tested yet; four tests are added to phase 0.
+- D13: Barry wants to change the size of the panes by dragging. New: WRF-R92, also in the mock-up. Filled in for his approval: the minimum sizes, and what a double click does on the other edges.
+- Counts: 89 requirements, 18 process steps, 0 open questions. Steps 1 and 2 wait for Barry's approval.
+- Barry tried the mock-up and missed two things: adding a folder to the favorites by dragging, and the contents of text files in the preview. Both are in now. WRF-R66 also names the title and the space below the list as a place to drop, for his approval.
+- D14: Barry did not recognise the marks on the divider. They now show only after "Compare", and explain themselves. Each section of the sidebar can be hidden, and tags are off at the start. Filled in for his approval: half of the names of the smaller folder with at least three, and Compare and Sync as two steps of one thing.
+- The mock-up now copies a differing item from the active pane, as V5 says; before, it took the newer one.
+
+## Steps 1 and 2 approved (23 Dec 2026)
+
+- Barry approved step 1 with D7 to D14 and step 2, the architecture, and said yes to putting both on the public repository.
+- Next: the trial app of phase 0 for the open tests of section 9.2, and step 3, the user stories.
