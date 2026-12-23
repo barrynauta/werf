@@ -216,6 +216,7 @@ The columns give way from the right: Created, Added, Kind, Changed, then Size. T
 | No clash | one line, Enter runs | |
 | Clash inside a folder that merges | the second line names it with its path in the folder | `ghost.current` |
 | Disk without a Trash | a warning appears as soon as "Replace" is chosen, before Enter | `ghost.noTrash` |
+| Folder that cannot be replaced | "Replace" is left out, and one line says why (D21) | `ghost.folderNoTrash`, `ghost.sourceInside` |
 | An item changed meanwhile | the row says so; Enter skips it and D7 lists it | `ghost.row.changed`, `ghost.allChanged` |
 | Out of view | the line stays. Enter only shows the ghost files again and runs nothing | `ghost.outOfView` |
 | Another change is asked for | refused until this plan is decided | `msg.planOpen` |
@@ -446,6 +447,9 @@ US-7 (20 criteria) is a story of the core and is tested without a window. What t
 | US-6 | AC22 | SC5 | `ghost.outOfView` |
 | US-6 | AC26 | SC5 | Option with a letter |
 | US-6 | AC23, AC24 | SC2 | a folder in the list lights up (P8) |
+| US-6 | AC27 | SC5 | `ghost.replace` |
+| US-6 | AC28 | SC5 | `ghost.folderNoTrash` |
+| US-6 | AC29 | SC5 | `ghost.sourceInside` |
 | US-8 | AC1, AC11 | SC2 | panes work during a copy |
 | US-8 | AC2 | SC6 | progress and Pause |
 | US-8 | AC3, AC15 | SC6 | Pause, then Go On |
@@ -472,6 +476,7 @@ US-7 (20 criteria) is a story of the core and is tested without a window. What t
 | US-9 | AC17 | SC5 | Enter after "Put Back" |
 | US-9 | AC18 | SC7 | `moves.notNow`, `reason.placeTaken` |
 | US-9 | AC19 | SC7 | `moves.notNow`, `reason.noTrash` |
+| US-9 | AC20 | D7 | `undo.part.one` |
 | US-10 | AC1, AC2 | SC2 | drag out |
 | US-10 | AC3, AC4, AC6, AC12 | SC2 | drop from another app |
 | US-10 | AC5 | SC1 | drop on a place |
@@ -532,4 +537,4 @@ US-7 (20 criteria) is a story of the core and is tested without a window. What t
 | US-14 | AC12 | SC2 | date columns |
 | US-14 | AC14 | SC1 | places row follows the file |
 
-Mapped: 233 of 253 criteria, of which 7 need no screen; the other 20 are US-7.
+Mapped: 237 of 259 criteria, of which 7 need no screen; the other 22 are US-7.
