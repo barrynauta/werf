@@ -150,3 +150,8 @@ One entry per event, newest last. Entries are never rewritten; a correction is a
 
 - At Barry's request the literal quotes in the input files, questions, decisions, ADR-001 and this journal are now written as requirements and decisions. No requirement and no decision changed.
 - The approval of step 1 is recorded again on the new wording, with the same approver and date.
+
+## Step 2 started: tests on the Mac (23 Dec 2026)
+
+- Barry: "yes" to starting step 2 with small tests. Results in 02-architecture/SPIKE.md: 9 passed or partly passed, 3 not tested yet (pCloud, cloud actions, Full Disk Access in a terminal).
+- Next: the architecture draft.
