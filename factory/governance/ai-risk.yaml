@@ -1,0 +1,11 @@
+# AI risk classification of this project: the governance layer. Set by the owner. PROPOSED at the handover,
+# 23 Dec 2026; the gate waits until the owner confirms it.
+ai_risk:
+  ai_act_tier: minimal
+  data_level: 1
+  rationale: >-
+    A personal file manager for one user on his own Mac. Runs are fed only with the public specifications of
+    github.com/barrynauta/werf and made-up test files; no real files, names or folders reach an agent. The app
+    takes no decisions about people and is not an Annex III use (working assumption, not legal advice).
+  confirmed_by: ""
+  account: personal

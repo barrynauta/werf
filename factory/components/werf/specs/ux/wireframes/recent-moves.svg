@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 340" width="860" height="340" font-family="-apple-system, Helvetica, Arial, sans-serif"><title>Recent moves</title><rect width="100%" height="100%" fill="#e6e6e6"/><rect x="20" y="20" width="820" height="300" rx="16" fill="#fff" stroke="#888"/>
+<text x="40" y="52" font-size="15" text-anchor="start" fill="#222" font-weight="700">Recent Moves</text>
+<text x="170" y="52" font-size="12" text-anchor="start" fill="#555">The last 30 days, on this Mac only.</text>
+<rect x="640" y="34" width="180" height="26" rx="13" fill="#fff" stroke="#888"/>
+<text x="654" y="52" font-size="12" text-anchor="start" fill="#777">Filter by name</text>
+<text x="40" y="86" font-size="11" text-anchor="start" fill="#555">When</text>
+<text x="180" y="86" font-size="11" text-anchor="start" fill="#555">What</text>
+<text x="280" y="86" font-size="11" text-anchor="start" fill="#555">Item</text>
+<text x="460" y="86" font-size="11" text-anchor="start" fill="#555">From</text>
+<text x="640" y="86" font-size="11" text-anchor="start" fill="#555">To</text>
+<rect x="30" y="94" width="800" height="28" rx="4" fill="#ddd" stroke="#ddd"/>
+<text x="40" y="112" font-size="12" text-anchor="start" fill="#222">Yesterday, 16:20</text>
+<text x="180" y="112" font-size="12" text-anchor="start" fill="#222">Moved</text>
+<text x="280" y="112" font-size="12" text-anchor="start" fill="#222">scan_0417.pdf</text>
+<text x="460" y="112" font-size="12" text-anchor="start" fill="#222">Downloads</text>
+<text x="640" y="112" font-size="12" text-anchor="start" fill="#222">Dropbox › House</text>
+<text x="40" y="142" font-size="12" text-anchor="start" fill="#222">Yesterday, 16:05</text>
+<text x="180" y="142" font-size="12" text-anchor="start" fill="#222">Copied</text>
+<text x="280" y="142" font-size="12" text-anchor="start" fill="#222">200 items</text>
+<text x="460" y="142" font-size="12" text-anchor="start" fill="#222">images</text>
+<text x="640" y="142" font-size="12" text-anchor="start" fill="#222">Backup › images</text>
+<text x="40" y="172" font-size="12" text-anchor="start" fill="#222">Yesterday, 11:48</text>
+<text x="180" y="172" font-size="12" text-anchor="start" fill="#222">Renamed</text>
+<text x="280" y="172" font-size="12" text-anchor="start" fill="#222">plan 2.md</text>
+<text x="460" y="172" font-size="12" text-anchor="start" fill="#222">plan.md</text>
+<text x="640" y="172" font-size="12" text-anchor="start" fill="#222">plan 2.md</text>
+<text x="40" y="202" font-size="12" text-anchor="start" fill="#222">21 Dec 2026, 09:12</text>
+<text x="180" y="202" font-size="12" text-anchor="start" fill="#222">To the Trash</text>
+<text x="280" y="202" font-size="12" text-anchor="start" fill="#222">old-logo.svg</text>
+<text x="460" y="202" font-size="12" text-anchor="start" fill="#222">harbour-site</text>
+<text x="640" y="202" font-size="12" text-anchor="start" fill="#222">Trash</text>
+<text x="40" y="250" font-size="12" text-anchor="start" fill="#777">plan 2.md stays where it is: it has changed since.</text>
+<rect x="40" y="276" width="100" height="26" rx="13" fill="#f2f2f2" stroke="#666"/>
+<text x="90.0" y="293" font-size="12" text-anchor="middle" fill="#222">Empty List…</text>
+<rect x="490" y="276" width="140" height="26" rx="13" fill="#f2f2f2" stroke="#666"/>
+<text x="560.0" y="293" font-size="12" text-anchor="middle" fill="#222">Show Where It Is</text>
+<rect x="638" y="276" width="90" height="26" rx="13" fill="#f2f2f2" stroke="#666"/>
+<text x="683.0" y="293" font-size="12" text-anchor="middle" fill="#222">Put Back</text>
+<rect x="736" y="276" width="84" height="26" rx="13" fill="#f2f2f2" stroke="#666"/>
+<text x="778.0" y="293" font-size="12" text-anchor="middle" fill="#222">Close</text></svg>
