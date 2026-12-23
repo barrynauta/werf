@@ -138,3 +138,8 @@ One entry per event, newest last. Entries are never rewritten; a correction is a
 - The mock-up follows: a tab that Claude opens waits behind, a plan of a session waits as a notice, a session outside Werf asks first.
 - Counts: 85 requirements, 18 process steps, 50 questions answered, 0 open.
 - Next: Barry's approval of step 1, then step 2 (architecture), which starts with the tests under "For later steps" in both VERIFIED.md files.
+
+## Repository made public (23 Dec 2026)
+
+- Barry agreed to make Werf public. The screenshots of other apps are not part of the repository; the descriptions in `inputs/ui-references/README.md` stay.
+- Public repository: https://github.com/barrynauta/werf. Pull requests 1 to 3 from before that date are in a private archive.

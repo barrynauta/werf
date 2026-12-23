@@ -49,4 +49,4 @@ One limit: Barry has already seen this mock-up and liked it, so he may hesitate 
 
 ## If it is kept
 
-One pull request on SAIL: the step 1 writer brief and requirements template for `pna`, the question table template, and a check that every flow names a situation. Until then this page stays in the Werf repository, which is private; SAIL is public.
+One pull request on SAIL: the step 1 writer brief and requirements template for `pna`, the question table template, and a check that every flow names a situation. Until then this page stays in the Werf repository.
