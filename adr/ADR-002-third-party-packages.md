@@ -22,7 +22,7 @@ STD-11 prefers Apple's frameworks. Werf needs five things for which this step fo
 
 ### 1.3 Scope and non-scope
 
-Covers packages that are built into Werf. git, qmd and Claude Code are programs that Werf starts, not packages.
+Covers packages that are built into Werf. git and Claude Code are programs that Werf starts, not packages.
 
 ## 2. Capability context
 

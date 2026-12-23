@@ -22,7 +22,7 @@ flowchart LR
   claude <-->|look, propose, report changes| helper[WerfLink helper]
   helper <--> app
   app -->|request without tools| oneshot[Claude Code, one answer]
-  app --> tools[git, qmd]
+  app --> tools[git]
   app --> term[Warp, Terminal, iTerm]
   app --> mac[Quick Look, Spotlight, Trash, Share, AirDrop]
 ```
@@ -35,7 +35,7 @@ flowchart LR
 | Dropbox, Google Drive, iCloud Drive, OneDrive | files in their folders | yes | the location shows as unavailable |
 | pCloud Drive | files on its own drive; not tested (S4) | yes | the same |
 | Warp, Terminal, iTerm | a folder that Werf opens there | no | Werf offers another one |
-| git, qmd | status and search results, read only | no | column, lens or search says so |
+| git | status, read only | no | column or lens says so |
 | Time Machine, git or sync | Werf's data folder | yes, a restore or a sync | nothing changes |
 
 ## 2. Parts
@@ -43,7 +43,7 @@ flowchart LR
 | Part | Kind | What it does | Requirements |
 |---|---|---|---|
 | WerfCore | Swift package, target 1 | Domain model, planner, clashes, queue, journal, undo, compare, stack, recipes, permissions, limits, clock, storage protocols. No window code, no direct calls to macOS services | all rules in WRF-R24 to WRF-R89; WRF-R57 |
-| WerfSystem | the same package, target 2 | The real versions of the core's protocols: file system, file events, Trash, cloud state, favorites, Spotlight, git, qmd, Claude Code readers, data files | WRF-R09, WRF-R17 to WRF-R21, WRF-R43, WRF-R66, WRF-R85, WRF-R86 |
+| WerfSystem | the same package, target 2 | The real versions of the core's protocols: file system, file events, Trash, cloud state, favorites, Spotlight, git, Claude Code readers, data files | WRF-R09, WRF-R17 to WRF-R21, WRF-R43, WRF-R66, WRF-R85, WRF-R86 |
 | Werf | macOS app | The window, keyboard, previews, terminal tabs, notices. Holds no rules of its own (NAT-04) | WRF-R01 to WRF-R16, WRF-R59 to WRF-R81 |
 | WerfLink | small program inside the app, not on the PATH | Started by Claude Code. Passes calls and reports between a session and Werf; starts the shell of a terminal tab. Decides nothing | WRF-R82 to WRF-R84, WRF-R13 |
 | werfcore-test | small program in the repository only, never in the app (A5) | Lets the factory test the core from outside | WRF-R46, WRF-R50, WRF-R57 |
@@ -367,7 +367,7 @@ sequenceDiagram
 | FLOW.06 | Drives are found as folders of their apps; state per item from S3 | 4.7 |
 | FLOW.07 | Stack checks each path, then a plan, or macOS Share and AirDrop | 4.1 |
 | FLOW.08 | A `trash` step without ghost files; "Delete now" and "Empty" after their own confirmation | 4.1 |
-| FLOW.09 | One bar: filter in memory; folders from places, favorites, history and typed path; commands from one list; meaning from qmd | none |
+| FLOW.09 | One bar: filter in memory; folders from places, favorites, history and typed path; commands from one list; files from Spotlight | none |
 | FLOW.10 | `UserData` holds tabs and workspaces | 4.2 |
 | FLOW.11 | Compare makes a plan with origin `sync` | 4.1 |
 | FLOW.12 | Zip listing as a read only folder; copying out is an `extract` step; tags as a `setTags` step | 4.1 |
@@ -395,7 +395,7 @@ The core returns one closed set of errors; the texts come in step 4. No error le
 | `noPreview`, `askDownload`, `downloadFailed` | FLOW.04, FLOW.06 | text in the preview; one question; file stays online only |
 | `driveUnavailable` | FLOW.06 | location shown as unavailable |
 | `shellBusy`, `otherFolder` | FLOW.05 | nothing is sent; quiet line in the Claude tab |
-| `programMissing`, `noAnswer` (terminal, git, qmd, Claude Code) | FLOW.05, FLOW.09, FLOW.15, FLOW.17, FLOW.19 | said once at the place of use, all else works; processes are stopped at their time limit |
+| `programMissing`, `noAnswer` (terminal, git, Spotlight, Claude Code) | FLOW.05, FLOW.09, FLOW.15, FLOW.17, FLOW.19 | said once at the place of use, all else works; processes are stopped at their time limit |
 | `noMatch`, `notIndexed` | FLOW.09 | said, with "Ask Claude" offered |
 | `compareUnreadable` | FLOW.11 | items named and left out of the plan |
 | `zipDamaged`, `zipProtected` | FLOW.12 | said; nothing is written |
@@ -415,7 +415,7 @@ The core returns one closed set of errors; the texts come in step 4. No error le
 | I4 | MCP tools | Claude session and WerfLink | 5.4 | new, on the MCP standard |
 | I5 | local socket and hook reports | WerfLink and the app | 5.5 | new |
 | I6 | request and answer | app and Claude Code without tools | 5.6 | new, on Claude Code's options (S7) |
-| I7 | readers of other programs | WerfSystem and git, qmd, Finder's lists, Claude Code's files | 5.7 | existing |
+| I7 | readers of other programs | WerfSystem and git, Spotlight, Finder's lists, Claude Code's files | 5.7 | existing |
 | I8 | test program | the factory and the core | 5.8 | new (A5) |
 
 ### 5.1 File system protocol (I1)
@@ -547,7 +547,7 @@ Each is one type behind one protocol, so that a format change breaks one place (
 | Recent documents | Spotlight, last used date (Q26); recent folders from Werf's own history (A8) | section is empty and says so |
 | Claude sessions | only `~/.claude/sessions/<pid>.json` (S6); never the `.key` files next to them. Only `interactive` and `bg`, only when the process lives; a session with another Claude Code process above it is left out | `unknown`, and the hook reports still work |
 | git | `git status --porcelain=v2 -z`, without optional locks, with the file monitor and hooks switched off by option; only when the column or lens is on; 10 s | status is empty with a reason |
-| qmd | `qmd query --no-rerank --json` on the collection that holds the folder, then filtered to the folder; 10 s (A7) | says so |
+| Finding files | Spotlight through macOS, limited to the open folder or to the whole Mac; at most 200 results, the rest counted; 10 s. Typed text goes in as data, never as a piece of query language (D7) | says so |
 | Cloud state | S3 | shown as an ordinary file |
 
 Before git runs, Werf checks that Apple's command line tools are installed, so that no install window appears. All programs are started with a list of arguments, never through a shell text.
@@ -665,7 +665,7 @@ Quick Look gives previews and thumbnails. Before any call Werf checks the cloud 
 | NAT-10 | outside the sandbox, hardened runtime on, no entitlement in the first build; each one that a test shows to be needed is listed here with its reason |
 | NAT-11 | Werf holds no secret of its own; Claude Code keeps its own login. macOS logging with privacy marks, plus the log folder of 5.3, which "Share log" exports |
 | NAT-17 | macOS 27.0 or later; signed on this Mac with one fixed local certificate, so that Full Disk Access should survive a rebuild |
-| NAT-18 | everything from sessions, answers, git, qmd and file names is checked data; control and direction characters in names are shown visibly |
+| NAT-18 | everything from sessions, answers, git, Spotlight and file names is checked data; control and direction characters in names are shown visibly |
 | NAT-19 | a theme is one set of design tokens (step 4) |
 
 Security events are logged with a code: call refused, permission given or taken back, marked Enter refused, content permission given (OWT-A09).
@@ -684,6 +684,19 @@ Security events are logged with a code: call refused, permission given or taken 
 | A secret file goes along with a request | the list `.env*`, `*.pem`, `*.key`, `*.p12`, `id_*`, `*.kdbx`, `.netrc`, `.ssh`, `.aws`, `.gnupg`, `.claude`, `credentials*` (a setting); and all hidden files. They go only when the content question names them |
 | A folder link leads out of the folder | links are not followed in listing for Claude, compare, sizes and folder copies |
 | A repository's settings make git run a program | file monitor and hooks off; see section 9 |
+
+### 6.11 Closing and quitting (A13, D8)
+
+| Moment | Werf does |
+|---|---|
+| The window closes | hides it; the queue, terminals, connection and recording go on |
+| Quit, nothing runs | saves the window state, closes the journal, removes the socket, ends |
+| Quit, something runs | delays the end and shows one dialog. It lists the queue, each terminal with a program in front of its shell, and each Claude tab that is `working` or has a question open |
+| Finish the copies and then quit | takes no new work, ends when the queue is empty; a copy that needs a choice brings the dialog back |
+| Quit now | stops the queue as a cancel does (6.2); answers `cancelled` to sessions with a waiting plan; sends the programs in the tabs a hang-up, waits 5 seconds, then ends them; removes a folder clone that is in use |
+| Log out, restart or shut down | the same dialog; without an answer macOS cancels the log out or stops Werf, and the next start recovers (4.2) |
+
+Which program runs in front is read from the terminal itself, not guessed from the screen. Sessions outside Werf are not named: they go on, and WerfLink ends normally when the socket is gone (5.5).
 
 ## 7. NFRs
 
@@ -743,7 +756,7 @@ All proposed. The level of all is design, unless named.
 | AD-16 | Terminal programs start without Werf's Full Disk Access (A3) | pass it on: simpler, wider reach | design | OWT-A02, NAT-10 | WRF-R13, WRF-R52 |
 | AD-17 | A session that is `idle` shows as "waiting for the user"; an open question gets its own mark | a fifth state: not in WRF-R85 | design | DDD-04 | WRF-R85, WRF-R89 |
 | AD-18 | A test program outside the app (A5) | test only through the window: slow, and crash points cannot be reached | contract | PRIN-02, NAT-15 | WRF-R50, WRF-R57 |
-| AD-19 | git is the installed program; qmd is its command without the slow second ranking (A7) | a git library: another package; qmd's own server: a process to manage | design | REUSE-03 | WRF-R43, WRF-R86 |
+| AD-19 | git is the installed program; files are found with Spotlight (D7) | a git library: another package; an index of our own or qmd: a project of its own, and a link to a knowledge base | design | REUSE-03 | WRF-R43, WRF-R86 |
 | AD-20 | Folder sizes are counted in the background at low priority, kept in memory for 2,000 folders and dropped on a file event | keep them on disk: old numbers after a restart | design | NFR-05, NAT-12 | WRF-R09 |
 
 ### 8.1 Build order
@@ -753,9 +766,9 @@ All proposed. The level of all is design, unless named.
 | 0 Trial app | the open tests of 9.2 that need an app | none finished | each test has a result |
 | 1 File manager | two panes, list view, file changes with ghost files, queue, undo, Trash, tabs, right-click menu, one bar with filter, folder and commands | WRF-R01, WRF-R02, WRF-R04 to WRF-R06, WRF-R09, WRF-R10, WRF-R27, WRF-R28, WRF-R30 to WRF-R37, WRF-R44, WRF-R60 to WRF-R62, WRF-R67, WRF-R70, WRF-R71, WRF-R73, WRF-R81, and the quality targets WRF-R45 to WRF-R58 | Barry can use it for a day instead of Finder |
 | 2 Claude and terminal | terminal and Claude tabs, stack, look, propose, changes view, sessions | WRF-R03, WRF-R13 to WRF-R16, WRF-R24 to WRF-R26, WRF-R63, WRF-R76, WRF-R82 to WRF-R85, WRF-R88, WRF-R89 | a session proposes a plan, and its own edits can be put back |
-| 3 Daily comfort | previews, other views, sidebar, cloud drives, places, themes | WRF-R07, WRF-R08, WRF-R11, WRF-R12, WRF-R17 to WRF-R21, WRF-R38, WRF-R42, WRF-R59, WRF-R64 to WRF-R66, WRF-R68, WRF-R69, WRF-R79, WRF-R80 | it can replace Path Finder |
+| 3 Daily comfort | previews, other views, sidebar, cloud drives, places, finding files, themes | WRF-R07, WRF-R08, WRF-R11, WRF-R12, WRF-R17 to WRF-R21, WRF-R38, WRF-R42, WRF-R59, WRF-R64 to WRF-R66, WRF-R68, WRF-R69, WRF-R79, WRF-R80, WRF-R86 | it can replace Path Finder |
 | 4 Extras | compare and sync, divider, lenses, marks, zip, git, duck | WRF-R39, WRF-R41, WRF-R43, WRF-R72, WRF-R74, WRF-R75, WRF-R77 | as the stories say |
-| 5 Plain words | requests, recipes, search by meaning | WRF-R78, WRF-R86, WRF-R87 | as the stories say |
+| 5 Plain words | requests, recipes | WRF-R78, WRF-R87 | as the stories say |
 
 Menu items and window areas appear with the phase that fills them. The 7 day measurement of WRF-R29 starts after phase 1 and is repeated after phase 3. The order keeps D3 (WRF-R82 to WRF-R84 after the ghost files) and WRF-R78 (after WRF-R71 to WRF-R77).
 
@@ -778,7 +791,7 @@ Checks on 23 Dec 2026, with made-up files, except T2, which read the existing qm
 | # | Check | Result |
 |---|---|---|
 | T1 | zsh follows a folder by a listener on a private channel | works at an empty prompt; does nothing when text is on the line; waits while a command runs and then follows. A folder name that holds a command was not run |
-| T2 | qmd search time | full query 55 and 59 s; meaning only 38 s; without the second ranking 2.2 s. One or two runs each |
+| T2 | qmd search time | full query 55 and 59 s; meaning only 38 s; without the second ranking 2.2 s. One or two runs each. Not used any more (D7) |
 | T3 | 20,000 files in 200 folders | `clonefile` on the folder 0.17 s, copying file by file as clones 2.2 s. Apple's manual advises against `clonefile` on folders; the limit of 20,000 items is there for that reason |
 | T4 | Signature of Claude Code 2.1.357 | hardened, identifier `com.anthropic.claude-code`, a fixed team id |
 
@@ -864,4 +877,4 @@ Points for step 2 from the validation rounds:
 | r2 K10 secret files | 6.10 |
 | r2 K11 Full Disk Access in a terminal | A3, 9.2 |
 | r2 K13 session list | S6, 5.7 |
-| r2 K14 time limit of qmd | 5.7, A7 |
+| r2 K14 time limit of qmd | not needed any more (D7) |

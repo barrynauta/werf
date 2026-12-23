@@ -320,7 +320,7 @@ const hit=()=>{const v=$('#q').value,t=v.slice(1).trim().toLowerCase(),p=S.panes
  else if(v[0]==='>')hits=cmds().filter(c=>c[0].toLowerCase().includes(t));
  else if(v[0]==='?')hits=t?[[v.slice(1).trim(),'Show me the plan',()=>/invoice/.test(t)?/supplier/.test(t)?consent():rename(INV):plan(t)]]:[['Old PDFs to Archive','Recipe',()=>plan('pdf archive')],['Invoices: date first','Recipe',()=>rename(INV)],['Ask something new','Type it',()=>open('? ')]];
  else if(!v)hits=[['Go to a folder','/',()=>open('/')],['Do something','>',()=>open('>')],['Ask in plain words','?',()=>open('?')]];
- const plain=v&&!/^[\/>?]/.test(v);if(plain){p.flt=v;p.cur=0;if(!kids(S.act).length){p.flt='';if(/contract|notice/i.test(v))hits.push(['Contract yard.pdf','Found by meaning, on this Mac',()=>{go(S.act,P1);S.panes[S.act].sel=new Set(['Contract yard.pdf']);draw()}]);hits.push([`Ask Claude: ${v}`,'⏎ sends it',()=>{say(['me',v],['','In the mock-up I only know a few requests. Try the buttons under the window.'])}])}}else p.flt='';draw();S.pick=0;show(plain&&!hits.length)};
+ const plain=v&&!/^[\/>?]/.test(v);if(plain){p.flt=v;p.cur=0;if(!kids(S.act).length){p.flt='';if(/notice|period/i.test(v))hits.push(['Contract yard.pdf','Text inside the file, found with Spotlight',()=>{go(S.act,P1);S.panes[S.act].sel=new Set(['Contract yard.pdf']);draw()}]);hits.push([`Ask Claude: ${v}`,'⏎ sends it',()=>{say(['me',v],['','In the mock-up I only know a few requests. Try the buttons under the window.'])}])}}else p.flt='';draw();S.pick=0;show(plain&&!hits.length)};
 const show=pl=>{$('#hits').innerHTML=pl?`<p>${kids(S.act).length} match in ${esc(S.panes[S.act].path.at(-1)||root.n)}. Enter keeps the filter, esc clears it.</p>`:hits.length?hits.map((h,i)=>`<button data-h="${i}" class="${i===S.pick?'on':''}"><span>${esc(h[0])}</span><em>${esc(h[1])}</em></button>`).join(''):'<p>Nothing found</p>'};
 const open=(v='')=>{$('#bar').hidden=false;$('#q').value=v;$('#q').focus();hit()};
 const shut=()=>{$('#bar').hidden=true;$('#q').blur()};
@@ -377,7 +377,7 @@ const cdemos=[['Sees what you see',()=>{two();S.panes[1].sel=new Set(['README.md
  ['Session in Warp asks',()=>{reset();S.consent={t:'The session boat-shed in Warp wants to see and use Werf',yes:'Allow this session',no:'No',ok:()=>{toast('boat-shed may use Werf until that session ends');draw()},not:()=>{toast('boat-shed gets nothing');draw()}};draw()}],
  ['Asks to read contents',()=>{reset();say(['me','Put the supplier in the names of the invoices']);consent()}],
  ['What changed',()=>{reset();CH.forEach(c=>c.back=0);cs=0;S.chg=1;draw()}],
- ['Search by meaning',()=>{reset();open('contract with the notice period')}],
+ ['Find in files',()=>{reset();open('notice period')}],
  ['Recipes',()=>{reset();open('?')}]];
 $('#cdemos').innerHTML=cdemos.map((d,i)=>`<button data-d="${i}">${d[0]}</button>`).join('');$('#cdemos').onclick=e=>{const b=e.target.closest('button');if(b){b.blur();cdemos[b.dataset.d][1]()}};
 $('#demos').innerHTML=demos.map((d,i)=>`<button data-d="${i}">${d[0]}</button>`).join('');

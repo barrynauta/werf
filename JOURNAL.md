@@ -168,3 +168,11 @@ One entry per event, newest last. Entries are never rewritten; a correction is a
 - ADR-002 (five packages) is accepted.
 - Cloud test (A6): Dropbox and iCloud Drive passed. The Google Drive app was not running and pCloud was not mounted, so these wait.
 - Barry asked what happens when Werf is closed. Step 1 covered only a running copy, so this became question A13.
+
+## Spotlight instead of qmd (D7, 23 Dec 2026)
+
+- Barry decided in another session that Werf finds files with Spotlight and has no link of its own to a knowledge base. Worked into step 1, the architecture draft and the mock-up. It replaces Q38 and A7.
+- A quick check: a text search in a large folder took 0.2 s with Spotlight, a name search over all source folders 1.7 s.
+- That Claude turns a vague question into Spotlight searches is a proposal only: question A14.
+- Step 1 waits for Barry's approval of this change.
+- Barry accepted A13 (closing Werf): D8, worked into WRF-R30, FLOW.05 and ARCHITECTURE.md 6.11.
