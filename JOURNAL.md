@@ -118,3 +118,10 @@ One entry per event, newest last. Entries are never rewritten; a correction is a
 - New: WRF-R81 (open and sort), FLOW.16 (right-click actions).
 - Counts: 81 requirements, 16 process steps, 42 questions answered, 0 open. check_files passes; check_ids shows only the coverage findings that wait for step 3.
 - Next: Barry's approval of step 1, then step 2 (architecture). The points for later steps are in validation/01-r1/VERIFIED.md.
+
+## Werf becomes a Claude-driven file manager (23 Dec 2026)
+
+- Barry asked for one more round before approving step 1, and said "yes to all" to the proposal: D3 (Claude sees and uses Werf), D4 (no plugins in version 1), D5 (no batch rename screen).
+- Added: WRF-R82 to WRF-R88, FLOW.17 to FLOW.19, Q34 to Q38 (open). Taken out: WRF-R22, WRF-R23, WRF-R40, FLOW.13; their ids are not used again.
+- Counts: 85 requirements, 18 process steps, 42 questions answered, 5 open.
+- Next: validation round 2, on the new and changed parts only (one reviewer, one verifier).
