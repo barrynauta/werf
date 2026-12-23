@@ -192,3 +192,4 @@ One entry per event, newest last. Entries are never rewritten; a correction is a
 - The sixth, a warning when a session starts in a folder without safety copies, waits for 02-r1 V1: when the folder copy is dropped, the warning holds for every folder.
 - Filled in, for Barry's approval: recent moves go back 30 days and can be put back; a folder dropped between two favorites becomes a favorite; WRF-R18 and WRF-R21 move to phase 1 with the cloud drives.
 - Counts: 88 requirements, 18 process steps.
+- Answer to 02-r1 V1: the folder copy stays, as a setting (D12), against the advice of the review. The warning of the sixth change is worked in with it.

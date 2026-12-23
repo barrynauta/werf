@@ -2,7 +2,7 @@
 
 Status: draft, 23 Dec 2026. Approver: architect (Barry). Drafted by AI from the approved step 1, against the Personal App SAT (SAT.md), the rules (RULES.md) and the baseline (STANDARDS.md). The answers to A1 to A14 in [QUESTIONS.md](QUESTIONS.md) are worked in. Test results are in [SPIKE.md](SPIKE.md), cited as S1 to S13.
 
-Traces to: WRF-R01 to WRF-R91 and FLOW.01 to FLOW.19 (section 10), decisions D1 to D11, ADR-001 and ADR-002 (accepted).
+Traces to: WRF-R01 to WRF-R91 and FLOW.01 to FLOW.19 (section 10), decisions D1 to D12, ADR-001 and ADR-002 (accepted).
 
 Baseline applied: STD-01, STD-03, STD-04, STD-06 to STD-14.
 
@@ -660,7 +660,7 @@ These values are in files that another program can edit (5.3). Werf keeps in its
 | No file event in the folder during the command, after macOS has handed over the events that still wait | the clone is thrown away without comparing |
 | No report after the tool, for example when the user refused the permission | at the end of the turn or session Werf compares, keeps the copy when something changed and removes it when not |
 
-Clones share their disk space with the original until one of them changes. No folder clone is made when the folder is the home folder or a disk's top folder, holds more than 20,000 items, lies in a cloud drive or on another disk than the state folder; then the command's effects are only listed. Changes found through a command are marked "probably this session", because another program can write in the same moments.
+Clones share their disk space with the original until one of them changes. Commands that run at the same moment in one folder share one clone. No folder clone is made when the folder is the home folder or a disk's top folder, holds more than 20,000 items, lies in a cloud drive or on another disk than the state folder; then the command's effects are only listed, and Werf says so in a quiet line when the session starts. The folder clone is a setting, on at the start; switched off, the same line shows (D12). Changes found through a command are marked "probably this session", because another program can write in the same moments.
 
 At 1 GB the oldest versions go first. A final delete in Werf also removes the versions of that item and of everything below a deleted folder, found by path and by file id. This works for "Delete now" and "Empty" in Werf, not for Finder.
 
