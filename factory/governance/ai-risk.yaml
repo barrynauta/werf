@@ -1,5 +1,5 @@
-# AI risk classification of this project: the governance layer. Set by the owner. PROPOSED at the handover,
-# 23 Dec 2026; the gate waits until the owner confirms it.
+# AI risk classification of this project: the governance layer. Set by the owner. Proposed at the handover
+# and confirmed by Barry on 23 Dec 2026 ("Yes" to lowest risk, public data only, own account).
 ai_risk:
   ai_act_tier: minimal
   data_level: 1
@@ -7,5 +7,12 @@ ai_risk:
     A personal file manager for one user on his own Mac. Runs are fed only with the public specifications of
     github.com/barrynauta/werf and made-up test files; no real files, names or folders reach an agent. The app
     takes no decisions about people and is not an Annex III use (working assumption, not legal advice).
-  confirmed_by: ""
+  confirmed_by: "Barry Nauta, 23 Dec 2026"
   account: personal
+  account_exception:
+    accepted_by: "Barry Nauta, owner"
+    date: "2026-12-23"
+    scope: >-
+      A personal project outside Commission work: Werf is Barry's own file manager, built on his own account
+      with public specifications and made-up test files. The corporate account condition of DG CNECT applies to
+      Commission work, not to this project.
