@@ -185,3 +185,10 @@ One entry per event, newest last. Entries are never rewritten; a correction is a
 - Barry accepted A14 (D9), and seven changes after a walkthrough of the mock-up (D10). Both came through another session.
 - Added while writing D10 down: "newest" in Downloads means date added, and a name clash on a folder that is not in view opens that folder in the other pane.
 - Step 1 waits for Barry's approval of D7 to D10.
+
+## Six more changes from the owner (D11, 23 Dec 2026)
+
+- After a pass over earlier answers that ruled something out, Barry agreed to six changes. Five are worked in: build order, a list of recent moves, "Always allow for this folder", own favorites, dragging with any application. New: WRF-R90 and WRF-R91.
+- The sixth, a warning when a session starts in a folder without safety copies, waits for 02-r1 V1: when the folder copy is dropped, the warning holds for every folder.
+- Filled in, for Barry's approval: recent moves go back 30 days and can be put back; a folder dropped between two favorites becomes a favorite; WRF-R18 and WRF-R21 move to phase 1 with the cloud drives.
+- Counts: 88 requirements, 18 process steps.

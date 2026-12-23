@@ -2,7 +2,7 @@
 
 Status: draft, 23 Dec 2026. Approver: architect (Barry). Drafted by AI from the approved step 1, against the Personal App SAT (SAT.md), the rules (RULES.md) and the baseline (STANDARDS.md). The answers to A1 to A14 in [QUESTIONS.md](QUESTIONS.md) are worked in. Test results are in [SPIKE.md](SPIKE.md), cited as S1 to S13.
 
-Traces to: WRF-R01 to WRF-R89 and FLOW.01 to FLOW.19 (section 10), decisions D1 to D10, ADR-001 and ADR-002 (accepted).
+Traces to: WRF-R01 to WRF-R91 and FLOW.01 to FLOW.19 (section 10), decisions D1 to D11, ADR-001 and ADR-002 (accepted).
 
 Baseline applied: STD-01, STD-03, STD-04, STD-06 to STD-14.
 
@@ -29,7 +29,7 @@ flowchart LR
 
 | Program | Shares what with Werf | Can change it while Werf runs | When it is missing (NAT-08) |
 |---|---|---|---|
-| Finder and other apps | all files; Finder's favorites (read only) | yes | favorites: the last list read (WRF-R66) |
+| Finder and other apps | all files; items dragged in and out (6.12); Finder's favorites (read only) | yes | favorites: the last list read (WRF-R66) |
 | Claude Code sessions | all files, with the user's own rights; the connection (I4, I5) | yes | the Claude parts say so, the rest works |
 | Claude Code, one answer | a request that Werf starts (I6) | no | the bar says so |
 | Dropbox, Google Drive, iCloud Drive, OneDrive | files in their folders | yes | the location shows as unavailable |
@@ -42,7 +42,7 @@ flowchart LR
 
 | Part | Kind | What it does | Requirements |
 |---|---|---|---|
-| WerfCore | Swift package, target 1 | Domain model, planner, clashes, queue, journal, undo, compare, stack, recipes, permissions, limits, clock, storage protocols. No window code, no direct calls to macOS services | all rules in WRF-R24 to WRF-R89; WRF-R57 |
+| WerfCore | Swift package, target 1 | Domain model, planner, clashes, queue, journal, undo, compare, stack, recipes, permissions, limits, clock, storage protocols. No window code, no direct calls to macOS services | all rules in WRF-R24 to WRF-R91; WRF-R57 |
 | WerfSystem | the same package, target 2 | The real versions of the core's protocols: file system, file events, Trash, cloud state, favorites, Spotlight, git, Claude Code readers, data files | WRF-R09, WRF-R17 to WRF-R21, WRF-R43, WRF-R66, WRF-R85, WRF-R86 |
 | Werf | macOS app | The window, keyboard, previews, terminal tabs, notices. Holds no rules of its own (NAT-04) | WRF-R01 to WRF-R16, WRF-R59 to WRF-R81 |
 | WerfLink | small program inside the app, not on the PATH | Started by Claude Code. Passes calls and reports between a session and Werf; starts the shell of a terminal tab. Decides nothing | WRF-R82 to WRF-R84, WRF-R13 |
@@ -453,7 +453,7 @@ Data folder: `~/.config/werf` (A9), rights 0700, files 0600. A launch argument n
 | `stack.json` | stack items | path |
 | `folders.json` | folder memory, the 5,000 most recent | path |
 | `window.json` | areas, tabs, folders | uuid of the tab |
-| `permissions.json` | content permissions, first question answered, connection on or off | path or name |
+| `permissions.json` | content permissions, folders whose sessions are always allowed, first question answered, connection on or off | path or name |
 | `pictures/` | own picture of the sidebar | file name |
 
 Grammar, the same for every file:
@@ -480,6 +480,7 @@ State folder, on this Mac only, not a part of a restore: `~/Library/Application 
 |---|---|---|
 | `journal/<run>.jsonl` | a first line with the whole plan, then one line per item start and end | until Werf quits normally, or recovery is done |
 | `versions/` | earlier versions and `changes.jsonl` | 7 days and 1 GB (WRF-R84) |
+| `moves.jsonl` | the list of recent moves (WRF-R90): time, kind, old and new place, fingerprint; written when a run ends | 30 days, a setting |
 | `sessions.json` | sessions seen, with end time | 24 hours after the end |
 | `access.json` | what the user last chose for the values of 6.5 | always |
 | `log/` | events with codes, counts and times; no names, paths or contents | 5 files of 1 MB |
@@ -623,7 +624,7 @@ Recovery after a crash, per item that started and did not end:
 
 Werf removes only temporary files that its own journal names. Each journal line is flushed before the change it announces.
 
-Undo makes a reverse plan from the journal and checks the fingerprints first. It lives in memory for the session; the journal is not used for undo after a restart (Q13).
+Undo makes a reverse plan from the journal and checks the fingerprints first. It lives in memory for the session; the journal is not used for undo after a restart (Q13). "Put back" from the list of recent moves makes the same kind of reverse plan, always shows ghost files, and checks the fingerprints again.
 
 ### 6.3 Seeing changes from outside (NAT-07, NAT-12)
 
@@ -641,7 +642,7 @@ macOS file events cover open folders, the data folder, the sessions folder and F
 | Which session | the process id leads to its session file or, when newer, to the last hook report of that process. The id in `hello` is only a hint: it stays the old one after `/clear` | name and folder in the notice are right |
 | In a Werf tab | the process comes from the shell of a tab, with no other Claude Code in between | the user opened it |
 
-The first two failing: refused. The third or fourth failing: shown as "unknown program" with its process name; the user may still say yes. The yes belongs to the running Claude Code, its process id with start time, and ends with it. A new conversation with `/clear` does not end it. All this stops a program that asks openly, not one that the user runs with the same rights and that means harm (section 9).
+The first two failing: refused. The third or fourth failing: shown as "unknown program" with its process name; the user may still say yes. The yes belongs to the running Claude Code, its process id with start time, and ends with it. A new conversation with `/clear` does not end it. "Always allow for this folder" gives the yes to a session that passes all checks above and started in exactly that folder; an unknown program never gets it. All this stops a program that asks openly, not one that the user runs with the same rights and that means harm (section 9).
 
 ### 6.5 Only the user's own Enter (WRF-R83)
 
@@ -725,6 +726,17 @@ Security events are logged with a code: call refused, permission given or taken 
 
 Which program runs in front is read from the terminal itself, not guessed from the screen. Sessions outside Werf are not named: they go on, and WerfLink ends normally when the socket is gone (5.5).
 
+### 6.12 Dragging with other applications (WRF-R91)
+
+| Direction | Design |
+|---|---|
+| Out | the pane offers the file itself through the macOS drag, for copying; Finder may move it, as it does with its own drags. What another application did is not in Werf's undo |
+| Out, online only | the file is promised, downloaded when the other application asks for it, with a mark that it is busy; Esc stops it |
+| In, a file from Finder | a normal plan with the rule of WRF-R06, through 6.1 |
+| In, something that is not a file yet (a mail attachment, a picture in a browser) | received in a temporary folder on the target disk, then placed as a copy through 6.1. The name is cleaned as in NAT-18, and the download mark of macOS stays on the file |
+
+A drop with a name clash follows WRF-R06 and WRF-R31. A web address without a file is refused, and Werf says so.
+
 ## 7. NFRs
 
 Measured on Barry's Mac (Apple M5 Max, 64 GB, macOS 27.2.1; the report names it again), release build, test files only. "95%" is over 20 runs.
@@ -791,9 +803,9 @@ All proposed. The level of all is design, unless named.
 | Phase | What | Requirements | Done when |
 |---|---|---|---|
 | 0 Trial app | the open tests of 9.2 that need an app | none finished | each test has a result |
-| 1 File manager | two panes, list view, file changes with ghost files, queue, undo, Trash, tabs, right-click menu, one bar with filter, folder and commands | WRF-R01, WRF-R02, WRF-R04 to WRF-R06, WRF-R09, WRF-R10, WRF-R27, WRF-R28, WRF-R30 to WRF-R37, WRF-R44, WRF-R60 to WRF-R62, WRF-R67, WRF-R70, WRF-R71, WRF-R73, WRF-R81, and the quality targets WRF-R45 to WRF-R58 for the parts built so far; each later phase meets them for its own parts | Barry can use it for a day instead of Finder |
+| 1 File manager | two panes, list view, file changes with ghost files, queue, undo, Trash, tabs, right-click menu, one bar with filter, folder and commands; places, sidebar, cloud drives, finding files, list of recent moves, dragging with other applications | WRF-R01, WRF-R02, WRF-R04 to WRF-R08, WRF-R09, WRF-R10, WRF-R17, WRF-R18, WRF-R21, WRF-R27, WRF-R28, WRF-R30 to WRF-R37, WRF-R44, WRF-R60 to WRF-R62, WRF-R66 (without tags, sessions and stack), WRF-R67, WRF-R70, WRF-R71, WRF-R73, WRF-R81, WRF-R86 (Spotlight), WRF-R90, WRF-R91, and the quality targets WRF-R45 to WRF-R58 for the parts built so far; each later phase meets them for its own parts | Barry can use it for a day instead of Finder |
 | 2 Claude and terminal | terminal and Claude tabs, stack, look, propose, changes view, sessions | WRF-R03, WRF-R13 to WRF-R16, WRF-R24 to WRF-R26, WRF-R63, WRF-R76, WRF-R82 to WRF-R85, WRF-R88, WRF-R89 | a session proposes a plan, and its own edits can be put back |
-| 3 Daily comfort | previews, other views, sidebar, cloud drives, places, finding files, themes | WRF-R07, WRF-R08, WRF-R11, WRF-R12, WRF-R17 to WRF-R21, WRF-R38, WRF-R42, WRF-R59, WRF-R64 to WRF-R66, WRF-R68, WRF-R69, WRF-R79, WRF-R80, WRF-R86 | it can replace Path Finder |
+| 3 Daily comfort | previews, other views, actions on cloud files, tags, themes | WRF-R11, WRF-R12, WRF-R19, WRF-R20, WRF-R38, WRF-R42, WRF-R59, WRF-R64, WRF-R65, the tags of WRF-R66, WRF-R68, WRF-R69, WRF-R79, WRF-R80 | it can replace Path Finder |
 | 4 Extras | compare and sync, divider, lenses, marks, zip, git, duck | WRF-R39, WRF-R41, WRF-R43, WRF-R72, WRF-R74, WRF-R75, WRF-R77 | as the stories say |
 | 5 Plain words | requests, recipes, "Ask Claude" for a vague search | WRF-R78, WRF-R87, the last part of WRF-R86 | as the stories say |
 
@@ -890,6 +902,8 @@ Not tested, in the order of phase 0:
 | WRF-R86 | 5.6, 5.7, AD-19 |
 | WRF-R88 | 5.6, 4.2 |
 | WRF-R89 | 6.7, AD-17 |
+| WRF-R90 | 5.3, 6.2 |
+| WRF-R91 | 6.12 |
 | FLOW.01 to FLOW.12, FLOW.14 to FLOW.19 | 4.9 and 4.10 |
 
 Points for step 2 from the validation rounds:

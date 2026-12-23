@@ -8,7 +8,7 @@ All approvers are Barry: business owner (step 1), architect (step 2), product ow
 
 | Folder | Step | Who writes | Approver | Status | Counts |
 |---|---|---|---|---|---|
-| [01-requirements](01-requirements/REQUIREMENTS.md) | 1 Requirements | People dictate, AI helps write down and checks | business owner | changed by a later decision (23 Dec 2026, D10), waits for approval | 86 requirements, 18 process steps, 0 open questions; validation rounds 1 and 2 carried |
+| [01-requirements](01-requirements/REQUIREMENTS.md) | 1 Requirements | People dictate, AI helps write down and checks | business owner | changed by a later decision (23 Dec 2026, D11), waits for approval | 88 requirements, 18 process steps, 0 open questions; validation rounds 1 and 2 carried |
 | [02-architecture](02-architecture/ARCHITECTURE.md) | 2 Architecture | AI drafts against patterns and API rules | architect | waiting for decisions | A1 to A14 answered; validation round 1 carried except 3 open questions (02-r1 V1 to V3) |
 | [03-stories](03-stories/README.md) | 3 User stories and acceptance criteria | People dictate stories and main criteria, AI adds corner cases | product owner | not started | |
 | [04-ux-ui](04-ux-ui/SCREENS.md) | 4 UX and UI | AI and the designer together | designer | not started | |
