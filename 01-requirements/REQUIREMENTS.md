@@ -67,7 +67,7 @@ Werf is a dual-pane file manager for macOS, an alternative to Forklift and Path 
 | WRF-R32 | Cmd-Z undoes a move, a rename and a move to the Trash, without a limit on the number of steps within a session. Undo does not survive a restart, and an emptied Trash cannot be undone (Q13). | business owner, dictated 22 Dec 2026 (accepted proposal) | Mistakes happen. |
 | WRF-R33 | Werf has a command palette. | business owner, dictated 22 Dec 2026 (accepted proposal) | Keyboard first. |
 | WRF-R34 | The user can filter the list by typing. | business owner, dictated 22 Dec 2026 (accepted proposal) | Keyboard first. |
-| WRF-R35 | The user can go to a folder by typing its path or name. | business owner, dictated 22 Dec 2026 (accepted proposal) | Keyboard first. |
+| WRF-R35 | The user can go to a folder by typing its path or name, with a menu item "Go to Folder" and a shortcut, Cmd-Shift-G by default as in Finder (a setting). | business owner, dictated 22 Dec 2026 (accepted proposal) and 23 Dec 2026 (the default shortcut added by Claude) | Keyboard first. |
 | WRF-R36 | Every action is reachable from the keyboard, and the whole window can be navigated by keyboard. | STD-04; business owner, dictated 22 Dec 2026 (accepted proposal) | Keyboard first principle. |
 | WRF-R37 | Each pane has tabs. | business owner, dictated 22 Dec 2026 (accepted proposal) | Several folders per pane. |
 | WRF-R38 | The user can save a workspace, a fixed pair of folders, and open it again. | business owner, dictated 22 Dec 2026 (accepted proposal) | Quick return to a working set. |

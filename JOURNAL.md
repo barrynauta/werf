@@ -46,3 +46,7 @@ One entry per event, newest last. Entries are never rewritten; a correction is a
 
 - Barry's sixth message of 23 Dec 2026: WRF-R66 (sidebar that follows Finder's favorites and recent items). New question Q26; the proposal in Q24 now has the sidebar on at the start.
 - Counts: 66 requirements, 14 process steps, 22 questions answered, 4 open.
+
+## Step 1: Go to Folder (23 Dec 2026)
+
+- Barry's seventh message of 23 Dec 2026: already in WRF-R35; the menu item and the default shortcut are now named. Counts unchanged.
