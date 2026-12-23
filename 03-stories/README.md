@@ -16,17 +16,17 @@ Status: draft, 23 Dec 2026. Approver: product owner. This is **phase 1 only**, t
 | [US-2](US-2.md) | The two situations of the walkthrough | Find a file whose name I forgot | P1 | 12 | 5 |
 | [US-3](US-3.md) | Browsing and the window | Browse in two panes | P1 | 18 | 4 |
 | [US-4](US-4.md) | Browsing and the window | Arrange the window and the tabs | P2 | 11 | 3 |
-| [US-5](US-5.md) | Browsing and the window | Make the places and the sidebar my own | P2 | 14 | 3 |
-| [US-6](US-6.md) | Changing files safely | Copy and move between the panes and see it first | P1 | 15 | 7 |
+| [US-5](US-5.md) | Browsing and the window | Make the places and the sidebar my own | P2 | 16 | 4 |
+| [US-6](US-6.md) | Changing files safely | Copy and move between the panes and see it first | P1 | 18 | 7 |
 | [US-7](US-7.md) | Changing files safely | No file is ever lost | P1 | 9 | 11 |
 | [US-8](US-8.md) | Changing files safely | Big copies in the background, and quitting safely | P1 | 12 | 4 |
 | [US-9](US-9.md) | Changing files safely | Undo, and find a wrong move back later | P1 | 14 | 5 |
-| [US-10](US-10.md) | Changing files safely | Drag files to and from other apps | P1 | 9 | 4 |
-| [US-11](US-11.md) | Changing files safely | Delete with a way back | P1 | 8 | 4 |
-| [US-12](US-12.md) | Working fast | Go anywhere and do anything from the keyboard | P1 | 10 | 4 |
+| [US-10](US-10.md) | Changing files safely | Drag files to and from other apps | P1 | 11 | 4 |
+| [US-11](US-11.md) | Changing files safely | Delete with a way back | P1 | 10 | 4 |
+| [US-12](US-12.md) | Working fast | Go anywhere and do anything from the keyboard | P1 | 12 | 4 |
 | [US-13](US-13.md) | Working fast | Make, open and rename items | P1 | 12 | 7 |
 | [US-14](US-14.md) | Settings and quality | My settings, my data and an app I can rely on | P2 | 12 | 3 |
-| 14 stories | | | | 166 | 67 |
+| 14 stories | | | | 177 | 68 |
 
 US-7 is a story of the shared core, tested with the test program. The others are about the app. Open points: [QUESTIONS.md](QUESTIONS.md).
 
@@ -38,7 +38,7 @@ US-7 is a story of the shared core, tested with the test program. The others are
 | WRF-R02 | US-3 (AC1); US-4 (AC6); US-14 (AC1) |
 | WRF-R04 | US-3 (AC3) |
 | WRF-R05 | US-3 (AC3); US-6 (AC1, AC2, AC14, AC20) |
-| WRF-R06 | US-1 (AC2, AC3, AC4, AC5, AC6, AC11, AC12, AC13); US-6 (AC3, AC4, AC18); US-10 (AC3) |
+| WRF-R06 | US-1 (AC2, AC3, AC4, AC5, AC6, AC11, AC12, AC13); US-6 (AC3, AC4, AC18, AC23, AC24, AC25); US-10 (AC3) |
 | WRF-R07 | US-1 (AC2); US-5 (AC1) |
 | WRF-R08 | US-5 (AC2, AC3, AC4, AC5, AC15, AC16) |
 | WRF-R09 | US-3 (AC10, AC11, AC20) |
@@ -49,16 +49,16 @@ US-7 is a story of the shared core, tested with the test program. The others are
 | WRF-R19 | US-2 (AC15), nothing is downloaded |
 | WRF-R21 | US-1 (AC8) |
 | WRF-R27 | US-11 (AC1, AC2, AC3, AC4, AC9, AC10, AC11, AC12) |
-| WRF-R28 | US-11 (AC5, AC6, AC7, AC8) |
+| WRF-R28 | US-11 (AC5, AC6, AC7, AC8, AC13, AC14) |
 | WRF-R30 | US-7 (AC4); US-8 (AC1, AC2, AC3, AC4, AC5, AC6, AC7, AC8, AC9, AC10, AC11, AC12, AC13, AC14, AC15, AC16); US-9 (AC16) |
 | WRF-R31 | US-1 (AC5, AC13); US-6 (AC8, AC9, AC10, AC11, AC12, AC13, AC15, AC17, AC19, AC20); US-7 (AC7, AC9, AC16, AC17); US-10 (AC10) |
 | WRF-R32 | US-1 (AC7); US-9 (AC1, AC2, AC3, AC4, AC5, AC6, AC12, AC16); US-11 (AC9); US-13 (AC17) |
 | WRF-R33 | US-12 (AC8) |
 | WRF-R34 | US-12 (AC2, AC3, AC4, AC12, AC14) |
 | WRF-R35 | US-12 (AC5, AC6, AC7, AC13) |
-| WRF-R36 | US-4 (AC12); US-12 (AC10) |
-| WRF-R37 | US-4 (AC8, AC13, AC14) |
-| WRF-R44 | US-5 (AC14); US-14 (AC1, AC2, AC3) |
+| WRF-R36 | US-4 (AC12); US-12 (AC10, AC15, AC16) |
+| WRF-R37 | US-4 (AC8, AC13, AC14); US-12 (AC16) |
+| WRF-R44 | US-5 (AC14); US-12 (AC15); US-14 (AC1, AC2, AC3) |
 | WRF-R45 | US-3 (AC14, AC15); US-12 (AC11) |
 | WRF-R46 | US-3 (AC15, AC18); US-7 (AC13) |
 | WRF-R47 | US-14 (AC5) |
@@ -76,8 +76,8 @@ US-7 is a story of the shared core, tested with the test program. The others are
 | WRF-R60 | US-3 (AC9) |
 | WRF-R61 | US-4 (AC7, AC9) |
 | WRF-R62 | US-3 (AC4) |
-| WRF-R66 | US-1 (AC3, AC8); US-5 (AC6, AC7, AC8, AC9, AC10, AC11, AC12, AC13, AC16) |
-| WRF-R67 | US-2 (AC17); US-5 (AC3); US-13 (AC1, AC2, AC8, AC9, AC11, AC12, AC13, AC18) |
+| WRF-R66 | US-1 (AC3, AC8); US-5 (AC6, AC7, AC8, AC9, AC10, AC11, AC12, AC13, AC16, AC18, AC19, AC20) |
+| WRF-R67 | US-2 (AC17); US-5 (AC3); US-10 (AC14, AC15); US-13 (AC1, AC2, AC8, AC9, AC11, AC12, AC13, AC18) |
 | WRF-R70 | US-3 (AC5, AC6, AC21) |
 | WRF-R71 | US-2 (AC4, AC5); US-12 (AC1, AC2, AC8, AC9) |
 | WRF-R73 | US-1 (AC5, AC6); US-6 (AC5, AC6, AC7, AC16, AC22); US-9 (AC9); US-13 (AC6); US-14 (AC3) |

@@ -88,3 +88,15 @@ Feature: US-10 [macOS] Drag files to and from other apps
     Given a web address without a file
     When the user drops it in a pane
     Then Werf says that it is not a file, and no file is made
+
+  @AC_US-10_AC14 @main @WRF-R67
+  Scenario: US-10 AC14 (main)
+    Given the user copied a file in Finder with Cmd-C
+    When the user presses Cmd-V in a pane
+    Then the file is in both folders
+
+  @AC_US-10_AC15 @main @WRF-R67
+  Scenario: US-10 AC15 (main)
+    Given the user copied a file in Werf with Cmd-C
+    When the user pastes it in a Finder window
+    Then the file is in both folders

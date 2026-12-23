@@ -1,8 +1,8 @@
 # Werf: architecture (step 2)
 
-Status: approved by Barry (architect), 23 Dec 2026; changed by D15 on the same day, which waits for approval. Drafted by AI from the approved step 1, against the Personal App SAT (SAT.md), the rules (RULES.md) and the baseline (STANDARDS.md). The answers to A1 to A14 in [QUESTIONS.md](QUESTIONS.md) are worked in. Test results are in [SPIKE.md](SPIKE.md), cited as S1 to S13.
+Status: approved by Barry (architect), 23 Dec 2026; changed by D15 and D16 on the same day, which waits for approval. Drafted by AI from the approved step 1, against the Personal App SAT (SAT.md), the rules (RULES.md) and the baseline (STANDARDS.md). The answers to A1 to A14 in [QUESTIONS.md](QUESTIONS.md) are worked in. Test results are in [SPIKE.md](SPIKE.md), cited as S1 to S13.
 
-Traces to: WRF-R01 to WRF-R92 and FLOW.01 to FLOW.19 (section 10), decisions D1 to D15, ADR-001 and ADR-002 (accepted).
+Traces to: WRF-R01 to WRF-R92 and FLOW.01 to FLOW.19 (section 10), decisions D1 to D16, ADR-001 and ADR-002 (accepted).
 
 Baseline applied: STD-01, STD-03, STD-04, STD-06 to STD-14.
 
@@ -742,6 +742,16 @@ Which program runs in front is read from the terminal itself, not guessed from t
 
 How other applications behave in a drag is not tested yet (9.2). A drop with a name clash follows WRF-R06 and WRF-R31. A web address without a file is refused, and Werf says so.
 
+**Copy and paste (WRF-R67).** Werf puts the files on the clipboard of macOS and reads files from it. A paste of something that another application put there is a copy through 6.1. A cut is known inside Werf only; it ends when the clipboard changes.
+
+### 6.13 Disks and the Trash (WRF-R28, WRF-R66)
+
+| Point | Design |
+|---|---|
+| Eject | macOS ejects the disk. Werf first closes its own file events on it. The queue refuses while a run or a waiting plan uses that disk. When another program uses it, macOS says so and Werf shows that |
+| Look in the Trash | one list of the items in the Trash folders of all connected disks and of iCloud Drive. No new files, renames or pastes there |
+| Bring back by dragging | a plan of kind move through 6.1, with undo. Putting back in one step stays with Cmd-Z and the list of recent moves |
+
 ## 7. NFRs
 
 Measured on Barry's Mac (Apple M5 Max, 64 GB, macOS 27.2.1; the report names it again), release build, test files only. "95%" is over 20 runs.
@@ -878,7 +888,7 @@ Not tested, in the order of phase 0:
 | WRF-R16 | 5.7, 4.10 `programMissing` |
 | WRF-R17, WRF-R18, WRF-R19, WRF-R20, WRF-R21 | 5.7, 6.1 rule 5, 6.8, 9.2 |
 | WRF-R24, WRF-R25, WRF-R26, WRF-R76 | stack item in 3.1, `stack.json`, 4.9 |
-| WRF-R27, WRF-R28 | 6.2, 6.6, user only step kinds |
+| WRF-R27, WRF-R28 | 6.2, 6.6, 6.13, user only step kinds |
 | WRF-R30, WRF-R31, WRF-R32 | 3.2, 4.1, 4.2, 6.1, 6.2, AD-03, AD-05, AD-06 |
 | WRF-R33, WRF-R34, WRF-R35, WRF-R71 | 4.9 FLOW.09 |
 | WRF-R36 | one list of commands that menu, keys and bar share; app |
@@ -899,8 +909,8 @@ Not tested, in the order of phase 0:
 | WRF-R57 | AD-01, AD-18 |
 | WRF-R58 | 5.3 log, 6.9 |
 | WRF-R59, WRF-R64 | AD-02, folder memory |
-| WRF-R66 | 5.7, AD-10 |
-| WRF-R67 | 4.9 FLOW.16 |
+| WRF-R66 | 5.7, 6.13, AD-10 |
+| WRF-R67 | 4.9 FLOW.16, 6.12 |
 | WRF-R72, WRF-R75, WRF-R77 | 6.3, app |
 | WRF-R73 | 3.2, 4.1, 6.1 |
 | WRF-R78, WRF-R87 | 4.6, 5.6, AD-13 |

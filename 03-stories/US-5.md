@@ -132,3 +132,22 @@ Traces to: WRF-R48, WRF-R52
 **When** the user opens Werf  
 **Then** Werf runs with Finder's favorites and says that its own list could not be read  
 **And** the broken file is kept under another name
+
+**AC18 (main)**  
+Traces to: WRF-R66  
+**Given** an external disk in the sidebar that no program uses  
+**When** the user clicks its eject button  
+**Then** the disk is ejected and gone from the sidebar
+
+**AC19 (main)**  
+Traces to: WRF-R66, FLOW.01  
+**Given** Werf copies files to an external disk  
+**When** the user clicks the eject button of that disk  
+**Then** the disk stays connected, and Werf says that it is still copying  
+**And** the copy goes on
+
+**AC20 (corner)**  
+Traces to: WRF-R66, FLOW.01  
+**Given** another program has a file open on an external disk  
+**When** the user clicks the eject button of that disk  
+**Then** the disk stays connected, and Werf says that another program uses it

@@ -88,3 +88,16 @@ Feature: US-12 [macOS] Go anywhere and do anything from the keyboard
     Given a folder with a file named "Déjà vu.txt", stored with separate accents
     When the user filters on "déjà"
     Then the file is in the list
+
+  @AC_US-12_AC15 @main @WRF-R36 @WRF-R44
+  Scenario: US-12 AC15 (main)
+    Given the shortcuts have not been changed
+    When the user presses Cmd-A, Cmd-C, Cmd-X, Cmd-V, Cmd-Backspace, Cmd-Shift-N, Cmd-D, Cmd-Up and Cmd-T, each in a fresh test folder
+    Then each key does its action of WRF-R36
+    And each of them is in the settings for shortcuts
+
+  @AC_US-12_AC16 @main @WRF-R36 @WRF-R37
+  Scenario: US-12 AC16 (main)
+    Given the active pane has two tabs
+    When the user presses Cmd-W
+    Then that tab is closed and the other one is in front

@@ -229,3 +229,5 @@ One entry per event, newest last. Entries are never rewritten; a correction is a
 - Barry accepted S1 to S4 (D15). The floating Quick Look moves to phase 1. Counts of step 3: 14 stories, 211 criteria (155 main, 56 corner). Step 2 waits for approval of D15, together with step 3.
 - Validation round 1 of step 3: 15 findings (13 major, 2 minor), all worked in; 233 criteria (166 main, 67 corner). Most were rules of step 1 or 2 that no criterion would have caught.
 - Open for Barry: 03-r1 V1 to V5, normal actions of a file manager that nobody had written down.
+
+- Barry accepted 03-r1 V1 to V5 (D16). Counts of step 3: 14 stories, 245 criteria (177 main, 68 corner). Steps 1, 2 and 3 wait for one approval.

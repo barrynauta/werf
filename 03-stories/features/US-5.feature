@@ -111,3 +111,22 @@ Feature: US-5 [macOS] Make the places and the sidebar my own
     When the user opens Werf
     Then Werf runs with Finder's favorites and says that its own list could not be read
     And the broken file is kept under another name
+
+  @AC_US-5_AC18 @main @WRF-R66
+  Scenario: US-5 AC18 (main)
+    Given an external disk in the sidebar that no program uses
+    When the user clicks its eject button
+    Then the disk is ejected and gone from the sidebar
+
+  @AC_US-5_AC19 @main @WRF-R66 @FLOW.01
+  Scenario: US-5 AC19 (main)
+    Given Werf copies files to an external disk
+    When the user clicks the eject button of that disk
+    Then the disk stays connected, and Werf says that it is still copying
+    And the copy goes on
+
+  @AC_US-5_AC20 @corner @WRF-R66 @FLOW.01
+  Scenario: US-5 AC20 (corner)
+    Given another program has a file open on an external disk
+    When the user clicks the eject button of that disk
+    Then the disk stays connected, and Werf says that another program uses it

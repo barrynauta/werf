@@ -143,3 +143,22 @@ Feature: US-6 [macOS] Copy and move between the panes and see it first
     And the user then opened another folder in that pane, so that they are out of view
     When the user presses Enter
     Then the plan does not run, and no file has changed on disk
+
+  @AC_US-6_AC23 @main @WRF-R06
+  Scenario: US-6 AC23 (main)
+    Given a file and a folder B in the list of the same pane
+    When the user drags the file over folder B and drops it there
+    Then folder B lights up before the drop
+    And the file is only in folder B
+
+  @AC_US-6_AC24 @main @WRF-R06
+  Scenario: US-6 AC24 (main)
+    Given a file and a folder B on the same disk
+    When the user drops the file on folder B while holding Option
+    Then the file is in both folders
+
+  @AC_US-6_AC25 @main @WRF-R06
+  Scenario: US-6 AC25 (main)
+    Given the panes show folders on two disks
+    When the user drags a file to the other pane while holding Cmd
+    Then the file is only in the folder of the other pane

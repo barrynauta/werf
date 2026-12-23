@@ -79,3 +79,15 @@ Feature: US-11 [macOS] Delete with a way back
     Given the confirmation of "Delete Now" is shown for a link to a folder with 2 files
     When the user confirms
     Then the link is gone, and the folder still has its 2 files
+
+  @AC_US-11_AC13 @main @WRF-R28 @FLOW.08
+  Scenario: US-11 AC13 (main)
+    Given 3 items in the Trash of the user and 1 in the Trash of an external disk
+    When the user clicks on the Trash in Werf
+    Then the active pane shows the 4 items
+
+  @AC_US-11_AC14 @main @WRF-R28 @FLOW.08
+  Scenario: US-11 AC14 (main)
+    Given the active pane shows the Trash with a file in it
+    When the user drags that file to the other pane
+    Then the file is in the folder of the other pane and no longer in the Trash
