@@ -54,10 +54,10 @@ Every action has a line in the menu bar and in the one bar (`>`), so every actio
 | Other Pane | Tab | pane | WRF-R05 |
 | Next Area | Ctrl-Cmd-Down | window | this step (WRF-R36) |
 | Previous Area | Ctrl-Cmd-Up | window | this step (WRF-R36) |
-| Copy to Other Pane | F5 | pane | WRF-R05, see U1 |
-| Move to Other Pane | F6 | pane | WRF-R05, see U1 |
-| Copy to Other Pane, second key | Ctrl-Cmd-C | pane | proposed, U1 |
-| Move to Other Pane, second key | Ctrl-Cmd-M | pane | proposed, U1 |
+| Copy to Other Pane | F5 | pane | WRF-R05 |
+| Move to Other Pane | F6 | pane | WRF-R05 |
+| Copy to Other Pane, second key | Ctrl-Cmd-C | pane | U1 |
+| Move to Other Pane, second key | Ctrl-Cmd-M | pane | U1 |
 | Open | Cmd-Down | pane | WRF-R81, Finder |
 | Rename | Enter | pane | WRF-R81, Finder |
 | Quick Look | Space | pane | WRF-R11, Finder |

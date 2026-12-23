@@ -1,6 +1,6 @@
 # Werf: user stories (step 3), build phase 1
 
-Status: approved by Barry (product owner), 23 Dec 2026. This is **phase 1 only**, the file manager of the build order (ARCHITECTURE.md 8.1). The stories of phases 2 to 5 follow later.
+Status: approved by Barry (product owner), 23 Dec 2026; changed by D18 on the same day, which waits for approval. This is **phase 1 only**, the file manager of the build order (ARCHITECTURE.md 8.1). The stories of phases 2 to 5 follow later.
 
 **Who wrote what.** AI drafted these stories from the approved steps 1 and 2; the product owner decides.
 - **main** criteria say what the approved texts already say: a requirement, a flow or one of its failure exits.
@@ -14,7 +14,7 @@ Status: approved by Barry (product owner), 23 Dec 2026. This is **phase 1 only**
 |---|---|---|---|---|---|
 | [US-1](US-1.md) | The two situations of the walkthrough | A download goes to a cloud folder | P1 | 10 | 3 |
 | [US-2](US-2.md) | The two situations of the walkthrough | Find a file whose name I forgot | P1 | 12 | 5 |
-| [US-3](US-3.md) | Browsing and the window | Browse in two panes | P1 | 18 | 4 |
+| [US-3](US-3.md) | Browsing and the window | Browse in two panes | P1 | 19 | 4 |
 | [US-4](US-4.md) | Browsing and the window | Arrange the window and the tabs | P2 | 11 | 3 |
 | [US-5](US-5.md) | Browsing and the window | Make the places and the sidebar my own | P2 | 16 | 4 |
 | [US-6](US-6.md) | Changing files safely | Copy and move between the panes and see it first | P1 | 18 | 7 |
@@ -26,7 +26,7 @@ Status: approved by Barry (product owner), 23 Dec 2026. This is **phase 1 only**
 | [US-12](US-12.md) | Working fast | Go anywhere and do anything from the keyboard | P1 | 12 | 4 |
 | [US-13](US-13.md) | Working fast | Make, open and rename items | P1 | 12 | 7 |
 | [US-14](US-14.md) | Settings and quality | My settings, my data and an app I can rely on | P2 | 12 | 3 |
-| 14 stories | | | | 177 | 68 |
+| 14 stories | | | | 178 | 68 |
 
 US-7 is a story of the shared core, tested with the test program. The others are about the app. Open points: [QUESTIONS.md](QUESTIONS.md).
 
@@ -81,7 +81,7 @@ US-7 is a story of the shared core, tested with the test program. The others are
 | WRF-R70 | US-3 (AC5, AC6, AC21) |
 | WRF-R71 | US-2 (AC4, AC5); US-12 (AC1, AC2, AC8, AC9) |
 | WRF-R73 | US-1 (AC5, AC6); US-6 (AC5, AC6, AC7, AC16, AC22); US-9 (AC9); US-13 (AC6); US-14 (AC3) |
-| WRF-R81 | US-1 (AC1); US-3 (AC7, AC8, AC19); US-6 (AC22); US-13 (AC3, AC4, AC5, AC6, AC15, AC16, AC17, AC19) |
+| WRF-R81 | US-1 (AC1); US-3 (AC7, AC8, AC19, AC23); US-6 (AC22); US-13 (AC3, AC4, AC5, AC6, AC15, AC16, AC17, AC19) |
 | WRF-R86 | US-2 (AC1, AC2, AC3, AC4, AC5, AC6, AC7, AC9, AC10, AC11, AC12, AC13) |
 | WRF-R90 | US-9 (AC7, AC8, AC9, AC10, AC11, AC13, AC14, AC15, AC17, AC18, AC19) |
 | WRF-R91 | US-10 (AC1, AC2, AC3, AC4, AC5, AC6, AC7, AC8, AC9, AC10, AC11, AC12, AC13) |

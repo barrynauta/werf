@@ -46,7 +46,7 @@ The text wins in each row.
 | 11 | The sidebar's lower half has too little contrast: down to 3.6 to 1 on the chosen row, where the approved minimum is 4.5 to 1 | the blue layer over the waves is stronger, 70% in place of 55% (WRF-R79). The look stays, a little darker |
 | 12 | Missing: Trash, shared locations, recent documents, eject, hidden files, Quick Look button, new and closed tabs, recent moves, pause and cancel of a copy | added below (WRF-R10, WRF-R11, WRF-R28, WRF-R30, WRF-R37, WRF-R66, WRF-R90) |
 
-The mock-up also always puts folders first. No approved text says so: question U2.
+Folders stand above the files in every order, as in the mock-up (WRF-R81, U2).
 
 ## 3. Screens
 
@@ -97,7 +97,7 @@ The mock-up also always puts folders first. No approved text says so: question U
 | Tabs | folder names; `pane.newTab.aria`, `pane.closeTab.aria` | the row shows from two tabs on, so one folder looks as in the mock-up |
 | Path | `pane.path.aria`, `pane.pathMore.aria` | from the disk to the folder. The last part is bold when the pane is active |
 | Filter chip | `pane.filter`, `pane.clearFilter.aria` | only while a filter is active |
-| Column headers | `col.name`, `col.size`, `col.changed`, `col.kind`, `col.added`, `col.created` | click sorts, second click reverses; an arrow shows the order. A right-click chooses the columns |
+| Column headers | `col.name`, `col.size`, `col.changed`, `col.kind`, `col.added`, `col.created` | click sorts, second click reverses; an arrow shows the order. Folders stay above the files. A right-click chooses the columns |
 | Row | name, size, dates, kind; `item.counting`, `item.today`, `item.yesterday` | cloud mark for `item.onlineOnly.aria`, lock for `item.locked.aria` |
 | Name field | `rename.field.aria` | in the row itself; the part before the extension is selected |
 
@@ -344,7 +344,7 @@ US-7 (20 criteria) is a story of the core and is tested without a window. What t
 
 | Story | Criteria | Screen | Element or state |
 |---|---|---|---|
-| US-1 | AC1 | SC2 | Downloads sorted by date added, `status.sortedAdded` |
+| US-1 | AC1 | SC2 | Downloads sorted by date added, below the folders, `status.sortedAdded` |
 | US-1 | AC2 | SC1 | drop on a place, runs at once |
 | US-1 | AC3 | SC3 | drop on a favorite |
 | US-1 | AC4 | SC1 | drop on a place on another disk |
@@ -392,6 +392,7 @@ US-7 (20 criteria) is a story of the core and is tested without a window. What t
 | US-3 | AC19 | SC2 | selection kept |
 | US-3 | AC20 | SC2 | size of a folder with online only files |
 | US-3 | AC21 | SC2 | `msg.folderGone` after Back |
+| US-3 | AC23 | SC2 | column headers, folders above files |
 | US-4 | AC1, AC2, AC4 | SC1 | divider |
 | US-4 | AC3 | SC1 | edge of the sidebar |
 | US-4 | AC5 | SC2 | columns give way before the name |
@@ -527,4 +528,4 @@ US-7 (20 criteria) is a story of the core and is tested without a window. What t
 | US-14 | AC12 | SC2 | date columns |
 | US-14 | AC14 | SC1 | places row follows the file |
 
-Mapped: 225 of 245 criteria, of which 7 need no screen; the other 20 are US-7.
+Mapped: 226 of 246 criteria, of which 7 need no screen; the other 20 are US-7.

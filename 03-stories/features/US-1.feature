@@ -10,7 +10,7 @@ Feature: US-1 [macOS] A download goes to a cloud folder
     Given the user has not changed the sort order of Downloads
     And Downloads holds a file added 2 days ago and a file added 1 minute ago
     When the user opens Downloads with a click on its place
-    Then the file added 1 minute ago is the first row of the list
+    Then the file added 1 minute ago is the first file of the list, below the folders
 
   @AC_US-1_AC2 @main @WRF-R06 @WRF-R07 @WRF-R17
   Scenario: US-1 AC2 (main)

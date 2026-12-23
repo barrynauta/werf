@@ -236,3 +236,4 @@ One entry per event, newest last. Entries are never rewritten; a correction is a
 - The results of phase 0 are in the architecture (D17). Two designs fell back: no git status in cloud drives, web pages and mails as text. Untested points use their fallback, so step 4 can start.
 - Barry approved step 2 with D17, and step 3 again without changes.
 - Step 4 drafted for phase 1: 9 screens, 8 dialogs, 439 texts, 37 keys. Open for Barry: U1 to U4. No independent check yet.
+- Barry answered U1 to U4 (D18). U2 went against the proposal: folders always on top. Counts of step 3: 246 criteria (178 main, 68 corner).

@@ -159,9 +159,15 @@ Traces to: WRF-R70
 **When** the user presses Cmd-[  
 **Then** the pane shows the nearest folder above it that exists, and says so
 
-**AC22 (main)**
-Traces to: WRF-R50
-**Given** a folder on a network disk is open in the pane that is not active
-**And** another computer made one file in it and deleted another
-**When** the user makes that pane active
+**AC22 (main)**  
+Traces to: WRF-R50  
+**Given** a folder on a network disk is open in the pane that is not active  
+**And** another computer made one file in it and deleted another  
+**When** the user makes that pane active  
 **Then** the list shows the new file and not the deleted one
+
+**AC23 (main)**  
+Traces to: WRF-R81  
+**Given** a folder that holds the folders B and D and the files a.txt and c.txt  
+**When** the user sorts the list by name, by size and by date, each also reversed  
+**Then** B and D stand above a.txt and c.txt every time
