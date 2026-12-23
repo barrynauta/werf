@@ -79,13 +79,14 @@ Werf is a dual-pane file manager for macOS, an alternative to Forklift and Path 
 | WRF-R44 | Places, terminal choice, panes, columns, shortcuts and thresholds are settings the user can change. | STD-03; business owner, dictated 22 Dec 2026 | Configuration over code. |
 | WRF-R59 | Each pane can show its folder as icons, as a list or as columns. One control with the three views switches between them and shows which one is active. | business owner, dictated 23 Dec 2026 | Barry likes this control in ForkLift and Path Finder. See Q23. |
 | WRF-R60 | The user chooses which details are shown for files and folders, for example size, date added and date modified. | business owner, dictated 23 Dec 2026 | Barry likes this option in ForkLift. See Q23. |
+| WRF-R61 | A row of toolbar buttons shows or hides each area of the window, and the second pane. Each button shows whether its area is on. | business owner, dictated 23 Dec 2026 | Barry likes these buttons in Path Finder. Which areas Werf has: Q24. |
 
 ## 5. Process steps (user flows)
 
 | Id | Step | Actor | Requirements | Failure exits |
 |---|---|---|---|---|
-| FLOW.01 | User browses in two panes, switches the active pane, jumps to a place and changes the view (icons, list or columns; which details are shown; hidden files, git status, tags) | User | WRF-R01, WRF-R03, WRF-R04, WRF-R05, WRF-R07, WRF-R09, WRF-R10, WRF-R42, WRF-R43, WRF-R59, WRF-R60 | folder cannot be read (no access): the pane says so and keeps the old folder; Full Disk Access not granted or folder protected: a clear message with a button to the system setting, and Werf browses what is allowed (Q22); place no longer exists: the button shows it is missing |
-| FLOW.02 | User collapses and restores the second pane | User | WRF-R02 | folder of the collapsed pane is gone on restore: the pane shows its nearest existing parent |
+| FLOW.01 | User browses in two panes, switches the active pane, jumps to a place and changes the view (icons, list or columns; which details are shown; hidden files, git status, tags) | User | WRF-R01, WRF-R03, WRF-R04, WRF-R05, WRF-R07, WRF-R09, WRF-R10, WRF-R42, WRF-R43, WRF-R59, WRF-R60, WRF-R61 | folder cannot be read (no access): the pane says so and keeps the old folder; Full Disk Access not granted or folder protected: a clear message with a button to the system setting, and Werf browses what is allowed (Q22); place no longer exists: the button shows it is missing |
+| FLOW.02 | User collapses and restores the second pane, or shows and hides another area of the window | User | WRF-R02, WRF-R61 | folder of the collapsed pane is gone on restore: the pane shows its nearest existing parent |
 | FLOW.03 | User copies or moves items to the other pane (keys or drag and drop), resolves name clashes, and undoes | User | WRF-R05, WRF-R06, WRF-R30, WRF-R31, WRF-R32 | name clash: ask; disk full or no permission: the queue item stops and says why, nothing is lost; user cancels: nothing is changed |
 | FLOW.04 | User previews a file | User, Quick Look | WRF-R11, WRF-R12, WRF-R18, WRF-R19 | no preview possible: the preview says so; file is online only and large: asks before downloading (above 10 MB, Q4) |
 | FLOW.05 | User works in the terminal at the selected folder, or opens an external terminal | User, Embedded terminal, External terminal | WRF-R13, WRF-R14, WRF-R15, WRF-R16 | shell is busy: no cd is sent; Claude tab in another folder: shows the question; chosen external terminal not installed: Werf says so and offers another |
@@ -129,4 +130,4 @@ Dictated: WRF-R29. The others are the Personal App SAT's NFR catalogue; the SAT 
 
 ## 8. Open questions
 
-In [QUESTIONS.md](QUESTIONS.md), ids Q1, Q2, ... Each with a proposed answer from the AI check; the business owner decides. Q1 to Q22 are answered (Q6 on 23 Dec 2026, the others on 22 Dec 2026); Q23 is open.
+In [QUESTIONS.md](QUESTIONS.md), ids Q1, Q2, ... Each with a proposed answer from the AI check; the business owner decides. Q1 to Q22 are answered (Q6 on 23 Dec 2026, the others on 22 Dec 2026); Q23 to Q25 are open.

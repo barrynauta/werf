@@ -21,3 +21,8 @@ One entry per event, newest last. Entries are never rewritten; a correction is a
 
 - Barry's dictation of 23 Dec 2026 (`inputs/dictation/2026-12-23-views.md`) with two UI references: WRF-R59 (icons, list, columns) and WRF-R60 (choice of details). New question Q23.
 - Counts: 60 requirements, 14 process steps, 22 questions answered, 1 open.
+
+## Step 1: window areas added (23 Dec 2026)
+
+- Barry's second message of 23 Dec 2026, with Path Finder's toolbar toggles: WRF-R61 (buttons to show or hide each area). New questions Q24 and Q25.
+- Counts: 61 requirements, 14 process steps, 22 questions answered, 3 open.
