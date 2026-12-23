@@ -1,4 +1,4 @@
-# Build profile of werf, run 1 (the core). Proposed 23 Dec 2026; the run starts only after the owner's yes.
+# Build profile of werf, run 1 (the core). Confirmed by the owner on 23 Dec 2026 ("yes").
 component: werf
 start: bash stack.sh up
 agents:

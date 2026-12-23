@@ -4,7 +4,7 @@ Prepared 23 Dec 2026. Factory project: `factory/` (engine `~/src/spec-factory`, 
 
 | Item | State |
 |---|---|
-| Steps 1 to 4 | approved 23 Dec 2026, then changed by D21 and the test program contract (architecture 5.8); a new approval is needed |
+| Steps 1 to 4 | approved 23 Dec 2026, again after D21 and the test program contract (architecture 5.8) |
 | Copied files | 61, sha256 in `specs/SOURCES.json` |
 | Stories and criteria | 14 stories, 259 criteria (183 main, 76 corner) |
 | Core review (12b, 20b) | 12 findings: 5 blocker, 7 major; all settled |
@@ -13,4 +13,4 @@ Prepared 23 Dec 2026. Factory project: `factory/` (engine `~/src/spec-factory`, 
 | Build profile | `build.yaml`: run 1 is the core, 111 criteria of 8 stories |
 | Dry run | plan complete, nothing missing |
 
-Next: the owner approves the changed steps and the start of run 1. Then `./factory run werf run1` from `factory/`. The report on the core comes before anything of the app is built.
+Run 1 approved by the owner on 23 Dec 2026 ("yes", 111 criteria, 50 to 70 USD). Start: `./factory run werf run1` from `factory/`. The report on the core comes before anything of the app is built.
