@@ -61,3 +61,8 @@ One entry per event, newest last. Entries are never rewritten; a correction is a
 - Barry: "yes to all". Carried into WRF-R11, R59, R60, R61, R66 and R67; new WRF-R68 (Arrange) from Q25.
 - Counts: 68 requirements, 14 process steps, 27 questions answered, 0 open.
 - Not done yet: the independent validation round of step 1, and Barry's approval of the step.
+
+## Step 1: size panel (23 Dec 2026)
+
+- Barry's ninth message of 23 Dec 2026: WRF-R69 (panel with the size of the selected item). New question Q28: all metadata, in the core or as a plugin.
+- Counts: 69 requirements, 14 process steps, 27 questions answered, 1 open.
