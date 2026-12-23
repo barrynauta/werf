@@ -166,7 +166,7 @@ dl{display:grid;grid-template-columns:80px 1fr;gap:3px 10px;margin:12px 0 0}dt{c
   <div id="main">
     <div id="tools"><div class="pill"><button id="back" aria-label="Back">‹</button><button id="fwd" aria-label="Forward">›</button></div>
       <div class="pill opt" id="views"></div>
-      <button id="open"><span>Filter, go to a folder, or do something</span><kbd>⌘K</kbd></button>
+      <button id="open"><span>Find a file, go to a folder, or ask Claude</span><kbd>⌘K</kbd></button>
       <div class="pill opt" id="areas"></div></div>
     <div id="places" hidden></div>
     <div id="panes"><section class="pane"></section><div id="div"></div><section class="pane"></section></div>
@@ -179,7 +179,7 @@ dl{display:grid;grid-template-columns:80px 1fr;gap:3px 10px;margin:12px 0 0}dt{c
     <div id="toast" role="status"></div>
   </div>
 </div>
-<div id="try"><strong>Walkthrough:</strong><span id="walk" style="display:contents"></span><button id="trial" title="Ideas from the trial that are not in the requirements"></button><span id="task" role="status"></span><span style="flex-basis:100%"></span><strong>Claude:</strong><span id="cdemos" style="display:contents"></span><span style="flex-basis:100%"></span><strong>Try:</strong><span id="demos" style="display:contents"></span><span class="gap"></span><strong>Theme:</strong><span id="looks" style="display:contents"></span><button id="own">Own picture</button><input type="file" id="pic" accept="image/*" hidden><button id="dens">Comfortable rows</button></div>
+<div id="try"><strong>Walkthrough:</strong><span id="walk" style="display:contents"></span><span id="task" role="status"></span><span style="flex-basis:100%"></span><strong>Claude:</strong><span id="cdemos" style="display:contents"></span><span style="flex-basis:100%"></span><strong>Try:</strong><span id="demos" style="display:contents"></span><span class="gap"></span><strong>Theme:</strong><span id="looks" style="display:contents"></span><button id="own">Own picture</button><input type="file" id="pic" accept="image/*" hidden><button id="dens">Comfortable rows</button></div>
 <div id="menu" hidden></div>
 <script>
 {
@@ -210,14 +210,14 @@ let root=dir('Macintosh HD',[
     f('README.md',3.2*K,16),f('budget.xlsx',88*K,14),f('Contract yard.pdf',1.9*M,760),f('index.html',19*K,16),f('Invoice 2024-03.pdf',310*K,640),
     f('launch-plan.md',9.2*K,5),f('notes.txt',1.3*K,45),f('old-logo.svg',18*K,410),f('style.css',14*K,8)],14)],14)],14)]);
 const H=['Users','sam'],P1=[...H,'Projects','harbour-site'],P2=['Volumes','Backup','harbour-site'];
-const pane=p=>({path:p,sel:new Set,cur:0,view:'list',back:[],fwd:[],flt:'',sort:null});
-const S={trial:0,top:0,sorts:{},places:[H,...['Downloads','Documents','Desktop'].map(n=>[...H,n]),['Applications'],[...H,'Dropbox']],act:0,two:1,low:0,side:1,lens:'',panes:[pane(P1),pane(P2)],ghost:null,boat:[],undo:[],pick:0,tab:'term',chat:[],prompt:'',consent:null,chg:0};
+const pane=p=>({path:p,sel:new Set,cur:0,view:'list',back:[],fwd:[],flt:''});
+const S={top:1,sorts:{},places:[H,...['Downloads','Documents','Desktop'].map(n=>[...H,n]),['Applications'],[...H,'Dropbox']],act:0,two:1,low:0,side:1,lens:'',panes:[pane(P1),pane(P2)],ghost:null,boat:[],undo:[],pick:0,tab:'term',chat:[],prompt:'',consent:null,chg:0};
 const INV={'Invoice 2024-03.pdf':'2024-03 Invoice.pdf','Invoice 2025-06.pdf':'2025-06 Invoice.pdf'},SUP={'Invoice 2024-03.pdf':'2024-03 Noordzee Timber.pdf','Invoice 2025-06.pdf':'2025-06 Rope and Sail Co.pdf'};
 const sessions=[['harbour-site',P1,'run','working'],['boat-shed',[...H,'Projects','boat-shed'],'wait','needs you'],['Downloads',[...H,'Downloads'],'','done']];
 const CH=[{n:'README.md',k:'Changed',d:[' # Harbour site',' ','-Open on weekdays.','+Open Monday to Saturday, 8:00 to 17:00.','+Next launch day: 16 January.',' ',' Photos go in images.']},{n:'build.py',k:'Changed',d:[' import json',' ','-DATA = "times.json"','+DATA = "timetable.json"']},{n:'timetable.json',k:'Created',d:['+{','+  "mon-sat": "8:00-17:00",','+  "sun": "closed"','+}']},{n:'times.json',k:'Moved to the Trash',d:[' The file is in the Trash and can come back.']},{n:'old-build.log',k:'Deleted in the terminal',no:1,d:[' Claude deleted this file with a terminal command.',' Werf has no earlier version of it.']}];
 const at=p=>p.reduce((n,x)=>n?.c?.find(c=>c.n===x),root);
-// a click on a column header sorts (WRF-R81); only the trial remembers it per folder
-const sortOf=p=>S.trial?S.sorts[p.path.join('/')]||(p.path.at(-1)==='Downloads'?['d',1]:['n',1]):p.sort||['n',1];
+// a click on a column header sorts (WRF-R81), remembered per folder; Downloads starts with the newest
+const sortOf=p=>S.sorts[p.path.join('/')]||(p.path.at(-1)==='Downloads'?['d',1]:['n',1]);
 const order=p=>{const [k,s]=sortOf(p);return (a,b)=>(!!b.c-!!a.c)||s*(k==='d'?a.d-b.d:k==='s'?size(b)-size(a):a.n.localeCompare(b.n))||a.n.localeCompare(b.n)};
 const kids=i=>{const p=S.panes[i];return (at(p.path)?.c||[]).filter(n=>!p.flt||n.n.toLowerCase().includes(p.flt.toLowerCase())).sort(order(p))};
 const size=n=>n.c?n.c.reduce((t,c)=>t+size(c),0):n.s;
@@ -241,7 +241,7 @@ const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearT
 const save=()=>S.undo.push({root:structuredClone(root),boat:structuredClone(S.boat)});
 const undo=()=>{const u=S.undo.pop();if(!u)return toast('Nothing to undo');root=u.root;S.boat=u.boat;S.ghost=null;toast('Undone');draw()};
 const chosen=()=>{const p=S.panes[S.act],k=kids(S.act);return p.sel.size?k.filter(n=>p.sel.has(n.n)):k[p.cur]?[k[p.cur]]:[]};
-const go=(i,path,h=1)=>{const p=S.panes[i];if(!at(path)?.c)return;if(h){p.back.push(p.path);p.fwd=[]}p.path=path;p.sel=new Set;p.cur=0;p.flt='';p.sort=null;S.ghost=null;const k=kids(i).filter(n=>!n.c);
+const go=(i,path,h=1)=>{const p=S.panes[i];if(!at(path)?.c)return;if(h){p.back.push(p.path);p.fwd=[]}p.path=path;p.sel=new Set;p.cur=0;p.flt='';S.ghost=null;const k=kids(i).filter(n=>!n.c);
  p.view=k.length>2&&k.every(n=>isImg(n.n))?'icons':'list';draw()}; // folders dress themselves
 const hist=d=>{const p=S.panes[S.act],a=d<0?p.back:p.fwd,b=d<0?p.fwd:p.back;if(a.length){b.push(p.path);const x=a.pop();go(S.act,x,0)}};
 // ghosts: show the result before it happens
@@ -280,12 +280,14 @@ $('#tabs').onclick=e=>{const b=e.target.closest('button')?.dataset.b;if(b==='chg
 const paths=()=>{const p=S.panes[S.act].path;return chosen().map(n=>('/'+[...p,n.n].join('/')).replace('/Users/sam','~')).map(t=>/ /.test(t)?`"${t}"`:t).join(' ')+' '};
 const dropOn=el=>{const t=paths(),n=chosen().length,i=el.dataset.s;if(i==='1')return toast(`${n>1?n+' paths':'Path'} copied. Paste in boat-shed in Warp`);if(i!=null&&i!=='0'){S.chat=[['me','What can go here?'],['','installer.dmg is 96 MB and 4 days old. The app is already installed. I changed nothing.']]}S.low=1;S.tab='claude';S.prompt+=t;draw();const c=$('#chat');c.scrollTop=c.scrollHeight};
 const spot=e=>e.target.closest('#nav [data-s]')||(S.tab==='claude'?e.target.closest('#chat'):null);
-// trial only, not in the requirements: drop on a folder in the sidebar or on a place moves there; a folder dropped on the row becomes a place
-const land=e=>S.trial?e.target.closest('#nav [data-p],#places [data-p]')||e.target.closest('#places'):null;
+// drop on a folder in the sidebar or on a place; a folder dropped on the row becomes a place. As in Finder: move on one disk, copy to another
+const disk=p=>p[0]==='Volumes'?p[1]:'',how=(a,b)=>disk(a)===disk(b)?'move':'copy';
+const land=e=>e.target.closest('#nav [data-p]:not([data-s]),#places [data-p]')||e.target.closest('#places');
 const addPlace=q=>{if(S.places.some(x=>x.join('/')===q.join('/')))return toast('Already in the places row');S.places.push(q);S.top=1;draw();toast(q.at(-1)+' added to the places')};
 const landOn=el=>{const src=S.panes[S.act].path,c=chosen();if(el.id==='places'){const d=c.filter(n=>n.c);return d.length?d.forEach(n=>addPlace([...src,n.n])):toast('Drop a file on a place, or a folder on the row to add it')}
  const to=el.dataset.p?el.dataset.p.split('/'):[],j=to.join('/');if(!at(to)?.c||j===src.join('/')||c.some(n=>n.c&&(j+'/').startsWith([...src,n.n].join('/')+'/')))return toast('Nothing to move');
- if(c.some(n=>at(to).c.some(x=>x.n===n.n)))return toast('A file with that name is already there');S.ghost={op:'move',items:c.map(n=>n.n),src,to};real();toast(`${c.length>1?c.length+' items':c[0].n} moved to ${to.at(-1)}. ⌘Z to undo`)};
+ const op=how(src,to);if(c.some(n=>at(to).c.some(x=>x.n===n.n))){const q=S.panes[1-S.act];S.two=1;q.tabs=[q.path,to];q.on=1;q.mine=1;q.path=to;q.flt='';q.view='list';q.sel=new Set;return ghost(op,c,to)}
+ S.ghost={op,items:c.map(n=>n.n),src,to};real();toast(`${c.length>1?c.length+' items':c[0].n} ${op==='move'?'moved':'copied'} to ${to.at(-1)}. ⌘Z to undo`)};
 // drawing
 const row=(n,i,p,k,max)=>{const me=S.panes[i],g=S.ghost,rn=g&&g.op==='rename'&&g.src.join('/')===me.path.join('/'),same=rn?n.g:g&&g.op!=='rename'&&g.to.join('/')===me.path.join('/')&&g.items.includes(n.n),leave=rn?!n.g&&g.items.includes(n.n):g&&g.op==='move'&&g.src.join('/')===me.path.join('/')&&g.items.includes(n.n),L=S.lens;
  const c=['row',me.sel.has(n.n)?'sel':'',i===S.act&&me.cur===k?'cur':'',n.wake&&!L?'wake':'',n.live?'live':'',same?'ghost':'',leave?'leaving':''].join(' ');
@@ -299,7 +301,7 @@ function drawPane(i){const p=S.panes[i],e=$$('.pane')[i],top=e.querySelector('.s
  let body;if(!k.length)body=`<div class="empty">${p.flt?`Nothing here matches "${esc(p.flt)}"`:sleeper+'Nothing here yet'}</div>`;
  else if(p.view==='icons')body=`<div class="grid">${k.map(n=>`<div class="cell ${p.sel.has(n.n)?'sel':''}" data-n="${esc(n.n)}" data-i="${i}" draggable="true">${isImg(n.n)?pic(n.n):icon(n,60)}<b>${esc(n.n)}</b></div>`).join('')}</div>`;
  else body=`<div class="list">${k.map((n,j)=>row(n,i,p,j,max)).join('')}</div>`;
- e.innerHTML=(p.tabs?`<div class="ptabs">${p.tabs.map((t,j)=>`<button data-pt="${j}" class="${j===p.on?'on':''}">${j?'<i>Claude</i>':''}${esc((j===p.on?p.path:t).at(-1))}</button>`).join('')}</div>`:'')+`<div class="crumbs">${crumbs}${p.flt?`<span class="tagc" style="margin-left:8px">Filter: ${esc(p.flt)}</span>`:''}</div>${p.view==='list'?`<div class="head">${[['n','Name'],['s','Size'],['d',{age:'Age',git:'Git'}[S.lens]||'Changed']].map(([o,l])=>{const [q,s]=sortOf(p);return `<button data-o="${o}" class="${q===o?'on':''}" aria-label="Sort by ${l}">${l}${q===o?((s>0)===(o==='n')?' ▴':' ▾'):''}</button>`}).join('')}</div>`:''}<div class="scroll">${body}</div>`;
+ e.innerHTML=(p.tabs?`<div class="ptabs">${p.tabs.map((t,j)=>`<button data-pt="${j}" class="${j===p.on?'on':''}">${j&&!p.mine?'<i>Claude</i>':''}${esc((j===p.on?p.path:t).at(-1))}</button>`).join('')}</div>`:'')+`<div class="crumbs">${crumbs}${p.flt?`<span class="tagc" style="margin-left:8px">Filter: ${esc(p.flt)}</span>`:''}</div>${p.view==='list'?`<div class="head">${[['n','Name'],['s','Size'],['d',{age:'Age',git:'Git'}[S.lens]||'Changed']].map(([o,l])=>{const [q,s]=sortOf(p);return `<button data-o="${o}" class="${q===o?'on':''}" aria-label="Sort by ${l}">${l}${q===o?((s>0)===(o==='n')?' ▴':' ▾'):''}</button>`}).join('')}</div>`:''}<div class="scroll">${body}</div>`;
  const sc=e.querySelector('.scroll');sc.scrollTop=top;sc.onscroll=rope}
 // the living divider: only speaks when the two folders look alike
 function rope(){const d=$('#div');d.innerHTML='';d.style.display=S.two?'':'none';const [a,b]=S.panes;if(!S.two||S.ghost||a.view!=='list'||b.view!=='list'||a.flt||b.flt||a.path.join()===b.path.join())return;
@@ -336,8 +338,8 @@ const words=v=>v.toLowerCase().split(/[^a-z0-9]+/).filter(w=>w.length>2&&!/^(the
 const spotlight=v=>{const w=words(v);return w.length?every().filter(([c])=>w.every(x=>(c.n+' '+(TEXT[c.n]||'')).toLowerCase().includes(x))).slice(0,6):[]};
 const vague=v=>{const w=words(v);return every().map(([c,p])=>[c,p,w.filter(x=>((TEXT[c.n]||'')+' '+(LIKE[c.n]||'')).split(' ').includes(x)).length]).filter(x=>x[2]).sort((a,b)=>b[2]-a[2])[0]};
 const reveal=(c,p)=>{go(S.act,p);const q=S.panes[S.act];q.view='list';q.sel=new Set([c.n]);q.cur=Math.max(0,kids(S.act).findIndex(x=>x.n===c.n));draw()};
-const askClaude=v=>{const h=vague(v);if(!h)return say(['me',v],['','I turned your sentence into Spotlight searches on this Mac and found nothing. Do you remember a date or a kind of file?']);
- const [c,p]=h,q=S.panes[1-S.act];S.two=1;q.tabs=[q.path,p];q.on=0;q.pick=c.n;say(['me',v],['',`I turned your sentence into a few Spotlight searches on this Mac. The best match is ${c.n} in ${p.at(-1)}, from ${when(c.d)}. The folder waits in a tab in your other pane.`])};
+const askClaude=v=>{const h=vague(v);if(!h){const k=/photo|picture|image/i.test(v)?['jpg','png']:['pdf','docx','md','xlsx'],near=every().filter(([c])=>k.includes(ext(c.n))).sort((a,b)=>a[0].d-b[0].d).slice(0,3);return say(['me',v],['',`I searched on this Mac for: ${words(v).join(', ')||v}. No file has these words.\nThe nearest I have, newest first:\n${near.map(([c,p])=>`- ${c.n} in ${p.at(-1)}, ${when(c.d)}`).join('\n')}`])}
+ const [c,p]=h,q=S.panes[1-S.act];S.two=1;q.tabs=[q.path,p];q.on=0;q.mine=0;q.pick=c.n;say(['me',v],['',`I searched on this Mac for: ${words(v).join(', ')}. The best match is ${c.n} in ${p.at(-1)}, from ${when(c.d)}. The folder waits in a tab in your other pane.`])};
 const hit=()=>{const v=$('#q').value,t=v.slice(1).trim().toLowerCase(),p=S.panes[S.act];hits=[];
  if(v[0]==='/')hits=folders().filter(x=>('/'+x.join('/')).toLowerCase().includes(t)).slice(0,8).map(x=>['/'+x.join('/'),'Go',()=>go(S.act,x)]);
  else if(v[0]==='>')hits=cmds().filter(c=>c[0].toLowerCase().includes(t));
@@ -356,14 +358,14 @@ const item=e=>e.target.closest('[data-n]');
 $('#panes').addEventListener('mousedown',e=>{const s=e.target.closest('.pane');if(!s||e.target.closest('[data-c],[data-pt]'))return;const i=+s.dataset.i,p=S.panes[i],n=item(e);S.act=i;if(n){const k=kids(i),j=k.findIndex(x=>x.n===n.dataset.n);if(j<0)return;if(e.shiftKey){const [a,b]=[Math.min(p.cur,j),Math.max(p.cur,j)];p.sel=new Set(k.slice(a,b+1).map(x=>x.n))}else if(e.metaKey){p.sel.has(n.dataset.n)?p.sel.delete(n.dataset.n):p.sel.add(n.dataset.n);p.cur=j}else{if(!p.sel.has(n.dataset.n))p.sel=new Set([n.dataset.n]);p.cur=j}}else p.sel.clear();
  for(const r of $$('[data-n]')){const q=S.panes[r.dataset.i];r.classList.toggle('sel',q.sel.has(r.dataset.n));r.classList.remove('cur')}if(n)n.classList.add('cur');$$('.pane').forEach((x,j)=>x.classList.toggle('act',j===i));const c=chosen();$('#msg').textContent=p.sel.size?`${c.length} selected, ${fmt(c.reduce((t,x)=>t+size(x),0))}`:`${kids(i).length} items`;$('#pv').innerHTML=preview(p.sel.size?c[0]:null);drawLow()});
 $('#panes').addEventListener('click',e=>{const pt=e.target.closest('[data-pt]');if(pt){const i=+pt.closest('.pane').dataset.i,q=S.panes[i];q.tabs[q.on]=q.path;q.on=+pt.dataset.pt;S.act=i;go(i,q.tabs[q.on],0);if(q.on){q.sel=new Set([q.pick||'launch-day.jpg']);draw()}return}
- const h=e.target.closest('[data-o]');if(h){S.act=+h.closest('.pane').dataset.i;const q=S.panes[S.act],[o,s]=sortOf(q),v=[h.dataset.o,h.dataset.o===o?-s:1];q.sort=v;if(S.trial)S.sorts[q.path.join('/')]=v;return draw()}
+ const h=e.target.closest('[data-o]');if(h){S.act=+h.closest('.pane').dataset.i;const q=S.panes[S.act],[o,s]=sortOf(q),v=[h.dataset.o,h.dataset.o===o?-s:1];S.sorts[q.path.join('/')]=v;return draw()}
  const c=e.target.closest('[data-c]');if(c){S.act=+c.closest('.pane').dataset.i;return go(S.act,S.panes[S.act].path.slice(0,+c.dataset.c))}
  const m=e.target.closest('[data-m]');if(m){S.act=+m.dataset.m;const o=S.panes[1-S.act],x=at(S.panes[S.act].path).c.find(c=>c.n===m.dataset.f);ghost('copy',[x]);if(!at(o.path).c.some(c=>c.n===x.n))real()}});
 $('#panes').addEventListener('dblclick',e=>{const n=item(e);if(!n)return;const p=S.panes[n.dataset.i],x=kids(+n.dataset.i).find(c=>c.n===n.dataset.n);if(x?.c)go(+n.dataset.i,[...p.path,x.n]);else quick(1)});
 let drag;document.addEventListener('dragstart',e=>{const n=item(e);if(!n)return;drag=+n.dataset.i;e.dataTransfer.setData('text/plain',n.dataset.n)});
 document.addEventListener('dragover',e=>{const b=e.target.closest('#boat');$('#boat').classList.toggle('over',!!b);const c=drag==null?null:land(e)||spot(e);$$('#nav .over,#low .over,#places .over,#places.over').forEach(x=>x!==c&&x.classList.remove('over'));c?.classList.add('over');if(b||c||e.target.closest('.pane'))e.preventDefault()});
-document.addEventListener('drop',e=>{e.preventDefault();$('#boat').classList.remove('over');$$('#nav .over,#low .over,#places .over,#places.over').forEach(x=>x.classList.remove('over'));if(drag==null)return;S.act=drag;const ld=land(e);if(ld){drag=null;return landOn(ld)}const cl=spot(e);if(cl){drag=null;return dropOn(cl)}const p=e.target.closest('.pane');if(e.target.closest('#boat'))load();else if(p&&+p.dataset.i!==drag)ghost('copy');drag=null});
-document.addEventListener('contextmenu',e=>{const s=e.target.closest('.pane');if(!s)return;e.preventDefault();const n=item(e),L=n?[['Open',()=>{const x=chosen()[0];x.c?go(S.act,[...S.panes[S.act].path,x.n]):quick(1)}],['Quick Look',()=>quick(1),'space'],0,['Copy to other pane',()=>ghost('copy'),'F5'],['Move to other pane',()=>ghost('move'),'F6'],['Put on the boat',()=>load(),'⌘B'],...(S.trial&&chosen()[0]?.c?[['Add to places',()=>addPlace([...S.panes[S.act].path,chosen()[0].n])]]:[]),0,['Get Info',()=>quick(1)],['Ask Claude',()=>open('? ')],['Move to Trash',trash,'⌘⌫']]:[['New Folder',()=>add('New folder',1)],['New Text File',()=>add('New file.txt')],['New Markdown File',()=>add('New note.md')],0,['Ask Claude',()=>open('? ')],['Open in Warp',()=>toast('Warp opens here (only in the mock-up)')]];menu(L,e.clientX,e.clientY)});
+document.addEventListener('drop',e=>{e.preventDefault();$('#boat').classList.remove('over');$$('#nav .over,#low .over,#places .over,#places.over').forEach(x=>x.classList.remove('over'));if(drag==null)return;S.act=drag;const ld=land(e);if(ld){drag=null;return landOn(ld)}const cl=spot(e);if(cl){drag=null;return dropOn(cl)}const p=e.target.closest('.pane');if(e.target.closest('#boat'))load();else if(p&&+p.dataset.i!==drag)ghost(how(S.panes[drag].path,S.panes[1-drag].path));drag=null});
+document.addEventListener('contextmenu',e=>{const s=e.target.closest('.pane');if(!s)return;e.preventDefault();const n=item(e),L=n?[['Open',()=>{const x=chosen()[0];x.c?go(S.act,[...S.panes[S.act].path,x.n]):quick(1)}],['Quick Look',()=>quick(1),'space'],0,['Copy to other pane',()=>ghost('copy'),'F5'],['Move to other pane',()=>ghost('move'),'F6'],['Put on the boat',()=>load(),'⌘B'],...(chosen()[0]?.c?[['Add to places',()=>addPlace([...S.panes[S.act].path,chosen()[0].n])]]:[]),0,['Get Info',()=>quick(1)],['Ask Claude',()=>open('? ')],['Move to Trash',trash,'⌘⌫']]:[['New Folder',()=>add('New folder',1)],['New Text File',()=>add('New file.txt')],['New Markdown File',()=>add('New note.md')],0,['Ask Claude',()=>open('? ')],['Open in Warp',()=>toast('Warp opens here (only in the mock-up)')]];menu(L,e.clientX,e.clientY)});
 function menu(L,x,y){const m=$('#menu');m.innerHTML=L.map((l,i)=>l?`<button data-x="${i}">${l[0]}<em>${l[2]||''}</em></button>`:'<hr>').join('');m.hidden=false;m.style.left=Math.min(x,innerWidth-m.offsetWidth-8)+'px';m.style.top=Math.min(y,innerHeight-m.offsetHeight-8)+'px';m.onclick=e=>{const b=e.target.closest('[data-x]');if(b){m.hidden=true;L[b.dataset.x][1]()}}}
 document.addEventListener('mousedown',e=>{if(!e.target.closest('#menu'))$('#menu').hidden=true;if(!e.target.closest('#bar,#open,#try,#menu'))$('#bar').hidden=true});
 $('#places').onclick=e=>{const b=e.target.closest('button');if(b)go(S.act,b.dataset.p.split('/'))};
@@ -392,7 +394,7 @@ addEventListener('keydown',e=>{const p=S.panes[S.act],k=kids(S.act),key=e.key,m=
  if(key.length===1&&!e.altKey){stop();open(key)}});
 // demos
 const R0=structuredClone(root);
-const reset=()=>{S.top=S.trial;S.ghost=null;S.act=0;S.two=1;S.lens='';S.low=0;S.tab='term';S.chat=[];S.prompt='';S.consent=null;S.chg=0;S.boat=[];S.panes=[pane(P1),pane(P2)];$('#ql').hidden=true;$('#bar').hidden=true;draw()};
+const reset=()=>{S.top=1;S.ghost=null;S.act=0;S.two=1;S.lens='';S.low=0;S.tab='term';S.chat=[];S.prompt='';S.consent=null;S.chg=0;S.boat=[];S.panes=[pane(P1),pane(P2)];$('#ql').hidden=true;$('#bar').hidden=true;draw()};
 const hold=l=>{reset();lens.demo=1;lens(l);setTimeout(()=>{lens.demo=0;lens('')},2600)};
 const demos=[['One bar',()=>{reset();open('')}],['Size lens',()=>hold('size')],['Age lens',()=>hold('age')],['Git lens',()=>hold('git')],['Ghost files',()=>{reset();S.panes[0].sel=new Set(['README.md','build.py','timetable.json']);ghost('copy')}],['Talk to the folder',()=>{reset();open('?Move all PDFs older than a year to Archive')}],['Load the boat',()=>{reset();load(['tour.mov','Permit.pdf','images','budget.xlsx'])}],['Long copy',sail],['Empty folder',()=>{reset();go(0,[...P1,'drafts'])}],['Photos',()=>{reset();go(0,[...P1,'images'])}]];
 const two=()=>{reset();S.panes[0].sel=new Set(['README.md'])};
@@ -415,8 +417,6 @@ const walk=[['1 Download to Dropbox','You have just downloaded Home insurance 20
 $('#walk').innerHTML=walk.map((w,i)=>`<button data-d="${i}">${w[0]}</button>`).join('');
 const fresh=()=>{root=structuredClone(R0);S.undo=[];S.sorts={};S.places=S.places.slice(0,6);reset()};
 $('#walk').onclick=e=>{const b=e.target.closest('button');if(!b)return;b.blur();fresh();$('#task').textContent=walk[b.dataset.d][1]};
-const label=()=>{$('#trial').textContent='Trial ideas: '+(S.trial?'on':'off');$('#trial').className=S.trial?'on':''};
-$('#trial').onclick=e=>{e.target.blur();S.trial^=1;fresh();label()};label();
 scene();draw();
 }
 </script>
