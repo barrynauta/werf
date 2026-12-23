@@ -183,3 +183,9 @@ Traces to: WRF-R06
 **Given** the panes show folders on two disks  
 **When** the user drags a file to the other pane while holding Cmd  
 **Then** the file is only in the folder of the other pane
+
+**AC26 (corner)**  
+Traces to: WRF-R31  
+**Given** a clash of two files that waits for a choice  
+**When** the user types the letters "a" and "r" without another key, and presses Enter  
+**Then** no choice is made, and no file has changed

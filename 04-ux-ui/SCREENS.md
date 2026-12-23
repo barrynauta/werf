@@ -115,7 +115,7 @@ The columns give way from the right: Created, Added, Kind, Changed, then Size. T
 | The Trash (see SC3) | the items of all Trash folders; New, Paste, Rename, Duplicate and Move to Trash are grey. As the target of F6 or a drop it does Move to Trash; a copy into it is refused with `trash.noNew` | `trash.name`, `trash.paneEmpty`, `trash.noNew` |
 | Name refused | the field stays open with the reason under it; Esc keeps the old name | `name.taken`, `name.slash`, `name.empty`, `name.dots`, `name.long` |
 
-**Right-click menu.** On empty space: `cmd.newFolder`, `cmd.newTextFile`, `cmd.newMarkdownFile`, `cmd.paste`. On items: `cmd.open`, `cmd.openWith` (its last line is `cmd.openWithOther`), `cmd.quickLook`; `cmd.copyAcross`, `cmd.moveAcross`; `cmd.rename`, `cmd.duplicate`, `cmd.cut`, `cmd.copy`, `cmd.paste`, `cmd.copyPath`; for a folder `cmd.addPlace`, `cmd.addFavorite`; `cmd.share`; `cmd.trash`, `cmd.deleteNow`. On a disk without a Trash, `cmd.trash` is not in the menu. Rename is grey for more than one item.
+**Right-click menu.** On empty space: `cmd.newFolder`, `cmd.newTextFile`, `cmd.newMarkdownFile`, `cmd.paste`. On items: `cmd.open`, for a folder `cmd.openNewTab` and `cmd.openOtherPane`, `cmd.openWith` (its last line is `cmd.openWithOther`), `cmd.quickLook`; `cmd.copyAcross`, `cmd.moveAcross`; `cmd.rename`, `cmd.duplicate`, `cmd.cut`, `cmd.copy`, `cmd.paste`, `cmd.copyPath`; for a folder `cmd.addPlace`, `cmd.addFavorite`; `cmd.share`, `cmd.showInFinder`; `cmd.trash`, `cmd.deleteNow`. On a disk without a Trash, `cmd.trash` is not in the menu. Rename is grey for more than one item.
 
 | Action | Core call | Next |
 |---|---|---|
@@ -245,7 +245,7 @@ The columns give way from the right: Created, Added, Kind, Changed, then Size. T
 | Disk full | `queue.pausedFull`; the status line shows a warning mark too |
 | Finishing before quitting | `msg.quitting`; new work is refused with the same text |
 
-Actions: Pause, Go On and Cancel go to the OperationQueue. After Cancel: `queue.cancelled`; finished items stay and can be undone. A run without problems disappears from the list; one with problems opens D7.
+Actions: Pause, Go On and Cancel go to the OperationQueue. After Cancel: `queue.cancelled`; finished items stay and can be undone. A run without problems disappears from the list; one with problems opens D7. When Werf is not in front and the run took more than 10 seconds, macOS shows `note.done` or `note.paused`; a click on it opens Werf with this panel.
 
 ### SC7 Recent Moves
 
@@ -289,7 +289,7 @@ Actions: a click selects the row and shows the item in the active pane behind th
 
 | Tab | Settings | Start value |
 |---|---|---|
-| General | `set.ghost` with `set.ghostUnit` and `set.ghost.help`; `set.movesDays` with `set.days`; Full Disk Access (`set.access.on`, `set.access.off`, `common.openPrivacy`); `set.dataFolder`, `set.dataShow` | 10 items (0 to 2000); 30 days (1 to 365) |
+| General | `set.ghost` with `set.ghostUnit` and `set.ghost.help`; `set.notify`, with `set.notify.refused` when macOS does not allow it; `set.movesDays` with `set.days`; Full Disk Access (`set.access.on`, `set.access.off`, `common.openPrivacy`); `set.dataFolder`, `set.dataShow` | 10 items (0 to 2000); on; 30 days (1 to 365) |
 | Places and Sidebar | `set.placesList` with `set.placeAdd`, order and remove; `set.sections`; `set.recentCount` | places of WRF-R07; all sections on; 10 (0 to 50) |
 | Lists | `set.columnsStart`; `set.sizes` | Name, Size, Changed, Kind; on |
 | Keys | `set.keys.search`; a table `set.keys.action`, `set.keys.key`; `set.keys.reset` | NAVIGATION.md section 3 |
@@ -326,7 +326,7 @@ One failed item needs no panel: the notice `msg.itemFailed` names it with its re
 | 1 | First start: Home on the left, Downloads on the right |
 | 2 | The row of tabs shows from two tabs on |
 | 3 | When the list is sorted by a column that is not shown, the status line says so. So Downloads keeps the approved columns |
-| 4 | While a clash waits, single letters choose: R, S, K, M, C, and A for all |
+| 4 | While a clash waits, Option with a letter chooses: R, S, K, M, C, and A for all (04-r1 V1) |
 | 5 | Enter on ghost files that are out of view shows them again |
 | 6 | Area key: Ctrl-Cmd-Down and Ctrl-Cmd-Up |
 | 7 | Quick Look and Hidden files stand where the view switch comes later |
@@ -403,6 +403,7 @@ US-7 (20 criteria) is a story of the core and is tested without a window. What t
 | US-4 | AC11 | SC1 | smallest sizes |
 | US-4 | AC12 | SC4 | command `cmd.equalPanes` |
 | US-4 | AC14 | SC2 | tabs |
+| US-4 | AC15, AC16 | SC2 | `cmd.openNewTab`, `cmd.openOtherPane` |
 | US-5 | AC1 | SC1 | places row at the first start |
 | US-5 | AC2 | SC1 | drop between two places, `places.added` |
 | US-5 | AC3 | SC2 | `cmd.addPlace` |
@@ -443,6 +444,7 @@ US-7 (20 criteria) is a story of the core and is tested without a window. What t
 | US-6 | AC20 | SC2 | `msg.alreadyHere` |
 | US-6 | AC21 | SC2 | `msg.downloadFailed` |
 | US-6 | AC22 | SC5 | `ghost.outOfView` |
+| US-6 | AC26 | SC5 | Option with a letter |
 | US-6 | AC23, AC24 | SC2 | a folder in the list lights up (P8) |
 | US-8 | AC1, AC11 | SC2 | panes work during a copy |
 | US-8 | AC2 | SC6 | progress and Pause |
@@ -457,6 +459,7 @@ US-7 (20 criteria) is a story of the core and is tested without a window. What t
 | US-8 | AC13 | SC6 | `msg.quitting` |
 | US-8 | AC14 | SC6, D7 | `reason.diskGone` |
 | US-8 | AC16 | SC6 | Cancel, `queue.cancelled` |
+| US-8 | AC17, AC18, AC19 | SC6 | `note.done`, `note.paused`, `set.notify` |
 | US-9 | AC1, AC2, AC3, AC4, AC16 | SC2 | Undo |
 | US-9 | AC5 | SC2 | `undo.failed` |
 | US-9 | AC6 | SC2 | `msg.undoNothing` |
@@ -517,6 +520,7 @@ US-7 (20 criteria) is a story of the core and is tested without a window. What t
 | US-13 | AC12, AC13, AC18 | SC2 | Cut, Copy, Paste |
 | US-13 | AC14 | SC2 | `name.slash` |
 | US-13 | AC17 | SC2 | name field keeps Cmd-Z (P7) |
+| US-13 | AC20 | SC2 | `cmd.showInFinder` |
 | US-14 | AC1 | SC9 | tab Keys |
 | US-14 | AC2 | SC9 | `set.keys.taken` |
 | US-14 | AC3 | SC9 | `set.ghost` |
@@ -528,4 +532,4 @@ US-7 (20 criteria) is a story of the core and is tested without a window. What t
 | US-14 | AC12 | SC2 | date columns |
 | US-14 | AC14 | SC1 | places row follows the file |
 
-Mapped: 226 of 246 criteria, of which 7 need no screen; the other 20 are US-7.
+Mapped: 233 of 253 criteria, of which 7 need no screen; the other 20 are US-7.

@@ -102,14 +102,14 @@ Every action has a line in the menu bar and in the one bar (`>`), so every actio
 | Esc | everywhere | closes one thing, P7 |
 | Enter | while ghost files are in view | makes them real |
 | Up, Down | while a clash waits | goes to the previous or next clash |
-| R, S, K, M, C | while a clash waits | Replace, Skip, Keep Both, Merge, Compare |
-| A | while a clash waits | For all, on or off |
+| Option with R, S, K, M or C | while a clash waits | Replace, Skip, Keep Both, Merge, Compare. A plain letter does nothing then |
+| Option-A | while a clash waits | For all, on or off |
 | Cmd-Backspace | D1 to D4 and D8 | the button that deletes, or Quit Now |
 | Cmd-Q, Cmd-H, Cmd-M, Ctrl-Cmd-F | window | of macOS: quit, hide, minimise, full screen |
 
 ## 4. Checked for clashes
 
-- **With each other:** no key of the first table stands there twice. Some keys mean something else in another state, never at the same time: Enter (ghost files in view, or rename), Cmd-Backspace (dialog, or pane), Up and Down (clash, or pane) and the letters (clash, or one bar). While a text is typed, all keys belong to the text (P7).
+- **With each other:** no key of the first table stands there twice. Some keys mean something else in another state, never at the same time: Enter (ghost files in view, or rename), Cmd-Backspace (dialog, or pane), Up and Down (clash, or pane) and the letters (nothing during a clash, or one bar). While a text is typed, all keys belong to the text (P7).
 - **With macOS:** compared by hand with the start values of macOS for Spotlight, input sources, Mission Control, screenshots, the Dock, lock screen, log out, emoji, look up, zoom and tiling of windows. No clash, with one exception: on a Mac keyboard F5 is Dictation and F6 is Do Not Disturb, unless Fn is held or the setting "Use F1, F2, etc. as standard function keys" is on (U1). In SC9 Werf refuses the keys that macOS keeps for itself.
 - **Kept free for later phases**, from the mock-up: Cmd-B (stack), Cmd-J (lower area), Option-1 to Option-3 (lenses).
 - On some keyboards, such as Belgian and German, `\`, `[` and `]` need Option. There the user picks another key in SC9.

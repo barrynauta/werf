@@ -14,6 +14,9 @@
   "cmd.newMarkdownFile": "New Markdown File",
   "cmd.open": "Open",
   "cmd.openWith": "Open With",
+  "cmd.openNewTab": "Open in New Tab",
+  "cmd.openOtherPane": "Open in Other Pane",
+  "cmd.showInFinder": "Show in Finder",
   "cmd.openWithOther": "Other…",
   "cmd.quickLook": "Quick Look",
   "cmd.rename": "Rename",
@@ -419,6 +422,8 @@
   "set.ghost": "Show ghost files first for more than",
   "set.ghostUnit": "items",
   "set.ghost.help": "A name that already exists always shows ghost files first.",
+  "set.notify": "Tell me when a long copy or move ends or pauses while I use another app",
+  "set.notify.refused": "macOS does not let Werf show notifications. Allow it in System Settings, Notifications.",
   "set.movesDays": "Keep recent moves for",
   "set.days": "days",
   "set.recentCount": "Recent folders and documents, each",
@@ -442,6 +447,9 @@
   "set.access.off": "Werf does not have Full Disk Access.",
   "set.dataFolder": "Your settings are in {path}. Copy this folder to keep them safe.",
   "set.dataShow": "Show in Werf",
+  "note.done": "Done: {n} items.",
+  "note.done.one": "Done: 1 item.",
+  "note.paused": "A copy or move is paused. Open Werf to see why.",
   "log.about": "The log holds no names or contents of files.",
   "log.failed": "The log could not be saved: {reason}."
 }

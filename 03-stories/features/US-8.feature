@@ -102,3 +102,21 @@ Feature: US-8 [macOS] Big copies in the background, and quitting safely
     When the user cancels the run in the queue
     Then the 2 files are in the target, and the other 3 are unchanged in their old folder
     And there is no temporary file of Werf
+
+  @AC_US-8_AC17 @main @WRF-R30
+  Scenario: US-8 AC17 (main)
+    Given a copy of 3 files that takes 15 seconds, and another application is in front
+    When the copy ends
+    Then macOS shows one notification that names 3 items and no file name
+
+  @AC_US-8_AC18 @main @WRF-R30
+  Scenario: US-8 AC18 (main)
+    Given a copy that already ran for 15 seconds, and the window of Werf is closed
+    When the copy pauses because the disk is full
+    Then macOS shows a notification that it is paused
+
+  @AC_US-8_AC19 @corner @WRF-R30
+  Scenario: US-8 AC19 (corner)
+    Given Werf is in front, or the setting for notifications is off
+    When a copy of 15 seconds ends
+    Then macOS shows no notification of Werf

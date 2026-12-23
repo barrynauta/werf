@@ -120,3 +120,9 @@ Feature: US-13 [macOS] Make, open and rename items
     Given an app in the folder Applications, which on disk is a folder
     When the user double-clicks on it
     Then the app is started, and the pane keeps its folder
+
+  @AC_US-13_AC20 @main @WRF-R67
+  Scenario: US-13 AC20 (main)
+    Given a selected file in a pane
+    When the user picks "Show in Finder" in the right-click menu
+    Then a Finder window shows the folder with that file selected

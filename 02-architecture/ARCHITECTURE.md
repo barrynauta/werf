@@ -1,8 +1,8 @@
 # Werf: architecture (step 2)
 
-Status: approved by Barry (architect), 23 Dec 2026, with D15 to D17. Drafted by AI from the approved step 1, against the Personal App SAT (SAT.md), the rules (RULES.md) and the baseline (STANDARDS.md). The answers to A1 to A14 in [QUESTIONS.md](QUESTIONS.md) are worked in. Test results are in [SPIKE.md](SPIKE.md), cited as S1 to S13.
+Status: approved by Barry (architect), 23 Dec 2026, with D15 to D17; changed by D20 on the same day, which waits for approval. Drafted by AI from the approved step 1, against the Personal App SAT (SAT.md), the rules (RULES.md) and the baseline (STANDARDS.md). The answers to A1 to A14 in [QUESTIONS.md](QUESTIONS.md) are worked in. Test results are in [SPIKE.md](SPIKE.md), cited as S1 to S13.
 
-Traces to: WRF-R01 to WRF-R92 and FLOW.01 to FLOW.19 (section 10), decisions D1 to D19, ADR-001 and ADR-002 (accepted).
+Traces to: WRF-R01 to WRF-R92 and FLOW.01 to FLOW.19 (section 10), decisions D1 to D20, ADR-001 and ADR-002 (accepted).
 
 Baseline applied: STD-01, STD-03, STD-04, STD-06 to STD-14.
 
@@ -695,6 +695,7 @@ Quick Look gives previews and thumbnails. Before any call Werf checks the cloud 
 | NAT-17 | macOS 27.0 or later; signed on this Mac with one fixed local certificate, so that Full Disk Access should survive a rebuild |
 | NAT-18 | everything from sessions, answers, git, Spotlight and file names is checked data; control and direction characters in names are shown visibly |
 | NAT-19 | a theme is one set of design tokens (step 4) |
+| Notifications (WRF-R30) | through macOS, on this Mac only: the number of items, no names or paths. macOS asks the user the first time a long run starts; after a no, Werf stays silent and the settings say so |
 
 Security events are logged with a code: call refused, permission given or taken back, marked Enter refused, content permission given (OWT-A09).
 

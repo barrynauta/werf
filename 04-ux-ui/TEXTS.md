@@ -1,6 +1,6 @@
 # Werf: texts (step 4, build phase 1)
 
-The same 445 texts as [texts.json](texts.json), with the place where each one is shown. English only. The build takes them from the JSON file, so change both.
+The same 453 texts as [texts.json](texts.json), with the place where each one is shown. English only. The build takes them from the JSON file, so change both.
 
 - `{...}` is filled in by Werf. `{what}` is a name in quotes for one item, else "3 items".
 - A key that ends in `.one` is the form for one, in `.many` for several. A key that ends in `.aria` is read by VoiceOver and not shown.
@@ -32,6 +32,9 @@ The same 445 texts as [texts.json](texts.json), with the place where each one is
 | `cmd.newMarkdownFile` | New Markdown File | File, right-click on empty space |
 | `cmd.open` | Open | File, right-click on an item |
 | `cmd.openWith` | Open With | File, right-click on an item |
+| `cmd.openNewTab` | Open in New Tab | File, right-click on a folder |
+| `cmd.openOtherPane` | Open in Other Pane | File, right-click on a folder |
+| `cmd.showInFinder` | Show in Finder | File, right-click on an item |
 | `cmd.openWithOther` | Other… | last line of Open With |
 | `cmd.quickLook` | Quick Look | File, right-click on an item, toolbar |
 | `cmd.rename` | Rename | File, right-click on an item |
@@ -343,7 +346,7 @@ The same 445 texts as [texts.json](texts.json), with the place where each one is
 | `ghost.keepBoth` | Keep Both | button, K |
 | `ghost.merge` | Merge | button, M, only for two folders |
 | `ghost.compare` | Compare | button, C |
-| `ghost.forAll` | For all {n} | tick box, A |
+| `ghost.forAll` | For all {n} | tick box, Option-A |
 | `ghost.noTrash` | {disk} has no Trash. A replaced item is gone for good. | warning in the ghost line |
 | `ghost.row.new` | new | size column of a ghost file |
 | `ghost.row.clash` | choose | size column of a ghost file |
@@ -547,6 +550,8 @@ The same 445 texts as [texts.json](texts.json), with the place where each one is
 | `set.ghost` | Show ghost files first for more than | General, number of items |
 | `set.ghostUnit` | items | General |
 | `set.ghost.help` | A name that already exists always shows ghost files first. | General |
+| `set.notify` | Tell me when a long copy or move ends or pauses while I use another app | SC9, General |
+| `set.notify.refused` | macOS does not let Werf show notifications. Allow it in System Settings, Notifications. | SC9, General |
 | `set.movesDays` | Keep recent moves for | General, number of days |
 | `set.days` | days | General |
 | `set.recentCount` | Recent folders and documents, each | Places and Sidebar, number |
@@ -575,5 +580,8 @@ The same 445 texts as [texts.json](texts.json), with the place where each one is
 
 | Key | Text | Where |
 |---|---|---|
+| `note.done` | Done: {n} items. | notification of macOS |
+| `note.done.one` | Done: 1 item. | notification of macOS |
+| `note.paused` | A copy or move is paused. Open Werf to see why. | notification of macOS |
 | `log.about` | The log holds no names or contents of files. | line in the save panel of Share Log |
 | `log.failed` | The log could not be saved: {reason}. | notice |

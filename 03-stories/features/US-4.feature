@@ -91,3 +91,16 @@ Feature: US-4 [macOS] Arrange the window and the tabs
     Given the left pane has one tab, with folder A
     When the user opens a second tab in it and goes to folder B there
     Then the left pane has two tabs, B is in front, and the first tab still shows A
+
+  @AC_US-4_AC15 @main @WRF-R67
+  Scenario: US-4 AC15 (main)
+    Given a folder B in the active pane
+    When the user picks "Open in New Tab" in the right-click menu of B
+    Then the same pane has one more tab, in front, that shows B
+
+  @AC_US-4_AC16 @main @WRF-R67
+  Scenario: US-4 AC16 (main)
+    Given a folder B in the active pane, and the second pane is hidden
+    When the user picks "Open in Other Pane" in the right-click menu of B
+    Then the second pane is shown with B in a new tab
+    And its other tabs show their own folders
