@@ -111,3 +111,10 @@ One entry per event, newest last. Entries are never rewritten; a correction is a
 
 - Lenses requirements and consistency: 61 findings in, 42 clusters kept (1 blocker, 15 major, 26 minor), 0 refuted. The blocker is settled by D1.
 - Nine questions, V1 to V9. V9 answered: one window, two panes by default. V1 to V8 and the plain corrections wait for Barry. Nothing is carried yet.
+
+## Validation round 1 of step 1 carried (23 Dec 2026)
+
+- Barry: "And yes vor V1 to V8" (V9 answered before). V1 to V9, D2 and the plain corrections of VERIFIED.md are worked in. His yes names V1 to V8; the plain corrections were shown in the same question, and he sees them again at the approval of step 1.
+- New: WRF-R81 (open and sort), FLOW.16 (right-click actions).
+- Counts: 81 requirements, 16 process steps, 42 questions answered, 0 open. check_files passes; check_ids shows only the coverage findings that wait for step 3.
+- Next: Barry's approval of step 1, then step 2 (architecture). The points for later steps are in validation/01-r1/VERIFIED.md.
