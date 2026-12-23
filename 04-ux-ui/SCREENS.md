@@ -1,0 +1,530 @@
+# Werf: screens (step 4, build phase 1)
+
+Status: draft. Approver: designer. Build phase 1 only, the file manager (ARCHITECTURE.md 8.1). Drafted by AI from the approved steps 1 to 3 and the mock-up that the owner approved.
+
+- **Look:** [mockups/main-window.html](mockups/main-window.html), theme Harbour. This file does not draw it again. It says what each part does, which texts it has, and where phase 1 differs. Colours and sizes: [THEME.md](THEME.md).
+- **Texts:** every visible text has a key in [texts.json](texts.json); the list with places is [TEXTS.md](TEXTS.md). `cmd.*` means all commands.
+- **Keys and routes:** [NAVIGATION.md](NAVIGATION.md). **Shared behaviour:** [PATTERNS.md](PATTERNS.md), P1 to P9. **Sketches:** [wireframes/](wireframes/README.md).
+- Everything is new. There is one user and no roles. "Core call" names the part of ARCHITECTURE.md that does the work.
+
+Traces to: US-1 to US-14, D10, D13, D15, D16, D17. Baseline: STD-01 to STD-04, STD-06, STD-07, STD-14; NAT-01, NAT-13, NAT-19.
+
+## 1. What phase 1 leaves out of the mock-up
+
+| Part of the mock-up | Comes in phase | In phase 1 |
+|---|---|---|
+| Switch between icons, list and columns | 3 | list only; the buttons Quick Look and Hidden files stand there |
+| Button for the lower area; terminal, Claude, preview | 2, 3 | no button, no area |
+| Boat with "Launch" | 2 | the Trash stands at the bottom of the sidebar (U4) |
+| Claude sessions and Tags in the sidebar | 2, 3 | left out, also from the list of sections |
+| "ask Claude" in the field, `?` in the one bar | 5 | "Find a file or go to a folder"; a `?` is ordinary text |
+| Compare button and marks on the divider | 4 | a plain divider that resizes |
+| Lens buttons Size, Age, Git | 4 | the right end of the status line has "Recent Moves" and the running copy |
+| Marks for "changed since your last visit" and "Claude is writing" | 4 | left out |
+| Ducks | 4 | an empty folder shows only its text; a long copy shows a plain bar |
+| Other themes, own picture, comfortable rows | 3 | Harbour with compact rows |
+| "Put on the boat", Get Info, Ask Claude, Open in Warp in the right-click menu | 2, 3, 5 | left out |
+
+Nothing is shown grey because a later phase will fill it (P2).
+
+## 2. Where the mock-up and the approved texts differ
+
+The text wins in each row.
+
+| # | Mock-up | Approved text, and what is built |
+|---|---|---|
+| 1 | Enter opens a folder or shows a file | Enter renames; a double click or Cmd-Down opens (WRF-R81) |
+| 2 | A double click on a file shows Quick Look | it opens in its default app (WRF-R81) |
+| 3 | Every F5, F6 and drag to the other pane shows ghost files | only at a name clash, above 10 items, or when the second pane was hidden (WRF-R73) |
+| 4 | Enter replaces existing files without a choice | Enter waits until every clash has a choice (WRF-R31) |
+| 5 | Going to another folder drops the open plan | the plan stays open, but Enter does not run it out of view (US-6 AC22) |
+| 6 | Columns Name, Size, Changed; "Today" without a time | Kind is shown as well (WRF-R60), and dates have a time (US-14 AC12) |
+| 7 | Downloads is sorted by date changed | by date added (WRF-R81) |
+| 8 | The path shows only the last four parts, and an external disk as part of Macintosh HD | the path starts at the disk itself (WRF-R62). What does not fit is behind a button with three dots |
+| 9 | Search starts by itself, only when nothing matches, always on the whole Mac | "Find in files" is always a line under the matches, runs when picked, and starts with the open folder (WRF-R71, WRF-R86) |
+| 10 | The inactive list is at 80% strength | 70% (WRF-R04). This keeps enough contrast, see THEME.md |
+| 11 | The sidebar's lower half has too little contrast: down to 3.6 to 1 on the chosen row, where the approved minimum is 4.5 to 1 | the blue layer over the waves is stronger, 70% in place of 55% (WRF-R79). The look stays, a little darker |
+| 12 | Missing: Trash, shared locations, recent documents, eject, hidden files, Quick Look button, new and closed tabs, recent moves, pause and cancel of a copy | added below (WRF-R10, WRF-R11, WRF-R28, WRF-R30, WRF-R37, WRF-R66, WRF-R90) |
+
+The mock-up also always puts folders first. No approved text says so: question U2.
+
+## 3. Screens
+
+### SC1 Window
+
+- **Purpose:** the frame around everything. Werf has one window; only Settings (SC9) and Quick Look (SC8) stand apart.
+- **Reached from:** starting Werf, or a click in the Dock when the window was closed. Sketch: [window-phase-1.svg](wireframes/window-phase-1.svg).
+
+| Element | Text key | Notes |
+|---|---|---|
+| Back, Forward | `cmd.back`, `cmd.forward` | history of the tab in front; grey when there is nothing |
+| Quick Look, Hidden files | `cmd.quickLook`, `tool.hidden.aria` | in place of the view switch; Hidden files shows on or off |
+| Field that opens the one bar | `bar.openField` | with the key ⌘K in it |
+| Sidebar, Places, Second pane | `tool.sidebar.aria`, `tool.places.aria`, `tool.secondPane.aria` | filled when on (P6); pointing shows the name and the key |
+| Places row | `places.row.aria`, `places.home` | buttons with the folder name; the open folder is marked. What does not fit is behind a button with three dots |
+| Status line, left | `status.items`, `status.selected`, `status.hidden`, `status.sortedAdded` | |
+| Status line, right | `cmd.recentMoves`, `status.copying`, `status.moving`, `status.paused`, `status.waiting` | a click on the copy opens SC6 |
+
+| State | What the user sees | Text keys |
+|---|---|---|
+| First start | left pane Home, right pane Downloads; sidebar, places and second pane on; a notice when Full Disk Access is missing | `msg.firstStart`, `common.openPrivacy` |
+| Later starts | the areas, sizes, tabs and folders of the last time | |
+| After a crash | D6 over the window | |
+| Own data not readable, newer or in conflict | a notice; Werf runs with what it has | `data.broken`, `data.newer`, `data.conflict`, `data.notSaved`, `data.kind.*` |
+| A place is missing | the button stays, struck through, with a warning mark | `places.missing.aria`, `places.missing.help` |
+| Closed window | copies go on; the Dock brings it back | |
+
+| Action | Core call | Next |
+|---|---|---|
+| Click a place | I1 `list` | the active pane shows the folder |
+| Drop items on a place | Planner, queue | runs at once, or SC5 in a new tab in the other pane |
+| Drop a folder between two places, or "Add to Places" | I2 `save(places)` | the button is there; `places.added`, `places.already`, `places.onlyFolders` |
+| Drag a place, or `cmd.earlier`, `cmd.later` | I2 `save(places)` | new order |
+| `cmd.remove.place` | I2 `save(places)` | `places.removed` |
+| Drag an edge; double click on it | I2 `save(window)` | new size, or the size of the first start; on the divider equal panes |
+| Close the window | none | Werf goes on |
+| Quit | queue | ends, or D1 |
+
+**Sizes.** First window 1280 by 800, smallest 780 by 480 points. In a narrow window the sidebar gives way first, to 160, then the panes, to 280 each.
+
+### SC2 Pane
+
+- **Purpose:** one folder as a list. Two panes, each with its own tabs, path, selection and history.
+- **Reached from:** always there; the second one with Cmd-\\.
+
+| Element | Text key | Notes |
+|---|---|---|
+| Tabs | folder names; `pane.newTab.aria`, `pane.closeTab.aria` | the row shows from two tabs on, so one folder looks as in the mock-up |
+| Path | `pane.path.aria`, `pane.pathMore.aria` | from the disk to the folder. The last part is bold when the pane is active |
+| Filter chip | `pane.filter`, `pane.clearFilter.aria` | only while a filter is active |
+| Column headers | `col.name`, `col.size`, `col.changed`, `col.kind`, `col.added`, `col.created` | click sorts, second click reverses; an arrow shows the order. A right-click chooses the columns |
+| Row | name, size, dates, kind; `item.counting`, `item.today`, `item.yesterday` | cloud mark for `item.onlineOnly.aria`, lock for `item.locked.aria` |
+| Name field | `rename.field.aria` | in the row itself; the part before the extension is selected |
+
+The columns give way from the right: Created, Added, Kind, Changed, then Size. The name always stays.
+
+| State | What the user sees | Text keys |
+|---|---|---|
+| Loading | the old folder for at most half a second, then the text; names come first, sizes later | `common.loading` |
+| Empty | one line | `pane.empty`, `pane.hiddenOnly` |
+| Filter without a match | one line | `pane.noMatch` |
+| Active, inactive | yellow line and bold title; the other list at 70% strength | |
+| Folder protected by macOS | the old folder stays; a notice with a button | `msg.noAccess`, `common.openPrivacy` |
+| No rights | the old folder stays | `msg.noRights` |
+| Folder deleted, or disk gone | the nearest folder that exists, else Home; also for Back, a tab at the start, and the second pane when it comes back | `msg.folderGone`, `msg.diskGone` |
+| The Trash (see SC3) | the items of all Trash folders; New, Paste, Rename and Duplicate are grey | `trash.name`, `trash.paneEmpty`, `trash.noNew` |
+| Name refused | the field stays open with the reason under it; Esc keeps the old name | `name.taken`, `name.slash`, `name.empty`, `name.dots`, `name.long` |
+
+**Right-click menu.** On empty space: `cmd.newFolder`, `cmd.newTextFile`, `cmd.newMarkdownFile`, `cmd.paste`. On items: `cmd.open`, `cmd.openWith` (its last line is `cmd.openWithOther`), `cmd.quickLook`; `cmd.copyAcross`, `cmd.moveAcross`; `cmd.rename`, `cmd.duplicate`, `cmd.cut`, `cmd.copy`, `cmd.paste`, `cmd.copyPath`; for a folder `cmd.addPlace`, `cmd.addFavorite`; `cmd.share`; `cmd.trash`, `cmd.deleteNow`. On a disk without a Trash, `cmd.trash` is not in the menu. Rename is grey for more than one item.
+
+| Action | Core call | Next |
+|---|---|---|
+| Open a folder; open a file | I1 `list`; macOS opens it | the pane shows it; the file's app, or `msg.noProgram` |
+| Copy or move across (F5, F6), drag, paste | Planner, queue | runs and says `msg.copied` or `msg.moved`; or SC5 |
+| The same folder, or a folder into itself | Planner refuses | `msg.alreadyHere`, `msg.intoItself` |
+| New item | plan `makeFolder`, `makeFile` | the item is there with its name open: `name.newFolder`, `name.newText`, `name.newMarkdown`; else `name.failed` |
+| Rename, Duplicate | plan `rename`, `duplicate` | `msg.renamed`, `name.renameFailed`; `name.copy` |
+| Copy Path | clipboard | `msg.pathCopied` |
+| Share | the share menu of macOS | nothing is sent by Werf |
+| Move to Trash | plan `trash` | `msg.trashed`; what stayed is in D7 |
+| Delete Now | plan `deleteNow` | D2 |
+| Undo | UndoStack | `msg.undone`, `msg.undoNothing`, `undo.failed`; D4 for a copy on a disk without a Trash; D7 with `undo.part` when something stayed |
+| No selection | none | `msg.selectFirst`, `msg.nothingToPaste` |
+| Drag out to another app | macOS | `msg.downloading` while an online only file comes in, `msg.downloadFailed` when it does not |
+| Drop from another app | queue, 6.12 | the items, or `msg.nothingArrived`, `msg.notAFile` |
+
+### SC3 Sidebar
+
+- **Purpose:** places that Finder and the Mac already know, and the Trash.
+- **Reached from:** on at the first start; Option-Cmd-S.
+
+| Element | Text key | Notes |
+|---|---|---|
+| Section titles | `side.favorites`, `side.devices`, `side.shared`, `side.cloud`, `side.recent` | in this order, see U3. An empty section is not shown, except Favorites and Recent |
+| Recent | `side.recentEmpty` | folders first, then documents, each with its own icon |
+| Eject | `side.eject.aria` | behind each disk that can be ejected |
+| Trash, fixed at the bottom | `trash.name`, `trash.size`, `trash.emptyButton` | does not scroll away; Empty is grey when the Trash is empty (U4) |
+
+| State | What the user sees | Text keys |
+|---|---|---|
+| Favorites not readable | the last list with a line under the title; or, never read before, a hint | `side.favoritesOld`, `side.favoritesNone` |
+| Recent documents not readable | the folders, and a line | `side.documentsUnreadable` |
+| Cloud drive not available | the name dimmed, with a word behind it | `side.driveUnavailable`, `side.driveUnavailable.help` |
+| Trash counting, empty, unreadable | a word in place of the size | `trash.counting`, `trash.empty`, `trash.unreadable` |
+| All sections hidden | the empty sidebar with the Trash; a right-click brings sections back | `cmd.showSection` |
+
+| Action | Core call | Next |
+|---|---|---|
+| Click a line | I1 `list` | the active pane shows it |
+| Drop on a folder, a disk or a drive | Planner, queue | as on a place |
+| Drop items on the Trash | plan `trash` | `msg.trashed` |
+| Drop a folder between two favorites, on the title or below the list | I2 `save(favorites)` | a line shows the spot; `side.favoriteAdded`, `side.favoriteAlready`, `side.favoriteOnlyFolders` |
+| Right-click on a favorite | I2 `save(favorites)` | own: `cmd.remove.favorite`, `cmd.earlier`, `cmd.later`, then `side.favoriteRemoved`; Finder's: `cmd.fromFinder`, grey |
+| Right-click on a title or on empty space | I2 `save(window)` | `cmd.hideSection`, `cmd.showSection`, `side.sectionHidden` |
+| Eject | macOS, 6.13 | `side.ejected`, or `side.ejectBusy`, `side.ejectPlan`, `side.ejectOther` |
+| Click the Trash; Empty | I1 `listTrash`; plan `emptyTrash` | SC2 with the Trash; D3 |
+| Drag an item out of the Trash | plan `move`, also to another disk (6.13) | it is in the folder where it was dropped |
+
+### SC4 One bar
+
+- **Purpose:** filter, go to a folder, run a command, find in files.
+- **Reached from:** Cmd-K, typing in a pane, a click on the field, Cmd-Shift-G (with `/`), `cmd.findInFiles`.
+
+| Typed | Lines shown | Text keys |
+|---|---|---|
+| nothing | three starters | `one.placeholder`, `one.start.folder`, `one.start.command`, `one.start.find` |
+| text | the list in the pane is filtered at once; the bar says how many match, and always offers the search | `one.matches`, `one.findFor` |
+| text without a match | says so, and offers the search. The list itself then shows `pane.noMatch` | `one.noMatch`, `one.findFor` |
+| `/` and a path or name | folders from places, favorites, recent folders and the typed path | `one.go`, `one.noFolder` |
+| `>` and a part of a command | commands with their key | `one.noCommand` |
+
+**Results of "Find in files"** take the place of the lines. Above them: `one.scope.folder` or `one.scope.mac`, `one.kind` (`one.kind.*`) and `one.date` (`one.date.*`). A row has the name, the cloud mark where it holds, and `one.hitName` or `one.hitText`.
+
+| State | Text keys |
+|---|---|
+| Searching, at most 10 seconds | `one.searching` |
+| More than 200 found | `one.more` |
+| Nothing found | `one.nothingFolder` with the line `one.searchMac`; on the whole Mac `one.nothing` |
+| Disk not in the index; no answer | `one.notIndexed`; `one.noAnswer` |
+| Search in a cloud drive | `one.onlineNote` |
+| The file is gone at Enter | `one.fileGone`; the pane keeps its folder |
+
+| Action | Core call | Next |
+|---|---|---|
+| Enter on text | filter in memory | the bar closes, the filter stays |
+| Enter on "Find in files" | I7 Spotlight | the results |
+| Enter on a result, or on a path that is a file | I1 `list` | its folder in the active pane, the file selected |
+| Enter on a folder; on a command | I1 `list`; the command | the bar closes |
+| Esc | none | the bar closes and the filter ends |
+
+### SC5 Ghost files
+
+- **Purpose:** show what a copy, a move or a "Put back" would do, before it happens.
+- **Reached from:** SC2, SC1 or SC3 by the rule of WRF-R73; SC7 "Put Back", always. Sketch: [clash-choice.svg](wireframes/clash-choice.svg).
+- **Look:** as in the mock-up: dashed rows in the target, what leaves is struck through in the source, and one line at the bottom, here called the ghost line.
+
+| Element | Text key | Notes |
+|---|---|---|
+| Ghost rows | `ghost.row.new`, `ghost.row.clash`, `ghost.row.replaces`, `ghost.row.skipped`, `ghost.row.keepBoth`, `ghost.row.merge`, `ghost.row.changed` | the word stands in the size column; a click on it gives the choices |
+| VoiceOver | `ghost.row.aria`, `ghost.row.leaving` | |
+| Ghost line | `ghost.copy`, `ghost.move`, `ghost.putBack`; `ghost.replaces`, `ghost.toTrash`, `ghost.skipped`, `ghost.download`, `ghost.linkTarget` | one sentence; parts that are 0 are left out |
+| Second line, only with clashes | `ghost.choose`, `ghost.current`, `ghost.replace`, `ghost.skip`, `ghost.keepBoth`, `ghost.merge`, `ghost.compare`, `ghost.forAll` | one clash at a time. A choice goes on to the next one without a choice |
+| Buttons | `ghost.go`, `ghost.cancel` | "Make it real" is grey until every clash has a choice |
+
+| State | What happens | Text keys |
+|---|---|---|
+| No clash | one line, Enter runs | |
+| Clash inside a folder that merges | the second line names it with its path in the folder | `ghost.current` |
+| Disk without a Trash | a warning appears as soon as "Replace" is chosen, before Enter | `ghost.noTrash` |
+| An item changed meanwhile | the row says so; Enter skips it and D7 lists it | `ghost.row.changed`, `ghost.allChanged` |
+| Out of view | the line stays. Enter only shows the ghost files again and runs nothing | `ghost.outOfView` |
+| Another change is asked for | refused until this plan is decided | `msg.planOpen` |
+
+| Action | Core call | Next |
+|---|---|---|
+| Enter, or "Make it real" | queue accepts the plan (6.1) | the files are real; a message; D7 when something was left |
+| Esc, or "Cancel" | plan cancelled | nothing has changed |
+| Compare | I1 `read` | D5 |
+
+### SC6 Copies and Moves
+
+- **Purpose:** see, pause and cancel what runs. A small panel above the status line.
+- **Reached from:** the running copy in the status line, `cmd.queue`. Sketch: [queue-download.svg](wireframes/queue-download.svg).
+
+| Element | Text key |
+|---|---|
+| Title | `queue.title` |
+| Row per run | `queue.copy`, `queue.move`, `queue.progress`, `queue.left`, `queue.now` |
+| Buttons per run | `queue.pause`, `queue.goOn`, `queue.cancel` and their `.aria` texts |
+
+| State | Text keys |
+|---|---|
+| Nothing runs | `queue.empty` |
+| Waiting; paused; stopping | `queue.waiting`; `queue.paused`; `queue.stopping` |
+| An online only file comes in first | `queue.downloading` |
+| Disk full | `queue.pausedFull`; the status line shows a warning mark too |
+| Finishing before quitting | `msg.quitting`; new work is refused with the same text |
+
+Actions: Pause, Go On and Cancel go to the OperationQueue. After Cancel: `queue.cancelled`; finished items stay and can be undone. A run without problems disappears from the list; one with problems opens D7.
+
+### SC7 Recent Moves
+
+- **Purpose:** find a wrong move back, also days later. A panel over the panes, in the look of the panel "What Claude changed" in the mock-up.
+- **Reached from:** the status line, the menu Go, Option-Cmd-Z. Sketch: [recent-moves.svg](wireframes/recent-moves.svg).
+
+| Element | Text key |
+|---|---|
+| Title, line under it, filter | `moves.title`, `moves.intro`, `moves.filter` |
+| Columns | `moves.when`, `moves.what`, `moves.item`, `moves.from`, `moves.to` |
+| Values | `moves.kind.copy`, `moves.kind.move`, `moves.kind.rename`, `moves.kind.trash` |
+| Buttons for the chosen row | `moves.show` (also Enter or a double click), `moves.putBack` |
+| Foot | `moves.emptyButton`, `common.close` |
+
+One action of the user is one row, for example "200 items"; it opens to the items. "Put Back" works on the row or on one item.
+
+| State | Text keys |
+|---|---|
+| Empty | `moves.empty` |
+| Cannot be put back | `moves.notNow` with a reason; nothing changes |
+| The item is not where Werf left it | `moves.cannotShow` |
+
+Actions: a click selects the row and shows the item in the active pane behind the panel (WRF-R90); Enter also closes the panel. "Put Back" closes the panel and opens SC5. "Empty List" opens D8. Source: `moves.jsonl` (5.3).
+
+### SC8 Quick Look
+
+- **Purpose:** look at a file without opening it. The floating window of macOS itself.
+- **Reached from:** the space bar, the toolbar, the right-click menu. Space or Esc closes it; the arrow keys go to the next file.
+
+| State | What the user sees | Text keys |
+|---|---|---|
+| A file that the Mac can show | the preview of macOS | |
+| Only online | icon, name, size and date; nothing is downloaded | `look.onlineOnly` |
+| Web page or mail file | its text, in Werf's own panel of the same size | `look.asText`, `look.cut` |
+| No preview | icon, name, size and date | `look.none` |
+
+### SC9 Settings
+
+- **Purpose:** change how Werf works. The standard Settings window of macOS, Cmd-comma. Each change counts at once; there is no Save button.
+- **Tabs:** `set.tab.general`, `set.tab.sidebar`, `set.tab.lists`, `set.tab.keys`.
+
+| Tab | Settings | Start value |
+|---|---|---|
+| General | `set.ghost` with `set.ghostUnit` and `set.ghost.help`; `set.movesDays` with `set.days`; Full Disk Access (`set.access.on`, `set.access.off`, `common.openPrivacy`); `set.dataFolder`, `set.dataShow` | 10 items (0 to 2000); 30 days (1 to 365) |
+| Places and Sidebar | `set.placesList` with `set.placeAdd`, order and remove; `set.sections`; `set.recentCount` | places of WRF-R07; all sections on; 10 (0 to 50) |
+| Lists | `set.columnsStart`; `set.sizes` | Name, Size, Changed, Kind; on |
+| Keys | `set.keys.search`; a table `set.keys.action`, `set.keys.key`; `set.keys.reset` | NAVIGATION.md section 3 |
+
+| State | Text keys |
+|---|---|
+| Number out of range: the old value comes back | `set.number` |
+| Recording a key; no key | `set.keys.type`; `set.keys.none`, `set.keys.remove.aria` |
+| Key refused: the old key stays | `set.keys.taken`, `set.keys.macos`, `set.keys.letter` |
+
+Core call: `UserData` checks and saves (I2). F5, F6 and Tab can be changed too. **Share Log** (menu Help) opens the save panel of macOS with `log.about`; on failure `log.failed`.
+
+## 4. Dialogs
+
+D1 to D4 and D8 are plain macOS alerts. D5 to D7 are panels in the look of SC7. Which button Enter presses is in P3.
+
+| Dialog | Shown when | Texts | Buttons and what they do |
+|---|---|---|---|
+| D1 Quit while copying ([sketch](wireframes/quit-running.svg)) | quit, log out or shut down while a run is in the queue; again when the disk gets full after "Finish" | `quit.title`, `quit.titleMove`, `quit.body` per run, `quit.explain`, `quit.full` | `quit.finish`: no new work, ends when all is done. `quit.now`: stops as a cancel does (6.11). `common.cancel`: Werf goes on |
+| D2 Delete Now | `cmd.deleteNow` | `delete.title`, `delete.body`, `delete.bodyNoTrash` | `delete.go`: deletes for good. `common.cancel` |
+| D3 Empty the Trash ([sketch](wireframes/empty-trash.svg)) | `trash.emptyButton`, `cmd.emptyTrash` | `empty.title`, `empty.body`, `empty.disks` | `empty.go`: deletes only what was counted, then `empty.done`, or D7 with `empty.left`. `common.cancel` |
+| D4 Undo a copy without a Trash | Cmd-Z after a copy to such a disk | `undoCopy.title`, `undoCopy.body` | `undoCopy.go`. `common.cancel` |
+| D5 Compare ([sketch](wireframes/compare.svg)) | "Compare" in SC5 | `compare.title`, `compare.new` or `compare.newMove`, `compare.old`; rows `compare.size`, `compare.changed`, `compare.created`, `compare.folder`; marks `compare.newer`, `compare.larger`, `compare.same`; `compare.noContents` | the choices of SC5 for this item, then back to SC5. `common.close`: the choice stays open |
+| D6 Not finished ([sketch](wireframes/recovery.svg)) | first start after a crash or a stop by macOS, once | `recover.title`, `recover.body`, `recover.waitDisk`; per item `recover.state.*` | `common.show`: the item in the active pane. `result.copyList`. `common.ok` |
+| D7 Result with problems | a run or undo ends and items were left | `result.title`, `result.left`, `undo.part`, `empty.left`; per item a `reason.*`; `common.moreItems` | `common.show`, `result.copyList`, `common.ok` |
+| D8 Empty the list of recent moves | "Empty List" in SC7 | `forget.title`, `forget.body` | `forget.go`. `common.cancel` |
+
+One failed item needs no panel: the notice names it with its reason. `msg.attributes` tells what a disk could not keep.
+
+## 5. Chosen by AI, can be changed
+
+| # | Choice |
+|---|---|
+| 1 | First start: Home on the left, Downloads on the right |
+| 2 | The row of tabs shows from two tabs on |
+| 3 | When the list is sorted by a column that is not shown, the status line says so. So Downloads keeps the approved columns |
+| 4 | While a clash waits, single letters choose: R, S, K, M, C, and A for all |
+| 5 | Enter on ghost files that are out of view shows them again |
+| 6 | Area key: Ctrl-Cmd-Down and Ctrl-Cmd-Up |
+| 7 | Quick Look and Hidden files stand where the view switch comes later |
+| 8 | Recent Moves has Option-Cmd-Z and a button in the status line |
+| 9 | A question about deleting for good has Cancel under Enter; Cmd-Backspace says yes |
+| 10 | Messages go away by themselves after 4 seconds; problems stay until closed (P1) |
+| 11 | "Changed" stays the name of the column for the date modified, as in the mock-up |
+| 12 | Emptying the list of recent moves asks first |
+| 13 | A new file or folder can be undone too; it then goes to the Trash. WRF-R32 does not name it, but otherwise Cmd-Z would undo the action before it |
+| 14 | Copy and move to the other pane, and Add to Favorites, are also in the right-click menu, as in the mock-up |
+
+## 6. Criteria mapped to screens
+
+US-7 (20 criteria) is a story of the core and is tested without a window. What the user sees of it is in D6, D7 and SC6. "none" means that a criterion is measured or tested without a screen.
+
+| Story | Criteria | Screen | Element or state |
+|---|---|---|---|
+| US-1 | AC1 | SC2 | Downloads sorted by date added, `status.sortedAdded` |
+| US-1 | AC2 | SC1 | drop on a place, runs at once |
+| US-1 | AC3 | SC3 | drop on a favorite |
+| US-1 | AC4 | SC1 | drop on a place on another disk |
+| US-1 | AC5 | SC5 | new tab in the other pane, clash marked |
+| US-1 | AC6 | SC5 | new tab in the other pane, 11 ghost rows |
+| US-1 | AC7 | SC2 | Undo, `msg.undone` |
+| US-1 | AC8 | SC3 | section Cloud drives |
+| US-1 | AC9 | SC2 | cloud mark on the row |
+| US-1 | AC10 | SC3 | cloud drive not available |
+| US-1 | AC11 | SC1 | `msg.alreadyHere` |
+| US-1 | AC12 | SC5 | second pane comes back with ghost rows |
+| US-1 | AC13 | SC1 | `msg.intoItself` |
+| US-2 | AC1 | SC4 | results, `one.hitText` |
+| US-2 | AC2 | SC4 | switch `one.scope.mac` |
+| US-2 | AC3 | SC4 | menus Kind and Changed |
+| US-2 | AC4 | SC4 | Enter on a result |
+| US-2 | AC5 | SC4 | line `one.findFor` under the matches |
+| US-2 | AC6 | none | connection monitor |
+| US-2 | AC7 | SC4 | `one.notIndexed` |
+| US-2 | AC8 | SC4 | `one.noAnswer` |
+| US-2 | AC9 | SC4 | `one.nothingFolder`, `one.nothing` |
+| US-2 | AC10 | SC4 | text is shown and searched as typed |
+| US-2 | AC11 | SC4 | `one.more` |
+| US-2 | AC12 | SC4 | `one.fileGone` |
+| US-2 | AC13 | SC4 | cloud mark on a result |
+| US-2 | AC14, AC17 | SC8 | preview of macOS, opened and closed |
+| US-2 | AC15 | SC8 | `look.onlineOnly` |
+| US-2 | AC16 | SC8 | `look.asText` |
+| US-3 | AC1 | SC1 | first start |
+| US-3 | AC2 | SC2 | a selection per pane |
+| US-3 | AC3 | SC2 | active and inactive |
+| US-3 | AC4 | SC2 | path |
+| US-3 | AC5 | SC1 | Back |
+| US-3 | AC6 | SC1 | Back and Forward grey |
+| US-3 | AC7, AC8 | SC2 | column headers |
+| US-3 | AC9 | SC2 | choice of columns |
+| US-3 | AC10 | SC2 | `item.counting`, then the size |
+| US-3 | AC11 | SC2 | `cmd.folderSizes` |
+| US-3 | AC12 | SC1 | button Hidden files |
+| US-3 | AC13, AC22 | SC2 | list follows changes from outside |
+| US-3 | AC14, AC15 | SC2 | loading: names first; measured |
+| US-3 | AC16 | SC2 | `msg.noAccess` with its button |
+| US-3 | AC17 | SC2 | `msg.diskGone` |
+| US-3 | AC18 | SC2 | list; load test |
+| US-3 | AC19 | SC2 | selection kept |
+| US-3 | AC20 | SC2 | size of a folder with online only files |
+| US-3 | AC21 | SC2 | `msg.folderGone` after Back |
+| US-4 | AC1, AC2, AC4 | SC1 | divider |
+| US-4 | AC3 | SC1 | edge of the sidebar |
+| US-4 | AC5 | SC2 | columns give way before the name |
+| US-4 | AC6 | SC1 | button and key Second pane |
+| US-4 | AC7 | SC1 | button Sidebar |
+| US-4 | AC8, AC9 | SC1 | later starts |
+| US-4 | AC10, AC13 | SC2 | `msg.folderGone`, `msg.diskGone` |
+| US-4 | AC11 | SC1 | smallest sizes |
+| US-4 | AC12 | SC4 | command `cmd.equalPanes` |
+| US-4 | AC14 | SC2 | tabs |
+| US-5 | AC1 | SC1 | places row at the first start |
+| US-5 | AC2 | SC1 | drop between two places, `places.added` |
+| US-5 | AC3 | SC2 | `cmd.addPlace` |
+| US-5 | AC4 | SC1 | `cmd.remove.place` |
+| US-5 | AC5 | SC1 | drag a place |
+| US-5 | AC6 | SC3 | sections Devices and Shared |
+| US-5 | AC7 | SC3 | Favorites follow Finder |
+| US-5 | AC8 | SC3 | line shows the spot, `side.favoriteAdded` |
+| US-5 | AC9 | SC3 | `cmd.remove.favorite` |
+| US-5 | AC10 | SC3 | `side.favoritesOld` |
+| US-5 | AC11 | SC3 | `cmd.hideSection` |
+| US-5 | AC12 | SC3 | `cmd.showSection` with all sections hidden |
+| US-5 | AC13 | SC3 | Recent |
+| US-5 | AC14 | SC1 | a place is missing |
+| US-5 | AC15 | SC1 | `places.onlyFolders` |
+| US-5 | AC16 | SC3 | `side.favoriteAlready` |
+| US-5 | AC17 | SC1 | `data.broken` |
+| US-5 | AC18 | SC3 | eject button, `side.ejected` |
+| US-5 | AC19 | SC3 | `side.ejectBusy` |
+| US-5 | AC20 | SC3 | `side.ejectOther` |
+| US-6 | AC1, AC2 | SC2 | F5 and F6 run at once |
+| US-6 | AC3, AC4, AC25 | SC2 | drag to the other pane |
+| US-6 | AC5 | SC5 | 11 ghost rows |
+| US-6 | AC6 | SC5 | Enter |
+| US-6 | AC7 | SC5 | Esc |
+| US-6 | AC8 | SC5 | clash marked, "Make it real" grey |
+| US-6 | AC9 | SC5 | `ghost.replace` |
+| US-6 | AC10 | SC5 | `ghost.keepBoth` |
+| US-6 | AC11 | SC5 | `ghost.forAll` |
+| US-6 | AC12 | SC5 | `ghost.merge` |
+| US-6 | AC13 | SC5 | `ghost.noTrash` |
+| US-6 | AC14 | SC5 | second pane comes back |
+| US-6 | AC15 | D7 | `reason.skipped` |
+| US-6 | AC16 | SC5, D7 | `ghost.row.changed`, then `reason.changed` |
+| US-6 | AC17 | SC5 | clash marked |
+| US-6 | AC18 | SC2 | Esc during a drag (P8) |
+| US-6 | AC19 | D5 | both items, mark `compare.newer` |
+| US-6 | AC20 | SC2 | `msg.alreadyHere` |
+| US-6 | AC21 | SC2 | `msg.downloadFailed` |
+| US-6 | AC22 | SC5 | `ghost.outOfView` |
+| US-6 | AC23, AC24 | SC2 | a folder in the list lights up (P8) |
+| US-8 | AC1, AC11 | SC2 | panes work during a copy |
+| US-8 | AC2 | SC6 | progress and Pause |
+| US-8 | AC3, AC15 | SC6 | Pause, then Go On |
+| US-8 | AC4 | SC1 | closed window |
+| US-8 | AC5 | SC1 | quit without a question |
+| US-8 | AC6, AC9 | D1 | three choices |
+| US-8 | AC7 | D1 | `quit.finish` |
+| US-8 | AC8 | D1 | `quit.now` |
+| US-8 | AC10 | D6 | list of items |
+| US-8 | AC12 | D1 | `quit.full` |
+| US-8 | AC13 | SC6 | `msg.quitting` |
+| US-8 | AC14 | SC6, D7 | `reason.diskGone` |
+| US-8 | AC16 | SC6 | Cancel, `queue.cancelled` |
+| US-9 | AC1, AC2, AC3, AC4, AC16 | SC2 | Undo |
+| US-9 | AC5 | SC2 | `undo.failed` |
+| US-9 | AC6 | SC2 | `msg.undoNothing` |
+| US-9 | AC7, AC11, AC13, AC15 | SC7 | list |
+| US-9 | AC8 | SC7 | click on a row |
+| US-9 | AC9 | SC5 | from "Put Back" |
+| US-9 | AC10 | SC7 | `moves.notNow`, `reason.changed` |
+| US-9 | AC12 | D4, D7 | `undoCopy.go`, then `reason.newInside` |
+| US-9 | AC14 | D8 | `forget.go` |
+| US-9 | AC17 | SC5 | Enter after "Put Back" |
+| US-9 | AC18 | SC7 | `moves.notNow`, `reason.placeTaken` |
+| US-9 | AC19 | SC7 | `moves.notNow`, `reason.noTrash` |
+| US-10 | AC1, AC2 | SC2 | drag out |
+| US-10 | AC3, AC4, AC6, AC12 | SC2 | drop from another app |
+| US-10 | AC5 | SC1 | drop on a place |
+| US-10 | AC7 | SC2 | `msg.nothingArrived` |
+| US-10 | AC8 | SC2 | `msg.downloading` |
+| US-10 | AC9 | SC2 | `msg.downloadFailed` |
+| US-10 | AC10 | SC5 | clash marked |
+| US-10 | AC11 | SC2 | only the last part of the name is used |
+| US-10 | AC13 | SC2 | `msg.notAFile` |
+| US-10 | AC14, AC15 | SC2 | Copy and Paste |
+| US-11 | AC1 | SC2 | `cmd.trash`, `msg.trashed` |
+| US-11 | AC2, AC3, AC11, AC12 | D2 | question, Delete Now, Cancel |
+| US-11 | AC4 | SC2, D2 | no `cmd.trash`; `delete.bodyNoTrash` |
+| US-11 | AC5 | SC3 | `trash.size` |
+| US-11 | AC6, AC7, AC8 | D3 | question, Empty Trash, Cancel |
+| US-11 | AC9 | SC2 | `undo.failed`, `reason.trashEmptied` |
+| US-11 | AC10 | SC2 | notice with `reason.locked` |
+| US-11 | AC13 | SC2 | the Trash as a folder |
+| US-11 | AC14 | SC3 | drag out of the Trash |
+| US-12 | AC1 | SC4 | open with ⌘K |
+| US-12 | AC2 | SC4 | typing in a pane |
+| US-12 | AC3 | SC2 | hidden items leave the selection |
+| US-12 | AC4 | SC4 | Esc |
+| US-12 | AC5 | SC4 | open with `/` |
+| US-12 | AC6 | SC4 | Enter on a folder |
+| US-12 | AC7 | SC4 | `one.noFolder` |
+| US-12 | AC8 | SC4 | `>` and a command |
+| US-12 | AC9 | SC4 | `one.noMatch`, `one.findFor` |
+| US-12 | AC10 | all | NAVIGATION.md section 3 |
+| US-12 | AC11 | SC4 | filter; measured |
+| US-12 | AC12 | SC2 | filter ends in another folder |
+| US-12 | AC13 | SC4 | Enter on a path that is a file |
+| US-12 | AC14 | SC4 | filter |
+| US-12 | AC15 | SC9 | tab Keys |
+| US-12 | AC16 | SC2 | Close Tab |
+| US-13 | AC1 | SC2 | `cmd.newFolder`, name open |
+| US-13 | AC2 | SC2 | `cmd.newTextFile` |
+| US-13 | AC3, AC4, AC16, AC19 | SC2 | open |
+| US-13 | AC5, AC15 | SC2 | name field |
+| US-13 | AC6 | SC5 | Enter |
+| US-13 | AC7 | SC2 | `name.taken` |
+| US-13 | AC8 | SC2 | `cmd.duplicate` |
+| US-13 | AC9 | SC2 | `cmd.copyPath` |
+| US-13 | AC10 | SC2 | `name.failed`, `reason.noAccessTarget` |
+| US-13 | AC11 | SC2 | `cmd.share` |
+| US-13 | AC12, AC13, AC18 | SC2 | Cut, Copy, Paste |
+| US-13 | AC14 | SC2 | `name.slash` |
+| US-13 | AC17 | SC2 | name field keeps Cmd-Z (P7) |
+| US-14 | AC1 | SC9 | tab Keys |
+| US-14 | AC2 | SC9 | `set.keys.taken` |
+| US-14 | AC3 | SC9 | `set.ghost` |
+| US-14 | AC4 | SC9 | `set.dataFolder` tells which folder; done by a person |
+| US-14 | AC5, AC6, AC7, AC11, AC13, AC15 | none | measured or tested without a screen |
+| US-14 | AC8 | all | P6 |
+| US-14 | AC9 | all | P1: each error says what to do |
+| US-14 | AC10 | SC9 | Share Log |
+| US-14 | AC12 | SC2 | date columns |
+| US-14 | AC14 | SC1 | places row follows the file |
+
+Mapped: 225 of 245 criteria, of which 7 need no screen; the other 20 are US-7.

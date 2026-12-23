@@ -1,0 +1,573 @@
+# Werf: texts (step 4, build phase 1)
+
+The same 439 texts as [texts.json](texts.json), with the place where each one is shown. English only. The build takes them from the JSON file, so change both.
+
+- `{...}` is filled in by Werf. `{what}` is a name in quotes for one item, else "3 items".
+- A key that ends in `.one` is the form for one, in `.many` for several. A key that ends in `.aria` is read by VoiceOver and not shown.
+- `{reason}` is one of the `reason.*` texts, `{action}` one of the `action.*` texts.
+- `cmd.*` is one name for the menu bar, the right-click menu and the one bar. A tick in the menu shows what is on.
+- Menus and buttons that macOS makes itself, such as Hide, Minimise and the share menu, are not listed.
+
+## General
+
+| Key | Text | Where |
+|---|---|---|
+| `common.ok` | OK | dialogs, panels |
+| `common.cancel` | Cancel | dialogs |
+| `common.close` | Close | panels, notices |
+| `common.show` | Show | lists of items |
+| `common.loading` | Reading the folder… | pane, only after half a second |
+| `common.openPrivacy` | Open System Settings | notices about access |
+| `common.items` | {n} items | every count |
+| `common.items.one` | 1 item | every count |
+| `common.moreItems` | and {n} more | long lists in dialogs |
+
+## Commands: one name in the menu bar, the right-click menu and the one bar
+
+| Key | Text | Where |
+|---|---|---|
+| `cmd.newTab` | New Tab | File |
+| `cmd.newFolder` | New Folder | File, right-click on empty space |
+| `cmd.newTextFile` | New Text File | File, right-click on empty space |
+| `cmd.newMarkdownFile` | New Markdown File | File, right-click on empty space |
+| `cmd.open` | Open | File, right-click on an item |
+| `cmd.openWith` | Open With | File, right-click on an item |
+| `cmd.openWithOther` | Other… | last line of Open With |
+| `cmd.quickLook` | Quick Look | File, right-click on an item, toolbar |
+| `cmd.rename` | Rename | File, right-click on an item |
+| `cmd.duplicate` | Duplicate | File, right-click on an item |
+| `cmd.copyAcross` | Copy to Other Pane | File, right-click on an item |
+| `cmd.moveAcross` | Move to Other Pane | File, right-click on an item |
+| `cmd.addPlace` | Add to Places | File, right-click on a folder |
+| `cmd.addFavorite` | Add to Favorites | File, right-click on a folder |
+| `cmd.share` | Share… | File, right-click on an item |
+| `cmd.trash` | Move to Trash | File, right-click on an item |
+| `cmd.deleteNow` | Delete Now… | File, right-click on an item |
+| `cmd.emptyTrash` | Empty Trash… | File, right-click on the Trash |
+| `cmd.eject` | Eject {disk} | File, right-click on a disk |
+| `cmd.closeTab` | Close Tab | File, right-click on a tab |
+| `cmd.closeWindow` | Close Window | File, in place of Close Tab when one tab is left |
+| `cmd.undo` | Undo {action} | Edit |
+| `cmd.undoNone` | Undo | Edit, grey when there is nothing to undo |
+| `cmd.cut` | Cut | Edit, right-click on an item |
+| `cmd.copy` | Copy | Edit, right-click on an item |
+| `cmd.paste` | Paste | Edit, right-click |
+| `cmd.copyPath` | Copy Path | Edit, right-click on an item |
+| `cmd.selectAll` | Select All | Edit |
+| `cmd.oneBar` | Find, Go To or Run… | Edit |
+| `cmd.findInFiles` | Find in Files… | Edit |
+| `cmd.hiddenFiles` | Show or Hide Hidden Files | View, toolbar |
+| `cmd.folderSizes` | Show or Hide Folder Sizes | View |
+| `cmd.columns` | Columns | View, right-click on the column headers |
+| `cmd.sortBy` | Sort By | View |
+| `cmd.reverseSort` | Reverse Order | View |
+| `cmd.sidebar` | Show or Hide Sidebar | View, toolbar |
+| `cmd.sections` | Sidebar Sections | View, right-click on a section title or the empty sidebar |
+| `cmd.placesRow` | Show or Hide Places | View, toolbar |
+| `cmd.secondPane` | Show or Hide Second Pane | View, toolbar |
+| `cmd.equalPanes` | Make Both Panes Equally Wide | View |
+| `cmd.widerPane` | Make Active Pane Wider | View |
+| `cmd.narrowerPane` | Make Active Pane Narrower | View |
+| `cmd.queue` | Show Copies and Moves | View |
+| `cmd.back` | Back | Go, toolbar |
+| `cmd.forward` | Forward | Go, toolbar |
+| `cmd.up` | Enclosing Folder | Go |
+| `cmd.goToFolder` | Go to Folder… | Go |
+| `cmd.goTrash` | Trash | Go, sidebar |
+| `cmd.recentMoves` | Recent Moves | Go, status line |
+| `cmd.switchPane` | Other Pane | Window |
+| `cmd.nextArea` | Next Area | Window |
+| `cmd.previousArea` | Previous Area | Window |
+| `cmd.nextTab` | Next Tab | Window |
+| `cmd.previousTab` | Previous Tab | Window |
+| `cmd.settings` | Settings… | Werf |
+| `cmd.shareLog` | Share Log… | Help |
+| `cmd.remove.place` | Remove from Places | right-click on a place |
+| `cmd.remove.favorite` | Remove from Favorites | right-click on an own favorite |
+| `cmd.earlier` | Move Earlier | right-click on a place or an own favorite |
+| `cmd.later` | Move Later | right-click on a place or an own favorite |
+| `cmd.fromFinder` | From Finder: change it there | right-click on a favorite of Finder, grey |
+| `cmd.hideSection` | Hide {section} | right-click on a section title |
+| `cmd.showSection` | Show {section} | right-click in the sidebar |
+
+## Actions named by Undo and by the list of recent moves
+
+| Key | Text | Where |
+|---|---|---|
+| `action.copy` | Copy of {what} | Undo |
+| `action.move` | Move of {what} | Undo |
+| `action.rename` | Rename of {what} | Undo |
+| `action.trash` | Move to Trash of {what} | Undo |
+| `action.new` | New Item {what} | Undo |
+| `action.duplicate` | Duplicate of {what} | Undo |
+| `action.putBack` | Put Back of {what} | Undo |
+
+## Toolbar, VoiceOver names of buttons without a visible text
+
+| Key | Text | Where |
+|---|---|---|
+| `bar.openField` | Find a file or go to a folder | field in the toolbar |
+| `bar.openField.aria` | Find a file or go to a folder, opens the one bar | VoiceOver |
+| `tool.hidden.aria` | Hidden files | VoiceOver, with the value on or off |
+| `tool.sidebar.aria` | Sidebar | VoiceOver, with the value on or off |
+| `tool.places.aria` | Places | VoiceOver, with the value on or off |
+| `tool.secondPane.aria` | Second pane | VoiceOver, with the value on or off |
+| `state.on` | on | VoiceOver value |
+| `state.off` | off | VoiceOver value |
+
+## Places row
+
+| Key | Text | Where |
+|---|---|---|
+| `places.home` | Home | first place |
+| `places.row.aria` | Places | VoiceOver name of the row |
+| `places.missing.aria` | {name}, folder is missing | VoiceOver |
+| `places.missing.help` | {name} does not exist any more. Remove it from the places, or put the folder back. | message after a click on a missing place |
+| `places.added` | {name} is now in the places. | message |
+| `places.removed` | {name} is gone from the places. The folder itself is still there. | message |
+| `places.already` | {name} is already in the places. | message |
+| `places.onlyFolders` | Only a folder can be a place. Nothing has changed. | message after a drop between two places |
+
+## Sidebar
+
+| Key | Text | Where |
+|---|---|---|
+| `side.aria` | Sidebar | VoiceOver name of the area |
+| `side.favorites` | Favorites | section |
+| `side.recent` | Recent | section |
+| `side.devices` | Devices | section |
+| `side.shared` | Shared | section |
+| `side.cloud` | Cloud drives | section |
+| `side.recentEmpty` | Nothing opened yet | under Recent, first start |
+| `side.documentsUnreadable` | Recent documents cannot be read. Folders are shown. | under Recent |
+| `side.favoritesOld` | Finder's favorites cannot be read. This is the last list from {date}. | under Favorites |
+| `side.favoritesNone` | Finder's favorites cannot be read yet. Give Werf Full Disk Access, or drag a folder here. | under Favorites, never read before |
+| `side.favoriteAdded` | {name} is now a favorite in Werf. Finder keeps its own list. | message |
+| `side.favoriteRemoved` | {name} is gone from the favorites. The folder itself is still there. | message |
+| `side.favoriteAlready` | {name} is already a favorite. | message |
+| `side.favoriteOnlyFolders` | Only a folder can be a favorite. Nothing has changed. | message |
+| `side.sectionHidden` | {section} is hidden. Right-click in the sidebar to bring it back. | message |
+| `side.driveUnavailable` | not available | behind the name of a cloud drive |
+| `side.driveUnavailable.help` | {drive} is not available. Start its app, or sign in there. | message after a click |
+| `side.eject.aria` | Eject {disk} | VoiceOver, button behind a disk |
+| `side.ejected` | {disk} is ejected. You can unplug it. | message |
+| `side.ejectBusy` | {disk} is still connected. Werf is copying to or from it. Wait, or cancel the copy. | notice |
+| `side.ejectPlan` | {disk} is still connected. Decide on the open plan first: Enter or Esc. | notice |
+| `side.ejectOther` | {disk} is still connected. Another program uses it. Close that program and try again. | notice |
+| `side.edge.aria` | Edge of the sidebar | VoiceOver |
+
+## Trash in the sidebar and as a folder
+
+| Key | Text | Where |
+|---|---|---|
+| `trash.name` | Trash | bottom of the sidebar, title of the pane |
+| `trash.size` | {n} items, {size} | under Trash |
+| `trash.size.one` | 1 item, {size} | under Trash |
+| `trash.counting` | counting… | under Trash |
+| `trash.empty` | empty | under Trash |
+| `trash.unreadable` | Cannot read the Trash | under Trash, without Full Disk Access |
+| `trash.emptyButton` | Empty | button |
+| `trash.emptyButton.aria` | Empty the Trash | VoiceOver |
+| `trash.noNew` | You cannot make or paste items in the Trash. | message |
+| `trash.paneEmpty` | The Trash is empty | pane |
+
+## Panes
+
+| Key | Text | Where |
+|---|---|---|
+| `pane.left.aria` | Left pane, {folder} | VoiceOver name of the area |
+| `pane.right.aria` | Right pane, {folder} | VoiceOver name of the area |
+| `pane.active.aria` | active | VoiceOver value |
+| `pane.path.aria` | Path | VoiceOver name of the breadcrumbs |
+| `pane.pathMore.aria` | More parts of the path | VoiceOver, the button with three dots |
+| `pane.divider.aria` | Divider between the panes | VoiceOver |
+| `pane.newTab.aria` | New Tab | VoiceOver, plus button behind the tabs |
+| `pane.closeTab.aria` | Close tab {folder} | VoiceOver |
+| `pane.empty` | Nothing here yet | empty folder |
+| `pane.hiddenOnly` | Nothing here but {n} hidden files | empty folder with hidden files off |
+| `pane.hiddenOnly.one` | Nothing here but 1 hidden file | empty folder with hidden files off |
+| `pane.noMatch` | Nothing here matches "{text}" | filter without a match |
+| `pane.filter` | Filter: {text} | chip behind the path |
+| `pane.clearFilter.aria` | Clear the filter | VoiceOver, button in the chip |
+| `col.name` | Name | column |
+| `col.size` | Size | column |
+| `col.changed` | Changed | column, the date modified |
+| `col.kind` | Kind | column |
+| `col.added` | Added | column, the date added |
+| `col.created` | Created | column, the date created |
+| `col.sorted.aria` | {column}, sorted, smallest or oldest first | VoiceOver value of a header |
+| `col.sortedDown.aria` | {column}, sorted, largest or newest first | VoiceOver value of a header |
+| `item.counting` | counting… | size of a folder |
+| `item.onlineOnly.aria` | online only | VoiceOver, cloud mark |
+| `item.locked.aria` | no access | VoiceOver, lock mark |
+| `item.today` | Today, {time} | date columns |
+| `item.yesterday` | Yesterday, {time} | date columns |
+| `rename.field.aria` | New name for {name} | VoiceOver |
+
+## Status line
+
+| Key | Text | Where |
+|---|---|---|
+| `status.items` | {n} items | left end |
+| `status.items.one` | 1 item | left end |
+| `status.selected` | {n} selected, {size} | left end |
+| `status.sortedAdded` | {n} items, newest first by date added | left end, when the list is sorted by a hidden column |
+| `status.hidden` | {n} hidden | behind the number of items |
+| `status.copying` | Copying {done} of {n} | right end |
+| `status.moving` | Moving {done} of {n} | right end |
+| `status.paused` | Paused at {done} of {n} | right end |
+| `status.waiting` | {n} more waiting | right end |
+| `status.showQueue.aria` | Show copies and moves | VoiceOver |
+
+## Messages in a pane
+
+| Key | Text | Where |
+|---|---|---|
+| `msg.noAccess` | Werf cannot open {folder}, because macOS protects it. Give Werf Full Disk Access, then try again. | notice, with a button |
+| `msg.noRights` | You have no access to {folder}. Ask its owner, or choose another folder. | notice |
+| `msg.folderGone` | {folder} is gone. This is the nearest folder that still exists. | notice in the pane |
+| `msg.diskGone` | {disk} is no longer connected. This is the nearest folder that still exists. | notice in the pane |
+| `msg.firstStart` | Werf needs Full Disk Access to show all your folders and Finder's favorites. You can work without it. | notice at the first start |
+| `msg.alreadyHere` | {name} is already in {folder}. Nothing has changed. | message |
+| `msg.alreadyHere.many` | These items are already in {folder}. Nothing has changed. | message |
+| `msg.intoItself` | A folder cannot go into itself. Nothing has changed. | message |
+| `msg.selectFirst` | Select something first. | message |
+| `msg.copied` | {what} copied to {folder}. ⌘Z to undo | message |
+| `msg.moved` | {what} moved to {folder}. ⌘Z to undo | message |
+| `msg.trashed` | {what} moved to the Trash. ⌘Z to undo | message |
+| `msg.renamed` | Renamed to {name}. ⌘Z to undo | message |
+| `msg.undone` | Undone: {action} | message |
+| `msg.undoNothing` | Nothing to undo. For older moves, open Recent Moves (⌥⌘Z). | message |
+| `msg.pathCopied` | Path copied | message |
+| `msg.pathCopied.many` | {n} paths copied | message |
+| `msg.nothingToPaste` | There are no files to paste. | message |
+| `msg.attributes` | {name} is copied, but {disk} cannot keep its {what}. | notice |
+| `msg.attributes.many` | {n} items are copied, but {disk} cannot keep all their details, such as tags. | notice |
+| `msg.notAFile` | That is a web address, not a file. Nothing was added. | message |
+| `msg.nothingArrived` | {app} did not deliver the file. Nothing was added. Save it in {app} first, then drag it from there. | notice |
+| `msg.downloading` | macOS is downloading {name}… | notice that goes by itself |
+| `msg.downloadFailed` | {name} could not be downloaded. It is still online only. Check the network and try again. | notice |
+| `msg.noProgram` | No app can open {name}. Choose one with Open With. | notice |
+| `msg.quitting` | Werf is finishing the copies and then quits. It takes no new work. | message, notice while it runs |
+| `msg.planOpen` | Decide on the open plan first: Enter or Esc. | message |
+
+## Names
+
+| Key | Text | Where |
+|---|---|---|
+| `name.taken` | "{name}" is already taken here. Type another name. | under the name field |
+| `name.slash` | A name cannot have a / in it. | under the name field |
+| `name.empty` | Type a name. | under the name field |
+| `name.dots` | This name is not allowed. Type another one. | under the name field |
+| `name.long` | This name is too long. | under the name field |
+| `name.newFolder` | New folder | name of a new item |
+| `name.newText` | New file.txt | name of a new item |
+| `name.newMarkdown` | New note.md | name of a new item |
+| `name.copy` | {name} copy | name of a duplicate or of "keep both" |
+| `name.failed` | Werf cannot make this item in {folder}: {reason}. | notice |
+| `name.renameFailed` | {name} keeps its name: {reason}. | notice |
+
+## The one bar
+
+| Key | Text | Where |
+|---|---|---|
+| `one.field.aria` | Type to filter, / for a folder, > for a command | VoiceOver |
+| `one.placeholder` | Type to filter,  / for a folder,  > for a command | placeholder |
+| `one.start.folder` | Go to a folder | line when the bar is empty |
+| `one.start.command` | Do something | line when the bar is empty |
+| `one.start.find` | Find in files | line when the bar is empty, and under the matches |
+| `one.findFor` | Find in files: {text} | line under the matches |
+| `one.matches.one` | 1 matches in {folder}. Enter keeps the filter, Esc clears it. | under the field |
+| `one.matches` | {n} match in {folder}. Enter keeps the filter, Esc clears it. | under the field |
+| `one.go` | Go | right side of a folder |
+| `one.noFolder` | There is no folder {path}. Check the spelling. | after Enter |
+| `one.noCommand` | No command matches "{text}". | with > |
+| `one.noMatch` | Nothing here matches "{text}". | above Find in files |
+| `one.searching` | Searching… | results |
+| `one.scope.folder` | In {folder} | switch above the results |
+| `one.scope.mac` | Whole Mac | switch above the results |
+| `one.kind` | Kind | menu above the results |
+| `one.kind.any` | Any kind | menu |
+| `one.kind.folder` | Folder | menu |
+| `one.kind.pdf` | PDF | menu |
+| `one.kind.image` | Image | menu |
+| `one.kind.text` | Text | menu |
+| `one.kind.document` | Document | menu |
+| `one.kind.film` | Film or sound | menu |
+| `one.date` | Changed | menu above the results |
+| `one.date.any` | Any time | menu |
+| `one.date.today` | Today | menu |
+| `one.date.week` | Last 7 days | menu |
+| `one.date.month` | Last 30 days | menu |
+| `one.date.year` | Last 12 months | menu |
+| `one.hitName` | Name, in {folder} | right side of a result |
+| `one.hitText` | Text inside the file, in {folder} | right side of a result |
+| `one.more` | {n} more. Add a word to find fewer. | under 200 results |
+| `one.nothing` | Nothing found. Searched for: {words} | results |
+| `one.nothingFolder` | Nothing found in {folder}. Searched for: {words} | results, with a line to search the whole Mac |
+| `one.searchMac` | Search the whole Mac | line under no results |
+| `one.notIndexed` | Spotlight does not index {disk}, so Werf cannot look inside its files. You can still filter by name. | results |
+| `one.noAnswer` | Spotlight does not answer. Try again later. Filter, folders and commands still work. | results |
+| `one.fileGone` | {name} is gone. It was moved or deleted after the search. | message |
+| `one.onlineNote` | Text inside online only files may not be found. | under the results on a cloud drive |
+
+## Ghost files
+
+| Key | Text | Where |
+|---|---|---|
+| `ghost.copy` | {n} items would be copied to {folder} | ghost line |
+| `ghost.copy.one` | 1 item would be copied to {folder} | ghost line |
+| `ghost.move` | {n} items would move to {folder} | ghost line |
+| `ghost.move.one` | 1 item would move to {folder} | ghost line |
+| `ghost.putBack` | {n} items would go back to {folder} | ghost line |
+| `ghost.putBack.one` | 1 item would go back to {folder} | ghost line |
+| `ghost.replaces` | {n} replace an existing item | ghost line |
+| `ghost.replaces.one` | 1 replaces an existing item | ghost line |
+| `ghost.toTrash` | {n} old items go to the Trash | ghost line |
+| `ghost.toTrash.one` | 1 old item goes to the Trash | ghost line |
+| `ghost.skipped` | {n} skipped | ghost line |
+| `ghost.download` | {size} is downloaded first | ghost line |
+| `ghost.linkTarget` | The real folder is {path} | ghost line, when the target is a link |
+| `ghost.go` | Make it real | button, Enter |
+| `ghost.cancel` | Cancel | button, Esc |
+| `ghost.choose` | {n} names already exist. Choose for each one. | ghost line with clashes |
+| `ghost.choose.one` | 1 name already exists. Choose what to do. | ghost line with clashes |
+| `ghost.current` | {name} ({i} of {n}) | second line, the clash in hand |
+| `ghost.replace` | Replace | button, R |
+| `ghost.skip` | Skip | button, S |
+| `ghost.keepBoth` | Keep Both | button, K |
+| `ghost.merge` | Merge | button, M, only for two folders |
+| `ghost.compare` | Compare | button, C |
+| `ghost.forAll` | For all {n} | tick box, A |
+| `ghost.noTrash` | {disk} has no Trash. A replaced item is gone for good. | warning in the ghost line |
+| `ghost.row.new` | new | size column of a ghost file |
+| `ghost.row.clash` | choose | size column of a ghost file |
+| `ghost.row.replaces` | replaces | size column of a ghost file |
+| `ghost.row.skipped` | skipped | size column of a ghost file |
+| `ghost.row.keepBoth` | new name | size column of a ghost file |
+| `ghost.row.merge` | merges | size column of a ghost file |
+| `ghost.row.changed` | changed, will be skipped | size column of a ghost file |
+| `ghost.row.leaving` | leaves | VoiceOver value of an item that would move away |
+| `ghost.row.aria` | {name}, not real yet, {state} | VoiceOver |
+| `ghost.outOfView` | The plan for {folder} is still open. Press Enter to see it again. | ghost line when the ghost files are out of view |
+| `ghost.allChanged` | Every item has changed since. Nothing was done. | message |
+
+## Compare at a clash
+
+| Key | Text | Where |
+|---|---|---|
+| `compare.title` | Which one do you want? | D5 |
+| `compare.new` | In {folder}, the one you copy | column |
+| `compare.newMove` | In {folder}, the one you move | column |
+| `compare.old` | In {folder}, already there | column |
+| `compare.newer` | newer | mark |
+| `compare.same` | same date | mark |
+| `compare.larger` | larger | mark |
+| `compare.size` | Size | row |
+| `compare.changed` | Changed | row |
+| `compare.created` | Created | row |
+| `compare.folder` | Folder | row |
+| `compare.noContents` | Werf compares only these facts, not what is inside. | foot |
+
+## Copies and moves (the queue)
+
+| Key | Text | Where |
+|---|---|---|
+| `queue.title` | Copies and Moves | SC6 |
+| `queue.empty` | Nothing is running. | SC6 |
+| `queue.copy` | Copying {what} to {folder} | row |
+| `queue.move` | Moving {what} to {folder} | row |
+| `queue.progress` | {done} of {n} items, {size} of {total} | row |
+| `queue.left` | about {time} left | row |
+| `queue.now` | Now: {name} | row |
+| `queue.downloading` | Downloading {name} first | row |
+| `queue.waiting` | Waiting | row |
+| `queue.paused` | Paused | row |
+| `queue.pausedFull` | Paused: {disk} is full. Make room on it, then go on. | row |
+| `queue.stopping` | Stopping, finishing the current step… | row |
+| `queue.pause` | Pause | button |
+| `queue.goOn` | Go On | button |
+| `queue.cancel` | Cancel | button |
+| `queue.pause.aria` | Pause {what} | VoiceOver |
+| `queue.goOn.aria` | Go On with {what} | VoiceOver |
+| `queue.cancel.aria` | Cancel {what} | VoiceOver |
+| `queue.cancelled` | Cancelled. {done} of {n} items are done. ⌘Z to undo those | message |
+
+## Result of a run with problems
+
+| Key | Text | Where |
+|---|---|---|
+| `result.title` | {done} of {n} items are done | D7 |
+| `result.left` | These items were left alone: | D7 |
+| `result.copyList` | Copy List | button |
+
+## Reasons, used in D6, D7 and messages
+
+| Key | Text | Where |
+|---|---|---|
+| `reason.noAccess` | no access to it | reason |
+| `reason.noAccessTarget` | you may not write in this folder | reason |
+| `reason.diskFull` | the disk is full | reason |
+| `reason.diskGone` | the disk was removed | reason |
+| `reason.changed` | it has changed since | reason |
+| `reason.sourceChanged` | it changed while it was copied, so the original stays too | reason |
+| `reason.nameTaken` | another item has this name now | reason |
+| `reason.placeTaken` | its old place is taken by another item | reason |
+| `reason.gone` | it is gone | reason |
+| `reason.skipped` | you chose to skip it | reason |
+| `reason.locked` | it is locked by another user | reason |
+| `reason.blocked` | another program is using it | reason |
+| `reason.notDownloaded` | it could not be downloaded | reason |
+| `reason.noTrash` | {disk} has no Trash, so Werf deletes nothing there | reason |
+| `reason.trashEmptied` | the Trash was emptied | reason |
+| `reason.deletedNow` | it was deleted for good | reason |
+| `reason.newInside` | it was added later | reason |
+| `reason.unknown` | macOS gave an error ({code}) | reason |
+
+## Undo
+
+| Key | Text | Where |
+|---|---|---|
+| `undo.failed` | Cannot undo this: {reason}. Nothing has changed. | notice |
+| `undo.part.one` | Undone, except 1 item. | D7 title |
+| `undo.part` | Undone, except {n} items. | D7 title |
+
+## Recent moves
+
+| Key | Text | Where |
+|---|---|---|
+| `moves.title` | Recent Moves | SC7 |
+| `moves.intro` | The last {days} days, on this Mac only. | SC7 |
+| `moves.empty` | No moves yet. Copies, moves, renames and moves to the Trash show up here. | SC7 |
+| `moves.filter` | Filter by name | field |
+| `moves.filter.aria` | Filter by name in recent moves | VoiceOver |
+| `moves.when` | When | column |
+| `moves.what` | What | column |
+| `moves.item` | Item | column |
+| `moves.from` | From | column |
+| `moves.to` | To | column |
+| `moves.kind.copy` | Copied | value |
+| `moves.kind.move` | Moved | value |
+| `moves.kind.rename` | Renamed | value |
+| `moves.kind.trash` | To the Trash | value |
+| `moves.putBack` | Put Back | button |
+| `moves.putBack.aria` | Put Back {name} | VoiceOver |
+| `moves.show` | Show Where It Is | button |
+| `moves.notNow` | {name} stays where it is: {reason}. | notice |
+| `moves.cannotShow` | {name} is not there any more. It was moved or deleted outside Werf. | notice |
+| `moves.emptyButton` | Empty List… | button |
+
+## Quick Look
+
+| Key | Text | Where |
+|---|---|---|
+| `look.onlineOnly` | This file is only online. Werf does not download it for a look. | SC8, with name, size and date |
+| `look.none` | No preview for this kind of file. | SC8 |
+| `look.asText` | Shown as text, so nothing is loaded from the internet. | SC8, web page or mail |
+| `look.cut` | Only the first part is shown. | SC8, long text |
+
+## Confirmations and questions
+
+| Key | Text | Where |
+|---|---|---|
+| `delete.title` | Delete "{name}" now? | D2 |
+| `delete.title.many` | Delete {n} items now? | D2 |
+| `delete.body` | This cannot be undone. The item does not go to the Trash. | D2 |
+| `delete.body.many` | This cannot be undone. The items do not go to the Trash. | D2 |
+| `delete.bodyNoTrash` | This cannot be undone. {disk} has no Trash. | D2 |
+| `delete.go` | Delete Now | D2, button |
+| `empty.title` | Empty the Trash? | D3 |
+| `empty.body` | {n} items ({size}) from {disks} are deleted. This cannot be undone. | D3 |
+| `empty.body.one` | 1 item ({size}) from {disks} is deleted. This cannot be undone. | D3 |
+| `empty.disks` | the Trash of all connected disks | D3, when there is more than one |
+| `empty.go` | Empty Trash | D3, button |
+| `empty.done` | The Trash is empty. | message |
+| `empty.left.one` | 1 item is still in the Trash. | D7 title |
+| `empty.left` | {n} items are still in the Trash. | D7 title |
+| `undoCopy.title` | Delete the copies? | D4 |
+| `undoCopy.body` | {disk} has no Trash, so undo deletes {n} copies for good. The originals stay. | D4 |
+| `undoCopy.body.one` | {disk} has no Trash, so undo deletes 1 copy for good. The original stays. | D4 |
+| `undoCopy.go` | Delete Copies | D4, button |
+| `quit.title` | Werf is still copying | D1 |
+| `quit.titleMove` | Werf is still moving files | D1 |
+| `quit.body` | {what} to {folder}: {done} of {n} items done. | D1, one line per run |
+| `quit.explain` | If you quit now, finished items stay and the others are not touched. | D1 |
+| `quit.full` | The copy has paused, because {disk} is full. | D1, when it shows again |
+| `quit.finish` | Finish, Then Quit | D1, button |
+| `quit.now` | Quit Now | D1, button |
+| `forget.title` | Empty the list of recent moves? | D8 |
+| `forget.body` | You can then no longer put back older moves from this list. Your files are not touched. | D8 |
+| `forget.go` | Empty List | D8, button |
+
+## Recovery after a crash
+
+| Key | Text | Where |
+|---|---|---|
+| `recover.title` | Werf stopped in the middle of its work | D6 |
+| `recover.body` | These items were not finished: | D6 |
+| `recover.state.notCopied` | not copied, the original is untouched | D6 |
+| `recover.state.notMoved` | not moved, the original is untouched | D6 |
+| `recover.state.finished` | finished just now | D6 |
+| `recover.state.putBack` | the old one is back in its place | D6 |
+| `recover.state.both` | copied, but the original is also still there | D6 |
+| `recover.state.twoItems` | two items want this name. Both are kept, the old one as {name} | D6 |
+| `recover.state.notArrived` | did not arrive. {app} still has it | D6 |
+| `recover.state.unknown` | not certain. Look at it yourself in {folder} | D6 |
+| `recover.waitDisk` | {disk} is not connected. Werf finishes this when it is back. | D6 |
+
+## Own data
+
+| Key | Text | Where |
+|---|---|---|
+| `data.broken` | Werf could not read its own list of {what}. The old file is kept as {file}. | notice at the start |
+| `data.newer` | {file} is from a newer Werf. This Werf reads it, but does not change it. | notice at the start |
+| `data.conflict` | {what} was changed in two places. Werf keeps its own version, and the other one as {file}. | notice |
+| `data.notSaved` | Werf could not save your {what}: {reason}. It tries again at the next change. | notice |
+| `data.kind.settings` | settings | value |
+| `data.kind.places` | places | value |
+| `data.kind.favorites` | favorites | value |
+| `data.kind.window` | tabs and window | value |
+| `data.kind.folders` | columns and sort orders | value |
+
+## Settings window
+
+| Key | Text | Where |
+|---|---|---|
+| `set.title` | Werf Settings | SC9 |
+| `set.tab.general` | General | SC9 |
+| `set.tab.sidebar` | Places and Sidebar | SC9 |
+| `set.tab.lists` | Lists | SC9 |
+| `set.tab.keys` | Keys | SC9 |
+| `set.ghost` | Show ghost files first for more than | General, number of items |
+| `set.ghostUnit` | items | General |
+| `set.ghost.help` | A name that already exists always shows ghost files first. | General |
+| `set.movesDays` | Keep recent moves for | General, number of days |
+| `set.days` | days | General |
+| `set.recentCount` | Recent folders and documents, each | Places and Sidebar, number |
+| `set.sections` | Sections in the sidebar | Places and Sidebar |
+| `set.placesList` | Places | Places and Sidebar |
+| `set.placeAdd` | Add a Folder… | Places and Sidebar |
+| `set.columnsStart` | Columns for folders you have not changed | Lists |
+| `set.sizes` | Count the size of folders | Lists |
+| `set.keys.search` | Find an action | Keys |
+| `set.keys.action` | Action | Keys, column |
+| `set.keys.key` | Key | Keys, column |
+| `set.keys.none` | no key | Keys |
+| `set.keys.type` | Press the new key… | Keys, while recording |
+| `set.keys.remove.aria` | Remove the key of {action} | VoiceOver |
+| `set.keys.reset` | Reset All Keys | Keys, button |
+| `set.keys.taken` | {key} already belongs to {action}. Choose another key. | Keys |
+| `set.keys.macos` | macOS uses {key}. Choose another key. | Keys |
+| `set.keys.letter` | A letter alone opens the one bar. Add ⌘, ⌥ or ⌃. | Keys |
+| `set.number` | Type a number from {min} to {max}. | refused value |
+| `set.access.on` | Werf has Full Disk Access. | General |
+| `set.access.off` | Werf does not have Full Disk Access. | General |
+| `set.dataFolder` | Your settings are in {path}. Copy this folder to keep them safe. | General |
+| `set.dataShow` | Show in Werf | General, button |
+
+## Share log
+
+| Key | Text | Where |
+|---|---|---|
+| `log.about` | The log holds no names or contents of files. | line in the save panel of Share Log |
+| `log.failed` | The log could not be saved: {reason}. | notice |

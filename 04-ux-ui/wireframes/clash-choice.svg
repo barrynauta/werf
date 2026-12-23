@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 430" width="1000" height="430" font-family="-apple-system, Helvetica, Arial, sans-serif"><title>Ghost files with a name that exists</title><rect width="100%" height="100%" fill="#e6e6e6"/><rect x="10" y="10" width="980" height="410" rx="12" fill="#fff" stroke="#888"/>
+<text x="26" y="40" font-size="13" text-anchor="start" fill="#222" font-weight="700">Macintosh HD › sam › harbour-site</text>
+<text x="516" y="40" font-size="13" text-anchor="start" fill="#222">Backup › harbour-site</text>
+<path d="M500 10L500 300" stroke="#bbb"/>
+<rect x="20" y="54" width="470" height="24" rx="4" fill="#ddd" stroke="#ddd"/>
+<text x="30" y="71" font-size="13" text-anchor="start" fill="#222">a.txt</text>
+<rect x="20" y="82" width="470" height="24" rx="4" fill="#ddd" stroke="#ddd"/>
+<text x="30" y="99" font-size="13" text-anchor="start" fill="#222">plan.md</text>
+<rect x="20" y="110" width="470" height="24" rx="4" fill="#ddd" stroke="#ddd"/>
+<text x="30" y="127" font-size="13" text-anchor="start" fill="#222">notes.txt</text>
+<rect x="512" y="54" width="470" height="24" rx="4" fill="#fff" stroke="#333" stroke-dasharray="5 4"/>
+<text x="522" y="71" font-size="13" text-anchor="start" fill="#222">a.txt</text>
+<text x="970" y="71" font-size="12" text-anchor="end" fill="#222">replaces</text>
+<rect x="512" y="82" width="470" height="24" rx="4" fill="#eee" stroke="#333" stroke-dasharray="5 4"/>
+<text x="522" y="99" font-size="13" text-anchor="start" fill="#222" font-weight="700">plan.md</text>
+<text x="970" y="99" font-size="12" text-anchor="end" fill="#222" font-weight="700">choose</text>
+<rect x="512" y="110" width="470" height="24" rx="4" fill="#fff" stroke="#333" stroke-dasharray="5 4"/>
+<text x="522" y="127" font-size="13" text-anchor="start" fill="#222">notes.txt</text>
+<text x="970" y="127" font-size="12" text-anchor="end" fill="#222">new</text>
+<text x="522" y="155" font-size="13" text-anchor="start" fill="#222">old-logo.svg</text>
+<rect x="110" y="300" width="780" height="104" rx="22" fill="#f2f2f2" stroke="#555"/>
+<text x="134" y="328" font-size="13" text-anchor="start" fill="#222">3 items would be copied to harbour-site, 1 replaces an existing item. 1 name already exists. Choose what to do.</text>
+<text x="134" y="350" font-size="12" text-anchor="start" fill="#222">⚠ Backup has no Trash. A replaced item is gone for good.</text>
+<text x="134" y="384" font-size="13" text-anchor="start" fill="#222" font-weight="700">plan.md (2 of 2)</text>
+<rect x="262" y="367" width="74" height="26" rx="13" fill="#f2f2f2" stroke="#666"/>
+<text x="299.0" y="384" font-size="12" text-anchor="middle" fill="#222">Replace</text>
+<rect x="342" y="367" width="56" height="26" rx="13" fill="#f2f2f2" stroke="#666"/>
+<text x="370.0" y="384" font-size="12" text-anchor="middle" fill="#222">Skip</text>
+<rect x="404" y="367" width="84" height="26" rx="13" fill="#f2f2f2" stroke="#666"/>
+<text x="446.0" y="384" font-size="12" text-anchor="middle" fill="#222">Keep Both</text>
+<rect x="494" y="367" width="78" height="26" rx="13" fill="#f2f2f2" stroke="#666"/>
+<text x="533.0" y="384" font-size="12" text-anchor="middle" fill="#222">Compare</text>
+<text x="582" y="384" font-size="12" text-anchor="start" fill="#222">☐ For all 2</text>
+<rect x="660" y="367" width="72" height="26" rx="13" fill="#f2f2f2" stroke="#666"/>
+<text x="696.0" y="384" font-size="12" text-anchor="middle" fill="#222">Cancel</text>
+<rect x="740" y="367" width="130" height="26" rx="13" fill="#f2f2f2" stroke="#bbb"/>
+<text x="805.0" y="384" font-size="12" text-anchor="middle" fill="#999">Make it real ⏎</text></svg>
