@@ -1,5 +1,7 @@
 # Werf
 
+<p align="center"><img src="docs/logo.png" alt="Werf logo: a yellow duckling with a safety helmet next to a wooden boat that carries two blue folders" width="320"></p>
+
 A small dual-pane file manager for macOS, built for my own use.
 
 *Werf* is Dutch for shipyard, the place where boats are built. Say it like "wurf", which rhymes with "surf". It sits next to [Paddle](https://github.com/barrynauta/paddle), [Quack](https://github.com/barrynauta/quack) and SAIL: Nauta is Latin for sailor.

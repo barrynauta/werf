@@ -77,3 +77,7 @@ One entry per event, newest last. Entries are never rewritten; a correction is a
 - Barry: "yes, one built-in info panel". Carried into WRF-R69.
 - Counts: 70 requirements, 14 process steps, 28 questions answered, 0 open.
 - Not done yet: the independent validation round of step 1, and Barry's approval of the step.
+
+## Logo (23 Dec 2026)
+
+- Made by Barry with Gemini from a text by Claude, in the style of Paddle's logo. Original in `inputs/logo/`, cropped version in `docs/logo.png`. The app icon is not made yet.
