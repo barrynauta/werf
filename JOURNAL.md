@@ -81,3 +81,9 @@ One entry per event, newest last. Entries are never rewritten; a correction is a
 ## Logo (23 Dec 2026)
 
 - Made by Barry with Gemini from a text by Claude, in the style of Paddle's logo. Original in `inputs/logo/`, cropped version in `docs/logo.png`. The app icon is not made yet.
+
+## Mock-up of the main window (23 Dec 2026)
+
+- Barry agreed to Claude's recommendations on ten ideas, the calmer start screen and four themes (`inputs/dictation/2026-12-23-views.md`). This changes the start state decided in Q24.
+- Throwaway clickable mock-up in `04-ux-ui/mockups/main-window.html`, made-up files. Not in it: columns, tags, the time slider.
+- Still to do: Barry's reaction, then carry the choices into the requirements, then the validation round.
