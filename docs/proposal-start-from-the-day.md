@@ -1,6 +1,6 @@
 # Proposal: start from the user's day (a change to SAIL, tried on Werf)
 
-Status: proposal, 23 Dec 2026. For decision by Barry. Nothing in SAIL changes until the trial is judged.
+Status: tried on Werf on 23 Dec 2026, measure met. The change to SAIL follows as its own pull request.
 
 ## Why
 
@@ -47,6 +47,25 @@ Proposed measure, fixed before the trial starts:
 
 One limit: Barry has already seen this mock-up and liked it, so he may hesitate less than with a new one. A second app would give a fairer test.
 
+## Result (23 Dec 2026)
+
+**The measure is met.** Barry's part, the walkthrough and the pass over earlier answers, took about half an hour.
+
+| Part | What it changed | Raised by validation rounds 1 and 2? |
+|---|---|---|
+| Walkthrough (D10) | A file can be dropped on a folder in the sidebar or on a place; a drag moves on the same disk and copies to another. The sort order is kept per folder. A folder is added to the places by dragging. The one bar says that it finds files. A search without a result shows what was searched and the nearest matches. The places are visible from the start. | no; round 1 did raise that sorting was not described, but not that it should be kept |
+| The cost of a no (D11) | The parts that both situations need moved from build phase 3 to phase 1. A list of recent moves survives a restart. A Claude session outside Werf can be allowed for a folder for good. Own favorites can always be added. | no |
+| Questions that came up on the way | Dragging files to and from any other application (WRF-R91, D11). Resizing the panes by dragging the divider. | no |
+
+What we learned:
+
+- **The most basic actions were missing.** Dropping a file on a folder in the sidebar, dragging a file into another application and resizing a pane are so normal that nobody wrote them down, and no reviewer missed them.
+- **The build order was wrong for the user.** The main use of the app came third. Only a real situation showed that.
+- **Do the cost of a no while the questions are asked**, before the step is approved. Here it came after, and the step had to be approved again.
+- **Questions keep coming after the walkthrough.** The resizing came up minutes after step 1 was approved. A short second look, after the findings are worked into the mock-up, belongs in the step.
+
+Limits: one app and one user, two situations instead of three to five, and a user who already knew the mock-up. Some findings came from Claude checking the requirements against a situation, not from a hesitation. The next personal app is the second test.
+
 ## If it is kept
 
-One pull request on SAIL: the step 1 writer brief and requirements template for `pna`, the question table template, and a check that every flow names a situation. Until then this page stays in the Werf repository.
+One pull request on SAIL: the step 1 writer brief and requirements template for `pna`, the walkthrough with its second look, the question table template, and a check that every flow names a situation. This page stays in the Werf repository as the record of the trial.
