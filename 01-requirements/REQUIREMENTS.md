@@ -1,6 +1,6 @@
 # Werf: requirements (step 1)
 
-Status: approved by Barry (business owner), 23 Dec 2026, with D7 to D14; changed by D15 and D16 on the same day, which waits for approval. "People write" means human-dictated: the business owner decides what each requirement says; AI may help to write it down, word it and check it. Nothing here is invented by AI. Baseline: STANDARDS.md (approved 22 Dec 2026, Q1). The answers to Q1 to Q39 and V1 to V12, and the decisions D1 to D16, are worked in (23 Dec 2026); a requirement that an answer changed names the question.
+Status: approved by Barry (business owner), 23 Dec 2026, with D7 to D16. "People write" means human-dictated: the business owner decides what each requirement says; AI may help to write it down, word it and check it. Nothing here is invented by AI. Baseline: STANDARDS.md (approved 22 Dec 2026, Q1). The answers to Q1 to Q39 and V1 to V12, and the decisions D1 to D16, are worked in (23 Dec 2026); a requirement that an answer changed names the question.
 
 Sources: "business owner, dictated 22 Dec 2026" is what Barry asked for. "(accepted proposal)" is a proposal Claude made on 22 or 23 Dec 2026 and Barry accepted (see inputs/dictation/). "SAT default" is the default of the Personal App SAT, used because the dictation says nothing.
 

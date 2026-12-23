@@ -1,6 +1,6 @@
 # Werf: architecture (step 2)
 
-Status: approved by Barry (architect), 23 Dec 2026; changed by D15 and D16 on the same day, which waits for approval. Drafted by AI from the approved step 1, against the Personal App SAT (SAT.md), the rules (RULES.md) and the baseline (STANDARDS.md). The answers to A1 to A14 in [QUESTIONS.md](QUESTIONS.md) are worked in. Test results are in [SPIKE.md](SPIKE.md), cited as S1 to S13.
+Status: approved by Barry (architect), 23 Dec 2026, with D15 and D16. Drafted by AI from the approved step 1, against the Personal App SAT (SAT.md), the rules (RULES.md) and the baseline (STANDARDS.md). The answers to A1 to A14 in [QUESTIONS.md](QUESTIONS.md) are worked in. Test results are in [SPIKE.md](SPIKE.md), cited as S1 to S13.
 
 Traces to: WRF-R01 to WRF-R92 and FLOW.01 to FLOW.19 (section 10), decisions D1 to D16, ADR-001 and ADR-002 (accepted).
 
