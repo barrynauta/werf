@@ -16,7 +16,7 @@ Werf is a dual-pane file manager for macOS, an alternative to Forklift and Path 
 | Preview, embedded terminal, stack, trash, file operation queue, undo | Building Warp into Werf: Werf has its own terminal and can open Warp (WRF-R16) |
 | Showing cloud drives that already sit in the Mac's cloud storage folder | Replacing Finder's open and save dialogs in other apps (section 7) |
 | Tabs, saved workspaces, compare and sync, batch rename, zip browsing, tags, git status | Distribution through the App Store (section 7) |
-| A plugin model | |
+| A plugin model | A separate image browser: the icon view and the preview cover it (WRF-R64, WRF-R65); it can become a plugin |
 
 ## 3. Actors
 
@@ -81,15 +81,18 @@ Werf is a dual-pane file manager for macOS, an alternative to Forklift and Path 
 | WRF-R60 | The user chooses which details are shown for files and folders, for example size, date added and date modified. | business owner, dictated 23 Dec 2026 | Barry likes this option in ForkLift. See Q23. |
 | WRF-R61 | A row of toolbar buttons shows or hides each area of the window, and the second pane. Each button shows whether its area is on. | business owner, dictated 23 Dec 2026 | Barry likes these buttons in Path Finder. Which areas Werf has: Q24. |
 | WRF-R62 | Each pane shows the path of its folder as breadcrumbs, from the disk to the current folder, with the current folder highlighted. A click on a part of the path opens that folder. | business owner, dictated 23 Dec 2026 (the click is the usual meaning of breadcrumbs, added by Claude) | Barry likes this in Path Finder: it shows where you are and is a quick way up. |
+| WRF-R63 | The lower part of the window can be split in two, side by side, each half with its own tabs. At the start the terminal is on the left and the preview on the right. | business owner, dictated 23 Dec 2026 (accepted proposal) | Terminal and file are visible at the same time. |
+| WRF-R64 | The icon view has a slider for the size of the thumbnails. | business owner, dictated 23 Dec 2026 (accepted proposal) | A folder of photos becomes a wall of large thumbnails. |
+| WRF-R65 | The preview follows the selection, also when the user moves through the folder with the arrow keys. When the folder holds mostly images, it shows a filmstrip of thumbnails under the image. | business owner, dictated 23 Dec 2026 (accepted proposal) | Replaces a separate image browser. |
 
 ## 5. Process steps (user flows)
 
 | Id | Step | Actor | Requirements | Failure exits |
 |---|---|---|---|---|
-| FLOW.01 | User browses in two panes, switches the active pane, jumps to a place or to a part of the path, and changes the view (icons, list or columns; which details are shown; hidden files, git status, tags) | User | WRF-R01, WRF-R03, WRF-R04, WRF-R05, WRF-R07, WRF-R09, WRF-R10, WRF-R42, WRF-R43, WRF-R59, WRF-R60, WRF-R61, WRF-R62 | folder cannot be read (no access): the pane says so and keeps the old folder; Full Disk Access not granted or folder protected: a clear message with a button to the system setting, and Werf browses what is allowed (Q22); place no longer exists: the button shows it is missing |
-| FLOW.02 | User collapses and restores the second pane, or shows and hides another area of the window | User | WRF-R02, WRF-R61 | folder of the collapsed pane is gone on restore: the pane shows its nearest existing parent |
+| FLOW.01 | User browses in two panes, switches the active pane, jumps to a place or to a part of the path, and changes the view (icons, list or columns; which details are shown; hidden files, git status, tags) | User | WRF-R01, WRF-R03, WRF-R04, WRF-R05, WRF-R07, WRF-R09, WRF-R10, WRF-R42, WRF-R43, WRF-R59, WRF-R60, WRF-R61, WRF-R62, WRF-R64 | folder cannot be read (no access): the pane says so and keeps the old folder; Full Disk Access not granted or folder protected: a clear message with a button to the system setting, and Werf browses what is allowed (Q22); place no longer exists: the button shows it is missing |
+| FLOW.02 | User collapses and restores the second pane, or shows and hides another area of the window | User | WRF-R02, WRF-R61, WRF-R63 | folder of the collapsed pane is gone on restore: the pane shows its nearest existing parent |
 | FLOW.03 | User copies or moves items to the other pane (keys or drag and drop), resolves name clashes, and undoes | User | WRF-R05, WRF-R06, WRF-R30, WRF-R31, WRF-R32 | name clash: ask; disk full or no permission: the queue item stops and says why, nothing is lost; user cancels: nothing is changed |
-| FLOW.04 | User previews a file | User, Quick Look | WRF-R11, WRF-R12, WRF-R18, WRF-R19 | no preview possible: the preview says so; file is online only and large: asks before downloading (above 10 MB, Q4) |
+| FLOW.04 | User previews a file | User, Quick Look | WRF-R11, WRF-R12, WRF-R18, WRF-R19, WRF-R65 | no preview possible: the preview says so; file is online only and large: asks before downloading (above 10 MB, Q4) |
 | FLOW.05 | User works in the terminal at the selected folder, or opens an external terminal | User, Embedded terminal, External terminal | WRF-R13, WRF-R14, WRF-R15, WRF-R16 | shell is busy: no cd is sent; Claude tab in another folder: shows the question; chosen external terminal not installed: Werf says so and offers another |
 | FLOW.06 | User uses files on a cloud drive | User, Cloud drive apps | WRF-R17, WRF-R18, WRF-R19, WRF-R20, WRF-R21 | drive app not running or signed out: the location shows as unavailable; download fails: the file stays online only and the error is shown |
 | FLOW.07 | User collects items on the stack and acts on them | User | WRF-R24, WRF-R25, WRF-R26 | an item has been moved or deleted since: it is shown as missing and skipped; action fails for one item: the others go on and the failure is listed |

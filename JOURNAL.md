@@ -36,3 +36,8 @@ One entry per event, newest last. Entries are never rewritten; a correction is a
 
 - Barry's fourth message of 23 Dec 2026: WRF-R62 (breadcrumbs per pane); the row of default folders confirms WRF-R07, its list stays as answered in Q18.
 - Counts: 62 requirements, 14 process steps, 22 questions answered, 3 open.
+
+## Step 1: split bottom area, thumbnails and filmstrip (23 Dec 2026)
+
+- Barry accepted Claude's proposal of 23 Dec 2026: WRF-R63 (split lower part), WRF-R64 (thumbnail size slider), WRF-R65 (preview follows the selection, filmstrip for images). A separate image browser is out of scope.
+- Counts: 65 requirements, 14 process steps, 22 questions answered, 3 open.
