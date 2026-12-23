@@ -153,5 +153,5 @@ One entry per event, newest last. Entries are never rewritten; a correction is a
 
 ## Step 2 started: tests on the Mac (23 Dec 2026)
 
-- Barry: "yes" to starting step 2 with small tests. Results in 02-architecture/SPIKE.md: 9 passed or partly passed, 3 not tested yet (pCloud, cloud actions, Full Disk Access in a terminal).
+- Barry: "yes" to starting step 2 with small tests. Results in 02-architecture/SPIKE.md: 10 passed or partly passed, 3 not tested yet (pCloud, cloud actions, Full Disk Access in a terminal).
 - Next: the architecture draft.
