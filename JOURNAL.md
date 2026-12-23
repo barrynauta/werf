@@ -207,3 +207,5 @@ One entry per event, newest last. Entries are never rewritten; a correction is a
 - D13: Barry wants to change the size of the panes by dragging. New: WRF-R92, also in the mock-up. Filled in for his approval: the minimum sizes, and what a double click does on the other edges.
 - Counts: 89 requirements, 18 process steps, 0 open questions. Steps 1 and 2 wait for Barry's approval.
 - Barry tried the mock-up and missed two things: adding a folder to the favorites by dragging, and the contents of text files in the preview. Both are in now. WRF-R66 also names the title and the space below the list as a place to drop, for his approval.
+- D14: Barry did not recognise the marks on the divider. They now show only after "Compare", and explain themselves. Each section of the sidebar can be hidden, and tags are off at the start. Filled in for his approval: half of the names of the smaller folder with at least three, and Compare and Sync as two steps of one thing.
+- The mock-up now copies a differing item from the active pane, as V5 says; before, it took the newer one.

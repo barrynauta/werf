@@ -2,7 +2,7 @@
 
 Status: draft, 23 Dec 2026. Approver: architect (Barry). Drafted by AI from the approved step 1, against the Personal App SAT (SAT.md), the rules (RULES.md) and the baseline (STANDARDS.md). The answers to A1 to A14 in [QUESTIONS.md](QUESTIONS.md) are worked in. Test results are in [SPIKE.md](SPIKE.md), cited as S1 to S13.
 
-Traces to: WRF-R01 to WRF-R92 and FLOW.01 to FLOW.19 (section 10), decisions D1 to D13, ADR-001 and ADR-002 (accepted).
+Traces to: WRF-R01 to WRF-R92 and FLOW.01 to FLOW.19 (section 10), decisions D1 to D14, ADR-001 and ADR-002 (accepted).
 
 Baseline applied: STD-01, STD-03, STD-04, STD-06 to STD-14.
 
@@ -454,7 +454,7 @@ Data folder: `~/.config/werf` (A9), rights 0700, files 0600. A launch argument n
 | `places.json`, `favorites.json`, `workspaces.json`, `recipes.json` | the user's saved things | uuid |
 | `stack.json` | stack items | path |
 | `folders.json` | folder memory, the 5,000 most recent | path |
-| `window.json` | areas and their sizes, tabs, folders | uuid of the tab |
+| `window.json` | areas and their sizes, hidden sidebar sections, tabs, folders | uuid of the tab |
 | `permissions.json` | content permissions, folders whose sessions are always allowed, first question answered, connection on or off | path or name |
 | `pictures/` | own picture of the sidebar | file name |
 
