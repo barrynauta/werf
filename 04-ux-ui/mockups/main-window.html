@@ -311,7 +311,7 @@ const gap=e=>{const nav=e.target.closest('#nav');if(!nav||moveFav==null&&(drag==
 const line=i=>{let l=$('#ins');if(i==null)return l?.remove();if(!l){l=document.createElement('i');l.id='ins';document.body.append(l)}const f=$$('#nav [data-fav]'),r=(f[i]||f.at(-1)).getBoundingClientRect();l.style.left=r.left+4+'px';l.style.width=r.width-8+'px';l.style.top=(f[i]?r.top:r.bottom)-1.5+'px'};
 const dropFav=i=>{if(moveFav!=null){const [q]=S.favs.splice(moveFav,1);S.favs.splice(i>moveFav?i-1:i,0,q);moveFav=null;return draw()}const src=S.panes[S.act].path;chosen().filter(n=>n.c).forEach((n,k)=>addFav([...src,n.n],i+k))};
 const landOn=el=>{const src=S.panes[S.act].path,c=chosen();if(el.id==='places'){const d=c.filter(n=>n.c);return d.length?d.forEach(n=>addPlace([...src,n.n])):toast('Drop a file on a place, or a folder on the row to add it')}
- const to=el.dataset.p?el.dataset.p.split('/'):[],j=to.join('/');if(!at(to)?.c||j===src.join('/')||c.some(n=>n.c&&(j+'/').startsWith([...src,n.n].join('/')+'/')))return toast('Nothing to move');
+ const to=el.dataset.p?el.dataset.p.split('/'):[],j=to.join('/');if(j===src.join('/'))return toast(`${c.length>1?'These items are':'This item is'} already in ${to.at(-1)||'Macintosh HD'}`);if(!at(to)?.c||c.some(n=>n.c&&(j+'/').startsWith([...src,n.n].join('/')+'/')))return toast('A folder cannot move into itself');
  const op=how(src,to);if(c.some(n=>at(to).c.some(x=>x.n===n.n))){const q=S.panes[1-S.act];S.two=1;q.tabs=[q.path,to];q.on=1;q.mine=1;q.path=to;q.flt='';q.view='list';q.sel=new Set;return ghost(op,c,to)}
  S.ghost={op,items:c.map(n=>n.n),src,to};real();toast(`${c.length>1?c.length+' items':c[0].n} ${op==='move'?'moved':'copied'} to ${to.at(-1)}. ⌘Z to undo`)};
 // drawing

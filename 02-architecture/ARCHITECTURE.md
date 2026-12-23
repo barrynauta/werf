@@ -1,8 +1,8 @@
 # Werf: architecture (step 2)
 
-Status: approved by Barry (architect), 23 Dec 2026. Drafted by AI from the approved step 1, against the Personal App SAT (SAT.md), the rules (RULES.md) and the baseline (STANDARDS.md). The answers to A1 to A14 in [QUESTIONS.md](QUESTIONS.md) are worked in. Test results are in [SPIKE.md](SPIKE.md), cited as S1 to S13.
+Status: approved by Barry (architect), 23 Dec 2026, with D15 and D16. Drafted by AI from the approved step 1, against the Personal App SAT (SAT.md), the rules (RULES.md) and the baseline (STANDARDS.md). The answers to A1 to A14 in [QUESTIONS.md](QUESTIONS.md) are worked in. Test results are in [SPIKE.md](SPIKE.md), cited as S1 to S13.
 
-Traces to: WRF-R01 to WRF-R92 and FLOW.01 to FLOW.19 (section 10), decisions D1 to D14, ADR-001 and ADR-002 (accepted).
+Traces to: WRF-R01 to WRF-R92 and FLOW.01 to FLOW.19 (section 10), decisions D1 to D16, ADR-001 and ADR-002 (accepted).
 
 Baseline applied: STD-01, STD-03, STD-04, STD-06 to STD-14.
 
@@ -734,13 +734,23 @@ Which program runs in front is read from the terminal itself, not guessed from t
 
 | Direction | Design |
 |---|---|
-| Out | the pane offers the file itself through the macOS drag, for copying and for moving. The other application chooses; Finder moves on the same disk. Werf itself never deletes the item after a drag, whatever the other application reports. What another application did is not in Werf's undo |
-| Out, online only | the file is promised, downloaded when the other application asks for it, with a mark that it is busy; Esc stops it |
+| Out | the pane offers the file itself through the macOS drag, for copying and for moving. The other application chooses; Finder moves on the same disk. Werf itself never deletes the item after a drag, and never lists it as moved, whatever the other application reports. What another application did is not in Werf's undo |
+| Out, online only | the plain file is offered, and macOS downloads it when the other application reads it. Werf watches the cloud state and shows that it is busy, or that the download failed. A promised file is not used: a browser refuses it (S3) |
 | In, a file from Finder | a normal plan with the rule of WRF-R06, through 6.1. Only when Werf is certain that the drag comes from Finder (9.2) |
 | In, a file from any other application, or when the origin is not certain | always a copy, through 6.1. The original is never moved or deleted |
 | In, something that is not a file yet (a mail attachment, a picture in a browser) | the queue starts a run and makes a temporary folder on the target disk, named in the journal before it is made. The other application writes only there. Then the items get their final place through 6.1. The folder is removed at the end, at a cancel and by recovery. Of a name only the last part is used, without control and direction characters. A download mark of macOS stays on the file |
 
 How other applications behave in a drag is not tested yet (9.2). A drop with a name clash follows WRF-R06 and WRF-R31. A web address without a file is refused, and Werf says so.
+
+**Copy and paste (WRF-R67).** Werf puts the files on the clipboard of macOS and reads files from it. A paste of something that another application put there is a copy through 6.1. A cut is known inside Werf only; it ends when the clipboard changes.
+
+### 6.13 Disks and the Trash (WRF-R28, WRF-R66)
+
+| Point | Design |
+|---|---|
+| Eject | macOS ejects the disk. Werf first closes its own file events on it. The queue refuses while a run or a waiting plan uses that disk. When another program uses it, macOS says so and Werf shows that |
+| Look in the Trash | one list of the items in the Trash folders of all connected disks and of iCloud Drive. No new files, renames or pastes there |
+| Bring back by dragging | a plan of kind move through 6.1, with undo. Putting back in one step stays with Cmd-Z and the list of recent moves |
 
 ## 7. NFRs
 
@@ -808,9 +818,9 @@ All proposed. The level of all is design, unless named.
 | Phase | What | Requirements | Done when |
 |---|---|---|---|
 | 0 Trial app | the open tests of 9.2 that need an app | none finished | each test has a result |
-| 1 File manager | two panes, list view, file changes with ghost files, queue, undo, Trash, tabs, right-click menu, one bar with filter, folder and commands; places, sidebar, cloud drives, finding files, list of recent moves, dragging with other applications | WRF-R01, WRF-R02, WRF-R04 to WRF-R08, WRF-R09, WRF-R10, WRF-R17, WRF-R18, WRF-R21, WRF-R27, WRF-R28, WRF-R30 to WRF-R37, WRF-R44, WRF-R60 to WRF-R62, WRF-R66 (without tags, sessions and stack), WRF-R67, WRF-R70, WRF-R71 (without `?` and "Ask Claude"), WRF-R73, WRF-R81, WRF-R86 (Spotlight), WRF-R90, WRF-R91, WRF-R92, and the quality targets WRF-R45 to WRF-R58 for the parts built so far; each later phase meets them for its own parts | Barry can use it for a day instead of Finder |
+| 1 File manager | two panes, list view, file changes with ghost files, queue, undo, Trash, tabs, right-click menu, one bar with filter, folder and commands; places, sidebar, cloud drives, finding files, list of recent moves, dragging with other applications, the floating Quick Look with the space bar | WRF-R01, WRF-R02, WRF-R04 to WRF-R08, WRF-R09, WRF-R10, WRF-R11 (floating Quick Look, nothing is downloaded), WRF-R17, WRF-R18, WRF-R21, WRF-R27, WRF-R28, WRF-R30 to WRF-R37, WRF-R44, WRF-R60 to WRF-R62, WRF-R66 (without tags, sessions and stack), WRF-R67, WRF-R70, WRF-R71 (without `?` and "Ask Claude"), WRF-R73, WRF-R81, WRF-R86 (Spotlight), WRF-R90, WRF-R91, WRF-R92, and the quality targets WRF-R45 to WRF-R58 for the parts built so far; each later phase meets them for its own parts | Barry can use it for a day instead of Finder |
 | 2 Claude and terminal | terminal and Claude tabs, stack, look, propose, changes view, sessions | WRF-R03, WRF-R13 to WRF-R16, WRF-R24 to WRF-R26, WRF-R63, WRF-R76, WRF-R82 to WRF-R85, WRF-R88, WRF-R89 | a session proposes a plan, and its own edits can be put back |
-| 3 Daily comfort | previews, other views, actions on cloud files, tags, themes | WRF-R11, WRF-R12, WRF-R19, WRF-R20, WRF-R38, WRF-R42, WRF-R59, WRF-R64, WRF-R65, the tags of WRF-R66, WRF-R68, WRF-R69, WRF-R79, WRF-R80 | it can replace Path Finder |
+| 3 Daily comfort | preview area, other views, actions on cloud files, tags, themes | the rest of WRF-R11, WRF-R12, WRF-R19, WRF-R20, WRF-R38, WRF-R42, WRF-R59, WRF-R64, WRF-R65, the tags of WRF-R66, WRF-R68, WRF-R69, WRF-R79, WRF-R80 | it can replace Path Finder |
 | 4 Extras | compare and sync, divider, lenses, marks, zip, git, duck | WRF-R39, WRF-R41, WRF-R43, WRF-R72, WRF-R74, WRF-R75, WRF-R77 | as the stories say |
 | 5 Plain words | requests, recipes, "Ask Claude" for a vague search | WRF-R78, WRF-R87, the last part of WRF-R86, and `?` and "Ask Claude" of WRF-R71 | as the stories say |
 
@@ -856,7 +866,7 @@ Not tested, in the order of phase 0:
 | Trash and rename without replacing on each drive and a network disk | 6.2 | the volume counts as "no Trash" or "no safe rename" |
 | git status in a cloud folder with online only files: nothing downloads | 5.7 | git is not asked in cloud drives |
 | Drag out to Finder, a browser and a mail, one item and several: who copies, who moves, and is the original still there | 6.12 | Werf offers items for copying only |
-| Drag an online only file out to Finder, a browser and a mail: is a promised file accepted | 6.12 | Werf downloads the file first and says when it can be dragged |
+| Drag an online only file out to a browser and a mail as a plain file: is it complete (a promised file is refused by a browser, tested 23 Dec 2026) | 6.12 | Werf downloads the file first and says when it can be dragged |
 | Drag in: can Werf tell that a drag comes from Finder | 6.12 | every drop from outside is a copy, and Werf says so |
 | Drag in from a mail and a browser: do promised files arrive, and with the download mark | 6.12 | Werf refuses what does not arrive as a file; a missing mark is said in 9.1 |
 | pCloud | S4 | an ordinary location |
@@ -878,7 +888,7 @@ Not tested, in the order of phase 0:
 | WRF-R16 | 5.7, 4.10 `programMissing` |
 | WRF-R17, WRF-R18, WRF-R19, WRF-R20, WRF-R21 | 5.7, 6.1 rule 5, 6.8, 9.2 |
 | WRF-R24, WRF-R25, WRF-R26, WRF-R76 | stack item in 3.1, `stack.json`, 4.9 |
-| WRF-R27, WRF-R28 | 6.2, 6.6, user only step kinds |
+| WRF-R27, WRF-R28 | 6.2, 6.6, 6.13, user only step kinds |
 | WRF-R30, WRF-R31, WRF-R32 | 3.2, 4.1, 4.2, 6.1, 6.2, AD-03, AD-05, AD-06 |
 | WRF-R33, WRF-R34, WRF-R35, WRF-R71 | 4.9 FLOW.09 |
 | WRF-R36 | one list of commands that menu, keys and bar share; app |
@@ -899,8 +909,8 @@ Not tested, in the order of phase 0:
 | WRF-R57 | AD-01, AD-18 |
 | WRF-R58 | 5.3 log, 6.9 |
 | WRF-R59, WRF-R64 | AD-02, folder memory |
-| WRF-R66 | 5.7, AD-10 |
-| WRF-R67 | 4.9 FLOW.16 |
+| WRF-R66 | 5.7, 6.13, AD-10 |
+| WRF-R67 | 4.9 FLOW.16, 6.12 |
 | WRF-R72, WRF-R75, WRF-R77 | 6.3, app |
 | WRF-R73 | 3.2, 4.1, 6.1 |
 | WRF-R78, WRF-R87 | 4.6, 5.6, AD-13 |

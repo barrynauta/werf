@@ -219,3 +219,16 @@ One entry per event, newest last. Entries are never rewritten; a correction is a
 
 - Barry approved step 1 with D7 to D14 and step 2, the architecture, and said yes to putting both on the public repository.
 - Next: the trial app of phase 0 for the open tests of section 9.2, and step 3, the user stories.
+
+## Phase 0 started, step 3 drafted for build phase 1 (23 Dec 2026)
+
+- The trial app answers the open tests of section 9.2; results are in [trial/RESULTS.md](trial/RESULTS.md). Two designs use their fallback: Quick Look loads web content for a web page, and git status downloads online only files.
+- Step 3 for build phase 1: 14 stories with 207 criteria (151 main, 56 corner), ordered by the user's day. The main criteria come from the approved texts; the corner cases are AI's.
+- Open for Barry: S1 to S4. S2 would change the approved build order.
+
+- Barry accepted S1 to S4 (D15). The floating Quick Look moves to phase 1. Counts of step 3: 14 stories, 211 criteria (155 main, 56 corner). Step 2 waits for approval of D15, together with step 3.
+- Validation round 1 of step 3: 15 findings (13 major, 2 minor), all worked in; 233 criteria (166 main, 67 corner). Most were rules of step 1 or 2 that no criterion would have caught.
+- Open for Barry: 03-r1 V1 to V5, normal actions of a file manager that nobody had written down.
+
+- Barry accepted 03-r1 V1 to V5 (D16). Counts of step 3: 14 stories, 245 criteria (177 main, 68 corner). Steps 1, 2 and 3 wait for one approval.
+- Barry approved steps 1, 2 and 3 (phase 1) as they are now, with D15 and D16. The approval of step 1 is not in `validation/approvals.json` yet: the tool now asks for a WALKTHROUGH.md, or a reason why there is none. The walkthrough was done on 23 Dec (D10), before that file existed.
