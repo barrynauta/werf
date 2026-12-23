@@ -60,11 +60,12 @@ func quarantined(_ u: URL) -> Bool { getxattr(u.path, "com.apple.quarantine", ni
 
 // MARK: protected places
 
-let tcc = NSHomeDirectory() + "/Library/Application Support/com.apple.TCC"
+// Finder's list of favorites: refused without Full Disk Access, readable with it.
+let guarded = NSHomeDirectory() + "/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.FavoriteItems.sfl4"
 
-/// Only opens the folder; nothing in it is read.
+/// Only opens the file; nothing in it is read here.
 func canOpenProtected() -> Bool {
-    let fd = open(tcc, O_RDONLY | O_DIRECTORY)
+    let fd = open(guarded, O_RDONLY)
     if fd >= 0 { close(fd) }
     return fd >= 0
 }
@@ -79,7 +80,7 @@ func childCanOpen(disclaim: Bool) -> String {
         guard let s = dlsym(UnsafeMutableRawPointer(bitPattern: -2), "responsibility_spawnattrs_setdisclaim") else { return "call not found" }
         if unsafeBitCast(s, to: F.self)(&attr, 1) != 0 { return "call refused" }
     }
-    let args = ["/bin/sh", "-c", "/bin/ls \"$0\" >/dev/null 2>&1", tcc]
+    let args = ["/bin/sh", "-c", "/bin/cat \"$0\" >/dev/null 2>&1", guarded]
     var argv: [UnsafeMutablePointer<CChar>?] = args.map { strdup($0) } + [nil]
     defer { argv.forEach { free($0) } }
     var pid: pid_t = 0
@@ -267,7 +268,7 @@ final class UI: NSObject, NSApplicationDelegate, NSWindowDelegate {
             log(e.type == .keyDown ? "enter" : "click", UI.mark(e))
             return e.type == .keyDown ? nil : e
         }
-        if quiet { window.orderBack(nil); auto() } else { makeOnlineOnly();  window.makeKeyAndOrderFront(nil); NSApp.activate() }
+        if quiet { window.orderBack(nil); auto() } else { makeOnlineOnly(); accessPressed();  window.makeKeyAndOrderFront(nil); NSApp.activate() }
     }
     /// What macOS says about where a key press or click comes from. A real one has process 0.
     static func mark(_ e: NSEvent?) -> [String: Any] {
