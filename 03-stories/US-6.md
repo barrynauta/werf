@@ -18,7 +18,7 @@ One plan per action (6.1). The planner decides if ghost files are needed: a clas
 
 ### Notes
 
-- *S1:* what the choice "compare" shows in phase 1 waits for the answer to S1.
+- *S1:* in phase 1 "compare" shows the facts of both items; their contents follow with the previews in phase 3.
 
 Priority: P1
 
@@ -135,3 +135,11 @@ Traces to: WRF-R06
 **Given** the user starts a drag of a file  
 **When** the user presses Esc before letting go  
 **Then** no file has changed on disk
+
+**AC19 (main)**
+Traces to: WRF-R31
+**Given** a clash of file a.txt, where the one in the active pane was changed 1 day later
+**When** the user picks "compare"
+**Then** both items are shown next to each other with size, date and folder
+**And** the one in the active pane is marked as newer
+**And** no file has changed on disk

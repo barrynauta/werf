@@ -114,3 +114,11 @@ Feature: US-6 [macOS] Copy and move between the panes and see it first
     Given the user starts a drag of a file
     When the user presses Esc before letting go
     Then no file has changed on disk
+
+  @AC_US-6_AC19 @main @WRF-R31
+  Scenario: US-6 AC19 (main)
+    Given a clash of file a.txt, where the one in the active pane was changed 1 day later
+    When the user picks "compare"
+    Then both items are shown next to each other with size, date and folder
+    And the one in the active pane is marked as newer
+    And no file has changed on disk
