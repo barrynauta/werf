@@ -209,3 +209,8 @@ One entry per event, newest last. Entries are never rewritten; a correction is a
 - Barry tried the mock-up and missed two things: adding a folder to the favorites by dragging, and the contents of text files in the preview. Both are in now. WRF-R66 also names the title and the space below the list as a place to drop, for his approval.
 - D14: Barry did not recognise the marks on the divider. They now show only after "Compare", and explain themselves. Each section of the sidebar can be hidden, and tags are off at the start. Filled in for his approval: half of the names of the smaller folder with at least three, and Compare and Sync as two steps of one thing.
 - The mock-up now copies a differing item from the active pane, as V5 says; before, it took the newer one.
+
+## Steps 1 and 2 approved (23 Dec 2026)
+
+- Barry approved step 1 with D7 to D14 and step 2, the architecture, and said yes to putting both on the public repository.
+- Next: the trial app of phase 0 for the open tests of section 9.2, and step 3, the user stories.

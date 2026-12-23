@@ -2,7 +2,13 @@
  "01": {
   "by": "Barry (business owner)",
   "date": "2026-12-23",
-  "hash": "1659a4284a7d",
+  "hash": "561ada2af946",
   "inputs": "e3b0c44298fc"
+ },
+ "02": {
+  "by": "Barry (architect)",
+  "date": "2026-12-23",
+  "hash": "a9dab9c002d0",
+  "inputs": "561ada2af946"
  }
 }
