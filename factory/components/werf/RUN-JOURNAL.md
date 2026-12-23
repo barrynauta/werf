@@ -18,7 +18,7 @@
 
 - 14:44 to 16:17, engine cc0452a, agent cost about 37.38 USD (estimate was 50 to 70). Verdict **GOOD ENOUGH**: 104 of 111 criteria (93.7 %, minimum 90 %). Final suite: 186 passed, 1 failed, 154 not in scope of this run.
 - The failed scenario ("Recovery with nothing to do changes nothing") is a test bug: by hand, `recover` leaves the file as it is and adds only `state/`.
-- US-7 AC3 (stop at every step, on real test disks) ended in an error once and passed before and after it. Watch it.
+- US-7 AC3 (stop at every step, on real test disks) ended in an error once and passed before and after it, and once more on its own (27 s). Watch it.
 - Six criteria have no test through the test program: US-7 AC14 (a real sleep) and AC15 (coverage, a build measure), US-8 AC7, AC11 and AC13, US-11 AC8.
 - Own check by the operator, apart from the suite: copy and move, each with replace, merge and keep both, with and without a safe rename, stopped after every call and then recovered: 236 stops on one APFS disk, no content lost, no temporary file left.
 - Coverage of WerfCore 98.3 %, mutation score 81 % (sample of 107), both measured by the build itself.
