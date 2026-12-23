@@ -199,3 +199,10 @@ One entry per event, newest last. Entries are never rewritten; a correction is a
 - Barry accepted 02-r1 V2 and V3, and approved step 1 with D7 to D12.
 - Counts: 88 requirements, 18 process steps, 0 open questions.
 - Next: a short check of the changed parts of the architecture, then Barry's approval of step 2.
+
+## Validation round 2 of step 2 and resizing (23 Dec 2026)
+
+- One fresh agent read only the changed parts: 11 findings (5 major, 6 minor), no questions. All 24 edits are worked in. Two of them make WRF-R06 and WRF-R08 clearer.
+- Drag and drop with other applications is not tested yet; four tests are added to phase 0.
+- D13: Barry wants to change the size of the panes by dragging. New: WRF-R92, also in the mock-up. Filled in for his approval: the minimum sizes, and what a double click does on the other edges.
+- Counts: 89 requirements, 18 process steps, 0 open questions. Steps 1 and 2 wait for Barry's approval.

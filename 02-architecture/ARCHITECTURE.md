@@ -2,7 +2,7 @@
 
 Status: draft, 23 Dec 2026. Approver: architect (Barry). Drafted by AI from the approved step 1, against the Personal App SAT (SAT.md), the rules (RULES.md) and the baseline (STANDARDS.md). The answers to A1 to A14 in [QUESTIONS.md](QUESTIONS.md) are worked in. Test results are in [SPIKE.md](SPIKE.md), cited as S1 to S13.
 
-Traces to: WRF-R01 to WRF-R91 and FLOW.01 to FLOW.19 (section 10), decisions D1 to D12, ADR-001 and ADR-002 (accepted).
+Traces to: WRF-R01 to WRF-R92 and FLOW.01 to FLOW.19 (section 10), decisions D1 to D13, ADR-001 and ADR-002 (accepted).
 
 Baseline applied: STD-01, STD-03, STD-04, STD-06 to STD-14.
 
@@ -140,6 +140,7 @@ Permission of a session (WRF-R82, V10):
 stateDiagram-v2
   [*] --> none
   none --> allowed: runs in a tab the user opened
+  none --> allowed: started in a folder that is always allowed
   none --> asked: first call from elsewhere
   asked --> allowed: user says yes
   asked --> refused: user says no
@@ -391,9 +392,10 @@ The core returns one closed set of errors; the texts come in step 4. No error le
 | `diskFull` | FLOW.03, FLOW.16 | checked before the start and again at each item; temporary file removed, item `failed`, run pauses |
 | `cancelled` | FLOW.03, FLOW.11, FLOW.15, FLOW.17 | before the start: nothing happened; during: 6.2 |
 | `undoImpossible` | FLOW.03 | reason named (place taken, drive gone, item changed); nothing is changed |
-| `noTrash` | FLOW.08, FLOW.11, FLOW.15, FLOW.18 | user: "Delete now" with confirmation; plans: nothing deleted, and by putting back and by plans from Claude also nothing replaced, with a list of what stayed |
+| `noTrash` | FLOW.03, FLOW.08, FLOW.11, FLOW.15, FLOW.18 | user: "Delete now" with confirmation; plans: nothing deleted, and by putting back and by plans from Claude also nothing replaced, with a list of what stayed |
+| `nothingReceived` (another application stops or gives nothing) | FLOW.03 | said; the temporary folder is removed, nothing is placed |
 | `declined` | FLOW.08, FLOW.15 | nothing happens, nothing is sent |
-| `noPreview`, `askDownload`, `downloadFailed` | FLOW.04, FLOW.06 | text in the preview; one question; file stays online only |
+| `noPreview`, `askDownload`, `downloadFailed` | FLOW.03, FLOW.04, FLOW.06 | text in the preview; one question; file stays online only, and a drag to another application ends with a notice |
 | `driveUnavailable` | FLOW.06 | location shown as unavailable |
 | `shellBusy`, `otherFolder` | FLOW.05 | nothing is sent; quiet line in the Claude tab |
 | `programMissing`, `noAnswer` (terminal, git, Spotlight, Claude Code) | FLOW.05, FLOW.09, FLOW.15, FLOW.17, FLOW.19 | said once at the place of use, all else works; processes are stopped at their time limit |
@@ -452,7 +454,7 @@ Data folder: `~/.config/werf` (A9), rights 0700, files 0600. A launch argument n
 | `places.json`, `favorites.json`, `workspaces.json`, `recipes.json` | the user's saved things | uuid |
 | `stack.json` | stack items | path |
 | `folders.json` | folder memory, the 5,000 most recent | path |
-| `window.json` | areas, tabs, folders | uuid of the tab |
+| `window.json` | areas and their sizes, tabs, folders | uuid of the tab |
 | `permissions.json` | content permissions, folders whose sessions are always allowed, first question answered, connection on or off | path or name |
 | `pictures/` | own picture of the sidebar | file name |
 
@@ -480,7 +482,7 @@ State folder, on this Mac only, not a part of a restore: `~/Library/Application 
 |---|---|---|
 | `journal/<run>.jsonl` | a first line with the whole plan, then one line per item start and end | until Werf quits normally, or recovery is done |
 | `versions/` | earlier versions and `changes.jsonl` | 7 days and 1 GB, applied while Werf runs and at every start (WRF-R84) |
-| `moves.jsonl` | the list of recent moves (WRF-R90): time, kind, old and new place, fingerprint; written when a run ends | 30 days, a setting |
+| `moves.jsonl` | the list of recent moves (WRF-R90): time, kind, old and new place, fingerprint; written when a run ends, also when recovery ends it, and always before the journal of that run is removed | 30 days, a setting |
 | `sessions.json` | sessions seen, with end time | 24 hours after the end |
 | `access.json` | what the user last chose for the values of 6.5 | always |
 | `log/` | events with codes, counts and times; no names, paths or contents | 5 files of 1 MB |
@@ -589,7 +591,7 @@ Rules that the core enforces, so no screen can go around them:
 
 1. Only `OperationQueue` may call the changing operations of I1. The app and WerfLink have no access to them.
 2. The queue takes only an accepted plan. Accepting needs a `UserGesture`, a value that only the app's own key and mouse handling makes. No message of I5 leads to one.
-3. Whether ghost files are shown is decided by the planner from origin, clashes and count (WRF-R73), not by the screen.
+3. Whether ghost files are shown is decided by the planner from origin, clashes and count (WRF-R73), not by the screen. When they are needed after a drop on a place or a folder in the sidebar that is not in view, that folder opens in a new tab in the other pane, and a hidden second pane comes back first (WRF-R06).
 4. Fingerprints are checked when a plan is opened, at Enter, and just before each item.
 5. Reading contents, thumbnails and compare never download; a copy may, and the ghost files or the progress say how much.
 6. Before any check the core resolves links in the folder of the source and of the target, and takes the names as the disk spells them. Refusals, limits and the mark "leaves the Mac" count for that real place, and the ghost files show it. Just before each item the queue checks that the target folder is still the same one.
@@ -618,13 +620,15 @@ Recovery after a crash, per item that started and did not end:
 | Temporary file, and there is no old item or it is still in its place | removes the temporary file; source is intact |
 | Temporary file complete, old item already in the Trash or under its second temporary name | gives the final name; if that fails, puts the old item back. When the journal does not name its place in the Trash yet, Werf finds it there by file id |
 | No temporary file, source still there, target name free, old item in the Trash or under its second temporary name | puts the old item back |
-| Final name in place, old item still under its second temporary name | deletes the old item, as the user chose |
+| The item under the final name is the one of this run, old item still under its second temporary name | deletes the old item, as the user chose |
+| Another item has the final name, old item still under its second temporary name | deletes and replaces nothing, and names both items with their place |
 | Final name in place, source still there (move) | keeps both and says so |
+| Temporary folder for items from another application (6.12) | removes it and says which items did not arrive; the other application still has them |
 | Anything else | touches nothing and names the item |
 
-Werf removes only temporary files that its own journal names. Each journal line is flushed before the change it announces.
+Whether an item is the one of this run is checked with the fingerprint in the journal; when that is not certain, it counts as another item. The same two rows hold when another program takes the name while a run goes on. Werf removes only temporary files that its own journal names. Each journal line is flushed before the change it announces.
 
-Undo makes a reverse plan from the journal and checks the fingerprints first. It lives in memory for the session; the journal is not used for undo after a restart (Q13). "Put back" from the list of recent moves makes the same kind of reverse plan, always shows ghost files, and checks the fingerprints again.
+Undo makes a reverse plan from the journal and checks the fingerprints first. Undo of a copy on a volume without a Trash deletes for good, after the confirmation of WRF-R27. There it works as after a move to another disk: it deletes only files that Werf copied and that are unchanged, one by one, and a folder only when it is empty. What is new or changed stays and is listed. For this the journal keeps the fingerprint of every copied file, also inside a folder. It lives in memory for the session; the journal is not used for undo after a restart (Q13). "Put back" from the list of recent moves makes the same kind of reverse plan, always shows ghost files, and checks the fingerprints again. On a volume without a Trash it deletes and replaces nothing: a copy stays there, and Werf says so.
 
 ### 6.3 Seeing changes from outside (NAT-07, NAT-12)
 
@@ -642,11 +646,11 @@ macOS file events cover open folders, the data folder, the sessions folder and F
 | Which session | the process id leads to its session file or, when newer, to the last hook report of that process. The id in `hello` is only a hint: it stays the old one after `/clear` | name and folder in the notice are right |
 | In a Werf tab | the process comes from the shell of a tab, with no other Claude Code in between | the user opened it |
 
-The first two failing: refused. The third or fourth failing: shown as "unknown program" with its process name; the user may still say yes. The yes belongs to the running Claude Code, its process id with start time, and ends with it. A new conversation with `/clear` does not end it. "Always allow for this folder" gives the yes to a session that passes all checks above and started in exactly that folder; an unknown program never gets it. All this stops a program that asks openly, not one that the user runs with the same rights and that means harm (section 9).
+The first two failing: refused. The third or fourth failing: shown as "unknown program" with its process name; the user may still say yes. The yes belongs to the running Claude Code, its process id with start time, and ends with it. A new conversation with `/clear` does not end it. "Always allow for this folder" gives the yes to a session that passes all checks above and started in exactly that folder; an unknown program never gets it. When Werf is not certain in which folder the session started, for example because it only has a later hook report, the user is asked as usual. All this stops a program that asks openly, not one that the user runs with the same rights and that means harm (section 9).
 
 ### 6.5 Only the user's own Enter (WRF-R83)
 
-macOS marks a key press that a program sent. For a plan of origin `session`, Werf accepts only a real key press or click without that mark. A marked one, or a press on "Run" with no key or click behind it, as an access tool does, is refused, and Werf says why (A4). A setting, off at the start, allows both for screen sharing and access tools. The same check guards the yes to a session, the yes to contents, and the settings that widen access: this setting itself, the connection, and Werf's access for terminal programs. So these are switched on at the Mac itself, not through screen sharing.
+macOS marks a key press that a program sent. For a plan of origin `session`, Werf accepts only a real key press or click without that mark. A marked one, or a press on "Run" with no key or click behind it, as an access tool does, is refused, and Werf says why (A4). A setting, off at the start, allows both for screen sharing and access tools. The same check guards the yes to a session, the folders that are always allowed, the yes to contents, and the settings that widen access: this setting itself, the connection, and Werf's access for terminal programs. So these are switched on at the Mac itself, not through screen sharing.
 
 These values are in files that another program can edit (5.3). Werf keeps in its state folder what the user last chose. When a file gives more access than that, also after a restore, Werf keeps the safe value and asks once. A change to the safe side counts at once. This is a barrier, not a lock; the test S13 comes first.
 
@@ -730,12 +734,13 @@ Which program runs in front is read from the terminal itself, not guessed from t
 
 | Direction | Design |
 |---|---|
-| Out | the pane offers the file itself through the macOS drag, for copying; Finder may move it, as it does with its own drags. What another application did is not in Werf's undo |
+| Out | the pane offers the file itself through the macOS drag, for copying and for moving. The other application chooses; Finder moves on the same disk. Werf itself never deletes the item after a drag, whatever the other application reports. What another application did is not in Werf's undo |
 | Out, online only | the file is promised, downloaded when the other application asks for it, with a mark that it is busy; Esc stops it |
-| In, a file from Finder | a normal plan with the rule of WRF-R06, through 6.1 |
-| In, something that is not a file yet (a mail attachment, a picture in a browser) | received in a temporary folder on the target disk, then placed as a copy through 6.1. The name is cleaned as in NAT-18, and the download mark of macOS stays on the file |
+| In, a file from Finder | a normal plan with the rule of WRF-R06, through 6.1. Only when Werf is certain that the drag comes from Finder (9.2) |
+| In, a file from any other application, or when the origin is not certain | always a copy, through 6.1. The original is never moved or deleted |
+| In, something that is not a file yet (a mail attachment, a picture in a browser) | the queue starts a run and makes a temporary folder on the target disk, named in the journal before it is made. The other application writes only there. Then the items get their final place through 6.1. The folder is removed at the end, at a cancel and by recovery. Of a name only the last part is used, without control and direction characters. A download mark of macOS stays on the file |
 
-A drop with a name clash follows WRF-R06 and WRF-R31. A web address without a file is refused, and Werf says so.
+How other applications behave in a drag is not tested yet (9.2). A drop with a name clash follows WRF-R06 and WRF-R31. A web address without a file is refused, and Werf says so.
 
 ## 7. NFRs
 
@@ -803,13 +808,13 @@ All proposed. The level of all is design, unless named.
 | Phase | What | Requirements | Done when |
 |---|---|---|---|
 | 0 Trial app | the open tests of 9.2 that need an app | none finished | each test has a result |
-| 1 File manager | two panes, list view, file changes with ghost files, queue, undo, Trash, tabs, right-click menu, one bar with filter, folder and commands; places, sidebar, cloud drives, finding files, list of recent moves, dragging with other applications | WRF-R01, WRF-R02, WRF-R04 to WRF-R08, WRF-R09, WRF-R10, WRF-R17, WRF-R18, WRF-R21, WRF-R27, WRF-R28, WRF-R30 to WRF-R37, WRF-R44, WRF-R60 to WRF-R62, WRF-R66 (without tags, sessions and stack), WRF-R67, WRF-R70, WRF-R71, WRF-R73, WRF-R81, WRF-R86 (Spotlight), WRF-R90, WRF-R91, and the quality targets WRF-R45 to WRF-R58 for the parts built so far; each later phase meets them for its own parts | Barry can use it for a day instead of Finder |
+| 1 File manager | two panes, list view, file changes with ghost files, queue, undo, Trash, tabs, right-click menu, one bar with filter, folder and commands; places, sidebar, cloud drives, finding files, list of recent moves, dragging with other applications | WRF-R01, WRF-R02, WRF-R04 to WRF-R08, WRF-R09, WRF-R10, WRF-R17, WRF-R18, WRF-R21, WRF-R27, WRF-R28, WRF-R30 to WRF-R37, WRF-R44, WRF-R60 to WRF-R62, WRF-R66 (without tags, sessions and stack), WRF-R67, WRF-R70, WRF-R71 (without `?` and "Ask Claude"), WRF-R73, WRF-R81, WRF-R86 (Spotlight), WRF-R90, WRF-R91, WRF-R92, and the quality targets WRF-R45 to WRF-R58 for the parts built so far; each later phase meets them for its own parts | Barry can use it for a day instead of Finder |
 | 2 Claude and terminal | terminal and Claude tabs, stack, look, propose, changes view, sessions | WRF-R03, WRF-R13 to WRF-R16, WRF-R24 to WRF-R26, WRF-R63, WRF-R76, WRF-R82 to WRF-R85, WRF-R88, WRF-R89 | a session proposes a plan, and its own edits can be put back |
 | 3 Daily comfort | previews, other views, actions on cloud files, tags, themes | WRF-R11, WRF-R12, WRF-R19, WRF-R20, WRF-R38, WRF-R42, WRF-R59, WRF-R64, WRF-R65, the tags of WRF-R66, WRF-R68, WRF-R69, WRF-R79, WRF-R80 | it can replace Path Finder |
 | 4 Extras | compare and sync, divider, lenses, marks, zip, git, duck | WRF-R39, WRF-R41, WRF-R43, WRF-R72, WRF-R74, WRF-R75, WRF-R77 | as the stories say |
-| 5 Plain words | requests, recipes, "Ask Claude" for a vague search | WRF-R78, WRF-R87, the last part of WRF-R86 | as the stories say |
+| 5 Plain words | requests, recipes, "Ask Claude" for a vague search | WRF-R78, WRF-R87, the last part of WRF-R86, and `?` and "Ask Claude" of WRF-R71 | as the stories say |
 
-Menu items and window areas appear with the phase that fills them. The 7 day measurement of WRF-R29 starts after phase 1 and is repeated after phase 3. The order keeps D3 (WRF-R82 to WRF-R84 after the ghost files) and WRF-R78 (after WRF-R71 to WRF-R77).
+Menu items, window areas and the parts of the one bar appear with the phase that fills them. The 7 day measurement of WRF-R29 starts after phase 1 and is repeated after phase 3. The order keeps D3 (WRF-R82 to WRF-R84 after the ghost files) and WRF-R78 (after WRF-R71 to WRF-R77).
 
 ## 9. Known limits
 
@@ -850,6 +855,10 @@ Not tested, in the order of phase 0:
 | Google Drive: remove download, thumbnails (Dropbox and iCloud Drive passed); keeping a file offline for good on every drive | S5, A6 | the action is grey and says why |
 | Trash and rename without replacing on each drive and a network disk | 6.2 | the volume counts as "no Trash" or "no safe rename" |
 | git status in a cloud folder with online only files: nothing downloads | 5.7 | git is not asked in cloud drives |
+| Drag out to Finder, a browser and a mail, one item and several: who copies, who moves, and is the original still there | 6.12 | Werf offers items for copying only |
+| Drag an online only file out to Finder, a browser and a mail: is a promised file accepted | 6.12 | Werf downloads the file first and says when it can be dragged |
+| Drag in: can Werf tell that a drag comes from Finder | 6.12 | every drop from outside is a copy, and Werf says so |
+| Drag in from a mail and a browser: do promised files arrive, and with the download mark | 6.12 | Werf refuses what does not arrive as a file; a missing mark is said in 9.1 |
 | pCloud | S4 | an ordinary location |
 | SwiftTerm: Claude Code's screen, paste, also while a question is open, VoiceOver, memory | ADR-002 | another component |
 | Quick Look preview of a web page and a mail that point to a local test server: no connection (a thumbnail of such a page made none on 23 Dec 2026) | 6.8 | such files are shown as text |
@@ -904,6 +913,7 @@ Not tested, in the order of phase 0:
 | WRF-R89 | 6.7, AD-17 |
 | WRF-R90 | 5.3, 6.2 |
 | WRF-R91 | 6.12 |
+| WRF-R92 | Werf app, `window.json` |
 | FLOW.01 to FLOW.12, FLOW.14 to FLOW.19 | 4.9 and 4.10 |
 
 Points for step 2 from the validation rounds:
