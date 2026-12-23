@@ -66,3 +66,8 @@ One entry per event, newest last. Entries are never rewritten; a correction is a
 
 - Barry's ninth message of 23 Dec 2026: WRF-R69 (panel with the size of the selected item). New question Q28: all metadata, in the core or as a plugin.
 - Counts: 69 requirements, 14 process steps, 27 questions answered, 1 open.
+
+## Step 1: history buttons (23 Dec 2026)
+
+- Barry's tenth message of 23 Dec 2026: WRF-R70 (Back and Forward).
+- Counts: 70 requirements, 14 process steps, 27 questions answered, 1 open (Q28).
