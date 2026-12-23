@@ -1,0 +1,91 @@
+# Generated from US-8.md by gherkin.py. Do not edit: change the story and run gherkin.py again.
+@US-8 @P1
+Feature: US-8 [macOS] Big copies in the background, and quitting safely
+  As a user,
+  I want to go on working while files are copied, and to be asked before a running copy is stopped,
+  so that the window stays usable during big copies.
+
+  @AC_US-8_AC1 @main @WRF-R30
+  Scenario: US-8 AC1 (main)
+    Given a copy of 5 GB to another disk is running
+    When the user opens another folder
+    Then the folder is shown within 1 second, and the copy goes on
+
+  @AC_US-8_AC2 @main @WRF-R30
+  Scenario: US-8 AC2 (main)
+    Given a copy is running
+    When the user looks at the queue
+    Then it shows the progress of the run and a button to pause it
+
+  @AC_US-8_AC3 @main @WRF-R30
+  Scenario: US-8 AC3 (main)
+    Given a copy is running
+    When the user presses pause
+    Then the amount copied is the same after 5 seconds, and the button offers to go on
+
+  @AC_US-8_AC4 @main @WRF-R30
+  Scenario: US-8 AC4 (main)
+    Given a copy is running
+    When the user closes the window
+    Then the copy goes on, and a click in the Dock brings the window back with its progress
+
+  @AC_US-8_AC5 @main @WRF-R30
+  Scenario: US-8 AC5 (main)
+    Given nothing is running
+    When the user quits
+    Then Werf ends without a question
+
+  @AC_US-8_AC6 @main @WRF-R30
+  Scenario: US-8 AC6 (main)
+    Given a copy is running
+    When the user quits
+    Then Werf shows one question that names the copy, with three choices: finish and then quit, quit now, cancel
+
+  @AC_US-8_AC7 @main @WRF-R30
+  Scenario: US-8 AC7 (main)
+    Given the quit question is shown during a copy of 3 files
+    When the user picks "finish and then quit"
+    Then the 3 files are complete in the target, and then Werf ends
+
+  @AC_US-8_AC8 @main @WRF-R30 @FLOW.03
+  Scenario: US-8 AC8 (main)
+    Given the quit question is shown, with 1 of 3 files done
+    When the user picks "quit now"
+    Then Werf ends, 1 file is in the target, and there is no temporary file of Werf
+
+  @AC_US-8_AC9 @main @WRF-R30
+  Scenario: US-8 AC9 (main)
+    Given a copy is running
+    When the user logs out of the Mac
+    Then Werf shows the same question
+
+  @AC_US-8_AC10 @main @WRF-R30 @WRF-R50
+  Scenario: US-8 AC10 (main)
+    Given Werf was stopped by a crash during a copy
+    When the user opens Werf
+    Then Werf names the items that were not finished
+
+  @AC_US-8_AC11 @corner @WRF-R30
+  Scenario: US-8 AC11 (corner)
+    Given a copy of 5 GB to another disk is running
+    When the user renames a file in a folder outside that copy
+    Then the file has its new name before the copy ends
+
+  @AC_US-8_AC12 @corner @WRF-R30
+  Scenario: US-8 AC12 (corner)
+    Given the user picked "finish and then quit"
+    When the target disk becomes full
+    Then the run pauses, and the quit question is shown again
+
+  @AC_US-8_AC13 @corner @WRF-R30
+  Scenario: US-8 AC13 (corner)
+    Given the user picked "finish and then quit"
+    When the user presses F5 on another selection
+    Then no new run starts, and Werf says why
+
+  @AC_US-8_AC14 @corner @WRF-R30 @FLOW.03
+  Scenario: US-8 AC14 (corner)
+    Given a copy to an external disk is running
+    When the disk is pulled out
+    Then the item ends as failed with the reason, and its source is unchanged
+    And Werf still runs

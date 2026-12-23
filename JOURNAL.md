@@ -219,3 +219,9 @@ One entry per event, newest last. Entries are never rewritten; a correction is a
 
 - Barry approved step 1 with D7 to D14 and step 2, the architecture, and said yes to putting both on the public repository.
 - Next: the trial app of phase 0 for the open tests of section 9.2, and step 3, the user stories.
+
+## Phase 0 started, step 3 drafted for build phase 1 (23 Dec 2026)
+
+- The trial app answers the open tests of section 9.2; results are in [trial/RESULTS.md](trial/RESULTS.md). Two designs use their fallback: Quick Look loads web content for a web page, and git status downloads online only files.
+- Step 3 for build phase 1: 14 stories with 207 criteria (151 main, 56 corner), ordered by the user's day. The main criteria come from the approved texts; the corner cases are AI's.
+- Open for Barry: S1 to S4. S2 would change the approved build order.

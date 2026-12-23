@@ -23,6 +23,7 @@ Build: `trial/build.sh`. The app is throwaway and not the start of Werf.
 | `git status` in a cloud folder with online only files | **Fails** in both drives: all three files were downloaded | git is not asked in cloud drives, the fallback of 9.2 |
 | Drag out to Finder | one file and three files are **moved**; with copy only they are copied; a promised file arrives after 2 seconds | as designed: Finder chooses |
 | Drag out to a mail page in Chrome | one and three files are copied, the originals stay. A promised file is **refused** and never asked for | a promise is not enough for an online only file; the plain file of an online only item is tested next |
+| An online only file of 3 MB, offered as a plain file, to a page in Chrome | reported as copied; the file was downloaded within 3 seconds after the drop. That the attachment was complete is still to be confirmed | no promise is needed: Werf can offer the plain file (question S3 of step 3) |
 | What the other application reports after a drag | a page in Chrome that did nothing with the files reported "move" for one and for three files; the originals were still there | the report proves nothing: Werf never deletes an item, and never lists a move, because of it (6.12 says the first; the second is to be added) |
 | Drag in from Finder | one file arrives. Finder adds the type `com.apple.finder.node`; other apps that do not could be told apart | certain enough for the rule of WRF-R06, once a mail and a browser are seen without it |
 | A real Enter, a real click and a real press on "Run" | no sending process | the barrier of 6.5 lets the user through |
@@ -32,7 +33,7 @@ Build: `trial/build.sh`. The app is throwaway and not the start of Werf.
 
 | Test | Needs |
 |---|---|
-| Drag in from a mail and from a browser; drag out to a mail app; an online only file to a real upload (the first try went to a page that did not read it, so it says nothing) | the owner, with the trial app |
+| Drag in from a mail and from a browser; drag out to a mail app | the owner, with the trial app |
 | An Enter through screen sharing | the owner |
 | Full Disk Access of the app and of programs in its terminal; favorites with access | the owner; also after a restart the app has no access yet, so it was not switched on or not for this app |
 | Google Drive; pCloud | their apps running, and the drive mounted |
