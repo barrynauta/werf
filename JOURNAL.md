@@ -176,3 +176,12 @@ One entry per event, newest last. Entries are never rewritten; a correction is a
 - That Claude turns a vague question into Spotlight searches is a proposal only: question A14.
 - Step 1 waits for Barry's approval of this change.
 - Barry accepted A13 (closing Werf): D8, worked into WRF-R30, FLOW.05 and ARCHITECTURE.md 6.11.
+
+## Validation round 1 of step 2, A14 and the walkthrough (23 Dec 2026)
+
+- One reviewer with four lenses, one verifier: 23 findings in, 22 clusters kept (1 blocker, 11 major, 10 minor), 0 refuted. The corrections without a choice are worked in, and come back at the approval.
+- The blocker: a move of a folder to another disk could delete a file that was saved during the copy. Werf now deletes only files that it copied and that did not change.
+- Open for Barry: V1 (drop the folder copy of A1), V2 (old copies go at the next start), V3 (replacing on a disk without a Trash).
+- Barry accepted A14 (D9), and seven changes after a walkthrough of the mock-up (D10). Both came through another session.
+- Added while writing D10 down: "newest" in Downloads means date added, and a name clash on a folder that is not in view opens that folder in the other pane.
+- Step 1 waits for Barry's approval of D7 to D10.
