@@ -87,3 +87,11 @@ One entry per event, newest last. Entries are never rewritten; a correction is a
 - Barry agreed to Claude's recommendations on ten ideas, the calmer start screen and four themes (`inputs/dictation/2026-12-23-views.md`). This changes the start state decided in Q24.
 - Throwaway clickable mock-up in `04-ux-ui/mockups/main-window.html`, made-up files. Not in it: columns, tags, the time slider.
 - Still to do: Barry's reaction, then carry the choices into the requirements, then the validation round.
+
+## Step 1: ideas, themes and start screen carried (23 Dec 2026)
+
+- Barry on the mock-up: "It looks great". Carried: WRF-R71 to WRF-R80 and FLOW.15; the start state in WRF-R61 changed (Q24). The time slider is a known limit.
+- The boat picture has no background any more and fits all four themes.
+- New questions Q29 to Q32.
+- Counts: 80 requirements, 15 process steps, 28 questions answered, 4 open.
+- Not done yet: the independent validation round of step 1, and Barry's approval of the step.
