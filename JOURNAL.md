@@ -193,3 +193,9 @@ One entry per event, newest last. Entries are never rewritten; a correction is a
 - Filled in, for Barry's approval: recent moves go back 30 days and can be put back; a folder dropped between two favorites becomes a favorite; WRF-R18 and WRF-R21 move to phase 1 with the cloud drives.
 - Counts: 88 requirements, 18 process steps.
 - Answer to 02-r1 V1: the folder copy stays, as a setting (D12), against the advice of the review. The warning of the sixth change is worked in with it.
+
+## Step 1 approved again (23 Dec 2026)
+
+- Barry accepted 02-r1 V2 and V3, and approved step 1 with D7 to D12.
+- Counts: 88 requirements, 18 process steps, 0 open questions.
+- Next: a short check of the changed parts of the architecture, then Barry's approval of step 2.

@@ -391,7 +391,7 @@ The core returns one closed set of errors; the texts come in step 4. No error le
 | `diskFull` | FLOW.03, FLOW.16 | checked before the start and again at each item; temporary file removed, item `failed`, run pauses |
 | `cancelled` | FLOW.03, FLOW.11, FLOW.15, FLOW.17 | before the start: nothing happened; during: 6.2 |
 | `undoImpossible` | FLOW.03 | reason named (place taken, drive gone, item changed); nothing is changed |
-| `noTrash` | FLOW.08, FLOW.11, FLOW.15, FLOW.18 | user: "Delete now" with confirmation; plans: nothing deleted, and by putting back also nothing replaced, with a list of what stayed |
+| `noTrash` | FLOW.08, FLOW.11, FLOW.15, FLOW.18 | user: "Delete now" with confirmation; plans: nothing deleted, and by putting back and by plans from Claude also nothing replaced, with a list of what stayed |
 | `declined` | FLOW.08, FLOW.15 | nothing happens, nothing is sent |
 | `noPreview`, `askDownload`, `downloadFailed` | FLOW.04, FLOW.06 | text in the preview; one question; file stays online only |
 | `driveUnavailable` | FLOW.06 | location shown as unavailable |
@@ -479,7 +479,7 @@ State folder, on this Mac only, not a part of a restore: `~/Library/Application 
 | Path | Content | Kept |
 |---|---|---|
 | `journal/<run>.jsonl` | a first line with the whole plan, then one line per item start and end | until Werf quits normally, or recovery is done |
-| `versions/` | earlier versions and `changes.jsonl` | 7 days and 1 GB (WRF-R84) |
+| `versions/` | earlier versions and `changes.jsonl` | 7 days and 1 GB, applied while Werf runs and at every start (WRF-R84) |
 | `moves.jsonl` | the list of recent moves (WRF-R90): time, kind, old and new place, fingerprint; written when a run ends | 30 days, a setting |
 | `sessions.json` | sessions seen, with end time | 24 hours after the end |
 | `access.json` | what the user last chose for the values of 6.5 | always |
@@ -604,7 +604,7 @@ The queue has two lanes. Long work (copies to another disk, zips) runs one item 
 | Move on the same disk | one rename that never replaces |
 | Move to another disk | copy as above and flush to disk. While it copies, Werf remembers the fingerprint of every file, also inside a folder. Then it reads the source again and deletes only files that were copied and are unchanged, one by one, and a folder only when it is empty. What is new or changed stays, and the item ends as `failed` with the reason |
 | Replace with a Trash | copy to the temporary name and flush to disk; check that the item in the target is still the one the user saw; old item to the Trash; a journal line with its place there; final name |
-| Replace without a Trash | copy to the temporary name and flush to disk; the same check; old item to a second temporary name; final name; delete the old one. The warning came before (V1). Putting back never replaces here (WRF-R84) |
+| Replace without a Trash | copy to the temporary name and flush to disk; the same check; old item to a second temporary name; final name; delete the old one. The warning came before (V1). Putting back (WRF-R84) and plans from Claude (a request, a recipe or a session) never replace here; a sync may |
 | Move on the same disk that replaces | the same check; old item to the Trash or to a second temporary name; one rename of the source; delete the old one when there is no Trash |
 | Merge two folders | one step per item inside; folders themselves are never replaced. The planner reads both trees first, so every clash inside is in the plan before Enter. When the merge is a move, a source folder is removed only when it is empty; otherwise it stays and is listed. Undo makes removed folders again |
 | Trash | macOS moves it and says where it is now |
