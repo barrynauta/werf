@@ -12,7 +12,7 @@ The inner ring for a native macOS app, adapted from Quadrant's approved baseline
 | STD-06 | Standard | Accessibility: VoiceOver labels, system text size where macOS offers it, dark mode from the start | 4, 6 | UX reviewer, UI tests. Also NAT-13 | approved | Barry | |
 | STD-07 | Policy | Secrets in the macOS Keychain; file names and file contents are never logged | 2, 5 | Security reviewer, code scan. Also NAT-11 | approved | Barry | |
 | STD-08 | Policy | Distribution: local signing for personal use; no Developer ID signing or notarisation, no App Store | 5 | Build check. Also NAT-17 | approved | Barry | |
-| STD-09 | Stack | Swift 6 (language mode 6, complete concurrency checking), SwiftUI with AppKit where SwiftUI falls short, Quick Look for previews | 2, 5 | Build check | approved | Barry (architect) | |
+| STD-09 | Stack | Swift 6 (language mode 6, complete concurrency checking), SwiftUI with AppKit where SwiftUI falls short, Quick Look for previews, and the five packages of ADR-002 | 2, 5 | Build check | approved | Barry (architect) | |
 | STD-10 | Policy | Which data goes to which model: specs and code are personal but not sensitive; real files of Barry never go to a model during a run, test data only | all | Factory AI risk check | approved | Barry | |
 | STD-11 | Policy | Dependency licences compatible with publishing under the MIT licence; prefer Apple frameworks over third-party packages | 5 | Dependency scan. Also NAT-14 | approved | Barry | |
 | STD-12 | Method | Test quality: line coverage and mutation score each at least 80 % on the core logic (file operations, queue, undo, stack, settings); every test traces to an acceptance criterion | 5, 6 | Factory test review | approved | Barry | |

@@ -161,3 +161,10 @@ One entry per event, newest last. Entries are never rewritten; a correction is a
 - ARCHITECTURE.md, QUESTIONS.md (A1 to A12) and the proposed ADR-002 (five packages). All 86 requirements are covered.
 - A1 and A8 change an earlier answer (V11, Q26); A3, A4 and A7 sharpen one. Step 1 stays as approved until Barry answers.
 - Next: Barry's answers, then a validation round.
+
+## Answers to A1 to A12 (23 Dec 2026)
+
+- Barry accepted A1 to A12 as proposed. What they change in step 1 is worked in (D6): WRF-R66, R83, R84, R86 and one line of section 7. The approval of step 1 is recorded again on that text.
+- ADR-002 (five packages) is accepted.
+- Cloud test (A6): Dropbox and iCloud Drive passed. The Google Drive app was not running and pCloud was not mounted, so these wait.
+- Barry asked what happens when Werf is closed. Step 1 covered only a running copy, so this became question A13.

@@ -10,7 +10,7 @@
 | Title | Adopt five third-party packages |
 | Author(s) | Claude, for the architect |
 | Date | 2026-12-23 |
-| Status | Proposed |
+| Status | Accepted (Barry, 23 Dec 2026) |
 | Baseline entries affected | STD-09 and STD-11 (adopt packages next to Apple's frameworks; both texts stay) |
 | Scope | one process: Werf |
 | Related process steps and requirements | FLOW.04, FLOW.05, FLOW.12, FLOW.17; WRF-R12, WRF-R13, WRF-R41, WRF-R82, WRF-R83 |
@@ -59,7 +59,7 @@ Option B for all: no packages. Then the terminal (WRF-R13) falls away or becomes
 
 ### 6.1 Decision
 
-Proposed: adopt the five, each behind one type of Werf's own, pinned to an exact version. SwiftTerm: its documentation now describes version 2.0, and the 1.99 numbers look like its forerunner. Phase 0 tries 1.21.0 and 1.99.6 and picks one.
+Decided: adopt the five, each behind one type of Werf's own, pinned to an exact version. SwiftTerm: its documentation now describes version 2.0, and the 1.99 numbers look like its forerunner. Phase 0 tries 1.21.0 and 1.99.6 and picks one.
 
 ### 6.2 Justification
 
@@ -85,5 +85,5 @@ None.
 
 | Role | Decision | Date |
 |---|---|---|
-| owner of the baseline entry | | |
-| architect | | |
+| owner of the baseline entry | Barry: accepted (A10) | 2026-12-23 |
+| architect | Barry: the same answer | 2026-12-23 |

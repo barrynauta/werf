@@ -793,7 +793,7 @@ Not tested, in the order of phase 0:
 | The plugin: load for one tab, install, take out, no double reports | 5.5 | separate MCP and hook entries |
 | Folder clone with one session that edits, one that runs `rm`, `mv`, `sed -i`, and two in one folder | r2 K6, A1 | back to V11: listed only |
 | Favorites read by the app instead of a terminal | S1 | works after Full Disk Access, else own favorites |
-| Keep offline, remove download, thumbnails | S5, A6 | the action is grey and says why |
+| Google Drive: remove download, thumbnails (Dropbox and iCloud Drive passed); keeping a file offline for good on every drive | S5, A6 | the action is grey and says why |
 | Trash and rename without replacing on each drive and a network disk | 6.2 | the volume counts as "no Trash" or "no safe rename" |
 | pCloud | S4 | an ordinary location |
 | SwiftTerm: Claude Code's screen, paste, VoiceOver, memory | ADR-002 | another component |
