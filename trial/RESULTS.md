@@ -28,7 +28,8 @@ Build: `trial/build.sh`. The app is throwaway and not the start of Werf.
 | Drag in from Finder | one file arrives. Finder adds the type `com.apple.finder.node`; other apps that do not could be told apart | certain enough for the rule of WRF-R06: a browser does not add it |
 | Drag in an attachment from a mail page in Chrome | arrives as a promised file, complete, with the download mark. It has no Finder type | as designed in 6.12; a page picture in a browser uses the same way and was not seen separately |
 | A real Enter, a real click and a real press on "Run" | no sending process | the barrier of 6.5 lets the user through |
-| Favorites, read by the app without Full Disk Access | refused | to repeat with access |
+| Favorites, read by the app | refused without Full Disk Access; with it all 8 are read and found | as designed (S1) |
+| Full Disk Access of the app and of programs in its terminal, on a file that needs it | with access: the app yes; a program started in the normal way yes; a program started with its own rights (A3) no | A3 works: programs in the terminal do not get the access of Werf |
 
 ## Still to do
 
@@ -36,7 +37,6 @@ Build: `trial/build.sh`. The app is throwaway and not the start of Werf.
 |---|---|
 | Drag in from and out to a mail app | the owner, with the trial app |
 | An Enter through screen sharing | the owner |
-| Full Disk Access of the app and of programs in its terminal; favorites with access | the owner; also after a restart the app has no access yet, so it was not switched on or not for this app |
 | Google Drive; pCloud | their apps running, and the drive mounted |
 | SwiftTerm with Claude Code | a next version of the trial app |
 | Copies with a session that edits, fails, is refused or interrupted; two sessions in one folder; a made-up report about a protected place | a next version of the helper |
