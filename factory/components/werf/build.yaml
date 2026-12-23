@@ -1,42 +1,64 @@
-# Build profile of werf, run 1 (the core). Confirmed by the owner on 23 Dec 2026 ("yes").
+# Build profile of werf, run 2 (the app). Proposed 23 Dec 2026; waits for the owner's yes. Run 2 extends run 1
+# (`./factory extend werf run1 run2`). The run 1 profile is in git and in the export of run 1.
 component: werf
 start: bash stack.sh up
 agents:
   models:                 # the strongest model for the code writer (CLI default); cheaper ones for the rest
-    write_tests: sonnet   # also fix_45b
+    write_tests: sonnet   # also fix_45b and ui_60
     review_45a: sonnet
     design_70c: sonnet
     report_70b: sonnet
-  max_budget_usd: 30      # per agent call
+  max_budget_usd: 60      # per agent call
 scope:
-  run: run 1 = the core of phase 1 (ARCHITECTURE 8.1), without a window
-  build: WerfCore and WerfSystem for file changes (planner, clashes, queue, journal, recovery, undo, Trash, list of recent moves, new file and folder, rename, duplicate), the storage in memory for the contract suite, and the test program werfcore-test of 5.8
-  not_built: the Werf app, WerfLink, lists and sorting, favorites, tabs, settings, search, cloud drives, previews, everything of phases 2 to 5; the app follows in run 2 as an extension of this core
-  stories: [US-1, US-6, US-7, US-8, US-9, US-10, US-11, US-13]
+  run: run 2 = the rest of phase 1 (ARCHITECTURE 8.1), the app, as an extension of run 1 (GOOD ENOUGH, 104 of 111)
+  build: Werf.app and its test build WerfTest.app (5.9) on top of the core of run 1; window, panes, tabs, list view, ghost files, one bar, places, sidebar, cloud drives, finding files with Spotlight, floating Quick Look, queue view, list of recent moves, right-click menu, drag and drop, settings, notifications, the real Trash; and the core changes of D22
+  frozen:                 # change only where a story in scope or D22 needs it; list each change in EXTEND-NOTES.md
+    - werfcore-test (commands, options, output and exit codes of 5.8)
+    - the behaviour of WerfCore as the suite of run 1 tests it, except D22 (dates and tags at the undo of a merge, no `rights` in notKept)
+  not_built: everything of phases 2 to 5 (terminal, Claude, WerfLink, preview area, other views, tags, themes, zip, git, compare, plain words)
+  stories: [US-1, US-2, US-3, US-4, US-5, US-6, US-7, US-8, US-9, US-10, US-11, US-12, US-13, US-14]
   left_out:
-    - {reason: "needs the app, a real macOS service or a person (run 2)", criteria: [US-1/AC8, US-1/AC9, US-1/AC10, US-1/AC12, US-6/AC18, US-6/AC21, US-6/AC22, US-6/AC26, US-8/AC1, US-8/AC4, US-8/AC5, US-8/AC6, US-8/AC9, US-8/AC12, US-8/AC17, US-8/AC18, US-8/AC19, US-9/AC15, US-10/AC1, US-10/AC2, US-10/AC5, US-10/AC6, US-10/AC8, US-10/AC9, US-10/AC13, US-10/AC15, US-13/AC3, US-13/AC4, US-13/AC5, US-13/AC6, US-13/AC9, US-13/AC11, US-13/AC13, US-13/AC15, US-13/AC16, US-13/AC17, US-13/AC19, US-13/AC20]}
-    - {reason: "the order of a list, and files that another application delivers, come with the app (run 2)", criteria: [US-1/AC1, US-10/AC7, US-10/AC11]}
+    - {reason: "needs a person or a real service; checked by hand with the owner after the run", criteria: [US-3/AC22, US-10/AC1, US-10/AC5, US-10/AC6, US-14/AC4, US-14/AC5, US-14/AC7, US-14/AC9]}
+  notes:
+    - US-14/AC8 has a scenario for the labels; "also shown by a shape or text" is looked at by the owner after the run
+    - The six criteria of run 1 without a test (US-7/AC14, US-7/AC15, US-8/AC7, US-8/AC11, US-8/AC13, US-11/AC8) are in scope again; the app gives US-8 its queue and its quit question
+    - The scenario "Recovery with nothing to do changes nothing" of run 1 is a mistake in the test; the test writer corrects it (`state/` may be added)
+    - The 18 choices in DEVIATIONS.md of run 1 are confirmed, except 12 and 16, which D22 changes
 stack:
-  language: Swift 6.4 (Swift 6 language mode, complete concurrency checking, NAT-03), swift-argument-parser for werfcore-test only
+  language: Swift 6.4 (Swift 6 language mode, complete concurrency checking, NAT-03); AppKit for lists, SwiftUI for the rest (AD-02)
   toolchain: Xcode 27.3, Swift 6.4.4, on macOS 27.2 (Apple M5 Max), minimum macOS 27.0
-  build_system: Swift Package Manager; `swift build -c release`
-  app: none in run 1; `stack.sh up` builds the test program and says that the app is not in scope
-  signing: none needed in run 1
+  build_system: Swift Package Manager for the core, the test program and the app; `stack.sh up` assembles both app bundles, no Xcode project needed
+  app: Werf.app, outside the App Sandbox with the hardened runtime (ADR-001)
+  signing: the local certificate "Barry Local Code Signing" for both bundles
+  packages: none of AD-14 is needed in phase 1; ask before adding one
 places:
   APP_CLI: build/werfcore-test    # relative to work/
-  APP_BUNDLE: none
+  APP_BUNDLE: build/WerfTest.app  # the suite drives the test build
+  RELEASE_BUNDLE: build/Werf.app  # what the owner uses; never started by the suite
 tests:
-  harness: Python 3, behave, through werfcore-test with a fresh --root per scenario; the feature files of step 3 run unchanged
-  environment:
-    APP_CLI: ../../build/work/build/werfcore-test   # relative to tests/work, where run.sh runs
-  ui: "none in run 1 ('run.sh ui' exits 0 with an empty report)"
-  reset: every scenario has its own --root; disk images as in decision E1, always detached at the end
-  timing: no scenario waits in real time for more than 5 s; the clock is --now
-  load: the times of decision Q1 with made-up files
+  harness: Python 3, behave, black-box; the scenarios of run 1 run unchanged through werfcore-test, the app scenarios drive WerfTest.app through the macOS accessibility interface and 5.9
+  ui_driver: macos-ax
+  ui_isolation:
+    target: vm
+    image: quadrant-ui            # a clean macOS made for the Quadrant suite; every run uses a throwaway copy
+    user: admin
+    ssh_key: ~/.ssh/quadrant_ui_vm
+    python_bin: ~/suite-venv/bin
+  environment:                    # relative to tests/work, where run.sh runs
+    APP_CLI: ../../build/work/build/werfcore-test
+    APP_BUNDLE: ../../build/work/build/WerfTest.app
+  ui: "'run.sh ui' starts one WerfTest.app per scenario with its own --test-folder and ends it after"
+  reset: every scenario has its own --test-folder or --root; disk images as in decision E1, always detached at the end
+  driver: the test writer extends support/macax.py where it lacks something (drag, double and right click, click with a key, F5 and F6, search by identifier); a wider version from the Quadrant suite is put in support/ before the start
+  timing: no scenario waits in real time for more than 5 s; the clock is `now` or --now. The load scenarios US-3/AC14, US-3/AC15, US-3/AC18 and US-12/AC11 are exempt and run apart
+  load: the times of section 7 for phase 1, from the `time` lines of 5.9, 20 runs each; measured in the VM as an indication, the owner's Mac decides
 finish_line:
-  - the start command succeeds from a clean state and places the test program at APP_CLI
-  - "smoke.sh: copy, move, replace, undo and one stop with recover in a fresh --root"
+  - the start command succeeds from a clean state and places the test program, WerfTest.app and Werf.app, both signed (`codesign --verify` passes)
+  - "smoke.sh: the smoke of run 1, plus: start WerfTest.app on a fresh --test-folder, see two panes, copy a file with F5, undo it, quit"
+  - "a check that Werf.app holds no name of 5.9 (test.json, do.jsonl, seen.jsonl, --test-folder)"
+  - Werf.app opens on a Mac where it never ran, without a question or a file to make first
   - swift test green with code coverage on, the report kept; line coverage of WerfCore at least 80 % (WRF-R57)
-  - the contract suite of 5.1 passes on the real storage and on the storage in memory
-  - no program or test writes outside --root or its own temporary folder; the real Trash is never used
+  - the whole suite of run 1 passes; a scenario of run 1 that fails is a regression, except the one named under scope.notes
+  - no program or test writes outside --root, --test-folder or its own temporary folder; the real Trash is never used
+  - every change to a frozen part is listed in EXTEND-NOTES.md with the story that needs it
   - Trivy scan of work/ (Package.resolved); HIGH and CRITICAL fixed or listed with a reason in SECURITY-SCAN.md

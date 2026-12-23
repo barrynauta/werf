@@ -150,3 +150,15 @@ Traces to: WRF-R32, WRF-R50
 **When** the user presses Cmd-Z  
 **Then** 199 files are back in their old folder  
 **And** the changed file is unchanged in the new folder, and Werf names it
+
+**AC21 (corner)**  
+Traces to: WRF-R32, WRF-R50  
+**Given** the user merged a folder into another one by a move, and the folder that went had a Finder tag and a modification date of last year  
+**When** the user presses Cmd-Z  
+**Then** the folder is back with its files, its tag and its modification date
+
+**AC22 (corner)**  
+Traces to: WRF-R90, WRF-R32  
+**Given** the user moved a file and pressed Cmd-Z  
+**When** the user opens the list of recent moves  
+**Then** the list has the move and the undo, each with its time
