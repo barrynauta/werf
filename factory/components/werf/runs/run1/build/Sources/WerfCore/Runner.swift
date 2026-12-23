@@ -1,0 +1,891 @@
+import Foundation
+
+/// What an undo needs of an item that was done (6.2). It lives in memory only (Q13).
+public struct UndoItem: Equatable, Sendable {
+    var kind: StepKind
+    var source: ItemPath?
+    var final: ItemPath
+    var fingerprint: Fingerprint?
+    var copied: [CopiedItem]?
+    /// The old item that was replaced, when it is in the Trash.
+    var replaced: Restore?
+    /// A folder that a merge emptied and removed.
+    var removedFolder: Bool = false
+}
+
+/// Runs one accepted plan, item by item, by the order of work of ARCHITECTURE 6.2 (AD-03, AD-05).
+///
+/// An item is always in one of two phases. Until its new name is given, everything can be taken
+/// back, and a cancel does that. From then on the item is finished, whatever is asked.
+final class Runner {
+    struct Environment: Sendable {
+        var fs: any FileSystem
+        var store: any StateStore
+        var clock: any WerfClock
+        var settings = Settings()
+        var emit: @Sendable (RunEvent) -> Void = { _ in }
+    }
+
+    struct Halt: Error {
+        var state: ItemState
+        var reason: ErrorCode
+        var detail: ErrorDetail?
+        var left: [ItemPath]?
+        var trashedTo: ItemPath?
+        var keptAs: ItemPath?
+    }
+    struct Cancelled: Error {}
+
+    let environment: Environment
+    let action: RunAction
+    let plan: Plan
+    let control: RunControl
+    let counter: CallCounter
+    /// In a session a run waits when the disk is full; outside it, it is cancelled (FD12).
+    let waitsWhenFull: Bool
+    /// A session keeps its journals until it ends (5.3).
+    let keepsJournal: Bool
+
+    var results: [ItemResult]
+    /// The place of each step number in the plan.
+    private let places: [Int: Int]
+    private(set) var undo: [UndoItem] = []
+    private var moves: [MoveEntry] = []
+    private var bytesDone: Int64 = 0
+    private var bytesNow: Int64 = 0
+    private let started: Duration
+    private var idle: Duration = .zero
+    private var lastProgress: Duration = .zero
+    private var isCancelled = false
+    /// A temporary file is on a disk that is gone: the journal stays for the next recovery.
+    private(set) var journalIsNeeded = false
+    private var fullDisks: Set<String> = []
+
+    var fs: any FileSystem { environment.fs }
+    var planner: Planner { Planner(fs: fs, settings: environment.settings) }
+
+    init(
+        _ environment: Environment, action: RunAction = .run, plan: Plan,
+        control: RunControl = RunControl(), counter: CallCounter = CallCounter(.init()),
+        waitsWhenFull: Bool = false, keepsJournal: Bool = false
+    ) {
+        self.environment = environment
+        self.action = action
+        self.plan = plan
+        self.control = control
+        self.counter = counter
+        self.waitsWhenFull = waitsWhenFull
+        self.keepsJournal = keepsJournal
+        started = environment.clock.working
+        results = plan.steps.map { ItemResult($0) }
+        places = Dictionary(zip(plan.steps.map(\.n), plan.steps.indices)) { first, _ in first }
+    }
+
+    // MARK: The run
+
+    func run() async throws -> RunResult {
+        if control.isCancelled { return finish(state: .cancelled) }
+        if action == .undo, let result = undoIsImpossible() { return result }
+        try await reach(RunPoint(call: 0))
+        emitState(.running)
+        let header = JournalHeader(action: action, time: environment.clock.now, plan: plan)
+        try await perform(.journal, StatePlace.journal(plan.id)) {
+            try environment.store.createJournal(plan.id, firstLine: WerfJSON.encode(header))
+        }
+        findFullDisks()
+        for step in plan.children(of: nil) { try await runStep(step) }
+        var end = JournalLine(.finished)
+        end.state = isCancelled ? .cancelled : .finished
+        if !journalIsNeeded { try await log(end) }
+        try await writeMoves(moves)
+        if !keepsJournal, !journalIsNeeded { try await removeJournal() }
+        return finish(state: isCancelled ? .cancelled : .finished)
+    }
+
+    func finish(state: RunState) -> RunResult {
+        // The items inside a folder count only when the user chose to merge it.
+        let merged = Set(plan.steps.filter { $0.choice == .merge }.map(\.n))
+        let shown = zip(plan.steps, results).filter { $0.0.parent.map(merged.contains) ?? true }.map(\.1)
+        let items = shown.map { item in
+            var item = item
+            if state == .cancelled, item.state == .pending {
+                item.state = .cancelled
+                item.reason = .cancelled
+            }
+            return item
+        }
+        let result = RunResult(
+            run: plan.id, state: state, items: items, bytes: bytesDone, seconds: seconds)
+        environment.emit(.result(result))
+        return result
+    }
+
+    private var seconds: Double {
+        let time = (environment.clock.working - started - idle).components
+        return Double(time.seconds) + Double(time.attoseconds) / 1e18
+    }
+
+    func writeMoves(_ entries: [MoveEntry]) async throws {
+        guard !entries.isEmpty else { return }
+        let book = MovesBook(
+            store: environment.store, clock: environment.clock, days: environment.settings.movesDays)
+        try await perform(.journal, StatePlace.moves) { try book.add(entries) }
+    }
+
+    func removeJournal() async throws {
+        try await perform(.delete, StatePlace.journal(plan.id)) {
+            try environment.store.removeJournal(plan.id)
+        }
+    }
+
+    /// When no item of an undo can go back, nothing at all changes (US-9/AC5).
+    private func undoIsImpossible() -> RunResult? {
+        var halts: [Int: Halt] = [:]
+        let folders = plan.steps.filter { $0.kind == .makeFolder }.compactMap(\.target)
+        for var step in plan.steps where step.kind != .makeFolder {
+            // A folder that this undo makes first is not there yet; then only the item is checked.
+            if let target = step.target, folders.contains(where: target.isInside) { step.target = nil }
+            do { _ = try prepare(step) } catch { halts[step.n] = halt(for: error, step) }
+        }
+        guard plan.steps.allSatisfy({ halts[$0.n] != nil || $0.kind == .makeFolder }) else { return nil }
+        for step in plan.steps {
+            if let halt = halts[step.n] {
+                record(step, halt)
+            } else {
+                record(step, Halt(state: .skipped, reason: .undoImpossible))
+            }
+        }
+        return finish(state: .finished)
+    }
+
+    /// Runs a step, and with a merge the steps inside it. A full disk pauses the run (4.10).
+    private func runStep(_ step: Step) async throws {
+        while true {
+            await waitIfPaused()
+            if isCancelled || control.isCancelled {
+                isCancelled = true
+                record(step, Halt(state: .cancelled, reason: .cancelled))
+                for child in plan.children(of: step.n) where step.choice == .merge {
+                    try await runStep(child)
+                }
+                return
+            }
+            update(step) { $0.state = .running }
+            environment.emit(.item(plan.id, results[index(step)]))
+            if step.choice == .merge {
+                for child in plan.children(of: step.n) { try await runStep(child) }
+            }
+            try await runItem(step)
+            emitProgress()
+            guard results[index(step)].reason == .diskFull else { return }
+            await pauseBecauseFull()
+            if isCancelled { return }  // the item keeps its own reason
+        }
+    }
+
+    private func pauseBecauseFull() async {
+        if waitsWhenFull {
+            control.pause(needsSpace: true)
+            await waitIfPaused(reason: .diskFull)
+        } else {
+            emitState(.paused, reason: .diskFull)
+            control.cancel()
+        }
+        if control.isCancelled { isCancelled = true }
+    }
+
+    private func runItem(_ step: Step) async throws {
+        if step.choice == .merge, isCancelled { return record(step, Halt(state: .cancelled, reason: .cancelled)) }
+        openItem = nil
+        bytesNow = 0
+        do {
+            let done = try await change(step)
+            bytesDone += done.bytes
+            undo.append(done.undo)
+            update(step) { item in
+                item.state = .done
+                item.reason = nil
+                item.detail = nil
+                item.target = step.target == nil ? nil : done.undo.final
+                item.trashedTo = done.trashedTo ?? done.undo.replaced?.from
+                item.keptAs = done.keptAs
+                item.notKept = Property.allCases.filter(done.notKept.contains)
+            }
+            try await end(step, move: moveEntry(step, done.undo))
+        } catch let error where error is WerfError || error is Halt || error is Cancelled {
+            if error is Cancelled { isCancelled = true }
+            record(step, halt(for: error, step))
+            if openItem != nil, !journalIsNeeded { try await end(step, move: nil) }
+        }
+        bytesNow = 0
+        environment.emit(.item(plan.id, results[index(step)]))
+    }
+
+    /// The item that has a start line in the journal and no end line yet.
+    private var openItem: Int?
+
+    private func end(_ step: Step, move: MoveEntry?) async throws {
+        var line = JournalLine(.end, n: step.n)
+        line.result = results[index(step)]
+        line.move = move
+        if let move { moves.append(move) }
+        try await log(line)
+        openItem = nil
+    }
+
+    func index(_ step: Step) -> Int { places[step.n]! }
+
+    private func update(_ step: Step, _ change: (inout ItemResult) -> Void) { change(&results[index(step)]) }
+
+    private func record(_ step: Step, _ halt: Halt) {
+        update(step) { item in
+            item.state = halt.state
+            item.reason = halt.reason
+            item.detail = halt.detail
+            item.left = halt.left
+            item.trashedTo = halt.trashedTo
+            item.keptAs = halt.keptAs
+        }
+    }
+
+    private func halt(for error: any Error, _ step: Step) -> Halt {
+        var halt: Halt
+        switch error {
+        case let error as Halt: halt = error
+        case let error as WerfError:
+            // Any error of a disk that is not there any more has that one cause.
+            halt =
+                driveIsGone(step)
+                ? Halt(state: .failed, reason: .gone, detail: .driveGone)
+                : Halt(state: .failed, reason: error.code, detail: error.detail)
+        default: halt = Halt(state: .cancelled, reason: .cancelled)
+        }
+        guard action == .undo, halt.state != .cancelled else { return halt }
+        // An undo names one error, with the cause per item (4.10). What cannot go back stays.
+        let causes: [ErrorCode: ErrorDetail] = [
+            .nameClash: .placeTaken, .changedSince: .itemChanged, .gone: .itemGone,
+            .noTrash: .noTrash, .noAccess: .noAccess,
+        ]
+        if halt.reason != .diskFull, halt.reason != .undoImpossible {
+            halt.detail = halt.detail ?? causes[halt.reason]
+            halt.reason = .undoImpossible
+        }
+        return halt
+    }
+
+    func moveEntry(_ step: Step, _ item: UndoItem) -> MoveEntry? {
+        guard let source = step.source, let fingerprint = item.fingerprint else { return nil }
+        let kind: MoveEntry.Kind
+        switch step.kind {
+        case .copy, .duplicate: kind = .copy
+        case .move: kind = .move
+        case .rename: kind = .rename
+        case .trash: kind = .trash
+        case .makeFolder, .makeFile, .deleteNow: return nil
+        }
+        return MoveEntry(
+            id: "\(plan.id)-\(step.n)", run: plan.id, time: environment.clock.now, kind: kind,
+            itemKind: (try? fs.read(item.final).kind) ?? .file, source: source, target: item.final,
+            fingerprint: fingerprint)
+    }
+
+    // MARK: One item
+
+    struct Prepared {
+        var source: Item
+        /// The item that the user chose to replace.
+        var old: Item?
+        var final: ItemPath
+        var canRename: Bool
+    }
+
+    private struct Done {
+        var undo: UndoItem
+        var bytes: Int64 = 0
+        var notKept: Set<Property> = []
+        var trashedTo: ItemPath?
+        var keptAs: ItemPath?
+    }
+
+    private func change(_ step: Step) async throws -> Done {
+        if step.choice == .skip { throw Halt(state: .skipped, reason: .nameClash) }
+        try await checkpoint()
+        switch step.kind {
+        case .makeFolder, .makeFile:
+            return try await makeItem(step)
+        case .deleteNow:
+            return try await deleteItem(step)
+        case .copy, .move, .rename, .duplicate, .trash:
+            if step.choice == .merge { return try await finishMerge(step) }
+            let prepared = try prepare(step)
+            if step.kind == .trash { return try await trashItem(step, prepared) }
+            let moves = step.kind == .move || step.kind == .rename
+            return moves && prepared.canRename
+                ? try await renameItem(step, prepared)
+                : try await copyItem(step, prepared, removing: moves)
+        }
+    }
+
+    /// Checks the item and its target again, just before the change (6.1, rules 4 and 6).
+    private func prepare(_ step: Step) throws -> Prepared {
+        guard let path = step.source else { throw WerfError(.notUnderstood) }
+        if driveIsGone(step) { throw Halt(state: .failed, reason: .gone, detail: .driveGone) }
+        let source: Item
+        do {
+            source = try fs.read(path)
+            guard try fs.resolve(path.parent) == path.parent else { throw WerfError(.changedSince) }
+        } catch let error as WerfError where [.gone, .changedSince].contains(error.code) {
+            throw Halt(state: .skipped, reason: error.code)
+        }
+        // Copies that an undo deletes for good are checked file by file, as they go.
+        let isCheckedLater = step.kind == .deleteNow && step.copied != nil
+        guard isCheckedLater || step.fingerprint == nil || step.fingerprint == source.fingerprint,
+            try isCheckedLater || step.copied.map({ try isUnchanged($0, at: path) }) ?? true
+        else { throw Halt(state: .skipped, reason: .changedSince) }
+        if let restore = step.restore {
+            guard let old = try? fs.read(restore.from), old.fingerprint == restore.fingerprint else {
+                throw Halt(state: .skipped, reason: .gone)
+            }
+        }
+        if [.move, .rename, .trash, .deleteNow].contains(step.kind), !fs.mayRemove(source.path) {
+            throw WerfError(.noAccess, path: path)
+        }
+        guard let target = step.target else {
+            if step.kind == .trash, try fs.volume(path.parent).trash == nil {
+                throw WerfError(.noTrash, path: path)
+            }
+            return Prepared(source: source, final: path, canRename: true)
+        }
+        var final = target
+        let folder = try fs.read(target.parent)
+        guard try fs.resolve(target.parent) == target.parent,
+            step.targetFolder.map({ $0 == folder.fingerprint.mark }) ?? true
+        else { throw Halt(state: .skipped, reason: .changedSince) }
+        var old = try existing(target)
+        if old?.path == source.path { old = nil }  // only the capitals of the name change
+        switch step.choice {
+        case .replace:
+            guard let seen = old, seen.fingerprint == step.targetFingerprint else {
+                throw Halt(state: .skipped, reason: .changedSince)
+            }
+        case .keepBoth:
+            final = try planner.freeName(target, style: .copy, isFolder: source.kind == .folder)
+            old = nil
+        default:
+            if old != nil, step.freeName == true {
+                final = try nextName(step, isFolder: source.kind == .folder)
+                old = nil
+            }
+            if old != nil { throw Halt(state: .skipped, reason: .nameClash) }
+        }
+        let isSameDisk = folder.fingerprint.volume == source.fingerprint.volume
+        return Prepared(source: source, old: old, final: final, canRename: isSameDisk)
+    }
+
+    private func nextName(_ step: Step, isFolder: Bool) throws -> ItemPath {
+        guard let target = step.target else { throw WerfError(.notUnderstood) }
+        switch step.kind {
+        case .makeFolder: return try planner.freeName(target.sibling(Planner.newFolder), style: .number, isFolder: true)
+        case .makeFile: return try planner.freeName(target.sibling(Planner.newFile), style: .number, isFolder: false)
+        default:
+            let name = step.kind == .duplicate ? step.source?.name : nil
+            return try planner.freeName(target.sibling(name ?? target.name), style: .copy, isFolder: isFolder)
+        }
+    }
+
+    func existing(_ path: ItemPath) throws -> Item? {
+        do { return try fs.read(path) } catch let error as WerfError where error.code == .gone { return nil }
+    }
+
+    /// Whether a disk that the plan knew is not at its place any more.
+    func driveIsGone(_ step: Step) -> Bool {
+        func isGone(_ folder: ItemPath?, _ volume: String?) -> Bool {
+            guard let volume, var place = folder else { return false }
+            while true {
+                if let disk = try? fs.volume(place) { return disk.id != volume }
+                if place.isRoot { return true }
+                place = place.parent
+            }
+        }
+        return isGone(step.source?.parent, step.fingerprint?.volume)
+            || isGone(step.target?.parent, step.targetFolder?.volume)
+    }
+
+    private func start(_ step: Step, temporary: ItemPath? = nil, old: Item? = nil, final: ItemPath?) async throws {
+        var line = JournalLine(.start, n: step.n)
+        line.temporary = temporary
+        line.old = final.map { hiddenName(step, in: $0.parent, "old") }
+        line.final = final
+        line.replaces = old?.fingerprint
+        line.targetVolume = try final.map { try fs.volume($0.parent).id }
+        try await log(line)
+        openItem = step.n
+    }
+
+    private func hiddenName(_ step: Step, in folder: ItemPath, _ ending: String) -> ItemPath {
+        folder.appending(".werf-\(plan.id.description.prefix(4))-\(step.n).\(ending)")
+    }
+
+    private func renameItem(_ step: Step, _ item: Prepared) async throws -> Done {
+        try await start(step, old: item.old, final: item.final)
+        try await checkpoint()
+        let placed = try await place(step, item, from: item.source.path)
+        try await bringBack(step)
+        return Done(
+            undo: undoItem(step, item, placed), bytes: item.source.kind == .file ? item.source.size : 0,
+            keptAs: placed.keptOld)
+    }
+
+    private func undoItem(_ step: Step, _ item: Prepared, _ placed: Placed) -> UndoItem {
+        var undo = UndoItem(kind: step.kind, source: item.source.path, final: placed.final)
+        undo.fingerprint = try? fs.read(placed.final).fingerprint
+        if let old = item.old, let trash = placed.trashedOld {
+            undo.replaced = Restore(from: trash, to: old.path, fingerprint: old.fingerprint)
+        }
+        return undo
+    }
+
+    private func copyItem(_ step: Step, _ item: Prepared, removing: Bool) async throws -> Done {
+        try checkSpaceOnce(item.final)
+        var temporary = hiddenName(step, in: item.final.parent, "partial")
+        if try existing(temporary) != nil {
+            temporary = temporary.sibling(".werf-\(plan.id)-\(step.n).partial")
+        }
+        try await start(step, temporary: temporary, old: item.old, final: item.final)
+        var copied: [CopiedItem] = []
+        var notKept: Set<Property> = []
+        do {
+            try await copyTree(item.source, to: temporary, below: [], &copied, &notKept)
+            if removing || item.old != nil { try fs.flush(temporary) }
+            var line = JournalLine(.copied, n: step.n)
+            line.fingerprint = try fs.read(temporary).fingerprint
+            try await log(line)
+            if let old = item.old, try existing(old.path)?.fingerprint != old.fingerprint {
+                throw Halt(state: .skipped, reason: .changedSince)
+            }
+            try await checkpoint()
+        } catch let error where error is WerfError || error is Halt || error is Cancelled {
+            try await discard(temporary, step)
+            throw error
+        }
+        let placed: Placed
+        do {
+            placed = try await place(step, item, from: temporary)
+        } catch let error where error is WerfError || error is Halt {
+            try await discard(temporary, step)
+            throw error
+        }
+        var undo = undoItem(step, item, placed)
+        undo.copied = copied
+        if let index = copied.firstIndex(where: \.below.isEmpty), let now = undo.fingerprint {
+            undo.copied?[index].copy = now
+        }
+        if removing {
+            let rest = try await remove(copied.map { ($0.below, $0.original) }, at: item.source.path)
+            if !rest.left.isEmpty {
+                throw Halt(
+                    state: .failed, reason: rest.error ?? .changedSince, left: rest.left, trashedTo: step.restore?.from)
+            }
+        }
+        // Only now is the place free for the old item of an undone replace.
+        try await bringBack(step)
+        return Done(undo: undo, bytes: bytesNow, notKept: notKept, keptAs: placed.keptOld)
+    }
+
+    private func copyTree(
+        _ source: Item, to target: ItemPath, below: [String],
+        _ copied: inout [CopiedItem], _ notKept: inout Set<Property>
+    ) async throws {
+        try await checkpoint()
+        switch source.kind {
+        case .folder:
+            try await perform(.makeFolder, target) { try fs.makeFolder(target) }
+            for child in try fs.list(source.path) {
+                let name = child.path.name
+                try await copyTree(child, to: target.appending(name), below: below + [name], &copied, &notKept)
+            }
+            notKept.formUnion(
+                try await perform(.setTags, target) { try fs.finishFolder(target, like: source.path) })
+        case .file, .link:
+            let disk = try fs.volume(target.parent)
+            if disk.canClone, disk.id == source.fingerprint.volume {
+                notKept.formUnion(
+                    try await perform(.clone, target, from: source.path, bytes: source.size) {
+                        try fs.clone(source.path, to: target)
+                    })
+                bytesNow += source.size
+            } else {
+                if source.size > disk.free { throw WerfError(.diskFull, path: target) }
+                notKept.formUnion(try await copyBlocks(source, to: target))
+            }
+            // The original must be the same after the copy as before it.
+            guard try existing(source.path)?.fingerprint == source.fingerprint else {
+                throw Halt(state: .failed, reason: .changedSince)
+            }
+        case .other:
+            throw WerfError(.cannotKeep, path: source.path)
+        }
+        let copy = try fs.read(target).fingerprint
+        if source.kind == .file, copy.size != source.size { throw WerfError(.changedSince, path: source.path) }
+        copied.append(
+            CopiedItem(below: below, kind: source.kind, original: source.fingerprint, copy: copy))
+    }
+
+    private static let block: Int64 = 1 << 20
+
+    private func copyBlocks(_ source: Item, to target: ItemPath) async throws -> [Property] {
+        let before = bytesNow
+        return try await perform(.copy, target, from: source.path, bytes: source.size) {
+            try await fs.copy(source.path, to: target) { done in
+                bytesNow = before + done
+                try await reach(RunPoint(call: counter.next, bytes: done))
+                try await checkpoint()
+                if environment.clock.working - lastProgress > .milliseconds(250) { emitProgress() }
+                return counter.room(after: done, block: Self.block)
+            }
+        }
+    }
+
+    private struct Placed {
+        var final: ItemPath
+        var trashedOld: ItemPath?
+        /// The old item under its second name, when it could not be deleted.
+        var keptOld: ItemPath?
+    }
+
+    /// Gives an item its final name. An old item goes away first, and comes back when this fails.
+    private func place(_ step: Step, _ item: Prepared, from path: ItemPath) async throws -> Placed {
+        var final = item.final
+        var awayTo: ItemPath?
+        var isInTrash = false
+        if let old = item.old {
+            isInTrash = try fs.volume(final.parent).trash != nil
+            awayTo = try await putAway(step, old)
+        }
+        while true {
+            do {
+                try await rename(path, to: final, isPlacing: path != item.source.path)
+                break
+            } catch let error as WerfError {
+                if error.code == .nameClash, step.choice == .keepBoth || step.freeName == true {
+                    final = try nextName(step, isFolder: item.source.kind == .folder)
+                    try await start(step, temporary: path == item.source.path ? nil : path, final: final)
+                    continue
+                }
+                guard let awayTo, let old = item.old else {
+                    if error.code != .nameClash { throw error }
+                    throw Halt(state: .skipped, reason: .nameClash)
+                }
+                if error.code != .nameClash, try await putOldBack(awayTo, to: old.path) { throw error }
+                // Another program took the name: both items stay, and both are named.
+                throw Halt(
+                    state: .skipped, reason: error.code, trashedTo: isInTrash ? awayTo : nil, keptAs: awayTo)
+            }
+        }
+        var keptOld: ItemPath?
+        if let awayTo, !isInTrash {
+            do {
+                try await perform(.delete, awayTo) { try fs.delete(awayTo) }
+            } catch is WerfError {
+                keptOld = awayTo
+            }
+        }
+        return Placed(final: final, trashedOld: isInTrash ? awayTo : nil, keptOld: keptOld)
+    }
+
+    private func putAway(_ step: Step, _ old: Item) async throws -> ItemPath {
+        let place: ItemPath
+        if try fs.volume(old.path.parent).trash != nil {
+            place = try await moveToTrash(old.path)
+        } else {
+            place = hiddenName(step, in: old.path.parent, "old")
+            try await perform(.rename, place, from: old.path) { try fs.rename(old.path, to: place) }
+        }
+        var line = JournalLine(.oldMoved, n: step.n)
+        line.final = place
+        try await log(line)
+        return place
+    }
+
+    /// Answers whether the old item is back.
+    func putOldBack(_ place: ItemPath, to path: ItemPath) async throws -> Bool {
+        do {
+            try await rename(place, to: path, isPlacing: false)
+            return true
+        } catch is WerfError {
+            return false
+        }
+    }
+
+    private func moveToTrash(_ path: ItemPath) async throws -> ItemPath {
+        var place = path
+        try await perform(.trash, path, to: { place }) { place = try fs.trash(path) }
+        return place
+    }
+
+    func rename(_ path: ItemPath, to target: ItemPath, isPlacing: Bool) async throws {
+        let trash = try fs.volume(path.parent).trash
+        let name: CallName = isPlacing ? .place : trash.map(path.isInside) == true ? .untrash : .rename
+        try await perform(name, target, from: path) { try fs.rename(path, to: target) }
+    }
+
+    /// An undo of a replace: the old item leaves the Trash for its own place.
+    func bringBack(_ step: Step) async throws {
+        guard let restore = step.restore else { return }
+        do {
+            try await rename(restore.from, to: restore.to, isPlacing: false)
+        } catch let error as WerfError {
+            throw Halt(state: .failed, reason: error.code, trashedTo: restore.from)
+        }
+    }
+
+    private func trashItem(_ step: Step, _ item: Prepared) async throws -> Done {
+        try await start(step, final: nil)
+        let place = try await moveToTrash(item.source.path)
+        try await bringBack(step)
+        var undo = UndoItem(kind: .trash, source: item.source.path, final: place)
+        undo.fingerprint = try? fs.read(place).fingerprint
+        return Done(undo: undo, trashedTo: place)
+    }
+
+    private func makeItem(_ step: Step) async throws -> Done {
+        guard var target = step.target else { throw WerfError(.notUnderstood) }
+        let isFolder = step.kind == .makeFolder
+        if driveIsGone(step) { throw Halt(state: .failed, reason: .gone, detail: .driveGone) }
+        if action == .undo, try existing(target)?.kind == .folder {
+            return Done(undo: UndoItem(kind: step.kind, final: target))
+        }
+        try await start(step, final: target)
+        while true {
+            do {
+                try await perform(isFolder ? .makeFolder : .makeFile, target) {
+                    if isFolder { try fs.makeFolder(target) } else { try fs.makeFile(target) }
+                }
+                break
+            } catch let error as WerfError where error.code == .nameClash {
+                guard step.freeName == true else { throw Halt(state: .skipped, reason: .nameClash) }
+                target = try nextName(step, isFolder: isFolder)
+            }
+        }
+        var undo = UndoItem(kind: step.kind, final: target)
+        undo.fingerprint = try? fs.read(target).fingerprint
+        return Done(undo: undo)
+    }
+
+    /// After the items of a merge: a source folder that is empty now goes away, with a move.
+    private func finishMerge(_ step: Step) async throws -> Done {
+        guard let source = step.source, let target = step.target else { throw WerfError(.notUnderstood) }
+        if driveIsGone(step) { throw Halt(state: .failed, reason: .gone, detail: .driveGone) }
+        var undo = UndoItem(kind: step.kind, source: source, final: target)
+        guard step.kind == .move else { return Done(undo: undo) }
+        let left = try fs.list(source).map(\.path)
+        guard left.isEmpty else {
+            // The items that stay have their own line; the folder stays because of them.
+            throw Halt(state: .skipped, reason: .nameClash, left: left)
+        }
+        try await start(step, final: target)
+        try await perform(.delete, source) { try fs.delete(source) }
+        undo.removedFolder = true
+        return Done(undo: undo)
+    }
+
+    // MARK: Deleting
+
+    private func deleteItem(_ step: Step) async throws -> Done {
+        let item = try prepare(step)
+        try await start(step, final: nil)
+        if let copied = step.copied {
+            let left = try await removeCopies(step, copied, at: item.source.path)
+            if !left.isEmpty { throw Halt(state: .skipped, reason: .changedSince, left: left) }
+        } else {
+            try await deleteTree(item.source)
+        }
+        return Done(undo: UndoItem(kind: .deleteNow, source: item.source.path, final: item.source.path))
+    }
+
+    /// Undo of a copy on a disk without a Trash: only what Werf copied, only while it is
+    /// unchanged, and only while its original is there.
+    func removeCopies(_ step: Step, _ copied: [CopiedItem], at path: ItemPath) async throws -> [ItemPath] {
+        var alone: [ItemPath] = []
+        let safe = try copied.filter { item in
+            guard let original = step.original else { return false }
+            if try item.kind == .folder || existing(original.appending(parts: item.below)) != nil {
+                return true
+            }
+            alone.append(path.appending(parts: item.below))
+            return false
+        }
+        let rest = try await remove(safe.map { ($0.below, $0.copy) }, at: path).left
+        return alone + rest.filter { !alone.contains($0) }
+    }
+
+    /// Deletes the known items below a place, one by one, the deepest first. What is new or changed
+    /// stays, and so does every folder that is not empty.
+    private func remove(
+        _ known: [(below: [String], fingerprint: Fingerprint)], at top: ItemPath
+    ) async throws -> (left: [ItemPath], error: ErrorCode?) {
+        var left: [ItemPath] = []
+        var failure: ErrorCode?
+        for (below, fingerprint) in known {
+            let path = top.appending(parts: below)
+            do {
+                guard let item = try existing(path) else { continue }
+                if item.kind == .folder {
+                    let inside = try fs.list(path).map(\.path)
+                    guard inside.isEmpty else {
+                        left += inside.filter { child in !left.contains { $0.isSameOrInside(child) } }
+                        continue
+                    }
+                } else if item.fingerprint != fingerprint {
+                    left.append(path)
+                    continue
+                }
+                try await perform(.delete, path) { try fs.delete(path) }
+            } catch let error as WerfError {
+                failure = failure ?? error.code
+                left.append(path)
+            }
+        }
+        return (left, failure)
+    }
+
+    /// Deletes an item with everything in it, for the user's final delete and for Werf's own
+    /// temporary items. It never crosses into another disk.
+    func deleteTree(_ item: Item) async throws {
+        if item.kind == .folder {
+            for child in try fs.list(item.path) {
+                guard child.fingerprint.volume == item.fingerprint.volume else {
+                    throw WerfError(.noAccess, path: child.path)
+                }
+                try await deleteTree(child)
+            }
+        }
+        try await perform(.delete, item.path) { try fs.delete(item.path) }
+    }
+
+    /// Removes a temporary item. When its disk is gone, the journal stays, so that the next
+    /// recovery removes it.
+    private func discard(_ temporary: ItemPath, _ step: Step) async throws {
+        do {
+            if driveIsGone(step) { throw WerfError(.gone) }
+            if let item = try existing(temporary) { try await deleteTree(item) }
+        } catch is WerfError {
+            journalIsNeeded = true
+        }
+    }
+
+    private func isUnchanged(_ copied: [CopiedItem], at path: ItemPath) throws -> Bool {
+        var known = Set<ItemPath>()
+        for item in copied {
+            let place = path.appending(parts: item.below)
+            known.insert(place)
+            guard let now = try existing(place), now.fingerprint == item.copy else { return false }
+            if now.kind == .folder {
+                // Deeper items come first in the list, so the known ones are all in already.
+                guard try fs.list(place).allSatisfy({ known.contains($0.path) }) else { return false }
+            }
+        }
+        return true
+    }
+
+    // MARK: Space
+
+    /// The first item for a disk that has no room for the whole run fails before anything is
+    /// copied; that pauses the run (4.10, "checked before the start").
+    private func findFullDisks() {
+        var needed: [String: Int64] = [:]
+        for step in plan.steps where [.copy, .move, .duplicate].contains(step.kind) {
+            guard step.choice != .skip, step.choice != .merge, let source = step.source,
+                step.parent.map({ p in plan.steps.contains { $0.n == p && $0.choice == .merge } }) ?? true,
+                let item = try? fs.read(source), let folder = step.target?.parent,
+                let disk = try? fs.volume(folder)
+            else { continue }
+            let isSameDisk = disk.id == item.fingerprint.volume
+            if isSameDisk, disk.canClone || step.kind == .move { continue }
+            needed[disk.id, default: 0] += size(of: item)
+            if needed[disk.id, default: 0] > disk.free { fullDisks.insert(disk.id) }
+        }
+    }
+
+    private func size(of item: Item) -> Int64 {
+        guard item.kind == .folder else { return item.size }
+        return ((try? fs.list(item.path)) ?? []).reduce(0) { $0 + size(of: $1) }
+    }
+
+    private func checkSpaceOnce(_ target: ItemPath) throws {
+        if !fullDisks.isEmpty, let id = try? fs.volume(target.parent).id, fullDisks.remove(id) != nil {
+            throw WerfError(.diskFull, path: target)
+        }
+    }
+
+    // MARK: Calls, points and events
+
+    func log(_ line: JournalLine) async throws {
+        try await perform(.journal, StatePlace.journal(plan.id)) {
+            try environment.store.appendJournal(plan.id, line: WerfJSON.encode(line))
+        }
+    }
+
+    /// Every change on disk goes through here, so that each has its number (5.8).
+    @discardableResult
+    func perform<T>(
+        _ name: CallName, _ path: ItemPath, from: ItemPath? = nil, to: () -> ItemPath? = { nil },
+        bytes: Int64? = nil, _ change: () async throws -> T
+    ) async throws -> T {
+        let value = try await change()
+        let n = counter.add(name, bytes: bytes)
+        if counter.options.trace {
+            environment.emit(.call(Call(n: n, call: name, path: path, from: from, to: to(), bytes: bytes)))
+        }
+        try await reach(RunPoint(call: n))
+        return value
+    }
+
+    private func reach(_ point: RunPoint) async throws {
+        if counter.options.stopAfter == point { try counter.options.stop() }
+        guard counter.options.pauseAt == point else { return }
+        control.hold()
+        let from = environment.clock.working
+        await control.wait(forHold: true) {
+            emitProgress()
+            environment.emit(.held(.init(run: plan.id, at: point.text, bytes: bytesDone + bytesNow)))
+        }
+        idle += environment.clock.working - from
+        await waitIfPaused()
+    }
+
+    private func waitIfPaused(reason: ErrorCode? = nil) async {
+        guard control.isPaused else { return }
+        let from = environment.clock.working
+        await control.wait { emitState(.paused, reason: reason) }
+        idle += environment.clock.working - from
+        if !control.isCancelled { emitState(.running) }
+    }
+
+    /// A moment at which the item can still be taken back.
+    private func checkpoint() async throws {
+        await waitIfPaused()
+        if control.isCancelled {
+            if !isCancelled { emitState(.stopping) }
+            throw Cancelled()
+        }
+    }
+
+    func emitState(_ state: RunState, reason: ErrorCode? = nil) {
+        let isPaused = state == .paused
+        environment.emit(
+            .state(
+                .init(
+                    run: plan.id, state: state, reason: reason, items: isPaused ? results : nil,
+                    bytes: isPaused ? bytesDone + bytesNow : nil)))
+    }
+
+    private func emitProgress() {
+        lastProgress = environment.clock.working
+        environment.emit(
+            .progress(
+                .init(
+                    run: plan.id, done: results.count { $0.state == .done }, of: results.count,
+                    bytes: bytesDone + bytesNow, seconds: seconds)))
+    }
+}

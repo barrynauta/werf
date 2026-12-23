@@ -1,0 +1,25 @@
+{
+ "final": "Semgrep 3 (MEDIUM 1, WARNING 2); secrets 2; Opengrep 0 (observed)",
+ "comparisons": {
+  "before the fix round of this run": 2
+ },
+ "new_findings": 2,
+ "sonar": {
+  "status": "done",
+  "reason": null,
+  "quality_gate": "OK",
+  "measures": {
+   "bugs": "0",
+   "reliability_rating": "1.0",
+   "code_smells": "0",
+   "duplicated_lines_density": "0.0",
+   "security_rating": "1.0",
+   "ncloc": "83",
+   "vulnerabilities": "0",
+   "security_hotspots": "0",
+   "sqale_rating": "1.0"
+  },
+  "hotspots": 0,
+  "issues_total": 0
+ }
+}

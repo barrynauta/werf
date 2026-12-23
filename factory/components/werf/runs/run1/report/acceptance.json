@@ -1,0 +1,140 @@
+{
+ "verdict": "GOOD ENOUGH",
+ "made_by": "factory alone (no hand fix recorded)",
+ "operator": {
+  "recorded": false,
+  "fixes": 0,
+  "taken_over": 0,
+  "open": 0,
+  "by_kind": {}
+ },
+ "bar": {
+  "cycle": null,
+  "block": [
+   "regressions",
+   "server_errors",
+   "criteria"
+  ],
+  "criteria_min": 90,
+  "regression_block_severity": [
+   "blocker",
+   "major"
+  ],
+  "max_fix_rounds": 2
+ },
+ "checks": {
+  "regressions": {
+   "blocking": true,
+   "met": true,
+   "detail": "0 of 0 regression scenarios passed"
+  },
+  "server_errors": {
+   "blocking": true,
+   "met": null,
+   "detail": "no fuzz result"
+  },
+  "criteria": {
+   "blocking": true,
+   "met": true,
+   "detail": "104 of 111 live criteria with a scenario pass all their scenarios (93.7 %, minimum 90 %); 0 live criteria have no scenario"
+  },
+  "stack": {
+   "blocking": false,
+   "met": null,
+   "detail": "technology stack: not checked (no technology_stack in project.yaml: not checked)"
+  },
+  "coverage": {
+   "blocking": false,
+   "met": null,
+   "detail": "own line coverage: not checked (no quality.line_coverage_min: not checked)"
+  },
+  "interfaces": {
+   "blocking": false,
+   "met": null,
+   "detail": "interfaces: not checked (not checked: no WireMock mappings, no stub journal read (0 tried) and no neighbour contract in the input)"
+  },
+  "size": {
+   "blocking": false,
+   "met": null,
+   "detail": "size: not checked (4252 own lines, 111 criteria, 38.3 lines per criterion (no target: not checked, reported only))"
+  },
+  "runtime_errors": {
+   "blocking": false,
+   "met": null,
+   "detail": "runtime errors: not checked (not checked: no container log read)"
+  },
+  "unstable": {
+   "blocking": false,
+   "met": true,
+   "detail": "0 unstable scenarios"
+  },
+  "security": {
+   "blocking": false,
+   "met": false,
+   "detail": "Semgrep 3 (MEDIUM 1, WARNING 2); secrets 2; Opengrep 0 (observed); 2 new since the start of the cycle"
+  }
+ },
+ "known_issues": {
+  "failed_scenarios": 1,
+  "observed_checks_not_met": [
+   "security"
+  ],
+  "regressions_of_lower_severity": []
+ },
+ "dod": [
+  {
+   "id": "criteria",
+   "item": "Every acceptance criterion of the story is met",
+   "result": "not met",
+   "detail": "104 of 111 live criteria pass all their tests; 0 have no test and count as not met"
+  },
+  {
+   "id": "regressions",
+   "item": "No known bug comes back",
+   "result": "met",
+   "detail": "from check regressions: 0 of 0 regression scenarios passed"
+  },
+  {
+   "id": "security",
+   "item": "No critical or high finding is left in the code or its dependencies",
+   "result": "not met",
+   "detail": "from check security: Semgrep 3 (MEDIUM 1, WARNING 2); secrets 2; Opengrep 0 (observed); 2 new since the start of the cycle"
+  },
+  {
+   "id": "unit_tests",
+   "item": "Unit tests cover the shared core; own line coverage meets the target",
+   "result": "not measured",
+   "detail": "from check coverage: own line coverage: not checked (no quality.line_coverage_min: not checked)"
+  },
+  {
+   "id": "stack",
+   "item": "The build follows the agreed technology stack",
+   "result": "not measured",
+   "detail": "from check stack: technology stack: not checked (no technology_stack in project.yaml: not checked)"
+  },
+  {
+   "id": "nfr",
+   "item": "The non-functional requirements are met (idle cost, data integrity, time correctness)",
+   "result": "person",
+   "detail": "to confirm by the user"
+  },
+  {
+   "id": "bugs",
+   "item": "All known bugs are fixed or accepted by the user",
+   "result": "person",
+   "detail": "to confirm by the user"
+  },
+  {
+   "id": "accepted",
+   "item": "The user accepts the delivered stories, right after delivery",
+   "result": "person",
+   "detail": "to confirm by the user"
+  },
+  {
+   "id": "checked_in",
+   "item": "Code and documentation are committed, and pushed to the shared repository where the project has one",
+   "result": "person",
+   "detail": "to confirm by the user"
+  }
+ ]
+}

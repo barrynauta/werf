@@ -1,0 +1,6 @@
+{"timestamp":"2026-12-23T15:06:27.031Z","level":"info","message":"Log started, command: python3 -I -"}
+{"timestamp":"2026-12-23T15:06:27.031Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -I -"}
+{"timestamp":"2026-12-23T15:06:27.046Z","level":"verbose","message":"python3 -I - exited with status 0"}
+{"timestamp":"2026-12-23T15:06:34.533Z","level":"info","message":"Log started, command: python3 -I -"}
+{"timestamp":"2026-12-23T15:06:34.533Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -I -"}
+{"timestamp":"2026-12-23T15:06:34.553Z","level":"verbose","message":"python3 -I - exited with status 0"}

@@ -1,2 +1,3 @@
 trial/build/
 trial/terminal/.build/
+factory/components/werf/runs/*/build/build/

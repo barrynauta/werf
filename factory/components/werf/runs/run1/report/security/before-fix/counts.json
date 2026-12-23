@@ -1,0 +1,45 @@
+{
+ "semgrep": {
+  "total": 3,
+  "by_severity": {
+   "MEDIUM": 1,
+   "WARNING": 2
+  },
+  "errors": 1,
+  "configs": [
+   "p/owasp-top-ten",
+   "p/java",
+   "p/typescript"
+  ]
+ },
+ "secrets": {
+  "total": 0
+ },
+ "opengrep": {
+  "total": 0,
+  "by_severity": {},
+  "errors": 0,
+  "configs": [
+   "~/src/opengrep-rules/java",
+   "~/src/opengrep-rules/typescript",
+   "~/src/opengrep-rules/javascript"
+  ]
+ },
+ "findings": {
+  "0f2892c998d8dc13": {
+   "tool": "semgrep",
+   "rule": "dependabot-missing-cooldown",
+   "severity": "MEDIUM",
+   "file": ".build/checkouts/swift-argument-parser/.github/dependabot.yml",
+   "line": 3
+  },
+  "3bd10ea256dc6959": {
+   "tool": "semgrep",
+   "rule": "github-actions-mutable-action-tag",
+   "severity": "WARNING",
+   "file": ".build/checkouts/swift-argument-parser/.github/workflows/pull_request.yml",
+   "line": 46
+  }
+ },
+ "observed": {}
+}
