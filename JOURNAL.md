@@ -58,7 +58,7 @@ One entry per event, newest last. Entries are never rewritten; a correction is a
 
 ## Step 1: Q23 to Q27 answered and carried (23 Dec 2026)
 
-- Barry: "yes to all". Carried into WRF-R11, R59, R60, R61, R66 and R67; new WRF-R68 (Arrange) from Q25.
+- Barry accepted all proposals. Carried into WRF-R11, R59, R60, R61, R66 and R67; new WRF-R68 (Arrange) from Q25.
 - Counts: 68 requirements, 14 process steps, 27 questions answered, 0 open.
 - Not done yet: the independent validation round of step 1, and Barry's approval of the step.
 
@@ -74,7 +74,7 @@ One entry per event, newest last. Entries are never rewritten; a correction is a
 
 ## Step 1: Q28 answered and carried (23 Dec 2026)
 
-- Barry: "yes, one built-in info panel". Carried into WRF-R69.
+- Barry chose one built-in Info panel. Carried into WRF-R69.
 - Counts: 70 requirements, 14 process steps, 28 questions answered, 0 open.
 - Not done yet: the independent validation round of step 1, and Barry's approval of the step.
 
@@ -90,7 +90,7 @@ One entry per event, newest last. Entries are never rewritten; a correction is a
 
 ## Step 1: ideas, themes and start screen carried (23 Dec 2026)
 
-- Barry on the mock-up: "It looks great". Carried: WRF-R71 to WRF-R80 and FLOW.15; the start state in WRF-R61 changed (Q24). The time slider is a known limit.
+- Barry accepted the mock-up. Carried: WRF-R71 to WRF-R80 and FLOW.15; the start state in WRF-R61 changed (Q24). The time slider is a known limit.
 - The boat picture has no background any more and fits all four themes.
 - New questions Q29 to Q32.
 - Counts: 80 requirements, 15 process steps, 28 questions answered, 4 open.
@@ -98,7 +98,7 @@ One entry per event, newest last. Entries are never rewritten; a correction is a
 
 ## Step 1: Q29 to Q33 answered and carried (23 Dec 2026)
 
-- Barry: "yes" to all five choices, with Harbour as the start theme (Q33). Carried into WRF-R53, R59, R73, R75, R78 and R79. Barry's duck picture walks along the long copy in the mock-up.
+- Barry accepted all five choices, with Harbour as the start theme (Q33). Carried into WRF-R53, R59, R73, R75, R78 and R79. Barry's duck picture walks along the long copy in the mock-up.
 - Counts: 80 requirements, 15 process steps, 33 questions answered, 0 open.
 - Next: validation round 1 of step 1 (lenses requirements and consistency, one verifier).
 
@@ -114,26 +114,26 @@ One entry per event, newest last. Entries are never rewritten; a correction is a
 
 ## Validation round 1 of step 1 carried (23 Dec 2026)
 
-- Barry: "And yes vor V1 to V8" (V9 answered before). V1 to V9, D2 and the plain corrections of VERIFIED.md are worked in. His yes names V1 to V8; the plain corrections were shown in the same question, and he sees them again at the approval of step 1.
+- Barry accepted V1 to V8 (V9 answered before). V1 to V9, D2 and the plain corrections of VERIFIED.md are worked in. The answer names V1 to V8; the plain corrections were shown in the same question, and come back at the approval of step 1.
 - New: WRF-R81 (open and sort), FLOW.16 (right-click actions).
 - Counts: 81 requirements, 16 process steps, 42 questions answered, 0 open. check_files passes; check_ids shows only the coverage findings that wait for step 3.
 - Next: Barry's approval of step 1, then step 2 (architecture). The points for later steps are in validation/01-r1/VERIFIED.md.
 
 ## Werf becomes a Claude-driven file manager (23 Dec 2026)
 
-- Barry asked for one more round before approving step 1, and said "yes to all" to the proposal: D3 (Claude sees and uses Werf), D4 (no plugins in version 1), D5 (no batch rename screen).
+- Barry asked for one more round before approving step 1, and accepted the whole proposal: D3 (Claude sees and uses Werf), D4 (no plugins in version 1), D5 (no batch rename screen).
 - Added: WRF-R82 to WRF-R88, FLOW.17 to FLOW.19, Q34 to Q38 (open). Taken out: WRF-R22, WRF-R23, WRF-R40, FLOW.13; their ids are not used again.
 - Counts: 85 requirements, 18 process steps, 42 questions answered, 5 open.
 - Next: validation round 2, on the new and changed parts only (one reviewer, one verifier).
 
 ## Q34 to Q38 answered (23 Dec 2026)
 
-- Barry: "yes" to all five. The answers go into the requirement texts together with the results of validation round 2, so the text does not change under the reviewer.
+- Barry accepted all five. The answers go into the requirement texts together with the results of validation round 2, so the text does not change under the reviewer.
 
 ## Validation round 2 of step 1 carried (23 Dec 2026)
 
 - One reviewer (both lenses) and one verifier on the Claude parts: 20 findings in, 18 clusters kept (0 blocker, 9 major, 9 minor), 0 refuted.
-- Barry: "yes to all, including the corrections". Q34 to Q38, K1 to K18 and V10 to V12 are worked in.
+- Barry accepted all questions and corrections. Q34 to Q38, K1 to K18 and V10 to V12 are worked in.
 - The repository is on GitHub, private: https://github.com/barrynauta/werf. The history was cleaned first (author address and session links). Changes go through a branch and a pull request.
 - The mock-up follows: a tab that Claude opens waits behind, a plan of a session waits as a notice, a session outside Werf asks first.
 - Counts: 85 requirements, 18 process steps, 50 questions answered, 0 open.
@@ -142,6 +142,11 @@ One entry per event, newest last. Entries are never rewritten; a correction is a
 ## Step 1 approved (23 Dec 2026)
 
 - Q39: dragging items onto a Claude session, WRF-R89 added. One case was added while writing it down: when the session is asking a question, the path is copied instead, because dropped text could count as an answer.
-- Barry approved step 1: "yes and yes for the requirements".
+- Barry approved step 1.
 - Counts: 86 requirements, 18 process steps, 51 questions answered, 0 open.
 - Next: step 2 (architecture), starting with the tests under "For later steps" in both VERIFIED.md files.
+
+## The owner's words written as requirements (23 Dec 2026)
+
+- At Barry's request the literal quotes in the input files, questions, decisions, ADR-001 and this journal are now written as requirements and decisions. No requirement and no decision changed.
+- The approval of step 1 is recorded again on the new wording, with the same approver and date.
