@@ -233,3 +233,4 @@ One entry per event, newest last. Entries are never rewritten; a correction is a
 - Barry accepted 03-r1 V1 to V5 (D16). Counts of step 3: 14 stories, 245 criteria (177 main, 68 corner). Steps 1, 2 and 3 wait for one approval.
 - Barry approved steps 1, 2 and 3 (phase 1) as they are now, with D15 and D16. The approval of step 1 is not in `validation/approvals.json` yet: the tool now asks for a WALKTHROUGH.md, or a reason why there is none. The walkthrough was done on 23 Dec (D10), before that file existed.
 - Barry accepted the reason for the missing walkthrough file (`walkthrough_skipped` in `lifecycle.yaml`); the approval of step 1 is recorded.
+- The results of phase 0 are in the architecture (D17). Two designs fell back: no git status in cloud drives, web pages and mails as text. Untested points use their fallback, so step 4 can start.

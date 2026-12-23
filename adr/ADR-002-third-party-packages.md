@@ -59,7 +59,7 @@ Option B for all: no packages. Then the terminal (WRF-R13) falls away or becomes
 
 ### 6.1 Decision
 
-Decided: adopt the five, each behind one type of Werf's own, pinned to an exact version. SwiftTerm: its documentation now describes version 2.0, and the 1.99 numbers look like its forerunner. Phase 0 tries 1.21.0 and 1.99.6 and picks one.
+Decided: adopt the five, each behind one type of Werf's own, pinned to an exact version. SwiftTerm: its documentation now describes version 2.0, and the 1.99 numbers look like its forerunner. Phase 0 picked **1.21.0** (23 Dec 2026): Claude Code works well in it. 1.99.6 has a different interface that is still moving towards 2.0; the test window did not build with it without changes, and it was not tried further.
 
 ### 6.2 Justification
 
@@ -67,7 +67,8 @@ Each replaces work that is not what Werf is for. Apache 2.0 code may be used in 
 
 ### 6.3 Consequences
 
-- Not checked yet: known vulnerabilities, building in Swift 6 mode for macOS 27, memory of SwiftTerm over 7 days, VoiceOver in SwiftTerm, how Claude Code's screen looks in it, and what HighlightSwift uses inside.
+- Not checked yet: known vulnerabilities, building in Swift 6 mode for macOS 27, memory of SwiftTerm over 7 days, VoiceOver in SwiftTerm, and what HighlightSwift uses inside.
+- SwiftTerm 1.21.0 needs Apple's separate Metal tools in the normal build. Install them, or leave that part out: decided at the start of step 5.
 - The MCP Swift SDK brings further packages, among them swift-nio and swift-crypto. They are only in WerfLink, not in the app.
 - Every version goes into REUSE.md and the dependency scan (NAT-14, OWT-A03). A package that fails a check is replaced behind its own type.
 

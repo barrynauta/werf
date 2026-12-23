@@ -1,6 +1,6 @@
 # Phase 0: results of the trial app
 
-The open tests of [ARCHITECTURE.md](../02-architecture/ARCHITECTURE.md), section 9.2, on macOS 27.2 with Claude Code 2.1.357. Made-up files only. The architecture is updated once, when all tests have a result; until then this file is the record.
+The open tests of [ARCHITECTURE.md](../02-architecture/ARCHITECTURE.md), section 9.2, on macOS 27.2 with Claude Code 2.1.357. Made-up files only. The architecture took over these results on 23 Dec 2026 (D17); this file is the full record.
 
 Build: `trial/build.sh`. The app is throwaway and not the start of Werf.
 
