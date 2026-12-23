@@ -216,7 +216,13 @@ final class UI: NSObject, NSApplicationDelegate, NSWindowDelegate {
         scroll.documentView = text
         scroll.hasVerticalScroller = true
         text.isEditable = false
+        text.frame = NSRect(x: 0, y: 0, width: 520, height: 600)
+        text.isVerticallyResizable = true
+        text.maxSize = NSSize(width: 10_000, height: 1_000_000)
+        text.textContainer?.widthTracksTextView = true
         text.autoresizingMask = [.width]
+        scroll.widthAnchor.constraint(greaterThanOrEqualToConstant: 480).isActive = true
+        say("What the tests show appears here.")
         let all = NSStackView(views: [left, scroll])
         all.alignment = .top
         window = NSWindow(contentRect: NSRect(x: 80, y: 120, width: 900, height: 600), styleMask: [.titled, .closable, .resizable, .miniaturizable], backing: .buffered, defer: false)
