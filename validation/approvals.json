@@ -8,13 +8,13 @@
  "02": {
   "by": "Barry (architect)",
   "date": "2026-12-23",
-  "hash": "a68ba09a631a",
+  "hash": "705ef618563d",
   "inputs": "02d5487cef58"
  },
  "03": {
   "by": "Barry (product owner)",
   "date": "2026-12-23",
   "hash": "59904c1bc627",
-  "inputs": "9d0f5f63f615"
+  "inputs": "4e532bb4eb1d"
  }
 }
