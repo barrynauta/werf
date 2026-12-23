@@ -30,6 +30,14 @@ Build: `trial/build.sh`. The app is throwaway and not the start of Werf.
 | A real Enter, a real click and a real press on "Run" | no sending process | the barrier of 6.5 lets the user through |
 | Favorites, read by the app | refused without Full Disk Access; with it all 8 are read and found | as designed (S1) |
 | Full Disk Access of the app and of programs in its terminal, on a file that needs it | with access: the app yes; a program started in the normal way yes; a program started with its own rights (A3) no | A3 works: programs in the terminal do not get the access of Werf |
+| Copies before a session changes something (`trial/keep.py`): an edit; `rm`, `mv` and `sed -i` in one command; a command that fails halfway | the changed and deleted items are kept, the rest of the clone is removed. One copy took 3 to 8 ms in a folder of 5 small files | as designed in 6.6 |
+| The same: a refused command | no report after the tool; the end of the turn compares, finds nothing and removes the clone | as designed in 6.6 |
+| The same: a command interrupted with Esc | there is no report after the tool and no "stop"; only the hook `Interrupt` comes, at once. With it the deleted file is kept. Without it the clone waits until the session ends, and a later change is then also counted for the earlier command | the hook `Interrupt` is required, not optional |
+| The same: two sessions that run a command in one folder at the same moment | both list both changes | "probably this session" (6.6) is the right wording |
+| A made-up report that names a protected file | a helper with its own rights (A3) makes no copy; a helper that has Werf's or the terminal's access does | the helper must start with its own rights; a session in another terminal has the access of that terminal |
+| The plugin installed and also loaded for one tab | every report comes once, and one connection starts | as designed in 5.5 |
+| SwiftTerm 1.21.0 with Claude Code (`trial/terminal`) | the screen, lines, colours and a smaller window are right. Text of two lines pasted while a question is open lands in the message field and answers nothing. 80 MB of memory after one minute | usable. Claude Code chose light text on the white background, so Werf must set the colours of its theme |
+| SwiftTerm 1.21.0: building | the normal build needs Apple's separate Metal tools, which are not on this Mac; the older build system works without them but is announced to go away | install the Metal tools, or leave that part out: a choice for step 5 |
 
 ## Still to do
 
@@ -38,7 +46,5 @@ Build: `trial/build.sh`. The app is throwaway and not the start of Werf.
 | Drag in from and out to a mail app | the owner, with the trial app |
 | An Enter through screen sharing | the owner |
 | Google Drive; pCloud | their apps running, and the drive mounted |
-| SwiftTerm with Claude Code | a next version of the trial app |
-| Copies with a session that edits, fails, is refused or interrupted; two sessions in one folder; a made-up report about a protected place | a next version of the helper |
-| Double reports with the plugin installed and loaded for one tab | a small session |
 | Rename and Trash on a network disk; Warp, Terminal and iTerm open a folder | a network disk; the owner's screen |
+| SwiftTerm: VoiceOver, memory over days, and version 1.99 | VoiceOver switched on; time |
