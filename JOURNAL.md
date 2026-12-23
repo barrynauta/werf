@@ -8,3 +8,11 @@ One entry per event, newest last. Entries are never rewritten; a correction is a
 
 - Purpose: a small dual-pane file manager for macOS, for Barry's own use, instead of Path Finder (unresponsive after about two days) and ForkLift.
 - SAT: pna, channel macos. Inputs: Barry's dictation of 22 Dec 2026 (`inputs/dictation/2026-12-22-features.md`). Baseline: STANDARDS.md, proposed, adapted from Quadrant's approved baseline.
+
+## Step 1: answers carried (23 Dec 2026)
+
+- Barry approved the baseline and answered 21 questions on 22 Dec 2026, and Q6 on 23 Dec 2026 (20,000 items in a folder, 200 on the stack, 2,000 file operations in the queue).
+- Carried into 01-requirements/REQUIREMENTS.md and STANDARDS.md (STD-01 to STD-14 approved). New requirement WRF-R58, a log the user can share, from Q11.
+- Counts: 58 requirements, 14 process steps, 22 questions answered, 0 open.
+- Checks: check_files passes; check_ids reports only missing coverage by stories (step 3 has not started).
+- Not done yet: the independent validation round of step 1, and Barry's approval of the step.
