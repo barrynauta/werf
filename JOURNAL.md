@@ -153,5 +153,11 @@ One entry per event, newest last. Entries are never rewritten; a correction is a
 
 ## Step 2 started: tests on the Mac (23 Dec 2026)
 
-- Barry: "yes" to starting step 2 with small tests. Results in 02-architecture/SPIKE.md: 10 passed or partly passed, 3 not tested yet (pCloud, cloud actions, Full Disk Access in a terminal).
+- Barry agreed to start step 2 with small tests. Results in 02-architecture/SPIKE.md: 10 passed or partly passed, 3 not tested yet (pCloud, cloud actions, Full Disk Access in a terminal).
 - Next: the architecture draft.
+
+## Step 2 drafted (23 Dec 2026)
+
+- ARCHITECTURE.md, QUESTIONS.md (A1 to A12) and the proposed ADR-002 (five packages). All 86 requirements are covered.
+- A1 and A8 change an earlier answer (V11, Q26); A3, A4 and A7 sharpen one. Step 1 stays as approved until Barry answers.
+- Next: Barry's answers, then a validation round.
