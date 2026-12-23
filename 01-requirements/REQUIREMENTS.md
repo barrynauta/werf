@@ -85,12 +85,13 @@ Werf is a dual-pane file manager for macOS, an alternative to Forklift and Path 
 | WRF-R64 | The icon view has a slider for the size of the thumbnails. | business owner, dictated 23 Dec 2026 (accepted proposal) | A folder of photos becomes a wall of large thumbnails. |
 | WRF-R65 | The preview follows the selection, also when the user moves through the folder with the arrow keys. When the folder holds mostly images, it shows a filmstrip of thumbnails under the image. | business owner, dictated 23 Dec 2026 (accepted proposal) | Replaces a separate image browser. |
 | WRF-R66 | Werf has a sidebar that follows Finder's favorites and recent items. It also shows devices and shared locations. | business owner, dictated 23 Dec 2026 (devices and shared locations from the screenshot) | The user keeps one list of favorites, in Finder. How closely it can follow: Q26. |
+| WRF-R67 | A right-click opens a menu with the usual file browser actions, on an item, on a selection and on the empty space of a folder. It includes adding a new folder or a new text file, and delete (WRF-R27). | business owner, dictated 23 Dec 2026 | Expected of any file browser. The full list: Q27. |
 
 ## 5. Process steps (user flows)
 
 | Id | Step | Actor | Requirements | Failure exits |
 |---|---|---|---|---|
-| FLOW.01 | User browses in two panes, switches the active pane, jumps to a place or to a part of the path, and changes the view (icons, list or columns; which details are shown; hidden files, git status, tags) | User | WRF-R01, WRF-R03, WRF-R04, WRF-R05, WRF-R07, WRF-R09, WRF-R10, WRF-R42, WRF-R43, WRF-R59, WRF-R60, WRF-R61, WRF-R62, WRF-R64, WRF-R66 | folder cannot be read (no access): the pane says so and keeps the old folder; Full Disk Access not granted or folder protected: a clear message with a button to the system setting, and Werf browses what is allowed (Q22); place no longer exists: the button shows it is missing |
+| FLOW.01 | User browses in two panes, switches the active pane, jumps to a place or to a part of the path, and changes the view (icons, list or columns; which details are shown; hidden files, git status, tags) | User | WRF-R01, WRF-R03, WRF-R04, WRF-R05, WRF-R07, WRF-R09, WRF-R10, WRF-R42, WRF-R43, WRF-R59, WRF-R60, WRF-R61, WRF-R62, WRF-R64, WRF-R66, WRF-R67 | folder cannot be read (no access): the pane says so and keeps the old folder; Full Disk Access not granted or folder protected: a clear message with a button to the system setting, and Werf browses what is allowed (Q22); place no longer exists: the button shows it is missing |
 | FLOW.02 | User collapses and restores the second pane, or shows and hides another area of the window | User | WRF-R02, WRF-R61, WRF-R63 | folder of the collapsed pane is gone on restore: the pane shows its nearest existing parent |
 | FLOW.03 | User copies or moves items to the other pane (keys or drag and drop), resolves name clashes, and undoes | User | WRF-R05, WRF-R06, WRF-R30, WRF-R31, WRF-R32 | name clash: ask; disk full or no permission: the queue item stops and says why, nothing is lost; user cancels: nothing is changed |
 | FLOW.04 | User previews a file | User, Quick Look | WRF-R11, WRF-R12, WRF-R18, WRF-R19, WRF-R65 | no preview possible: the preview says so; file is online only and large: asks before downloading (above 10 MB, Q4) |
@@ -135,4 +136,4 @@ Dictated: WRF-R29. The others are the Personal App SAT's NFR catalogue; the SAT 
 
 ## 8. Open questions
 
-In [QUESTIONS.md](QUESTIONS.md), ids Q1, Q2, ... Each with a proposed answer from the AI check; the business owner decides. Q1 to Q22 are answered (Q6 on 23 Dec 2026, the others on 22 Dec 2026); Q23 to Q26 are open.
+In [QUESTIONS.md](QUESTIONS.md), ids Q1, Q2, ... Each with a proposed answer from the AI check; the business owner decides. Q1 to Q22 are answered (Q6 on 23 Dec 2026, the others on 22 Dec 2026); Q23 to Q27 are open.

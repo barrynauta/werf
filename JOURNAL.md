@@ -50,3 +50,8 @@ One entry per event, newest last. Entries are never rewritten; a correction is a
 ## Step 1: Go to Folder (23 Dec 2026)
 
 - Barry's seventh message of 23 Dec 2026: already in WRF-R35; the menu item and the default shortcut are now named. Counts unchanged.
+
+## Step 1: right-click menu (23 Dec 2026)
+
+- Barry's eighth message of 23 Dec 2026: WRF-R67 (right-click menu, with new folder and new text file). New question Q27 for the full list.
+- Counts: 67 requirements, 14 process steps, 22 questions answered, 5 open.
