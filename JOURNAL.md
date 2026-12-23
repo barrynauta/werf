@@ -106,3 +106,8 @@ One entry per event, newest last. Entries are never rewritten; a correction is a
 
 - D1: Werf runs outside the App Sandbox, with the hardened runtime (ADR-001). NAT-10 is changed for Werf through `rules-own.json`; RULES.md generated again (75 rules, 1 own).
 - D2: emptying the Trash asks for a confirmation. To carry into WRF-R28 and FLOW.08 when the verifier is done.
+
+## Validation round 1 of step 1 verified (23 Dec 2026)
+
+- Lenses requirements and consistency: 61 findings in, 42 clusters kept (1 blocker, 15 major, 26 minor), 0 refuted. The blocker is settled by D1.
+- Nine questions, V1 to V9. V9 answered: one window, two panes by default. V1 to V8 and the plain corrections wait for Barry. Nothing is carried yet.
