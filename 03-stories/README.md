@@ -1,6 +1,6 @@
 # Werf: user stories (step 3), build phase 1
 
-Status: approved by Barry (product owner), 23 Dec 2026; changed by D18 and D20 on the same day, which waits for approval. This is **phase 1 only**, the file manager of the build order (ARCHITECTURE.md 8.1). The stories of phases 2 to 5 follow later.
+Status: approved by Barry (product owner), 23 Dec 2026, with D18 and D20. This is **phase 1 only**, the file manager of the build order (ARCHITECTURE.md 8.1). The stories of phases 2 to 5 follow later.
 
 **Who wrote what.** AI drafted these stories from the approved steps 1 and 2; the product owner decides.
 - **main** criteria say what the approved texts already say: a requirement, a flow or one of its failure exits.

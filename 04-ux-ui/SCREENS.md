@@ -1,6 +1,6 @@
 # Werf: screens (step 4, build phase 1)
 
-Status: draft. Approver: designer. Build phase 1 only, the file manager (ARCHITECTURE.md 8.1). Drafted by AI from the approved steps 1 to 3 and the mock-up that the owner approved.
+Status: approved by Barry (designer), 23 Dec 2026. Build phase 1 only, the file manager (ARCHITECTURE.md 8.1). Drafted by AI from the approved steps 1 to 3 and the mock-up that the owner approved.
 
 - **Look:** [mockups/main-window.html](mockups/main-window.html), theme Harbour. This file does not draw it again. It says what each part does, which texts it has, and where phase 1 differs. Colours and sizes: [THEME.md](THEME.md).
 - **Texts:** every visible text has a key in [texts.json](texts.json); the list with places is [TEXTS.md](TEXTS.md). `cmd.*` means all commands.

@@ -2,19 +2,25 @@
  "01": {
   "by": "Barry (business owner)",
   "date": "2026-12-23",
-  "hash": "02d5487cef58",
+  "hash": "864e43e3b104",
   "inputs": "e3b0c44298fc"
  },
  "02": {
   "by": "Barry (architect)",
   "date": "2026-12-23",
-  "hash": "705ef618563d",
-  "inputs": "02d5487cef58"
+  "hash": "3a4a6ccd7c2b",
+  "inputs": "864e43e3b104"
  },
  "03": {
   "by": "Barry (product owner)",
   "date": "2026-12-23",
-  "hash": "59904c1bc627",
-  "inputs": "4e532bb4eb1d"
+  "hash": "4aafa42fb19b",
+  "inputs": "4947ffdf1405"
+ },
+ "04": {
+  "by": "Barry (designer)",
+  "date": "2026-12-23",
+  "hash": "aef02210f1f9",
+  "inputs": "20d67fcccc16"
  }
 }
