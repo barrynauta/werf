@@ -111,15 +111,33 @@ Traces to: WRF-R30, FLOW.03
 **Then** the item ends as failed with the reason, and its source is unchanged  
 **And** Werf still runs
 
-**AC15 (main)**
-Traces to: WRF-R30, WRF-R50
-**Given** a copy of 3 files that was paused halfway through the second file
-**When** the user picks the button to go on
+**AC15 (main)**  
+Traces to: WRF-R30, WRF-R50  
+**Given** a copy of 3 files that was paused halfway through the second file  
+**When** the user picks the button to go on  
 **Then** at the end of the run the 3 files are in the target with the content of their source
 
-**AC16 (main)**
-Traces to: WRF-R30, FLOW.03
-**Given** a move of 5 files to another disk is running, and 2 files are done
-**When** the user cancels the run in the queue
-**Then** the 2 files are in the target, and the other 3 are unchanged in their old folder
+**AC16 (main)**  
+Traces to: WRF-R30, FLOW.03  
+**Given** a move of 5 files to another disk is running, and 2 files are done  
+**When** the user cancels the run in the queue  
+**Then** the 2 files are in the target, and the other 3 are unchanged in their old folder  
 **And** there is no temporary file of Werf
+
+**AC17 (main)**  
+Traces to: WRF-R30  
+**Given** a copy of 3 files that takes 15 seconds, and another application is in front  
+**When** the copy ends  
+**Then** macOS shows one notification that names 3 items and no file name
+
+**AC18 (main)**  
+Traces to: WRF-R30  
+**Given** a copy that already ran for 15 seconds, and the window of Werf is closed  
+**When** the copy pauses because the disk is full  
+**Then** macOS shows a notification that it is paused
+
+**AC19 (corner)**  
+Traces to: WRF-R30  
+**Given** Werf is in front, or the setting for notifications is off  
+**When** a copy of 15 seconds ends  
+**Then** macOS shows no notification of Werf

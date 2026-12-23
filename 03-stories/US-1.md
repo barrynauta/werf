@@ -31,7 +31,7 @@ Traces to: WRF-R81
 **Given** the user has not changed the sort order of Downloads  
 **And** Downloads holds a file added 2 days ago and a file added 1 minute ago  
 **When** the user opens Downloads with a click on its place  
-**Then** the file added 1 minute ago is the first row of the list
+**Then** the file added 1 minute ago is the first file of the list, below the folders
 
 **AC2 (main)**  
 Traces to: WRF-R06, WRF-R07, WRF-R17  

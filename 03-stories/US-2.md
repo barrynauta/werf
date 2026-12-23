@@ -108,29 +108,29 @@ Traces to: WRF-R86, WRF-R18
 **Then** the result has the mark for online only  
 **And** the file is still online only on disk
 
-**AC14 (main)**
-Traces to: WRF-R11
-**Given** a found PDF file is selected in the active pane
-**When** the user presses the space bar
-**Then** the Quick Look window shows that file
+**AC14 (main)**  
+Traces to: WRF-R11  
+**Given** a found PDF file is selected in the active pane  
+**When** the user presses the space bar  
+**Then** the Quick Look window shows that file  
 **And** the space bar closes it again
 
-**AC15 (main)**
-Traces to: WRF-R11, WRF-R19
-**Given** a selected file that is only online
-**When** the user presses the space bar
-**Then** its name, size and date are shown
+**AC15 (main)**  
+Traces to: WRF-R11, WRF-R19  
+**Given** a selected file that is only online  
+**When** the user presses the space bar  
+**Then** its name, size and date are shown  
 **And** the file is still online only on disk
 
-**AC16 (main)**
-Traces to: WRF-R11, WRF-R53
-**Given** a selected web page file that points to a picture on a test server
-**When** the user presses the space bar
-**Then** the text of the file is shown
+**AC16 (main)**  
+Traces to: WRF-R11, WRF-R53  
+**Given** a selected web page file that points to a picture on a test server  
+**When** the user presses the space bar  
+**Then** the text of the file is shown  
 **And** the test server counts 0 connections
 
-**AC17 (main)**
-Traces to: WRF-R11, WRF-R67
-**Given** a selected file
-**When** the user picks "Quick Look" in the right-click menu
+**AC17 (main)**  
+Traces to: WRF-R11, WRF-R67  
+**Given** a selected file  
+**When** the user picks "Quick Look" in the right-click menu  
 **Then** the Quick Look window shows that file

@@ -144,3 +144,9 @@ Feature: US-3 [macOS] Browse in two panes
     And another computer made one file in it and deleted another
     When the user makes that pane active
     Then the list shows the new file and not the deleted one
+
+  @AC_US-3_AC23 @main @WRF-R81
+  Scenario: US-3 AC23 (main)
+    Given a folder that holds the folders B and D and the files a.txt and c.txt
+    When the user sorts the list by name, by size and by date, each also reversed
+    Then B and D stand above a.txt and c.txt every time

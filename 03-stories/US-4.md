@@ -10,7 +10,7 @@
 **I want** to resize, hide and bring back the parts of the window, and to keep folders open in tabs,
 **so that** the window fits what I am doing and is the same the next time.
 
-Traces to: WRF-R02, WRF-R37, WRF-R48, WRF-R61, WRF-R92, FLOW.02, FLOW.10, AD-02, AD-07
+Traces to: WRF-R02, WRF-R37, WRF-R48, WRF-R61, WRF-R67, WRF-R92, FLOW.02, FLOW.10, AD-02, AD-07
 
 ### How
 
@@ -107,8 +107,21 @@ Traces to: WRF-R37, WRF-R48, FLOW.10
 **Then** the tab shows the nearest folder that exists, else the home folder, and says so  
 **And** the other tabs show their own folders
 
-**AC14 (main)**
-Traces to: WRF-R37
-**Given** the left pane has one tab, with folder A
-**When** the user opens a second tab in it and goes to folder B there
+**AC14 (main)**  
+Traces to: WRF-R37  
+**Given** the left pane has one tab, with folder A  
+**When** the user opens a second tab in it and goes to folder B there  
 **Then** the left pane has two tabs, B is in front, and the first tab still shows A
+
+**AC15 (main)**  
+Traces to: WRF-R67  
+**Given** a folder B in the active pane  
+**When** the user picks "Open in New Tab" in the right-click menu of B  
+**Then** the same pane has one more tab, in front, that shows B
+
+**AC16 (main)**  
+Traces to: WRF-R67  
+**Given** a folder B in the active pane, and the second pane is hidden  
+**When** the user picks "Open in Other Pane" in the right-click menu of B  
+**Then** the second pane is shown with B in a new tab  
+**And** its other tabs show their own folders

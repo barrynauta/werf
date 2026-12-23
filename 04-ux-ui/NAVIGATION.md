@@ -1,0 +1,115 @@
+# Werf: navigation and keys (step 4, build phase 1)
+
+## 1. Routes
+
+The user lands in SC1 with the folders of the last time; at the first start Home and Downloads. Everything else opens over or beside it and closes back to it.
+
+```mermaid
+flowchart LR
+  start([Start Werf]) --> w[SC1 Window with SC2 Panes and SC3 Sidebar]
+  start -->|after a crash| d6[D6 Not finished] --> w
+  w -->|Cmd-K, or type| bar[SC4 One bar] -->|Enter or Esc| w
+  w -->|F5, F6, drop, paste| rule{clash, more than 10, or second pane hidden}
+  rule -->|no| run[runs in the queue]
+  rule -->|yes| ghost[SC5 Ghost files]
+  ghost -->|Enter| run
+  ghost -->|Esc| w
+  ghost <-->|Compare| d5[D5 Compare]
+  run --> w
+  run -->|some items left| d7[D7 Result] --> w
+  w -->|click on the running copy| q[SC6 Copies and Moves] --> w
+  w -->|Option-Cmd-Z| m[SC7 Recent Moves]
+  m -->|Put Back| ghost
+  m -->|Show| w
+  m -->|Empty List| d8[D8] --> m
+  w -->|Space| ql[SC8 Quick Look] --> w
+  w -->|Cmd-comma| set[SC9 Settings] --> w
+  w -->|Delete Now, Empty| del[D2, D3] --> w
+  w -->|undo a copy, no Trash| d4[D4] --> w
+  w -->|quit while copying| d1[D1] -->|Cancel| w
+  d1 -->|Finish, or Quit Now| out([Werf ends])
+```
+
+## 2. Areas
+
+Ctrl-Cmd-Down goes to the next area and Ctrl-Cmd-Up to the previous one, in this order: toolbar, places, sidebar, left pane, right pane, notices, status line. An open panel or the ghost line comes last. A hidden area is skipped, and so are the notices when there are none. From phase 2 the lower area follows the right pane; the key works out of a terminal too, because a terminal does not use Cmd.
+
+| In | Arrows | Enter or Space | Tab |
+|---|---|---|---|
+| Toolbar, places, notices, status line | Left and Right to the next button, also from one notice to the next | presses it | back to the active pane |
+| Sidebar | Up and Down | opens it in the active pane | back to the active pane |
+| Pane | Up and Down through the rows | Enter renames, Space is Quick Look | the other pane |
+| One bar | Up and Down through the lines or results. After `/` or `>` and with results the first one is in hand; after other text none is, until Down | Enter runs the line in hand; with none in hand it keeps the filter. A space is text | the switch and the menus above the results, then the field again |
+| Ghost line, panel, dialog | through the rows or clashes | Space presses the control in hand; Enter as in P3 or SC5 | next control |
+
+The right-click menu opens from the keyboard with the key of macOS, Ctrl-Enter.
+
+## 3. All keys
+
+Every action has a line in the menu bar and in the one bar (`>`), so every action works from the keyboard, also without a key of its own. "Finder" means the same key as in Finder. All keys can be changed in SC9, except those of the last table.
+
+| Action | Key | Where | From |
+|---|---|---|---|
+| One bar | Cmd-K | window | WRF-R71 |
+| Go to Folder | Cmd-Shift-G | window | WRF-R35, Finder |
+| Other Pane | Tab | pane | WRF-R05 |
+| Next Area | Ctrl-Cmd-Down | window | this step (WRF-R36) |
+| Previous Area | Ctrl-Cmd-Up | window | this step (WRF-R36) |
+| Copy to Other Pane | F5 | pane | WRF-R05 |
+| Move to Other Pane | F6 | pane | WRF-R05 |
+| Copy to Other Pane, second key | Ctrl-Cmd-C | pane | U1 |
+| Move to Other Pane, second key | Ctrl-Cmd-M | pane | U1 |
+| Open | Cmd-Down | pane | WRF-R81, Finder |
+| Rename | Enter | pane | WRF-R81, Finder |
+| Quick Look | Space | pane | WRF-R11, Finder |
+| Select All | Cmd-A | pane | WRF-R36, Finder |
+| Copy | Cmd-C | pane | WRF-R36, Finder |
+| Cut | Cmd-X | pane | WRF-R36 |
+| Paste | Cmd-V | pane | WRF-R36, Finder |
+| Copy Path | Option-Cmd-C | pane | Finder |
+| Duplicate | Cmd-D | pane | WRF-R36, Finder |
+| Undo | Cmd-Z | window | WRF-R32, Finder |
+| Recent Moves | Option-Cmd-Z | window | this step |
+| Move to Trash | Cmd-Backspace | pane | WRF-R36, Finder |
+| Delete Now | Option-Cmd-Backspace | pane | Finder |
+| Empty Trash | Cmd-Shift-Backspace | window | Finder |
+| New Folder | Cmd-Shift-N | pane | WRF-R36, Finder |
+| Add to Favorites | Ctrl-Cmd-T | pane | Finder |
+| Eject: the disk in hand in the sidebar, else the disk of the active pane; grey when that one cannot be ejected | Cmd-E | window | Finder |
+| Enclosing Folder | Cmd-Up | pane | WRF-R36, Finder |
+| Back | Cmd-[ | window | WRF-R70, Finder |
+| Forward | Cmd-] | window | WRF-R70, Finder |
+| New Tab | Cmd-T | window | WRF-R36, Finder |
+| Close Tab, with one tab left the window | Cmd-W | window | WRF-R36, Finder |
+| Next Tab | Ctrl-Tab | window | Finder |
+| Previous Tab | Ctrl-Shift-Tab | window | Finder |
+| Second pane | Cmd-\ | window | WRF-R02 |
+| Sidebar | Option-Cmd-S | window | mock-up |
+| Hidden files | Cmd-Shift-. | window | Finder |
+| Settings | Cmd-, | window | macOS |
+
+**Without a key at the start** (a key can be given in SC9): New Text File, New Markdown File, Open With, Share, Add to Places, Find in Files, Folder Sizes, Columns, Sort By, Reverse Order, Sidebar Sections, Places, Make Both Panes Equally Wide, Make Active Pane Wider, Make Active Pane Narrower, Show Copies and Moves, Trash, Share Log, and Remove, Move Earlier and Move Later of a place or favorite.
+
+**Fixed keys**, which are not settings. The keys for ghost files and clashes count only while the ghost files are in view and a pane or the ghost line has the keyboard. In the toolbar, places, sidebar, status line, one bar, a panel or a dialog, a key does what it does there. When ghost files appear, also after "Put Back", the keyboard goes to the active pane, unless a pane has it already.
+
+| Key | Where | Does |
+|---|---|---|
+| Up, Down; with Shift | pane | goes to the next row; also selects it |
+| Option-Up, Option-Down | pane | moves the outline only, the selection stays |
+| Option-Enter | pane | adds the row with the outline to the selection, or takes it out |
+| Click with Shift or Cmd | pane | selects more |
+| A letter, a digit, `/` or `>` | pane | opens the one bar with it |
+| Esc | everywhere | closes one thing, P7 |
+| Enter | while ghost files are in view | makes them real |
+| Up, Down | while a clash waits | goes to the previous or next clash |
+| Option with R, S, K, M or C | while a clash waits | Replace, Skip, Keep Both, Merge, Compare. A plain letter does nothing then |
+| Option-A | while a clash waits | For all, on or off |
+| Cmd-Backspace | D1 to D4 and D8 | the button that deletes, or Quit Now |
+| Cmd-Q, Cmd-H, Cmd-M, Ctrl-Cmd-F | window | of macOS: quit, hide, minimise, full screen |
+
+## 4. Checked for clashes
+
+- **With each other:** no key of the first table stands there twice. Some keys mean something else in another state, never at the same time: Enter (ghost files in view, or rename), Cmd-Backspace (dialog, or pane), Up and Down (clash, or pane) and the letters (nothing during a clash, or one bar). While a text is typed, all keys belong to the text (P7).
+- **With macOS:** compared by hand with the start values of macOS for Spotlight, input sources, Mission Control, screenshots, the Dock, lock screen, log out, emoji, look up, zoom and tiling of windows. No clash, with one exception: on a Mac keyboard F5 is Dictation and F6 is Do Not Disturb, unless Fn is held or the setting "Use F1, F2, etc. as standard function keys" is on (U1). In SC9 Werf refuses the keys that macOS keeps for itself.
+- **Kept free for later phases**, from the mock-up: Cmd-B (stack), Cmd-J (lower area), Option-1 to Option-3 (lenses).
+- On some keyboards, such as Belgian and German, `\`, `[` and `]` need Option. There the user picks another key in SC9.

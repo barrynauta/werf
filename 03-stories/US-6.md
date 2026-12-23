@@ -136,33 +136,33 @@ Traces to: WRF-R06
 **When** the user presses Esc before letting go  
 **Then** no file has changed on disk
 
-**AC19 (main)**
-Traces to: WRF-R31
-**Given** a clash of file a.txt, where the one in the active pane was changed 1 day later
-**When** the user picks "compare"
-**Then** both items are shown next to each other with size, date and folder
-**And** the one in the active pane is marked as newer
+**AC19 (main)**  
+Traces to: WRF-R31  
+**Given** a clash of file a.txt, where the one in the active pane was changed 1 day later  
+**When** the user picks "compare"  
+**Then** both items are shown next to each other with size, date and folder  
+**And** the one in the active pane is marked as newer  
 **And** no file has changed on disk
 
-**AC20 (corner)**
-Traces to: WRF-R05, WRF-R31, WRF-R50
-**Given** both panes show the same folder, and 1 file is selected
-**When** the user presses F5
-**Then** no file has changed, and no ghost file is shown
+**AC20 (corner)**  
+Traces to: WRF-R05, WRF-R31, WRF-R50  
+**Given** both panes show the same folder, and 1 file is selected  
+**When** the user presses F5  
+**Then** no file has changed, and no ghost file is shown  
 **And** Werf says that the file is already in that folder
 
-**AC21 (corner)**
-Traces to: WRF-R18, WRF-R50, FLOW.06
-**Given** an online only file is selected, the other pane shows a folder on another disk, and the Mac has no network
-**When** the user presses F6
-**Then** Werf names the file and says that it could not be downloaded
+**AC21 (corner)**  
+Traces to: WRF-R18, WRF-R50, FLOW.06  
+**Given** an online only file is selected, the other pane shows a folder on another disk, and the Mac has no network  
+**When** the user presses F6  
+**Then** Werf names the file and says that it could not be downloaded  
 **And** the file is still online only in its folder, and no file with its name is in the other folder
 
-**AC22 (corner)**
-Traces to: WRF-R73, WRF-R81
-**Given** ghost files with a choice for every clash are in the other pane
-**And** the user then opened another folder in that pane, so that they are out of view
-**When** the user presses Enter
+**AC22 (corner)**  
+Traces to: WRF-R73, WRF-R81  
+**Given** ghost files with a choice for every clash are in the other pane  
+**And** the user then opened another folder in that pane, so that they are out of view  
+**When** the user presses Enter  
 **Then** the plan does not run, and no file has changed on disk
 
 **AC23 (main)**  
@@ -183,3 +183,9 @@ Traces to: WRF-R06
 **Given** the panes show folders on two disks  
 **When** the user drags a file to the other pane while holding Cmd  
 **Then** the file is only in the folder of the other pane
+
+**AC26 (corner)**  
+Traces to: WRF-R31  
+**Given** a clash of two files that waits for a choice  
+**When** the user types the letters "a" and "r" without another key, and presses Enter  
+**Then** no choice is made, and no file has changed

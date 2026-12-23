@@ -120,26 +120,26 @@ Traces to: WRF-R51, WRF-R90
 **When** the time zone of the Mac changes by 6 hours  
 **Then** the list shows the same moment in the new time zone
 
-**AC16 (main)**
-Traces to: WRF-R30, WRF-R32
-**Given** the user cancelled a move of 5 files after 2 were done
-**When** the user presses Cmd-Z
+**AC16 (main)**  
+Traces to: WRF-R30, WRF-R32  
+**Given** the user cancelled a move of 5 files after 2 were done  
+**When** the user presses Cmd-Z  
 **Then** all 5 files are complete in their old folder
 
-**AC17 (main)**
-Traces to: WRF-R90
-**Given** after a restart, "Put back" shows a ghost file for a file that was moved the day before
-**When** the user presses Enter
+**AC17 (main)**  
+Traces to: WRF-R90  
+**Given** after a restart, "Put back" shows a ghost file for a file that was moved the day before  
+**When** the user presses Enter  
 **Then** the file is in its old folder and no longer in the new one
 
-**AC18 (main)**
-Traces to: WRF-R90
-**Given** a move in the list, and another file now has the old name and place
-**When** the user picks "Put back"
+**AC18 (main)**  
+Traces to: WRF-R90  
+**Given** a move in the list, and another file now has the old name and place  
+**When** the user picks "Put back"  
 **Then** both files are unchanged, and Werf says why
 
-**AC19 (corner)**
-Traces to: WRF-R90, WRF-R50
-**Given** a copy in the list, made on a disk without a Trash
-**When** the user picks "Put back"
+**AC19 (corner)**  
+Traces to: WRF-R90, WRF-R50  
+**Given** a copy in the list, made on a disk without a Trash  
+**When** the user picks "Put back"  
 **Then** the copy is still there, and Werf says why

@@ -130,36 +130,36 @@ Traces to: WRF-R57
 **Then** line coverage is at least 80% and the mutation score is at least 80%  
 **And** the strict concurrency check gives 0 errors
 
-**AC16 (corner)**
-Traces to: WRF-R31, WRF-R50
-**Given** an accepted plan that replaces a.txt in the target
-**And** another program then saves a new version of that a.txt
-**When** the queue reaches that item
-**Then** the item is skipped and listed
+**AC16 (corner)**  
+Traces to: WRF-R31, WRF-R50  
+**Given** an accepted plan that replaces a.txt in the target  
+**And** another program then saves a new version of that a.txt  
+**When** the queue reaches that item  
+**Then** the item is skipped and listed  
 **And** the new version in the target and the source file are both unchanged
 
-**AC17 (corner)**
-Traces to: WRF-R31, WRF-R50
-**Given** one plan that replaces a file by itself, where the target folder is reached through a link, and one that moves a folder into its own subfolder
-**When** `run` starts with each plan
+**AC17 (corner)**  
+Traces to: WRF-R31, WRF-R50  
+**Given** one plan that replaces a file by itself, where the target folder is reached through a link, and one that moves a folder into its own subfolder  
+**When** `run` starts with each plan  
 **Then** the exit code is 1 each time, and no file has changed
 
-**AC18 (main)**
-Traces to: WRF-R50, I1
-**Given** a file with a modification date of last year, a Finder tag and rights for the user only
-**When** it is copied to another APFS disk
+**AC18 (main)**  
+Traces to: WRF-R50, I1  
+**Given** a file with a modification date of last year, a Finder tag and rights for the user only  
+**When** it is copied to another APFS disk  
 **Then** the copy has the same content, modification date, tag and rights
 
-**AC19 (corner)**
-Traces to: WRF-R50, I1
-**Given** a file with a Finder tag, and the storage in memory set as a disk that cannot keep tags
-**When** the file is copied to it
+**AC19 (corner)**  
+Traces to: WRF-R50, I1  
+**Given** a file with a Finder tag, and the storage in memory set as a disk that cannot keep tags  
+**When** the file is copied to it  
 **Then** the content is complete, and the result of the run names the file and says that its tag was not kept
 
-**AC20 (corner)**
-Traces to: WRF-R50, I8
-**Given** a replace on a disk without a Trash that is mounted inside the test folder, killed when the old item has its second temporary name
-**And** `recover` ran once while that disk was not mounted
-**When** the disk is mounted again and `recover --json` runs
-**Then** the final name holds the complete old or the complete new item
+**AC20 (corner)**  
+Traces to: WRF-R50, I8  
+**Given** a replace on a disk without a Trash that is mounted inside the test folder, killed when the old item has its second temporary name  
+**And** `recover` ran once while that disk was not mounted  
+**When** the disk is mounted again and `recover --json` runs  
+**Then** the final name holds the complete old or the complete new item  
 **And** no temporary file of Werf is left on that disk
