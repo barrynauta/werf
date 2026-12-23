@@ -1,8 +1,8 @@
 # Werf: architecture (step 2)
 
-Status: approved by Barry (architect), 23 Dec 2026, with D15 and D16. Drafted by AI from the approved step 1, against the Personal App SAT (SAT.md), the rules (RULES.md) and the baseline (STANDARDS.md). The answers to A1 to A14 in [QUESTIONS.md](QUESTIONS.md) are worked in. Test results are in [SPIKE.md](SPIKE.md), cited as S1 to S13.
+Status: approved by Barry (architect), 23 Dec 2026, with D15 to D17. Drafted by AI from the approved step 1, against the Personal App SAT (SAT.md), the rules (RULES.md) and the baseline (STANDARDS.md). The answers to A1 to A14 in [QUESTIONS.md](QUESTIONS.md) are worked in. Test results are in [SPIKE.md](SPIKE.md), cited as S1 to S13.
 
-Traces to: WRF-R01 to WRF-R92 and FLOW.01 to FLOW.19 (section 10), decisions D1 to D16, ADR-001 and ADR-002 (accepted).
+Traces to: WRF-R01 to WRF-R92 and FLOW.01 to FLOW.19 (section 10), decisions D1 to D17, ADR-001 and ADR-002 (accepted).
 
 Baseline applied: STD-01, STD-03, STD-04, STD-06 to STD-14.
 
@@ -522,9 +522,9 @@ A Unix socket with one JSON message per line, 4 MB at most, with a `version`. JS
 | `after` | WerfLink as a hook | the same, with success or failure | none |
 | `state` | WerfLink as a hook | question opened or closed, turn ended, session ended | none |
 
-Hooks used: before a tool, after a tool and after a failed tool, for file edits and commands; before a tool that asks the user something; permission request; notification; stop, stop after an error, and interrupt; session start and end. Claude Code starts WerfLink directly, without a shell (the `args` form). They never block Claude: when Werf is absent, slow or broken, WerfLink ends normally.
+Hooks used: before a tool, after a tool and after a failed tool, for file edits and commands; before a tool that asks the user something; permission request; notification; stop, stop after an error, and interrupt; session start and end. Claude Code starts WerfLink directly, without a shell (the `args` form). They never block Claude: when Werf is absent, slow or broken, WerfLink ends normally. The interrupt hook is required: after Esc it is the only report that comes, and without it a later change counts for the interrupted command (tested, 9.2).
 
-WerfLink makes the copy before a change itself, into `versions/`, with the rights of the program that started it. Werf only says what to copy and keeps the list. So no program gets a copy of a file that it could not read itself. All this takes 2 seconds at most: a copy that is not complete by then is removed, and the item is `listedOnly`.
+WerfLink makes the copy before a change itself, into `versions/`, with the rights of the program that started it. Werf only says what to copy and keeps the list. So no program gets a copy of a file that it could not read itself. In a Werf tab WerfLink therefore runs without Werf's Full Disk Access (A3); in another terminal it has the access of that terminal. All this takes 2 seconds at most: a copy that is not complete by then is removed, and the item is `listedOnly`.
 
 A question counts as open from the permission request, or from the call of a tool that asks the user something. It closes when that tool ends, or when the turn ends or is interrupted. The notification comes about 6 seconds later or not at all, so it only covers questions that have no hook of their own.
 
@@ -535,7 +535,7 @@ A question counts as open from the permission request, or from the call of a too
 | A Claude tab in Werf | started with `--plugin-dir`, for that session only; nothing is installed |
 | Any other session | after the user's yes: the app's folder is added as a local marketplace and the plugin is installed for the user, with Claude Code's own commands. Werf shows the commands and the entries first, and takes them out with the matching commands |
 
-Claude Code's documentation says that a plugin from a local marketplace loads in place, and that a `--plugin-dir` plugin replaces an installed one with the same name. So one session never reports twice. Not tested yet.
+A `--plugin-dir` plugin replaces an installed one with the same name, so one session never reports twice (tested, 9.2). Installing also writes a copy to Claude Code's own cache, so the plugin's version changes with every version of Werf.
 
 ### 5.6 Request without tools (I6)
 
@@ -562,7 +562,7 @@ Each is one type behind one protocol, so that a format change breaks one place (
 | Finder's favorites | S1; read again on a file event | last good list |
 | Recent documents | Spotlight, last used date (Q26); recent folders from Werf's own history (A8) | section is empty and says so |
 | Claude sessions | only `~/.claude/sessions/<pid>.json` (S6); never the `.key` files next to them. Only `interactive` and `bg`, only when the process lives; a session with another Claude Code process above it is left out | `unknown`, and the hook reports still work |
-| git | `git status --porcelain=v2 -z`, without optional locks, with the file monitor and hooks switched off by option; only when the column or lens is on; 10 s. WerfLink starts it with the download of online only files switched off, a macOS setting per process | status is empty with a reason |
+| git | `git status --porcelain=v2 -z`, without optional locks, with the file monitor and hooks switched off by option; only when the column or lens is on; 10 s. Never in a cloud drive, because there it downloaded online only files (tested, 9.2). Elsewhere WerfLink starts it with the download of online only files switched off, a macOS setting per process | status is empty with a reason |
 | Finding files | Spotlight through macOS, limited to the open folder or to the whole Mac; at most 200 results, the rest counted; 10 s. Typed text goes in as data, never as a piece of query language (D7). Whether a disk is indexed is asked per disk (`mdutil -s`); a folder that the user keeps out of Spotlight looks the same as "nothing found" | says so |
 | Cloud state | S3 | shown as an ordinary file |
 
@@ -642,7 +642,7 @@ macOS file events cover open folders, the data folder, the sessions folder and F
 |---|---|---|
 | Same user | folder rights 0700; macOS reports the user of the caller | no other user of the Mac |
 | Our helper | macOS reports the caller's process; its signature must be Werf's own | the caller is WerfLink |
-| Claude Code | the process above the helper is signed by Anthropic as Claude Code; process id and start time are noted | a real session, not a script that sets the values of S8 |
+| Claude Code | the process above the helper is signed by Anthropic as Claude Code; process id and start time are noted. `CLAUDE_PID` is not used: it names the outer session when one session starts another | a real session, not a script that sets the values of S8 |
 | Which session | the process id leads to its session file or, when newer, to the last hook report of that process. The id in `hello` is only a hint: it stays the old one after `/clear` | name and folder in the notice are right |
 | In a Werf tab | the process comes from the shell of a tab, with no other Claude Code in between | the user opened it |
 
@@ -674,7 +674,7 @@ The changes view shows the differences of a text file line by line. The core wor
 
 | Topic | Design |
 |---|---|
-| Component | SwiftTerm (MIT), a view for AppKit, behind one type of our own. ADR-002 |
+| Component | SwiftTerm (MIT), a view for AppKit, behind one type of our own. ADR-002. Werf sets its text and background colours from the theme; without that Claude Code's text was too light |
 | Start | WerfLink starts the user's login shell in the tab without passing on Werf's Full Disk Access (A3) |
 | Follow | Werf's start file for zsh loads the user's own files and then a small listener. The shell itself checks that its line is empty and changes folder. The path travels as data and is never typed or run (T1). In another shell than zsh, following is off and says so |
 | Claude tab | `claude` runs through the user's shell, with a session id that Werf chose. Werf notes the new id after `/clear`, so that "continue" after a restart resumes the latest conversation |
@@ -683,7 +683,7 @@ The changes view shows the differences of a text file line by line. The core wor
 
 ### 6.8 Previews
 
-Quick Look gives previews and thumbnails. Before any call Werf checks the cloud state; for an online only file it asks for the file's icon, not a thumbnail. Markdown is drawn as text by Werf itself: pictures from the web are not loaded and HTML is shown as text, so a preview sends nothing (WRF-R53). Whether Quick Look loads things from the web for a web page or a mail is tested first (9.2). Code is coloured up to 1 MB; larger files are shown plain. Zip entries are unpacked to `preview/` (5.3) for the preview, up to 100 MB; a path that points out of the zip is refused.
+Quick Look gives previews and thumbnails. Before any call Werf checks the cloud state; for an online only file it asks for the file's icon, not a thumbnail. Markdown is drawn as text by Werf itself: pictures from the web are not loaded and HTML is shown as text, so a preview sends nothing (WRF-R53). A web page file and a mail file are shown as text by Werf: Quick Look loaded parts of a web page from the web, and for a mail it is not certain (tested, 9.2). Code is coloured up to 1 MB; larger files are shown plain. Zip entries are unpacked to `preview/` (5.3) for the preview, up to 100 MB; a path that points out of the zip is refused.
 
 ### 6.9 Clock, secrets, log, entitlements
 
@@ -736,11 +736,11 @@ Which program runs in front is read from the terminal itself, not guessed from t
 |---|---|
 | Out | the pane offers the file itself through the macOS drag, for copying and for moving. The other application chooses; Finder moves on the same disk. Werf itself never deletes the item after a drag, and never lists it as moved, whatever the other application reports. What another application did is not in Werf's undo |
 | Out, online only | the plain file is offered, and macOS downloads it when the other application reads it. Werf watches the cloud state and shows that it is busy, or that the download failed. A promised file is not used: a browser refuses it (S3) |
-| In, a file from Finder | a normal plan with the rule of WRF-R06, through 6.1. Only when Werf is certain that the drag comes from Finder (9.2) |
+| In, a file from Finder | a normal plan with the rule of WRF-R06, through 6.1. Finder adds the type `com.apple.finder.node`, and Chrome does not; without that type the next row holds |
 | In, a file from any other application, or when the origin is not certain | always a copy, through 6.1. The original is never moved or deleted |
 | In, something that is not a file yet (a mail attachment, a picture in a browser) | the queue starts a run and makes a temporary folder on the target disk, named in the journal before it is made. The other application writes only there. Then the items get their final place through 6.1. The folder is removed at the end, at a cancel and by recovery. Of a name only the last part is used, without control and direction characters. A download mark of macOS stays on the file |
 
-How other applications behave in a drag is not tested yet (9.2). A drop with a name clash follows WRF-R06 and WRF-R31. A web address without a file is refused, and Werf says so.
+Tested with Finder and Chrome (9.2); a mail application is not tested. A drop with a name clash follows WRF-R06 and WRF-R31. A web address without a file is refused, and Werf says so.
 
 **Copy and paste (WRF-R67).** Werf puts the files on the clipboard of macOS and reads files from it. A paste of something that another application put there is a copy through 6.1. A cut is known inside Werf only; it ends when the clipboard changes.
 
@@ -817,7 +817,7 @@ All proposed. The level of all is design, unless named.
 
 | Phase | What | Requirements | Done when |
 |---|---|---|---|
-| 0 Trial app | the open tests of 9.2 that need an app | none finished | each test has a result |
+| 0 Trial app | the open tests of 9.2 that need an app | none finished | each test has a result, or its fallback is used until it has one (D17) |
 | 1 File manager | two panes, list view, file changes with ghost files, queue, undo, Trash, tabs, right-click menu, one bar with filter, folder and commands; places, sidebar, cloud drives, finding files, list of recent moves, dragging with other applications, the floating Quick Look with the space bar | WRF-R01, WRF-R02, WRF-R04 to WRF-R08, WRF-R09, WRF-R10, WRF-R11 (floating Quick Look, nothing is downloaded), WRF-R17, WRF-R18, WRF-R21, WRF-R27, WRF-R28, WRF-R30 to WRF-R37, WRF-R44, WRF-R60 to WRF-R62, WRF-R66 (without tags, sessions and stack), WRF-R67, WRF-R70, WRF-R71 (without `?` and "Ask Claude"), WRF-R73, WRF-R81, WRF-R86 (Spotlight), WRF-R90, WRF-R91, WRF-R92, and the quality targets WRF-R45 to WRF-R58 for the parts built so far; each later phase meets them for its own parts | Barry can use it for a day instead of Finder |
 | 2 Claude and terminal | terminal and Claude tabs, stack, look, propose, changes view, sessions | WRF-R03, WRF-R13 to WRF-R16, WRF-R24 to WRF-R26, WRF-R63, WRF-R76, WRF-R82 to WRF-R85, WRF-R88, WRF-R89 | a session proposes a plan, and its own edits can be put back |
 | 3 Daily comfort | preview area, other views, actions on cloud files, tags, themes | the rest of WRF-R11, WRF-R12, WRF-R19, WRF-R20, WRF-R38, WRF-R42, WRF-R59, WRF-R64, WRF-R65, the tags of WRF-R66, WRF-R68, WRF-R69, WRF-R79, WRF-R80 | it can replace Path Finder |
@@ -837,6 +837,7 @@ Menu items, window areas and the parts of the one bar appear with the phase that
 - Without a safe rename (some network disks and formats), another program can take a name in the short moment between check and rename.
 - git can run a filter program that a repository's own settings name. Werf switches off what can be switched off, and asks git only when the column or lens is on.
 - "Delete now" removes the item, not copies that backups or cloud drives keep. Emptying the Trash in Finder does not remove Werf's earlier versions, and neither does a final delete of an item that was renamed and then saved by another program; the 7 days do.
+- Whether VoiceOver can read the terminal, and how much memory it uses after days, is not known yet.
 - The way to start a program without Werf's access (A3) uses a macOS function that Apple does not document, though large projects such as LLVM's debugger and Chromium use it.
 
 ### 9.2 Small checks made for this step, and what is not tested
@@ -850,28 +851,37 @@ Checks on 23 Dec 2026, with made-up files, except T2, which read the existing qm
 | T3 | 20,000 files in 200 folders | `clonefile` on the folder 0.17 s, copying file by file as clones 2.2 s. Apple's manual advises against `clonefile` on folders; the limit of 20,000 items is there for that reason |
 | T4 | Signature of Claude Code 2.1.357 | hardened, identifier `com.anthropic.claude-code`, a fixed team id |
 
-Not tested, in the order of phase 0:
+**Results of phase 0**, 23 Dec 2026, with made-up files. The full record is [trial/RESULTS.md](../trial/RESULTS.md).
 
-| Test | Source | If it fails |
+| Test | Source | Result |
 |---|---|---|
-| Full Disk Access in a Werf terminal, with and without A3 | S13 | programs keep Werf's access; said in the settings |
-| Does an Enter sent by a program carry its mark, also from screen sharing; can a press through the accessibility interface be told apart | S13, 6.5 | the barrier goes, and section 9.1 says so |
-| Session file while a session waits for an answer | S6 (S6b) | only the hook report counts |
-| Two sessions and a script connect; the chain of processes of 6.4, also after `/clear`, `/resume` and `--continue` | r2 K5 | every session outside Werf shows as "unknown program" |
-| The plugin: load for one tab, install, take out, no double reports | 5.5 | separate MCP and hook entries |
-| Folder clone with one session that edits, one that runs `rm`, `mv`, `sed -i`, a command that fails halfway, a refused permission, an interrupt, and two sessions in one folder | r2 K6, A1 | back to V11: listed only |
-| A made-up hook report names a file in a protected place, sent by a program without Full Disk Access: no copy is made | 5.5 | Werf keeps no copies from places that macOS protects |
-| Favorites read by the app instead of a terminal | S1 | works after Full Disk Access, else own favorites |
-| Google Drive: remove download, thumbnails (Dropbox and iCloud Drive passed); keeping a file offline for good on every drive | S5, A6 | the action is grey and says why |
-| Trash and rename without replacing on each drive and a network disk | 6.2 | the volume counts as "no Trash" or "no safe rename" |
-| git status in a cloud folder with online only files: nothing downloads | 5.7 | git is not asked in cloud drives |
-| Drag out to Finder, a browser and a mail, one item and several: who copies, who moves, and is the original still there | 6.12 | Werf offers items for copying only |
-| Drag an online only file out to a browser and a mail as a plain file: is it complete (a promised file is refused by a browser, tested 23 Dec 2026) | 6.12 | Werf downloads the file first and says when it can be dragged |
-| Drag in: can Werf tell that a drag comes from Finder | 6.12 | every drop from outside is a copy, and Werf says so |
-| Drag in from a mail and a browser: do promised files arrive, and with the download mark | 6.12 | Werf refuses what does not arrive as a file; a missing mark is said in 9.1 |
+| Full Disk Access in a Werf terminal, with and without A3 | S13 | with A3 a program does not get Werf's access; without it, it does |
+| An Enter sent by a program; a press through the accessibility interface | S13, 6.5 | always marked, in five ways; the press can be told apart |
+| Session file while a session waits for an answer | S6 | says that it waits, within half a second |
+| Which session calls, also after `/clear` | r2 K5 | the chain of processes is right |
+| The plugin: load for one tab, install, take out, both at once | 5.5 | works, every report comes once |
+| Copies: edit, command, failure halfway, refusal, interrupt, two sessions in one folder | r2 K6, A1 | works; the interrupt hook is required; two sessions cannot be told apart |
+| A made-up report about a protected file | 5.5 | no copy, when the helper starts with its own rights |
+| Favorites read by the app | S1 | works with Full Disk Access, refused without |
+| Rename without replacing and Trash, Dropbox and iCloud Drive | 6.2 | works |
+| `git status` in a cloud folder | 5.7 | **failed**: it downloads. Git is not asked there |
+| Drag out to Finder and to a page in Chrome | 6.12 | Finder moves, Chrome copies. A page may report a move that did not happen |
+| Drag an online only file out to a page in Chrome, as a plain file | 6.12 | complete, 3 MB; a promised file is refused |
+| Drag in from Finder, and an attachment from a mail page in Chrome | 6.12 | arrives; Finder can be told apart; the download mark stays |
+| Quick Look of a web page | 6.8 | **failed**: it loads from the web. Shown as text |
+| SwiftTerm with Claude Code: screen, paste while a question is open | ADR-002 | works; a paste answers nothing |
+
+**Not tested.** Until a test has a result, Werf uses the last column (D17).
+
+| Test | Source | Until then |
+|---|---|---|
+| An Enter through screen sharing | 6.5 | refused; the setting of 6.5 allows it |
+| The chain of processes after `/resume` and `--continue` | r2 K5 | a session that is not recognised shows as "unknown program" |
+| Drag in from and out to a mail application | 6.12 | what does not arrive as a file is refused |
+| Google Drive: remove download, thumbnails, Trash, rename; keeping a file offline for good on every drive | S5, A6, 6.2 | the action is grey and says why; the drive counts as "no Trash" and "no safe rename" |
 | pCloud | S4 | an ordinary location |
-| SwiftTerm: Claude Code's screen, paste, also while a question is open, VoiceOver, memory | ADR-002 | another component |
-| Quick Look preview of a web page and a mail that point to a local test server: no connection (a thumbnail of such a page made none on 23 Dec 2026) | 6.8 | such files are shown as text |
+| Rename without replacing and Trash on a network disk | 6.2 | the disk counts as "no Trash" and "no safe rename" |
+| SwiftTerm: VoiceOver, and memory over 7 days | ADR-002 | said in 9.1 |
 | Warp, Terminal and iTerm open a folder when macOS asks them | WRF-R16 | the app's own link format |
 
 ## 10. Coverage
