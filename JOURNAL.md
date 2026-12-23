@@ -26,3 +26,8 @@ One entry per event, newest last. Entries are never rewritten; a correction is a
 
 - Barry's second message of 23 Dec 2026, with Path Finder's toolbar toggles: WRF-R61 (buttons to show or hide each area). New questions Q24 and Q25.
 - Counts: 61 requirements, 14 process steps, 22 questions answered, 3 open.
+
+## Step 1: hidden files button (23 Dec 2026)
+
+- Barry's third message of 23 Dec 2026: WRF-R10 now asks for a toolbar button. Q25 reworded: the names in the running Path Finder show that the eye is Quick Look, not hidden files as first assumed, and the grid is Arrange.
+- Counts unchanged: 61 requirements, 14 process steps, 22 questions answered, 3 open.

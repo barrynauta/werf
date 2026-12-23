@@ -7,4 +7,5 @@ What Barry likes in other apps, as input for step 4 (UX and UI). References show
 | 23 Dec 2026 | ForkLift | View switcher: icons, list, columns in one rounded control, the active view highlighted | "This I like" | not in this repository | WRF-R59 |
 | 23 Dec 2026 | ForkLift | Choice of what is shown for files and folders (size, date added, date modified, and more) | "I like that option as well" | none | WRF-R60 |
 | 23 Dec 2026 | Path Finder | View switcher: the same three views, with a thin divider before columns | "good as well" | not in this repository | WRF-R59 |
-| 23 Dec 2026 | Path Finder | Toolbar toggles: four buttons for the left, right, bottom and top areas of the window, then two panes, an eye and a grid with lines; what is on is highlighted | "This I like as well" | not in this repository | WRF-R61, Q24, Q25 |
+| 23 Dec 2026 | Path Finder | Toolbar toggles: four buttons for the left, right, bottom and top areas of the window, then Dual Browser (two panes), Quick Look (the eye) and Arrange (the grid with lines), names read from the running app; what is on is highlighted | "This I like as well" | not in this repository | WRF-R61, Q24, Q25 |
+| 23 Dec 2026 | Path Finder (toolbar button "Show Invisibles", matched by its function) | Button that shows or hides hidden files | "The option to show hidden files is good" | not in this repository | WRF-R10 |

@@ -42,7 +42,7 @@ Werf is a dual-pane file manager for macOS, an alternative to Forklift and Path 
 | WRF-R07 | Above the panes there is a row of buttons for typical places. The default places are Home, Downloads, Documents, Desktop and Applications, plus the cloud drives found (Q18). | business owner, dictated 22 Dec 2026 | One click to the usual folders. |
 | WRF-R08 | The user can change the list of places: add, remove and reorder. | business owner, dictated 22 Dec 2026 | The list is personal. |
 | WRF-R09 | The list view can show the size of each folder. | business owner, 27 Nov 2026 wish list (kept in the README) | Finder does not do this well. |
-| WRF-R10 | The user can turn hidden files on and off. | business owner, dictated 22 Dec 2026 (accepted proposal) | Common need. |
+| WRF-R10 | The user can turn hidden files on and off with a button in the toolbar, which shows whether they are on. | business owner, dictated 22 Dec 2026 (accepted proposal); button dictated 23 Dec 2026 | Common need. |
 | WRF-R11 | Werf has a good preview window. Previews run through Quick Look, so every file type the Mac can preview works. | business owner, dictated 22 Dec 2026 (accepted proposal) | Path Finder does this well; Quick Look covers many types. |
 | WRF-R12 | On top of Quick Look, Markdown is shown rendered and code is shown highlighted. | business owner, dictated 22 Dec 2026 (accepted proposal) | Barry works with Markdown and code. |
 | WRF-R13 | Werf runs its own terminal in a tab, with zsh or `claude` in it. | business owner, dictated 22 Dec 2026 (accepted proposal) | Warp cannot be built into another app. |
