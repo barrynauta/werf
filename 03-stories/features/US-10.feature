@@ -10,7 +10,7 @@ Feature: US-10 [macOS] Drag files to and from other apps
     Given 3 files are selected in a pane, and a web page with an upload field is open in a browser
     When the user drags them onto that field
     Then the web page has the 3 files
-    And the 3 files are still in their folder
+    And the 3 files are still in their folder, and the list of recent moves does not name them, also when the web page reports a move
 
   @AC_US-10_AC2 @main @WRF-R91
   Scenario: US-10 AC2 (main)

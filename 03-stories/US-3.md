@@ -106,8 +106,8 @@ Traces to: WRF-R10
 **AC13 (main)**  
 Traces to: WRF-R50  
 **Given** a folder on a local disk is open  
-**When** another program makes a file in it  
-**Then** the file is in the list within 2 seconds
+**When** another program makes a file in it, renames a second one and deletes a third  
+**Then** the list shows the three changes within 2 seconds
 
 **AC14 (main)**  
 Traces to: WRF-R45  
@@ -158,3 +158,10 @@ Traces to: WRF-R70
 **Given** the folder that Back leads to was deleted  
 **When** the user presses Cmd-[  
 **Then** the pane shows the nearest folder above it that exists, and says so
+
+**AC22 (main)**
+Traces to: WRF-R50
+**Given** a folder on a network disk is open in the pane that is not active
+**And** another computer made one file in it and deleted another
+**When** the user makes that pane active
+**Then** the list shows the new file and not the deleted one

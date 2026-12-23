@@ -128,3 +128,9 @@ Traces to: WRF-R11, WRF-R53
 **When** the user presses the space bar
 **Then** the text of the file is shown
 **And** the test server counts 0 connections
+
+**AC17 (main)**
+Traces to: WRF-R11, WRF-R67
+**Given** a selected file
+**When** the user picks "Quick Look" in the right-click menu
+**Then** the Quick Look window shows that file

@@ -22,8 +22,8 @@ Feature: US-7 [Core] No file is ever lost
   @AC_US-7_AC3 @main @WRF-R50 @I8
   Scenario: US-7 AC3 (main)
     Given plans for a copy, a move, a replace, a merge and an undo, on APFS, exFAT and a network disk
-    When each plan is run once per step, killed after that step, and followed by `recover`
-    Then every file of the start is present with its content, at its old or its new place
+    When each plan is run once per step and killed after that step, and once more killed halfway through a file that is copied, each time followed by `recover`
+    Then every file of the start is present with its content, at its old place, its new place or in the Trash, and no final name holds a part of a file. On a disk without a Trash only two files may be gone: the old item of a replace, once the new one is complete under the final name, and a copy that the undo deletes while its original is present
     And no temporary file of Werf is left
 
   @AC_US-7_AC4 @main @WRF-R30 @FLOW.03
@@ -107,3 +107,37 @@ Feature: US-7 [Core] No file is ever lost
     When the tests of the core run in the build
     Then line coverage is at least 80% and the mutation score is at least 80%
     And the strict concurrency check gives 0 errors
+
+  @AC_US-7_AC16 @corner @WRF-R31 @WRF-R50
+  Scenario: US-7 AC16 (corner)
+    Given an accepted plan that replaces a.txt in the target
+    And another program then saves a new version of that a.txt
+    When the queue reaches that item
+    Then the item is skipped and listed
+    And the new version in the target and the source file are both unchanged
+
+  @AC_US-7_AC17 @corner @WRF-R31 @WRF-R50
+  Scenario: US-7 AC17 (corner)
+    Given one plan that replaces a file by itself, where the target folder is reached through a link, and one that moves a folder into its own subfolder
+    When `run` starts with each plan
+    Then the exit code is 1 each time, and no file has changed
+
+  @AC_US-7_AC18 @main @WRF-R50 @I1
+  Scenario: US-7 AC18 (main)
+    Given a file with a modification date of last year, a Finder tag and rights for the user only
+    When it is copied to another APFS disk
+    Then the copy has the same content, modification date, tag and rights
+
+  @AC_US-7_AC19 @corner @WRF-R50 @I1
+  Scenario: US-7 AC19 (corner)
+    Given a file with a Finder tag, and the storage in memory set as a disk that cannot keep tags
+    When the file is copied to it
+    Then the content is complete, and the result of the run names the file and says that its tag was not kept
+
+  @AC_US-7_AC20 @corner @WRF-R50 @I8
+  Scenario: US-7 AC20 (corner)
+    Given a replace on a disk without a Trash that is mounted inside the test folder, killed when the old item has its second temporary name
+    And `recover` ran once while that disk was not mounted
+    When the disk is mounted again and `recover --json` runs
+    Then the final name holds the complete old or the complete new item
+    And no temporary file of Werf is left on that disk

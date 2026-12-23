@@ -85,3 +85,9 @@ Feature: US-4 [macOS] Arrange the window and the tabs
     When the user opens Werf
     Then the tab shows the nearest folder that exists, else the home folder, and says so
     And the other tabs show their own folders
+
+  @AC_US-4_AC14 @main @WRF-R37
+  Scenario: US-4 AC14 (main)
+    Given the left pane has one tab, with folder A
+    When the user opens a second tab in it and goes to folder B there
+    Then the left pane has two tabs, B is in front, and the first tab still shows A

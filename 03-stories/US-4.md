@@ -106,3 +106,9 @@ Traces to: WRF-R37, WRF-R48, FLOW.10
 **When** the user opens Werf  
 **Then** the tab shows the nearest folder that exists, else the home folder, and says so  
 **And** the other tabs show their own folders
+
+**AC14 (main)**
+Traces to: WRF-R37
+**Given** the left pane has one tab, with folder A
+**When** the user opens a second tab in it and goes to folder B there
+**Then** the left pane has two tabs, B is in front, and the first tab still shows A

@@ -106,3 +106,9 @@ Feature: US-2 [macOS] Find a file whose name I forgot
     When the user presses the space bar
     Then the text of the file is shown
     And the test server counts 0 connections
+
+  @AC_US-2_AC17 @main @WRF-R11 @WRF-R67
+  Scenario: US-2 AC17 (main)
+    Given a selected file
+    When the user picks "Quick Look" in the right-click menu
+    Then the Quick Look window shows that file

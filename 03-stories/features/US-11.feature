@@ -66,3 +66,16 @@ Feature: US-11 [macOS] Delete with a way back
     Given 3 items are selected, and 1 of them is locked by another user
     When the user picks "Move to Trash"
     Then 2 items are in the Trash, and Werf names the third with the reason
+
+  @AC_US-11_AC11 @main @WRF-R27
+  Scenario: US-11 AC11 (main)
+    Given a folder with 3 items, and the confirmation of "Delete Now" for 1 of them is shown
+    When the user confirms
+    Then that item is gone and is not in the Trash
+    And the other 2 items are still in the folder
+
+  @AC_US-11_AC12 @corner @WRF-R27 @WRF-R50
+  Scenario: US-11 AC12 (corner)
+    Given the confirmation of "Delete Now" is shown for a link to a folder with 2 files
+    When the user confirms
+    Then the link is gone, and the folder still has its 2 files

@@ -45,9 +45,9 @@ Feature: US-14 [macOS] My settings, my data and an app I can rely on
 
   @AC_US-14_AC7 @main @WRF-R53
   Scenario: US-14 AC7 (main)
-    Given a connection monitor, and 1 hour of use without a share action or a cloud folder
+    Given a connection monitor, and 1 hour of use without a share action or a cloud folder, with Quick Look of a web page file and a mail file that point to a test server
     When the hour ends
-    Then the monitor counts 0 network connections of Werf
+    Then the monitor counts 0 network connections of Werf and of the macOS processes that draw its previews, and the test server counts 0
 
   @AC_US-14_AC8 @main @WRF-R56
   Scenario: US-14 AC8 (main)
@@ -95,6 +95,6 @@ Feature: US-14 [macOS] My settings, my data and an app I can rely on
 
   @AC_US-14_AC15 @corner @WRF-R52
   Scenario: US-14 AC15 (corner)
-    Given the state folder of Werf
-    When a test reads the rights of its files
+    Given the data folder and the state folder of Werf
+    When a test reads the rights of both folders and of their files
     Then only the user can read them

@@ -89,3 +89,16 @@ Feature: US-8 [macOS] Big copies in the background, and quitting safely
     When the disk is pulled out
     Then the item ends as failed with the reason, and its source is unchanged
     And Werf still runs
+
+  @AC_US-8_AC15 @main @WRF-R30 @WRF-R50
+  Scenario: US-8 AC15 (main)
+    Given a copy of 3 files that was paused halfway through the second file
+    When the user picks the button to go on
+    Then at the end of the run the 3 files are in the target with the content of their source
+
+  @AC_US-8_AC16 @main @WRF-R30 @FLOW.03
+  Scenario: US-8 AC16 (main)
+    Given a move of 5 files to another disk is running, and 2 files are done
+    When the user cancels the run in the queue
+    Then the 2 files are in the target, and the other 3 are unchanged in their old folder
+    And there is no temporary file of Werf

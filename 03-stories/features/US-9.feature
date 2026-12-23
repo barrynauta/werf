@@ -19,9 +19,9 @@ Feature: US-9 [macOS] Undo, and find a wrong move back later
 
   @AC_US-9_AC3 @main @WRF-R32
   Scenario: US-9 AC3 (main)
-    Given the user has just replaced a.txt
+    Given on a disk with a Trash the user has just moved a file a.txt to a folder that had an a.txt, with "replace"
     When the user presses Cmd-Z
-    Then the old a.txt is back under its name
+    Then the old a.txt is back under its name, and the moved a.txt is back in the folder it came from
 
   @AC_US-9_AC4 @main @WRF-R32
   Scenario: US-9 AC4 (main)
@@ -97,3 +97,27 @@ Feature: US-9 [macOS] Undo, and find a wrong move back later
     Given a move at 23:59 in the list
     When the time zone of the Mac changes by 6 hours
     Then the list shows the same moment in the new time zone
+
+  @AC_US-9_AC16 @main @WRF-R30 @WRF-R32
+  Scenario: US-9 AC16 (main)
+    Given the user cancelled a move of 5 files after 2 were done
+    When the user presses Cmd-Z
+    Then all 5 files are complete in their old folder
+
+  @AC_US-9_AC17 @main @WRF-R90
+  Scenario: US-9 AC17 (main)
+    Given after a restart, "Put back" shows a ghost file for a file that was moved the day before
+    When the user presses Enter
+    Then the file is in its old folder and no longer in the new one
+
+  @AC_US-9_AC18 @main @WRF-R90
+  Scenario: US-9 AC18 (main)
+    Given a move in the list, and another file now has the old name and place
+    When the user picks "Put back"
+    Then both files are unchanged, and Werf says why
+
+  @AC_US-9_AC19 @corner @WRF-R90 @WRF-R50
+  Scenario: US-9 AC19 (corner)
+    Given a copy in the list, made on a disk without a Trash
+    When the user picks "Put back"
+    Then the copy is still there, and Werf says why

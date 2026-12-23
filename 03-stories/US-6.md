@@ -143,3 +143,24 @@ Traces to: WRF-R31
 **Then** both items are shown next to each other with size, date and folder
 **And** the one in the active pane is marked as newer
 **And** no file has changed on disk
+
+**AC20 (corner)**
+Traces to: WRF-R05, WRF-R31, WRF-R50
+**Given** both panes show the same folder, and 1 file is selected
+**When** the user presses F5
+**Then** no file has changed, and no ghost file is shown
+**And** Werf says that the file is already in that folder
+
+**AC21 (corner)**
+Traces to: WRF-R18, WRF-R50, FLOW.06
+**Given** an online only file is selected, the other pane shows a folder on another disk, and the Mac has no network
+**When** the user presses F6
+**Then** Werf names the file and says that it could not be downloaded
+**And** the file is still online only in its folder, and no file with its name is in the other folder
+
+**AC22 (corner)**
+Traces to: WRF-R73, WRF-R81
+**Given** ghost files with a choice for every clash are in the other pane
+**And** the user then opened another folder in that pane, so that they are out of view
+**When** the user presses Enter
+**Then** the plan does not run, and no file has changed on disk

@@ -37,7 +37,7 @@ Feature: US-13 [macOS] Make, open and rename items
 
   @AC_US-13_AC6 @main @WRF-R73 @WRF-R81
   Scenario: US-13 AC6 (main)
-    Given ghost files with a choice for every clash are shown in the active pane
+    Given ghost files with a choice for every clash are shown in the other pane, and a file is selected in the active pane
     When the user presses Enter
     Then the plan runs, and no name is opened for typing
 
@@ -102,3 +102,21 @@ Feature: US-13 [macOS] Make, open and rename items
     Given a file named "$(touch made-up).txt"
     When the user opens it with a double click
     Then the file is open in its default app, and no file named made-up exists
+
+  @AC_US-13_AC17 @corner @WRF-R32 @WRF-R81
+  Scenario: US-13 AC17 (corner)
+    Given the user has just moved a file, and is now typing the new name of another file
+    When the user presses Cmd-Z
+    Then only the typed text changes, and the moved file stays in its new place
+
+  @AC_US-13_AC18 @main @WRF-R67
+  Scenario: US-13 AC18 (main)
+    Given the user picked "Copy" for a file
+    When the user picks "Paste" in another folder
+    Then the file is in both folders with the same content
+
+  @AC_US-13_AC19 @corner @WRF-R81
+  Scenario: US-13 AC19 (corner)
+    Given an app in the folder Applications, which on disk is a folder
+    When the user double-clicks on it
+    Then the app is started, and the pane keeps its folder
