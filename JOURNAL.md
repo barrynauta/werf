@@ -151,6 +151,11 @@ One entry per event, newest last. Entries are never rewritten; a correction is a
 - At Barry's request the literal quotes in the input files, questions, decisions, ADR-001 and this journal are now written as requirements and decisions. No requirement and no decision changed.
 - The approval of step 1 is recorded again on the new wording, with the same approver and date.
 
+## Repository made public (23 Dec 2026)
+
+- Barry agreed to make Werf public. The screenshots of other apps are not part of the repository; the descriptions in `inputs/ui-references/README.md` stay.
+- Public repository: https://github.com/barrynauta/werf. Pull requests 1 to 3 from before that date are in a private archive.
+
 ## Step 2 started: tests on the Mac (23 Dec 2026)
 
 - Barry agreed to start step 2 with small tests. Results in 02-architecture/SPIKE.md: 10 passed or partly passed, 3 not tested yet (pCloud, cloud actions, Full Disk Access in a terminal).

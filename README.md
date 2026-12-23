@@ -30,3 +30,9 @@ Name chosen on 22 Dec 2026. Step 1 (requirements) is approved (23 Dec 2026), see
 1. The ForkLift trial: what is missing?
 2. The Path Finder memory log (`~/src/pathfinder-memlog/memory.csv`, runs until 25 Dec 2026, 12:00): is it a leak?
 3. A keep-or-drop pass over Path Finder's features.
+
+## What it will look like
+
+The clickable mock-up, as it was on 23 Dec 2026. All folders and files in it are made up; the app itself does not exist yet.
+
+<img src="docs/mockup.png" alt="Mock-up of Werf: a sidebar with favorites, recent folders, cloud drives and Claude sessions, a wooden boat to drop files on, and two panes side by side with a project folder and its backup" width="900">
