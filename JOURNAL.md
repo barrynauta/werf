@@ -16,3 +16,8 @@ One entry per event, newest last. Entries are never rewritten; a correction is a
 - Counts: 58 requirements, 14 process steps, 22 questions answered, 0 open.
 - Checks: check_files passes; check_ids reports only missing coverage by stories (step 3 has not started).
 - Not done yet: the independent validation round of step 1, and Barry's approval of the step.
+
+## Step 1: views added (23 Dec 2026)
+
+- Barry's dictation of 23 Dec 2026 (`inputs/dictation/2026-12-23-views.md`) with two UI references: WRF-R59 (icons, list, columns) and WRF-R60 (choice of details). New question Q23.
+- Counts: 60 requirements, 14 process steps, 22 questions answered, 1 open.

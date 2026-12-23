@@ -23,7 +23,7 @@ Path Finder has more features than I use, and after about two days of running it
 
 ## Status
 
-Name chosen on 22 Dec 2026. Step 1 (requirements) is a draft with all questions answered (23 Dec 2026), see [README-steps.md](README-steps.md). No code yet. Open before building:
+Name chosen on 22 Dec 2026. Step 1 (requirements) is a draft with one open question, Q23 (23 Dec 2026), see [README-steps.md](README-steps.md). No code yet. Open before building:
 
 1. The ForkLift trial: what is missing?
 2. The Path Finder memory log (`~/src/pathfinder-memlog/memory.csv`, runs until 25 Dec 2026, 12:00): is it a leak?
