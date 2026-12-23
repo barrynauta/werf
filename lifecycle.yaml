@@ -27,3 +27,6 @@ folders:
   testing: 06-testing
   documentation: 07-documentation
   validation: validation
+
+rules:
+  own: [rules-own.json]     # NAT-10 changed by ADR-001

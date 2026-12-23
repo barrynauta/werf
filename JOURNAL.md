@@ -101,3 +101,8 @@ One entry per event, newest last. Entries are never rewritten; a correction is a
 - Barry: "yes" to all five choices, with Harbour as the start theme (Q33). Carried into WRF-R53, R59, R73, R75, R78 and R79. Barry's duck picture walks along the long copy in the mock-up.
 - Counts: 80 requirements, 15 process steps, 33 questions answered, 0 open.
 - Next: validation round 1 of step 1 (lenses requirements and consistency, one verifier).
+
+## Two decisions during validation round 1 of step 1 (23 Dec 2026)
+
+- D1: Werf runs outside the App Sandbox, with the hardened runtime (ADR-001). NAT-10 is changed for Werf through `rules-own.json`; RULES.md generated again (75 rules, 1 own).
+- D2: emptying the Trash asks for a confirmation. To carry into WRF-R28 and FLOW.08 when the verifier is done.

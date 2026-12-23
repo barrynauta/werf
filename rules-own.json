@@ -1,0 +1,18 @@
+[
+  {
+    "id": "NAT-10",
+    "level": "MUST",
+    "rule": "Werf runs outside the App Sandbox (ADR-001), with the hardened runtime and the fewest entitlements it needs. Each entitlement is listed with its reason. Folder access comes from Full Disk Access, which the user grants in System Settings (WRF-R54).",
+    "applies_to": [
+      "config",
+      "code"
+    ],
+    "check": "review",
+    "steps": [
+      2,
+      50,
+      70
+    ],
+    "source": "Apple App Sandbox and Hardened Runtime documentation"
+  }
+]
