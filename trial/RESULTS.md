@@ -21,15 +21,20 @@ Build: `trial/build.sh`. The app is throwaway and not the start of Werf.
 | Rename without replacing, Dropbox and iCloud Drive | a taken name is refused, a free name works | as designed in 6.2 |
 | Trash, Dropbox and iCloud Drive | works, and the item can be put back. iCloud Drive has a Trash of its own | the journal keeps the place in the Trash, as designed |
 | `git status` in a cloud folder with online only files | **Fails** in both drives: all three files were downloaded | git is not asked in cloud drives, the fallback of 9.2 |
+| Drag out to Finder | one file and three files are **moved**; with copy only they are copied; a promised file arrives after 2 seconds | as designed: Finder chooses |
+| Drag out to a mail page in Chrome | one and three files are copied, the originals stay. A promised file is **refused** and never asked for | a promise is not enough for an online only file; the plain file of an online only item is tested next |
+| What the other application reports after a drag | once, with Chrome in front, it reported "move" while the original was still there | Werf never deletes an item because of such a report, as designed in 6.12 |
+| Drag in from Finder | one file arrives. Finder adds the type `com.apple.finder.node`; other apps that do not could be told apart | certain enough for the rule of WRF-R06, once a mail and a browser are seen without it |
+| A real Enter, a real click and a real press on "Run" | no sending process | the barrier of 6.5 lets the user through |
 | Favorites, read by the app without Full Disk Access | refused | to repeat with access |
 
 ## Still to do
 
 | Test | Needs |
 |---|---|
-| Drag out and drag in, with Finder, a mail and a browser | the owner, with the trial app |
-| A real Enter and click, and one through screen sharing | the owner |
-| Full Disk Access of the app and of programs in its terminal; favorites with access | the owner switches it on for the trial app |
+| Drag in from a mail and from a browser; drag out to a mail app; an online only file to a browser | the owner, with the trial app |
+| An Enter through screen sharing | the owner |
+| Full Disk Access of the app and of programs in its terminal; favorites with access | the owner; also after a restart the app has no access yet, so it was not switched on or not for this app |
 | Google Drive; pCloud | their apps running, and the drive mounted |
 | SwiftTerm with Claude Code | a next version of the trial app |
 | Copies with a session that edits, fails, is refused or interrupted; two sessions in one folder; a made-up report about a protected place | a next version of the helper |

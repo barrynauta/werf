@@ -32,6 +32,30 @@ func makeFiles() {
     }
 }
 
+// MARK: an online only file, made in Dropbox by this app
+
+let cloudFile = URL(fileURLWithPath: NSHomeDirectory()).appendingPathComponent("Library/CloudStorage/Dropbox/werf-trial/online-only.txt")
+func dataless(_ u: URL) -> Bool { var s = stat(); return lstat(u.path, &s) == 0 && s.st_flags & 0x40000000 != 0 }
+
+/// Makes a made-up file of 3 MB, waits for the upload and removes the download.
+func makeOnlineOnly() {
+    DispatchQueue.global().async {
+        let root = cloudFile.deletingLastPathComponent()
+        guard fm.fileExists(atPath: root.deletingLastPathComponent().path) else { return log("online only file", ["ready": "no Dropbox"]) }
+        try? fm.createDirectory(at: root, withIntermediateDirectories: true)
+        if !fm.fileExists(atPath: cloudFile.path) { try? Data((0..<3_000_000).map { _ in UInt8.random(in: 97...122) }).write(to: cloudFile) }
+        for _ in 0..<60 {
+            var u = cloudFile
+            u.removeAllCachedResourceValues()
+            if (try? u.resourceValues(forKeys: [.ubiquitousItemIsUploadedKey]))?.ubiquitousItemIsUploaded == true { break }
+            usleep(500_000)
+        }
+        if !dataless(cloudFile) { try? fm.evictUbiquitousItem(at: cloudFile) }
+        sleep(1)
+        log("online only file", ["ready": dataless(cloudFile) ? "yes" : "no"])
+    }
+}
+
 func quarantined(_ u: URL) -> Bool { getxattr(u.path, "com.apple.quarantine", nil, 0, 0, 0) >= 0 }
 
 // MARK: protected places
@@ -108,6 +132,7 @@ final class DragRow: NSView, NSDraggingSource, NSFilePromiseProviderDelegate {
     }
     override func mouseDragged(with e: NSEvent) {
         makeFiles()
+        startedOnline = files == [cloudFile] && dataless(cloudFile)
         let items = files.enumerated().map { i, u -> NSDraggingItem in
             let w: NSPasteboardWriting = promise ? NSFilePromiseProvider(fileType: UTType.plainText.identifier, delegate: self) : u as NSURL
             let d = NSDraggingItem(pasteboardWriter: w)
@@ -119,12 +144,18 @@ final class DragRow: NSView, NSDraggingSource, NSFilePromiseProviderDelegate {
     func draggingSession(_ s: NSDraggingSession, sourceOperationMaskFor c: NSDraggingContext) -> NSDragOperation { copyOnly || promise ? .copy : [.copy, .move] }
     func draggingSession(_ s: NSDraggingSession, endedAt p: NSPoint, operation op: NSDragOperation) {
         let front = NSWorkspace.shared.frontmostApplication?.bundleIdentifier ?? "?"
+        let was = files.map { $0 == cloudFile && startedOnline }
         DispatchQueue.main.asyncAfter(deadline: .now() + 3) { [self] in
             let still = files.filter { fm.fileExists(atPath: $0.path) }.count
             log("drag out", ["row": title, "reported": name(op), "original still there": "\(still) of \(files.count)", "front app after": front])
+            if was == [true] {
+                log("online only file dragged", ["reported": name(op), "still online only after 3 s": dataless(cloudFile)])
+                makeOnlineOnly()
+            }
             makeFiles()
         }
     }
+    private var startedOnline = false
     func filePromiseProvider(_ p: NSFilePromiseProvider, fileNameForType t: String) -> String { "promised.txt" }
     func filePromiseProvider(_ p: NSFilePromiseProvider, writePromiseTo u: URL, completionHandler done: @escaping (Error?) -> Void) {
         log("promise asked", ["row": title])
@@ -200,7 +231,7 @@ final class UI: NSObject, NSApplicationDelegate, NSWindowDelegate {
         let access = NSButton(title: "Check the access of this app", target: self, action: #selector(accessPressed))
         let left = NSStackView(views: [
             label("1. Drag each row to a folder in Finder, a new mail and a browser upload", bold: true),
-            DragRow("One file", [f[0]]), DragRow("Three files", f), DragRow("One file, copy only", [f[1]], copyOnly: true), DragRow("Arrives after 2 seconds", [f[2]], promise: true),
+            DragRow("One file", [f[0]]), DragRow("Three files", f), DragRow("One file, copy only", [f[1]], copyOnly: true), DragRow("Arrives after 2 seconds", [f[2]], promise: true), DragRow("Online only file", [cloudFile], copyOnly: true),
             label("2. Drag into this box", bold: true), drop,
             label("3. Press Enter once, and click Run once", bold: true), run,
             label("4. Full Disk Access", bold: true), access,
@@ -225,7 +256,7 @@ final class UI: NSObject, NSApplicationDelegate, NSWindowDelegate {
         say("What the tests show appears here.")
         let all = NSStackView(views: [left, scroll])
         all.alignment = .top
-        window = NSWindow(contentRect: NSRect(x: 80, y: 120, width: 900, height: 600), styleMask: [.titled, .closable, .resizable, .miniaturizable], backing: .buffered, defer: false)
+        window = NSWindow(contentRect: NSRect(x: 80, y: 120, width: 900, height: 660), styleMask: [.titled, .closable, .resizable, .miniaturizable], backing: .buffered, defer: false)
         window.title = "Werf trial"
         window.contentView = all
         scroll.heightAnchor.constraint(equalTo: all.heightAnchor).isActive = true
@@ -236,7 +267,7 @@ final class UI: NSObject, NSApplicationDelegate, NSWindowDelegate {
             log(e.type == .keyDown ? "enter" : "click", UI.mark(e))
             return e.type == .keyDown ? nil : e
         }
-        if quiet { window.orderBack(nil); auto() } else { window.makeKeyAndOrderFront(nil); NSApp.activate() }
+        if quiet { window.orderBack(nil); auto() } else { makeOnlineOnly();  window.makeKeyAndOrderFront(nil); NSApp.activate() }
     }
     /// What macOS says about where a key press or click comes from. A real one has process 0.
     static func mark(_ e: NSEvent?) -> [String: Any] {
