@@ -4,4 +4,17 @@ Not decided and not planned. Each one is weighed against the core of Werf before
 
 | Idea | From | What it would be | Core or extra? | Next step |
 |---|---|---|---|---|
-| Workspaces with files, websites and apps | Barry, 23 Dec 2026, after a post about [DockStacks](https://dockstacks.app) | WRF-R38 saves a fixed pair of folders. A workspace could also hold pinned files, websites and apps, and open them all with one shortcut; later also a terminal and a Claude tab. | Pinned files support the core. Starting websites and apps is an extra: that is a launcher, not a file manager. | Barry tries the free DockStacks for a week. Then he decides, after Werf Practice. |
+| Workspaces with files, websites and apps | Barry, 23 Dec 2026, after a post about [DockStacks](https://dockstacks.app) | WRF-R38 saves a fixed pair of folders. A workspace could also hold pinned files, websites and apps, and open them all with one shortcut; later also a terminal and a Claude tab. | Pinned files support the core. Starting websites and apps is an extra: that is a launcher, not a file manager. | Barry tries ClingSpace and DockStacks with two real projects (to-do of 18 Jan 2027). Then he decides, after Werf Practice. |
+
+## Workspaces: notes for the decision
+
+[ClingSpace](https://clingspace.com/) (seen 24 Dec 2026, website only, not tried) sells nearly the same idea as an app of its own: a "Space" per project that points to files, folders, apps, links, snippets, notes and tasks, without moving anything. Barry agreed on 24 Dec 2026 to weigh it as a part of Werf, not as a separate app.
+
+| Take | Leave out | Why |
+|---|---|---|
+| Pinned files and folders from anywhere | Tasks | Quadrant and the to-do boards do that |
+| Links | Snippets | not the job of a file manager |
+| A short note per item, the same in every workspace | Colours and other extras | not needed for the core |
+| A clear sign when a file has moved or is missing | | |
+
+What would make it better than a separate app: each workspace is a plain text file. Claude can then read it too, so "continue with this project" is enough to find its folders and links.
