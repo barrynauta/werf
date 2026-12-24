@@ -1,0 +1,35 @@
+{
+  "SchemaVersion": 2,
+  "Trivy": {
+    "Version": "0.76.2"
+  },
+  "ReportID": "01a2a7dd-a795-7f3a-9215-dab3530edd72",
+  "CreatedAt": "2026-12-24T12:44:11.157998+01:00",
+  "ArtifactName": "~/src/spec-factory-runs/werf-werf-run2b/build/work",
+  "ArtifactType": "filesystem",
+  "Results": [
+    {
+      "Target": "Package.resolved",
+      "Class": "lang-pkgs",
+      "Type": "swift",
+      "Packages": [
+        {
+          "ID": "github.com/apple/swift-argument-parser@1.8.2",
+          "Name": "github.com/apple/swift-argument-parser",
+          "Identifier": {
+            "PURL": "pkg:swift/github.com/apple/swift-argument-parser@1.8.2",
+            "UID": "7e6897b7bc7daaa7"
+          },
+          "Version": "1.8.2",
+          "Locations": [
+            {
+              "StartLine": 4,
+              "EndLine": 12
+            }
+          ],
+          "AnalyzedBy": "swift"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{"timestamp":"2026-12-24T09:47:20.343Z","level":"info","message":"Log started, command: python3 -B /tmp/werf-e1.py"}
+{"timestamp":"2026-12-24T09:47:20.343Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -B /tmp/werf-e1.py"}
+{"timestamp":"2026-12-24T09:47:20.358Z","level":"verbose","message":"python3 -B /tmp/werf-e1.py exited with status 0"}
+{"timestamp":"2026-12-24T09:48:10.323Z","level":"info","message":"Log started, command: python3 -B /tmp/werf-e2.py"}
+{"timestamp":"2026-12-24T09:48:10.323Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -B /tmp/werf-e2.py"}
+{"timestamp":"2026-12-24T09:48:10.338Z","level":"verbose","message":"python3 -B /tmp/werf-e2.py exited with status 0"}
+{"timestamp":"2026-12-24T09:54:19.751Z","level":"info","message":"Log started, command: python3 -B /tmp/werf-e3.py"}
+{"timestamp":"2026-12-24T09:54:19.751Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -B /tmp/werf-e3.py"}
+{"timestamp":"2026-12-24T09:54:19.765Z","level":"verbose","message":"python3 -B /tmp/werf-e3.py exited with status 0"}
+{"timestamp":"2026-12-24T09:54:58.008Z","level":"info","message":"Log started, command: python3 -B /tmp/werf-e4.py"}
+{"timestamp":"2026-12-24T09:54:58.008Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -B /tmp/werf-e4.py"}
+{"timestamp":"2026-12-24T09:54:58.027Z","level":"verbose","message":"python3 -B /tmp/werf-e4.py exited with status 0"}
+{"timestamp":"2026-12-24T09:55:45.773Z","level":"info","message":"Log started, command: python3 -B /tmp/werf-e5.py"}
+{"timestamp":"2026-12-24T09:55:45.773Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -B /tmp/werf-e5.py"}
+{"timestamp":"2026-12-24T09:55:45.788Z","level":"verbose","message":"python3 -B /tmp/werf-e5.py exited with status 0"}
+{"timestamp":"2026-12-24T09:57:01.453Z","level":"info","message":"Log started, command: python3 -B /tmp/werf-e6.py"}
+{"timestamp":"2026-12-24T09:57:01.453Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -B /tmp/werf-e6.py"}
+{"timestamp":"2026-12-24T09:57:01.469Z","level":"verbose","message":"python3 -B /tmp/werf-e6.py exited with status 0"}
+{"timestamp":"2026-12-24T09:57:08.870Z","level":"info","message":"Log started, command: python3 -B /tmp/werf-e7.py"}
+{"timestamp":"2026-12-24T09:57:08.870Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -B /tmp/werf-e7.py"}
+{"timestamp":"2026-12-24T09:57:08.884Z","level":"verbose","message":"python3 -B /tmp/werf-e7.py exited with status 0"}
+{"timestamp":"2026-12-24T09:57:18.379Z","level":"info","message":"Log started, command: python3 -B -"}
+{"timestamp":"2026-12-24T09:57:18.380Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -B -"}
+{"timestamp":"2026-12-24T09:57:18.393Z","level":"verbose","message":"python3 -B - exited with status 0"}
+{"timestamp":"2026-12-24T09:58:20.723Z","level":"info","message":"Log started, command: python3 -B /tmp/werf-e8.py"}
+{"timestamp":"2026-12-24T09:58:20.723Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -B /tmp/werf-e8.py"}
+{"timestamp":"2026-12-24T09:58:20.737Z","level":"verbose","message":"python3 -B /tmp/werf-e8.py exited with status 0"}
+{"timestamp":"2026-12-24T09:58:20.865Z","level":"info","message":"Log started, command: python3 -B -"}
+{"timestamp":"2026-12-24T09:58:20.865Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -B -"}
+{"timestamp":"2026-12-24T09:58:20.878Z","level":"verbose","message":"python3 -B - exited with status 0"}
+{"timestamp":"2026-12-24T09:58:28.478Z","level":"info","message":"Log started, command: python3 -B -"}
+{"timestamp":"2026-12-24T09:58:28.478Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -B -"}
+{"timestamp":"2026-12-24T09:58:28.491Z","level":"verbose","message":"python3 -B - exited with status 0"}
+{"timestamp":"2026-12-24T09:59:08.196Z","level":"info","message":"Log started, command: python3 -B -"}
+{"timestamp":"2026-12-24T09:59:08.196Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -B -"}
+{"timestamp":"2026-12-24T09:59:08.208Z","level":"verbose","message":"python3 -B - exited with status 0"}
+{"timestamp":"2026-12-24T09:59:35.874Z","level":"info","message":"Log started, command: python3 -B -"}
+{"timestamp":"2026-12-24T09:59:35.875Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -B -"}
+{"timestamp":"2026-12-24T09:59:35.889Z","level":"verbose","message":"python3 -B - exited with status 0"}
+{"timestamp":"2026-12-24T10:00:39.423Z","level":"info","message":"Log started, command: python3 -B -"}
+{"timestamp":"2026-12-24T10:00:39.423Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -B -"}
+{"timestamp":"2026-12-24T10:00:39.434Z","level":"verbose","message":"python3 -B - exited with status 0"}
+{"timestamp":"2026-12-24T10:00:50.240Z","level":"info","message":"Log started, command: python3 -B -"}
+{"timestamp":"2026-12-24T10:00:50.240Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -B -"}
+{"timestamp":"2026-12-24T10:00:50.272Z","level":"verbose","message":"python3 -B - exited with status 0"}
+{"timestamp":"2026-12-24T10:00:50.391Z","level":"info","message":"Log started, command: python3 -B Tests/app/run.py us02_online_result us03_exfat_and_selection us03_sizes_hidden_outside us05_drop_place_and_favorite us06_clash_choices us06_ghosts_of_eleven us08_notifications_and_window us09_no_trash us11_trash us13_cut_and_quit us14_log_and_time"}
+{"timestamp":"2026-12-24T10:00:50.392Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -B Tests/app/run.py us02_online_result us03_exfat_and_selection us03_sizes_hidden_outside us05_drop_place_and_favorite us06_clash_choices us06_ghosts_of_eleven us08_notifications_and_window us09_no_trash us11_trash us13_cut_and_quit us14_log_and_time"}
+{"timestamp":"2026-12-24T10:00:50.391Z","level":"info","message":"Log started, command: python3 -B Tests/app/run.py us01_drops_and_clouds us02_quick_look us03_online_size us04_layout us05_finder_and_sections us06_disk_without_trash us06_merge_and_skip us08_quit_now_and_crash us09_undo_refusals us12_all_menus us13_open_and_share us14_settings"}
+{"timestamp":"2026-12-24T10:00:50.392Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -B Tests/app/run.py us01_drops_and_clouds us02_quick_look us03_online_size us04_layout us05_finder_and_sections us06_disk_without_trash us06_merge_and_skip us08_quit_now_and_crash us09_undo_refusals us12_all_menus us13_open_and_share us14_settings"}
+{"timestamp":"2026-12-24T10:00:50.391Z","level":"info","message":"Log started, command: python3 -B Tests/app/run.py us01_into_itself_and_hidden_pane us02_scope_kind_and_more us03_path_back_sort us04_narrow_window us05_missing_and_broken us06_drags us06_no_network us08_quit_question us10_drag_out us12_bar us13_typing_and_rights us14_values_and_restart"}
+{"timestamp":"2026-12-24T10:00:50.392Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -B Tests/app/run.py us01_into_itself_and_hidden_pane us02_scope_kind_and_more us03_path_back_sort us04_narrow_window us05_missing_and_broken us06_drags us06_no_network us08_quit_question us10_drag_out us12_bar us13_typing_and_rights us14_values_and_restart"}
+{"timestamp":"2026-12-24T10:00:50.391Z","level":"info","message":"Log started, command: python3 -B Tests/app/run.py us01_other_disk_and_eleven us02_silent_and_not_indexed us03_protected us04_restart_with_gone_folder us05_places us06_folder_in_itself_name us08_cancel_and_undo us08_short_run_is_silent us10_drops us12_filters us14_files"}
+{"timestamp":"2026-12-24T10:00:50.391Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -B Tests/app/run.py us01_other_disk_and_eleven us02_silent_and_not_indexed us03_protected us04_restart_with_gone_folder us05_places us06_folder_in_itself_name us08_cancel_and_undo us08_short_run_is_silent us10_drops us12_filters us14_files"}
+{"timestamp":"2026-12-24T10:00:50.392Z","level":"info","message":"Log started, command: python3 -B Tests/app/run.py us01_downloads_newest_first us02_plain_words us03_gone_folders us04_divider us05_eject us06_copy_move_undo us06_hidden_same_changed us08_pause_and_go_on us09_recent_moves us11_trash_folder us13_names us14_release"}
+{"timestamp":"2026-12-24T10:00:50.392Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -B Tests/app/run.py us01_downloads_newest_first us02_plain_words us03_gone_folders us04_divider us05_eject us06_copy_move_undo us06_hidden_same_changed us08_pause_and_go_on us09_recent_moves us11_trash_folder us13_names us14_release"}
+{"timestamp":"2026-12-24T10:00:50.392Z","level":"info","message":"Log started, command: python3 -B Tests/app/run.py us02_find us03_active_pane us03_protected_by_path us04_tabs us05_recent_ten us06_for_all_and_compare us08_disk_pulled us09_moves_later us11_locked_and_link us12_finder_keys us14_labels"}
+{"timestamp":"2026-12-24T10:00:50.392Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -B Tests/app/run.py us02_find us03_active_pane us03_protected_by_path us04_tabs us05_recent_ten us06_for_all_and_compare us08_disk_pulled us09_moves_later us11_locked_and_link us12_finder_keys us14_labels"}
+{"timestamp":"2026-12-24T10:01:20.393Z","level":"verbose","message":"python3 -B Tests/app/run.py us01_other_disk_and_eleven us02_silent_and_not_indexed us03_protected us04_restart_with_gone_folder us05_places us06_folder_in_itself_name us08_cancel_and_undo us08_short_run_is_silent us10_drops us12_filters us14_files exited with status 0"}
+{"timestamp":"2026-12-24T10:01:20.756Z","level":"verbose","message":"python3 -B Tests/app/run.py us02_online_result us03_exfat_and_selection us03_sizes_hidden_outside us05_drop_place_and_favorite us06_clash_choices us06_ghosts_of_eleven us08_notifications_and_window us09_no_trash us11_trash us13_cut_and_quit us14_log_and_time exited with status 0"}
+{"timestamp":"2026-12-24T10:01:22.685Z","level":"verbose","message":"python3 -B Tests/app/run.py us01_into_itself_and_hidden_pane us02_scope_kind_and_more us03_path_back_sort us04_narrow_window us05_missing_and_broken us06_drags us06_no_network us08_quit_question us10_drag_out us12_bar us13_typing_and_rights us14_values_and_restart exited with status 0"}
+{"timestamp":"2026-12-24T10:01:22.822Z","level":"verbose","message":"python3 -B Tests/app/run.py us01_drops_and_clouds us02_quick_look us03_online_size us04_layout us05_finder_and_sections us06_disk_without_trash us06_merge_and_skip us08_quit_now_and_crash us09_undo_refusals us12_all_menus us13_open_and_share us14_settings exited with status 0"}
+{"timestamp":"2026-12-24T10:01:23.052Z","level":"verbose","message":"python3 -B Tests/app/run.py us01_downloads_newest_first us02_plain_words us03_gone_folders us04_divider us05_eject us06_copy_move_undo us06_hidden_same_changed us08_pause_and_go_on us09_recent_moves us11_trash_folder us13_names us14_release exited with status 0"}
+{"timestamp":"2026-12-24T10:01:27.365Z","level":"verbose","message":"python3 -B Tests/app/run.py us02_find us03_active_pane us03_protected_by_path us04_tabs us05_recent_ten us06_for_all_and_compare us08_disk_pulled us09_moves_later us11_locked_and_link us12_finder_keys us14_labels exited with status 0"}
+{"timestamp":"2026-12-24T10:03:49.996Z","level":"info","message":"Log started, command: python3 -B -"}
+{"timestamp":"2026-12-24T10:03:49.996Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -B -"}
+{"timestamp":"2026-12-24T10:03:50.007Z","level":"verbose","message":"python3 -B - exited with status 0"}
+{"timestamp":"2026-12-24T10:03:50.140Z","level":"info","message":"Log started, command: python3 -B /tmp/werf-e9.py"}
+{"timestamp":"2026-12-24T10:03:50.140Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -B /tmp/werf-e9.py"}
+{"timestamp":"2026-12-24T10:03:50.155Z","level":"verbose","message":"python3 -B /tmp/werf-e9.py exited with status 0"}
+{"timestamp":"2026-12-24T10:04:18.534Z","level":"info","message":"Log started, command: python3 -B -"}
+{"timestamp":"2026-12-24T10:04:18.534Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -B -"}
+{"timestamp":"2026-12-24T10:04:18.549Z","level":"verbose","message":"python3 -B - exited with status 0"}
+{"timestamp":"2026-12-24T10:05:37.506Z","level":"info","message":"Log started, command: python3 -B -"}
+{"timestamp":"2026-12-24T10:05:37.506Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -B -"}
+{"timestamp":"2026-12-24T10:05:37.517Z","level":"verbose","message":"python3 -B - exited with status 0"}
+{"timestamp":"2026-12-24T10:07:13.976Z","level":"info","message":"Log started, command: python3 -B /tmp/werf-mut.py"}
+{"timestamp":"2026-12-24T10:07:13.976Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -B /tmp/werf-mut.py"}
+{"timestamp":"2026-12-24T10:07:13.992Z","level":"verbose","message":"python3 -B /tmp/werf-mut.py exited with status 0"}
+{"timestamp":"2026-12-24T10:09:08.774Z","level":"info","message":"Log started, command: python3 -B Tests/app/run.py us01_into_itself_and_hidden_pane us02_scope_kind_and_more us03_path_back_sort us04_narrow_window us05_missing_and_broken us06_drags us06_no_network us08_quit_question us10_drag_out us12_bar us13_typing_and_rights us14_values_and_restart"}
+{"timestamp":"2026-12-24T10:09:08.774Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -B Tests/app/run.py us01_into_itself_and_hidden_pane us02_scope_kind_and_more us03_path_back_sort us04_narrow_window us05_missing_and_broken us06_drags us06_no_network us08_quit_question us10_drag_out us12_bar us13_typing_and_rights us14_values_and_restart"}
+{"timestamp":"2026-12-24T10:09:08.774Z","level":"info","message":"Log started, command: python3 -B Tests/app/run.py us02_online_result us03_exfat_and_selection us03_sizes_hidden_outside us05_drop_place_and_favorite us06_clash_choices us06_ghosts_of_eleven us08_notifications_and_window us09_no_trash us11_trash us13_cut_and_quit us14_log_and_time"}
+{"timestamp":"2026-12-24T10:09:08.774Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -B Tests/app/run.py us02_online_result us03_exfat_and_selection us03_sizes_hidden_outside us05_drop_place_and_favorite us06_clash_choices us06_ghosts_of_eleven us08_notifications_and_window us09_no_trash us11_trash us13_cut_and_quit us14_log_and_time"}
+{"timestamp":"2026-12-24T10:09:08.774Z","level":"info","message":"Log started, command: python3 -B Tests/app/run.py us01_downloads_newest_first us02_plain_words us03_gone_folders us04_divider us05_eject us06_copy_move_undo us06_hidden_same_changed us08_pause_and_go_on us09_recent_moves us11_trash_folder us13_names us14_release"}
+{"timestamp":"2026-12-24T10:09:08.774Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -B Tests/app/run.py us01_downloads_newest_first us02_plain_words us03_gone_folders us04_divider us05_eject us06_copy_move_undo us06_hidden_same_changed us08_pause_and_go_on us09_recent_moves us11_trash_folder us13_names us14_release"}
+{"timestamp":"2026-12-24T10:09:08.774Z","level":"info","message":"Log started, command: python3 -B Tests/app/run.py us02_find us03_active_pane us03_protected_by_path us04_tabs us05_recent_ten us06_for_all_and_compare us08_disk_pulled us09_moves_later us11_locked_and_link us12_finder_keys us14_labels"}
+{"timestamp":"2026-12-24T10:09:08.774Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -B Tests/app/run.py us02_find us03_active_pane us03_protected_by_path us04_tabs us05_recent_ten us06_for_all_and_compare us08_disk_pulled us09_moves_later us11_locked_and_link us12_finder_keys us14_labels"}
+{"timestamp":"2026-12-24T10:09:08.774Z","level":"info","message":"Log started, command: python3 -B Tests/app/run.py us01_other_disk_and_eleven us02_silent_and_not_indexed us03_protected us04_restart_with_gone_folder us05_places us06_folder_in_itself_name us08_cancel_and_undo us08_short_run_is_silent us10_drops us12_filters us14_files"}
+{"timestamp":"2026-12-24T10:09:08.774Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -B Tests/app/run.py us01_other_disk_and_eleven us02_silent_and_not_indexed us03_protected us04_restart_with_gone_folder us05_places us06_folder_in_itself_name us08_cancel_and_undo us08_short_run_is_silent us10_drops us12_filters us14_files"}
+{"timestamp":"2026-12-24T10:09:08.774Z","level":"info","message":"Log started, command: python3 -B Tests/app/run.py us01_drops_and_clouds us02_quick_look us03_online_size us04_layout us05_finder_and_sections us06_disk_without_trash us06_merge_and_skip us08_quit_now_and_crash us09_undo_refusals us12_all_menus us13_open_and_share us14_settings"}
+{"timestamp":"2026-12-24T10:09:08.774Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -B Tests/app/run.py us01_drops_and_clouds us02_quick_look us03_online_size us04_layout us05_finder_and_sections us06_disk_without_trash us06_merge_and_skip us08_quit_now_and_crash us09_undo_refusals us12_all_menus us13_open_and_share us14_settings"}
+{"timestamp":"2026-12-24T10:09:25.432Z","level":"verbose","message":"python3 -B Tests/app/run.py us02_find us03_active_pane us03_protected_by_path us04_tabs us05_recent_ten us06_for_all_and_compare us08_disk_pulled us09_moves_later us11_locked_and_link us12_finder_keys us14_labels exited with status 0"}
+{"timestamp":"2026-12-24T10:09:28.232Z","level":"verbose","message":"python3 -B Tests/app/run.py us01_other_disk_and_eleven us02_silent_and_not_indexed us03_protected us04_restart_with_gone_folder us05_places us06_folder_in_itself_name us08_cancel_and_undo us08_short_run_is_silent us10_drops us12_filters us14_files exited with status 0"}
+{"timestamp":"2026-12-24T10:09:28.488Z","level":"verbose","message":"python3 -B Tests/app/run.py us02_online_result us03_exfat_and_selection us03_sizes_hidden_outside us05_drop_place_and_favorite us06_clash_choices us06_ghosts_of_eleven us08_notifications_and_window us09_no_trash us11_trash us13_cut_and_quit us14_log_and_time exited with status 0"}
+{"timestamp":"2026-12-24T10:09:29.175Z","level":"verbose","message":"python3 -B Tests/app/run.py us01_drops_and_clouds us02_quick_look us03_online_size us04_layout us05_finder_and_sections us06_disk_without_trash us06_merge_and_skip us08_quit_now_and_crash us09_undo_refusals us12_all_menus us13_open_and_share us14_settings exited with status 0"}
+{"timestamp":"2026-12-24T10:09:29.600Z","level":"verbose","message":"python3 -B Tests/app/run.py us01_downloads_newest_first us02_plain_words us03_gone_folders us04_divider us05_eject us06_copy_move_undo us06_hidden_same_changed us08_pause_and_go_on us09_recent_moves us11_trash_folder us13_names us14_release exited with status 0"}
+{"timestamp":"2026-12-24T10:09:29.939Z","level":"verbose","message":"python3 -B Tests/app/run.py us01_into_itself_and_hidden_pane us02_scope_kind_and_more us03_path_back_sort us04_narrow_window us05_missing_and_broken us06_drags us06_no_network us08_quit_question us10_drag_out us12_bar us13_typing_and_rights us14_values_and_restart exited with status 0"}
+{"timestamp":"2026-12-24T10:10:02.894Z","level":"info","message":"Log started, command: python3 -B -"}
+{"timestamp":"2026-12-24T10:10:02.894Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -B -"}
+{"timestamp":"2026-12-24T10:10:02.918Z","level":"verbose","message":"python3 -B - exited with status 0"}
+{"timestamp":"2026-12-24T10:10:53.472Z","level":"info","message":"Log started, command: python3 -B reports/coverage.py 0"}
+{"timestamp":"2026-12-24T10:10:53.472Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -B reports/coverage.py 0"}
+{"timestamp":"2026-12-24T10:10:54.362Z","level":"verbose","message":"python3 -B reports/coverage.py 0 exited with status 0"}
+{"timestamp":"2026-12-24T10:12:46.568Z","level":"info","message":"Log started, command: python3 -B reports/coverage.py 223 tests in 26 suites, all passed."}
+{"timestamp":"2026-12-24T10:12:46.568Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -B reports/coverage.py 223 tests in 26 suites, all passed."}
+{"timestamp":"2026-12-24T10:12:47.041Z","level":"verbose","message":"python3 -B reports/coverage.py 223 tests in 26 suites, all passed. exited with status 0"}
+{"timestamp":"2026-12-24T10:13:05.033Z","level":"info","message":"Log started, command: python3 -B reports/app-times.py start folders"}
+{"timestamp":"2026-12-24T10:13:05.034Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -B reports/app-times.py start folders"}
+{"timestamp":"2026-12-24T10:13:36.661Z","level":"verbose","message":"python3 -B reports/app-times.py start folders exited with status 0"}
+{"timestamp":"2026-12-24T10:15:09.392Z","level":"info","message":"Log started, command: python3 -B Tests/app/smoke.py"}
+{"timestamp":"2026-12-24T10:15:09.392Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -B Tests/app/smoke.py"}
+{"timestamp":"2026-12-24T10:15:09.843Z","level":"verbose","message":"python3 -B Tests/app/smoke.py exited with status 0"}
+{"timestamp":"2026-12-24T10:15:17.953Z","level":"info","message":"Log started, command: python3 -B -"}
+{"timestamp":"2026-12-24T10:15:17.953Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -B -"}
+{"timestamp":"2026-12-24T10:15:17.968Z","level":"verbose","message":"python3 -B - exited with status 0"}
