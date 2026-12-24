@@ -1,12 +1,12 @@
 # Ideas for later
 
-Not decided and not planned. Each one is weighed against the core of Werf before it becomes a requirement.
+Not part of the current version. Each one is weighed against the core of Werf before it becomes a requirement.
 
 | Idea | From | What it would be | Core or extra? | Next step |
 |---|---|---|---|---|
-| Workspaces with files, websites and apps | Barry, 23 Dec 2026, after a post about [DockStacks](https://dockstacks.app) | WRF-R38 saves a fixed pair of folders. A workspace could also hold pinned files, websites and apps, and open them all with one shortcut; later also a terminal and a Claude tab. | Pinned files support the core. Starting websites and apps is an extra: that is a launcher, not a file manager. | Barry tries ClingSpace and DockStacks with two real projects (to-do of 18 Jan 2027). Then he decides, after Werf Practice. |
+| Workspaces with files, websites and apps | Barry, 23 Dec 2026, after a post about [DockStacks](https://dockstacks.app) | WRF-R38 saves a fixed pair of folders. A workspace could also hold pinned files, websites and apps, and open them all with one shortcut; later also a terminal and a Claude tab. | Pinned files support the core. Starting websites and apps is an extra: that is a launcher, not a file manager. | **Wanted for a next version** (Barry, 24 Dec 2026), not for this one. Barry tries ClingSpace and DockStacks with two real projects (to-do of 18 Jan 2027). What he uses there decides what goes in. Requirements and a cost estimate come after that, for his approval. |
 
-## Workspaces: notes for the decision
+## Workspaces: notes for the requirements
 
 [ClingSpace](https://clingspace.com/) (seen 24 Dec 2026, website only, not tried) sells nearly the same idea as an app of its own: a "Space" per project that points to files, folders, apps, links, snippets, notes and tasks, without moving anything. Barry agreed on 24 Dec 2026 to weigh it as a part of Werf, not as a separate app.
 
