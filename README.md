@@ -1,6 +1,6 @@
 # Werf
 
-[![License](https://img.shields.io/github/license/barrynauta/werf)](LICENSE) ![Platform](https://img.shields.io/badge/platform-macOS%2014%2B-lightgrey?logo=apple) ![Swift](https://img.shields.io/badge/Swift-5.9-F05138?logo=swift&logoColor=white)
+[![License](https://img.shields.io/github/license/barrynauta/werf)](LICENSE) ![Platform](https://img.shields.io/badge/platform-macOS%2027%2B-lightgrey?logo=apple) ![Swift](https://img.shields.io/badge/Swift-6-F05138?logo=swift&logoColor=white)
 
 <p align="center"><img src="docs/logo.png" alt="Werf logo: a yellow duckling with a safety helmet next to a wooden boat that carries two blue folders" width="320"></p>
 
