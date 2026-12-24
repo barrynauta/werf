@@ -26,3 +26,7 @@ Run 1 approved by the owner on 23 Dec 2026 ("yes", 111 criteria, 50 to 70 USD). 
 | Approval | the owner, 23 Dec 2026 ("yes"): the changed steps 1 to 4 and the start |
 
 Start after the yes, from `factory/`: `./factory extend werf run1 run2`, then `./factory run werf run2 --from write`.
+
+## Runs 2 and 2b, result (24 Dec 2026)
+
+Both good enough. Run 2b is the build to use: 254 of 255 criteria, no failed scenario. See the [run journal](../factory/components/werf/RUN-JOURNAL.md).

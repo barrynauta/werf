@@ -56,4 +56,36 @@ Own check by the operator, apart from the suite:
 
 - Why the suite missed O1: the test build uses a made-up world in a test folder, so macOS never asks there. A first start of the real app belongs in the checks of a personal app.
 - The smoke test passed, `Werf.app` holds nothing of the test build, and no test disk was left mounted.
-- Waiting for the owner: a small repair of O1 to O5.
+- The owner approved a small repair of O1 to O5 ("yes", 24 Dec 2026), for at most 20 USD.
+
+## 24 Dec 2026: run 2b, the repair of O1 to O5
+
+- 10:40 to 13:29, engine cc0452a, a copy of run 2 (`./factory baseline werf run2 run2b`, patch round 1 of 2). Real cost about 14.4 USD: the builder 11.2, the design review 1.5, two reports 1.7. The engine reports 105.67, for the reason named at run 2.
+- Verdict **GOOD ENOUGH**: 254 of 255 criteria. Scenarios: 367 passed, 0 failed, 13 not run (11 for a person). A second round gave the same results. Everything that passed in run 2 still passes.
+- The builder repaired all five, each with a test of its own that fails without the repair. Its choices are at the top of `runs/run2b/build/DEVIATIONS.md`.
+
+| # | Checked by the operator, apart from the builder |
+|---|---|
+| O1 | `Werf.app` opened in a clean copy of the test Mac. Before: macOS asks a question and the main thread hangs in `open()`. After, also with the signed app: no question, and the main thread is free. |
+| O2 | Three new scenarios, `corner_run2b.feature`: all three failed on run 2 and pass now. |
+| O3, O4, O5 | Not checked apart from the builder's own tests. |
+
+Changes by the operator during the run:
+
+- No agent wrote user interface tests again (step 60), because the suite was unchanged except for `corner_run2b.feature`. The first round on the screen was started by hand with `ui_vm.py`.
+- The engine stopped at 12:15 because its files changed: the owner merged a new status view into SAIL from another session. That code only reads. The step was run again with a separate copy of the pinned engine.
+- US-10 AC11 then failed once. Cause: a timing fault in the test. Werf puts the file in place and then removes its temporary folder, and the test looked in between. The step now waits for the end, and also requires that no temporary folder is left. It passed 15 of 15 times, and the second round, the count and the report were made again. The build did not change. The first round is from before this change of the step.
+
+Also checked:
+
+- Werf opened no network connection (`lsof`, five looks after a start) and does not link a network framework. This was needed because the scenario of US-2 AC6 cannot fail.
+- The two "secrets" of the scan are a temporary token of the build agent in a build cache. That cache is not in the repository.
+
+For the next repair, both read in the code by the design review and by the operator, and not reproduced:
+
+| # | Finding | Effect |
+|---|---|---|
+| O6 | When the end line of an item cannot be written to the journal, as with a full start disk, the run throws and its undo data is dropped (`Runner.runItem`, `OperationQueue`). | the undo of that run can be lost |
+| O7 | "Empty Trash" does not go through the queue that quit and eject look at (`TrashKeeper`, `AppModel.quit`). | Werf can quit halfway without a question, and a part of the Trash stays |
+
+Waiting for the owner: his own check of the app, with the eight criteria for a person.

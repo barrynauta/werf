@@ -241,3 +241,5 @@ One entry per event, newest last. Entries are never rewritten; a correction is a
 - Barry accepted 04-r1 V1 to V4 (D20). Counts: 253 criteria (183 main, 70 corner), 453 texts. Steps 1 to 4 wait for one approval.
 - The two barrels for the Trash are in `04-ux-ui/art/`, cut out from the pictures of the owner.
 - Barry approved steps 1 to 4, with D18 to D20 and the three pictures. Next is step 5, the build plan.
+- 24 Dec 2026: steps 5 and 6, the app of phase 1 is built and repaired (runs 2 and 2b), good enough with 254 of 255 criteria. Waiting for Barry's own check. See `factory/components/werf/RUN-JOURNAL.md`.
+- Barry approved the requirements of Werf Practice (D23, WRF-R93 to WRF-R99, P1 to P3) and wants workspaces in a next version, see `docs/`. Neither is worked into the seven steps yet.
