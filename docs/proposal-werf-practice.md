@@ -1,6 +1,6 @@
 # Proposal: Werf Practice, a version to try without risk
 
-Status: **draft, 24 Dec 2026**. Barry agreed the idea on 23 Dec 2026 (D23). The requirements, the texts and the estimate below wait for his approval. Nothing is built.
+Status: **approved by Barry on 24 Dec 2026**: WRF-R93 to WRF-R99 and the answers to P1, P2 and P3. Not yet carried into the seven steps. Building it needs a separate yes, with a better estimate. Nothing is built.
 
 ## The idea
 
@@ -10,7 +10,7 @@ The promise, in one text everywhere: **"Werf Practice cannot change your own fil
 
 Werf itself keeps running outside the sandbox (ADR-001).
 
-## Requirements (to approve)
+## Requirements (approved 24 Dec 2026)
 
 | Id | Requirement | Why |
 |---|---|---|
@@ -79,9 +79,9 @@ Not tried yet, and checked first in the build because the design depends on it:
 - file events, Spotlight and Quick Look inside the sandbox. If Spotlight does not work there, search in Werf Practice walks through the practice folder;
 - the standard folders in an app's container can be links to the real Desktop and Downloads. The practice folder is therefore a folder of its own, and those links are never shown.
 
-## Questions for Barry
+## Questions, answered by Barry on 24 Dec 2026
 
-| # | Question | Proposed answer |
+| # | Question | Answer |
 |---|---|---|
 | P1 | Is Werf Practice built before the terminal and Claude parts? | Yes. It is small, and it is how others get to know Werf. |
 | P2 | May others also build Werf itself without your certificate? | Yes. macOS then asks for its permissions again after each new build. |
