@@ -57,3 +57,9 @@ Still open: what the ForkLift trial shows to be missing.
 The clickable mock-up, as it was on 23 Dec 2026. All folders and files in it are made up; the app itself is being built, and its first version has fewer parts than this picture.
 
 <img src="docs/mockup.png" alt="Mock-up of Werf: a sidebar with favorites, recent folders, cloud drives and Claude sessions, a wooden boat to drop files on, and two panes side by side with a project folder and its backup" width="900">
+
+## Later: workspaces
+
+<img src="docs/workspaces.png" alt="Workspaces icon: a wooden desk with a lamp, a plant, a desk pad and a letter tray, on a sandy base" width="160" align="right">
+
+An idea for a version after the first, not in the current plan. A workspace in the first version is a saved pair of folders (WRF-R38). Later it could hold everything one job needs: pinned files, websites and apps, opened together with one shortcut, and later a terminal and a Claude tab as well. Apps such as [DockStacks](https://dockstacks.app) do a part of this on their own. In Werf it would sit next to the files. What goes in is decided after trying it on two real projects first.
