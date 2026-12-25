@@ -133,7 +133,7 @@ FLOW.04, FLOW.05, FLOW.07, FLOW.11, FLOW.12, FLOW.15 and FLOW.17 to FLOW.19 are 
 
 ## Build phase 2
 
-Drafted by AI on 25 Dec 2026 from the approved steps 1 and 2, not approved yet: the boat, the terminal and Claude (ARCHITECTURE.md 8.1). The rules for main and corner criteria are those of phase 1.
+Drafted by AI on 25 Dec 2026 from the approved steps 1 and 2, approved the same day: the boat, the terminal and Claude (ARCHITECTURE.md 8.1). The rules for main and corner criteria are those of phase 1.
 
 | Story | Group | Title | Priority | Main | Corner |
 |---|---|---|---|---|---|
