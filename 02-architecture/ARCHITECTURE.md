@@ -537,7 +537,7 @@ A refusal is the same kind of answer with `isError: true` and, as its text, the 
 
 An item is `{path, name, size, modified, kind}`; `modified` is a time as in 5.3, `kind` is `file`, `folder` or `link`. Never contents. A listing of a folder is not a tool, because a session can list a folder itself.
 
-A step: `{"kind": "move", "from": "/Users/x/a.pdf", "to": "/Users/x/Archive/a.pdf"}`; `rename` has the same form, `makeFolder` only `to`, `trash` only `from`. Paths are absolute. When the second pane is hidden, `open_folder` still makes the tab there, and a mark shows it (step 4).
+A step: `{"kind": "move", "from": "/Users/x/a.pdf", "to": "/Users/x/Archive/a.pdf"}`; `copy` and `rename` have the same form, `makeFolder` only `to`, `trash` only `from`. Paths are absolute. When the second pane is hidden, `open_folder` still makes the tab there, and a mark shows it (step 4).
 
 ### 5.5 Local socket and hook reports (I5)
 
@@ -828,7 +828,7 @@ Phase 2:
 | `ghost.plan.from`, `ghost.plan.to`, `ghost.plan.folder:<n>`, `ghost.plan.mark:<n>` | the parts of a plan of a session |
 | `chg.which`, `chg.row:<name>`, with `:putBack`, `:mine` and `:old`; `chg.before`, `chg.now` | the changes view |
 | `settings:always:<n>`, `settings:always:<n>:remove`, `settings:now:<n>`, `settings:now:<n>:takeBack` | the two lists of the fifth tab |
-| `dialog:commands`, `dialog:entries` | the two parts of D11 |
+| `conn.title`, `dialog:commands`, `dialog:entries` | the title and the two parts of D11 |
 
 A button with a fixed text has its text key as identifier, as above, in the half or notice it stands in when it can stand more than once. Real drags end on `boat`, `lower:<half>:content`, `lower:<half>:tab:<n>` or `sidebar:sessions:<n>`.
 
@@ -917,10 +917,10 @@ These values are in files that another program can edit (5.3). Werf keeps in its
 | A plan from a session ran in Werf | no extra copy. When the run ends, its moves, renames, new folders and items that went to the Trash are added to the list as `reported`, with old and new place. Putting back uses these, also after a restart. When the Trash was emptied, the item is only listed |
 | Claude edits or writes a file | a copy from just before, made by WerfLink (5.5): a clone on the same disk, else a plain copy, up to 100 MB |
 | Claude runs a command (A1) | a clone of the session's folder just before. After the command Werf compares sizes and dates, keeps only the items that were changed or deleted, up to 100 MB each, and removes the rest |
-| No file event in the folder during the command, after macOS has handed over the events that still wait | the clone is thrown away without comparing |
+| Nothing changed during the command | Werf always compares the folder with its list, because a missed file event would hide a deleted file, and then throws the clone away (D28) |
 | No report after the tool, for example when the user refused the permission | at the end of the turn or session Werf compares, keeps the copy when something changed and removes it when not |
 
-Clones share their disk space with the original until one of them changes. Commands that run at the same moment in one folder share one clone. No folder clone is made when the folder is the home folder or a disk's top folder, holds more than 20,000 items, lies in a cloud drive or on another disk than the state folder; then the command's effects are only listed, and Werf says so in a quiet line when the session starts. The folder clone is a setting, on at the start; switched off, the same line shows (D12). Changes found through a command are marked "probably this session", because another program can write in the same moments.
+Clones share their disk space with the original until one of them changes. Commands that run at the same moment in one folder share one clone. No folder clone is made when the folder is the home folder or a disk's top folder, holds more than 20,000 items, lies in a cloud drive or on another disk than the state folder; then the command's effects are only listed, and Werf says so in a quiet line when the session starts. Above 150,000 items, for the home folder and for a disk that needs Full Disk Access while Werf does not have it, they are not listed either (D28). The folder clone is a setting, on at the start; switched off, the same line shows (D12). Changes found through a command are marked "probably this session", because another program can write in the same moments.
 
 Recorded is every session whose hooks reach Werf while `claudeOn` is on, whether it is allowed to look or not: it learns nothing from it, and the user can put its changes back. While the switch is off, nothing is recorded.
 
@@ -1094,7 +1094,7 @@ Menu items, window areas and the parts of the one bar appear with the phase that
 ### 9.1 Limits that stay
 
 - A program that runs with the user's rights can always change files, Werf's data and Werf itself. Sections 6.4 and 6.5 make it visible and harder, not impossible.
-- What a command changes outside the session's folder, in a cloud drive, in a very large folder, or after it went to the background is at best listed. The same holds for work done while Werf was closed.
+- What a command changes outside the session's folder, in a cloud drive, in a very large folder, or after it went to the background is at best listed. Above 150,000 items, and for the home folder, it is not listed (D28). The same holds for work done while Werf was closed.
 - The copy before a change is made before Claude Code asks for permission. What the user changes while that question is open can show as a change of the session. Putting back shows ghost files first, and the version that is replaced goes to the Trash.
 - The connection reads Claude Code's process, signature and files. An update of Claude Code can break this; then sessions show as `unknown` or must be allowed by hand. Check it after each update.
 - Without a safe rename (some network disks and formats), another program can take a name in the short moment between check and rename.
