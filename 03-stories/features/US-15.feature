@@ -118,6 +118,7 @@ Feature: US-15 [macOS] Collect files on the boat and launch them
     Given 2 items are on the boat, and two Claude tabs wait at an empty prompt
     When the user picks "Send to Claude"
     Then the paths stand at the prompt of the tab that was used last, and that tab is in front
+    And a message names the session and the number of items, and nothing is sent
 
   @AC_US-15_AC19 @main @FLOW.07 @WRF-R26
   Scenario: US-15 AC19 (main)

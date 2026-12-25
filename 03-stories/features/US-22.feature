@@ -74,5 +74,5 @@ Feature: US-22 [macOS] The new parts are as light, private and safe as the rest
   @AC_US-22_AC12 @main @WRF-R55
   Scenario: US-22 AC12 (main)
     Given a person who has not read a manual
-    When the person does the main tasks of phase 2
-    Then all of them succeed
+    When the person does each task of the stories US-15 to US-21 once
+    Then all of them succeed; a task that needs an explanation is a fault
