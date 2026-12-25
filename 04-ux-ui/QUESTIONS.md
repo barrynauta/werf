@@ -15,4 +15,4 @@ Approver cell: empty or "proposed" while open; "<date>: accepted as proposed", "
 
 | # | Question | Proposed answer | Why, and the cost of a no | Level | Affects | Approver |
 |---|---|---|---|---|---|---|
-| U5 | The stories say "Add to Stack", the mock-up says "Put on the boat". What does the menu say? | "Put on the Boat", with Cmd-B. The word "stack" is then nowhere on the screen. | You see a boat and not a stack, and every task must work without a manual (S10). A no means "Add to Stack", as in Path Finder's drop stack. | story | US-15, WRF-R24, SC10 | |
+| U5 | The stories say "Add to Stack", the mock-up says "Put on the boat". What does the menu say? | "Put on the Boat", with Cmd-B. The word "stack" is then nowhere on the screen. | You see a boat and not a stack, and every task must work without a manual (S10). A no means "Add to Stack", as in Path Finder's drop stack. | story | US-15, WRF-R24, SC10 | 25 Dec 2026: accepted as proposed. |

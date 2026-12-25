@@ -114,7 +114,7 @@ Every action has a line in the menu bar and in the one bar (`>`), so every actio
 - **Kept free for later phases**, from the mock-up: Cmd-B (stack), Cmd-J (lower area), Option-1 to Option-3 (lenses).
 - On some keyboards, such as Belgian and German, `\`, `[` and `]` need Option. There the user picks another key in SC9.
 
-## 5. Build phase 2 (draft)
+## 5. Build phase 2
 
 ```mermaid
 flowchart LR

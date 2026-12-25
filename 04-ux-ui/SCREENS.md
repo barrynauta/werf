@@ -542,9 +542,9 @@ US-7 (23 criteria) is a story of the core and is tested without a window. What t
 
 Mapped: 240 of 263 criteria, of which 7 need no screen; the other 23 are US-7.
 
-## 7. Build phase 2 (draft): the boat, the terminal and Claude
+## 7. Build phase 2: the boat, the terminal and Claude
 
-Status: draft, 25 Dec 2026, not approved. For US-15 to US-22. Sections 1 to 6 stay as they are, except for the rows named here. Look: the same mock-up, which already shows the boat, the lower area, the session list and the panel with changes. Sketches with the real texts: [wireframes/](wireframes/README.md).
+Status: approved by Barry (designer), 25 Dec 2026. For US-15 to US-22. Sections 1 to 6 stay as they are, except for the rows named here. Look: the same mock-up, which already shows the boat, the lower area, the session list and the panel with changes. Sketches with the real texts: [wireframes/](wireframes/README.md).
 
 ### 7.1 What changes in the screens of phase 1
 

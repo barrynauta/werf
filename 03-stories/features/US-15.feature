@@ -15,7 +15,7 @@ Feature: US-15 [macOS] Collect files on the boat and launch them
   @AC_US-15_AC2 @main @WRF-R24
   Scenario: US-15 AC2 (main)
     Given 2 files in one folder are on the boat
-    When the user adds 1 file from another folder with "Add to Stack"
+    When the user adds 1 file from another folder with "Put on the Boat"
     Then the boat holds 3 items
 
   @AC_US-15_AC3 @main @WRF-R25
@@ -68,8 +68,8 @@ Feature: US-15 [macOS] Collect files on the boat and launch them
   @AC_US-15_AC10 @main @WRF-R76
   Scenario: US-15 AC10 (main)
     Given the sidebar is hidden, and 1 file is selected
-    When the user picks "Add to Stack" in the one bar
-    Then the file is on the stack, and a message says so
+    When the user picks "Put on the Boat" in the one bar
+    Then the file is on the boat, and a message says so
 
   @AC_US-15_AC11 @main @WRF-R76
   Scenario: US-15 AC11 (main)
