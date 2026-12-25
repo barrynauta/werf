@@ -570,17 +570,28 @@ Status: approved by Barry (designer), 25 Dec 2026. For US-15 to US-22. Sections 
 #### SC10 Boat
 
 - **Purpose:** collect items from several folders, then do one thing with all of them.
-- **Reached from:** the sidebar (`boat.aria`), always in view; Cmd-B and `cmd.putOnBoat` also work with the sidebar hidden. Sketch: [boat.svg](wireframes/boat.svg). Pictures: [boat-hull.png](art/boat-hull.png), [boat-front.png](art/boat-front.png) and [boat-water.png](art/boat-water.png).
+- **Reached from:** the sidebar (`boat.aria`), always in view; Cmd-B and `cmd.putOnBoat` also work with the sidebar hidden. Sketch: [boat.svg](wireframes/boat.svg). Pictures, made by Barry: [boat-empty.png](art/boat-empty.png), [boat-10mb.png](art/boat-10mb.png), [boat-100mb.png](art/boat-100mb.png), [boat-1gb.png](art/boat-1gb.png), [boat-10gb.png](art/boat-10gb.png), [boat-more.png](art/boat-more.png).
 
 | Element | Text key | Notes |
 |---|---|---|
-| Picture | none | up to seven large icons of the items, 18 by 23 points, stacked in two rows in the boat: behind its front edge and never past its ends, however many there are |
+| Picture | none | one of six, by the total size; it does not show how many items there are. 180 points wide, 100 high |
 | Line under it | `boat.empty`, `boat.load`, `boat.loadCounting` | |
 | Button | `boat.launch` | only with items on board |
 | Launch menu | `boat.moveHere`, `boat.copyHere`, `boat.toClaude`, `boat.airDrop`, `boat.unload` | "here" is the folder of the active pane; its name stands dimmed behind the first two |
 | Panel, after a click on the picture or the line | `boat.title`, `boat.intro`; per item name, folder, size, `boat.byClaude`, `boat.missing`, `boat.takeOff.aria`; `common.close` | a click on an item shows it in the active pane |
 
-**How deep it lies.** Six steps by the total size: empty; up to 10 MB; up to 100 MB; up to 1 GB; up to 10 GB; above. The picture has layers, from back to front: the boat, the items, the front of the boat, the waves. All but the waves go 3 points down per step, behind the waves, which stay where they are. What comes below the picture is cut off. The rim never goes under.
+**How deep it lies.** Six steps by the total size, each with its own picture:
+
+| Total size | Picture |
+|---|---|
+| no items | `boat-empty` |
+| up to 10 MB, also 0 bytes or not known yet | `boat-10mb` |
+| up to 100 MB | `boat-100mb` |
+| up to 1 GB | `boat-1gb` |
+| up to 10 GB | `boat-10gb` |
+| above | `boat-more` |
+
+While Werf counts, the size so far decides. All six have the same frame, 559 by 311 pixels, so only the boat and its load change place. The next picture fades in; with "Reduce motion" it changes at once.
 
 **In a low window**, below 600 points, the picture goes and the line and the button stay on one row. So sections of the sidebar stay in view.
 
@@ -724,7 +735,7 @@ In D9 and D11 Enter and Esc press Cancel (P3). In D1 without a copy, Enter press
 
 | # | Choice |
 |---|---|
-| 15 | The boat lies in six depths, 3 points each (7.2) |
+| 15 | The boat lies in six depths, one picture each (7.2) |
 | 16 | After "Copy Here" the load stays; "Empty the Boat" is in the menu |
 | 17 | The states are "working", "your turn", "asks you", "finished", "unknown" |
 | 18 | Cmd-T and Cmd-W work on the area that has the keyboard: a pane tab, or a tab in the lower area |
