@@ -569,17 +569,17 @@ Status: draft, 25 Dec 2026, not approved. For US-15 to US-22. Sections 1 to 6 st
 #### SC10 Boat
 
 - **Purpose:** collect items from several folders, then do one thing with all of them.
-- **Reached from:** the sidebar (`boat.aria`), always in view; Cmd-B and `cmd.putOnBoat` also work with the sidebar hidden. Sketch: [boat.svg](wireframes/boat.svg). Pictures: [boat-hull.png](art/boat-hull.png) and [boat-water.png](art/boat-water.png).
+- **Reached from:** the sidebar (`boat.aria`), always in view; Cmd-B and `cmd.putOnBoat` also work with the sidebar hidden. Sketch: [boat.svg](wireframes/boat.svg). Pictures: [boat-hull.png](art/boat-hull.png), [boat-front.png](art/boat-front.png) and [boat-water.png](art/boat-water.png).
 
 | Element | Text key | Notes |
 |---|---|---|
-| Picture | none | up to seven icons of the items on deck |
+| Picture | none | up to seven icons of the items, in the boat: behind its front edge and never past its ends, however many there are |
 | Line under it | `boat.empty`, `boat.load`, `boat.loadCounting` | |
 | Button | `boat.launch` | only with items on board |
 | Launch menu | `boat.moveHere`, `boat.copyHere`, `boat.toClaude`, `boat.airDrop`, `boat.unload` | "here" is the folder of the active pane; its name stands dimmed behind the first two |
 | Panel, after a click on the picture or the line | `boat.title`, `boat.intro`; per item name, folder, size, `boat.byClaude`, `boat.missing`, `boat.takeOff.aria`; `common.close` | a click on an item shows it in the active pane |
 
-**How deep it lies.** Six steps by the total size: empty; up to 10 MB; up to 100 MB; up to 1 GB; up to 10 GB; above. The picture has two layers: the boat goes 2 points down per step, behind the waves, which stay where they are. What comes below the picture is cut off. The rim never goes under.
+**How deep it lies.** Six steps by the total size: empty; up to 10 MB; up to 100 MB; up to 1 GB; up to 10 GB; above. The picture has layers, from back to front: the boat, the items, the front of the boat, the waves. All but the waves go 2 points down per step, behind the waves, which stay where they are. What comes below the picture is cut off. The rim never goes under.
 
 **In a low window**, below 600 points, the picture goes and the line and the button stay on one row. So sections of the sidebar stay in view.
 
