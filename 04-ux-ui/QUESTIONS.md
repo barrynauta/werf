@@ -11,7 +11,7 @@ Only choices that no approved text and not the mock-up settles. The approver dec
 
 Approver cell: empty or "proposed" while open; "<date>: accepted as proposed", "<date>: yes", or "<date>: changed to ..." once decided.
 
-## Build phase 2 (draft)
+## Build phase 2
 
 | # | Question | Proposed answer | Why, and the cost of a no | Level | Affects | Approver |
 |---|---|---|---|---|---|---|

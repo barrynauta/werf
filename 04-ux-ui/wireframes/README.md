@@ -13,7 +13,7 @@ Layout and texts only, for what the mock-up does not show. Grey is not a colour 
 | [empty-trash.svg](empty-trash.svg) | D3 |
 | [recovery.svg](recovery.svg) | D6 |
 
-## Build phase 2 (draft)
+## Build phase 2
 
 In the colours of Harbour and with the texts of [texts.json](../texts.json), so they read like the real thing. Spaces and icons are only roughly right.
 

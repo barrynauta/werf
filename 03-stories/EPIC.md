@@ -1,6 +1,6 @@
 # US-0: [Epic] A file manager that can take the place of Finder for a day
 
-Build phase 1, 23 Dec 2026. Phase 2 is [below](#build-phase-2-draft-25-dec-2026).
+Build phase 1, 23 Dec 2026. Phase 2 is [below](#build-phase-2-25-dec-2026).
 
 **As a** user,
 **I want** to manage my files in two panes, with my places, my cloud drives and a way back from every mistake,
@@ -26,7 +26,7 @@ What that means:
 
 **Settings and quality:** US-14 My settings, my data and an app I can rely on
 
-# Build phase 2 (draft, 25 Dec 2026)
+# Build phase 2 (25 Dec 2026)
 
 **As a** user,
 **I want** a place to collect files, a terminal and Claude in the same window as my files,

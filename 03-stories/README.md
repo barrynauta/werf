@@ -1,6 +1,6 @@
 # Werf: user stories (step 3)
 
-Status: **phase 1**, the file manager of the build order (ARCHITECTURE.md 8.1), is approved by Barry (product owner), 23 Dec 2026, with D18, D20, D21 and D22. **Phase 2** is a draft of 25 Dec 2026, see [the last section](#build-phase-2-draft). The stories of phases 3 to 5 follow later.
+Status: **phase 1**, the file manager of the build order (ARCHITECTURE.md 8.1), is approved by Barry (product owner), 23 Dec 2026, with D18, D20, D21 and D22. **Phase 2** is approved by Barry on 25 Dec 2026, see [the last section](#build-phase-2). The stories of phases 3 to 5 follow later.
 
 **Who wrote what.** AI drafted these stories from the approved steps 1 and 2; the product owner decides.
 - **main** criteria say what the approved texts already say: a requirement, a flow or one of its failure exits.
@@ -131,7 +131,7 @@ FLOW.04, FLOW.05, FLOW.07, FLOW.11, FLOW.12, FLOW.15 and FLOW.17 to FLOW.19 are 
 - **Proposed criteria of the validation rounds that are not in phase 1:** K8 (the mark "leaves the Mac" on a plan from Claude) and K10 (putting back a session's plan after a restart), both phase 2.
 - **check_ids.py** reports the requirements and flows of the later phases as not covered. That is expected until their stories exist.
 
-## Build phase 2 (draft)
+## Build phase 2
 
 Drafted by AI on 25 Dec 2026 from the approved steps 1 and 2, not approved yet: the boat, the terminal and Claude (ARCHITECTURE.md 8.1). The rules for main and corner criteria are those of phase 1.
 
