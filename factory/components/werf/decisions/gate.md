@@ -4,7 +4,7 @@
 
 | Check | Result |
 |---|---|
-| Decisions | 15 (follows the specs 15) |
+| Decisions | 20 (follows the specs 20) |
 | Blockers closed | 5 of 5 (0 only as accepted risk) |
 | Majors with a default | 7 of 7 |
 | Glossary terms decided | 0 of 0 |
@@ -39,14 +39,14 @@ Each decision lands at the lowest level that can hold it. A business process cha
 | Business process, detailed: failure exits, where the flow ends and who is told | 0 |  |
 | Epic: capability and scope, what is in and out | 0 |  |
 | L0: functional description per feature, screens per role | 0 |  |
-| L1: rules, states, validations, messages | 12 | FD1, FD2, FD3, FD4, FD5, FD6, FD7, FD8, FD9, FD10, FD11, FD12 |
+| L1: rules, states, validations, messages | 14 | FD1, FD2, FD3, FD4, FD5, FD6, FD7, FD8, FD9, FD10, FD11, FD12, FD13, FD14 |
 | Story criteria: concrete examples, labels and texts | 0 |  |
 | OpenAPI: fields, status codes, limits, error format | 0 |  |
-| Non-functional requirements: quality targets | 1 | Q1 |
+| Non-functional requirements: quality targets | 2 | Q1, Q2 |
 | Outer layer, project-wide: API, coding and security guidelines and the technology stack (libraries, versions, repository layout) | 0 |  |
 | Technical design: security, resilience, logging, integration mechanics | 0 |  |
 | Glossary: terms and names | 0 |  |
-| Build and test environment only, not a specification | 2 | E1, E2 |
+| Build and test environment only, not a specification | 4 | E1, E2, E3, E4 |
 | How SAIL reads the sources, not a specification | 0 |  |
 
 Effect on the business process: changes it 0, confirms a step 0 (none), failure-path candidates for its owner 0 (none).

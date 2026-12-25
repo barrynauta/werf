@@ -1,0 +1,503 @@
+import AppKit
+import WerfCore
+import WerfSystem
+
+/// A command as a menu or the one bar offers it. Some have a part of their own, such as a column.
+struct BarCommand: Equatable {
+    enum Part: Equatable {
+        case column(Column)
+        case order(Column)
+        case section(SideSection)
+    }
+    var command: Command
+    var part: Part?
+    var title: String
+    var key: String?
+    /// Why it cannot be done now; `isOff` without a reason is just grey.
+    var reason: Message?
+    var isOff = false
+}
+
+extension AppModel {
+    // MARK: What can be done now (P2)
+
+    /// Nothing when the command can run, else the reason, which may be without words.
+    func obstacle(_ command: Command) -> Message? {
+        let tab = tab
+        let none = Message("")
+        let isTrash = tab.isTrash
+        switch command {
+        case .open, .quickLook, .copyAcross, .copyAcross2, .moveAcross, .moveAcross2, .cut, .copy, .copyPath, .share,
+            .showInFinder, .deleteNow, .openWith:
+            return tab.selection.isEmpty ? Message("msg.selectFirst") : nil
+        case .rename:
+            if isTrash { return Message("trash.noNew") }
+            return tab.selection.count == 1 ? nil : Message(tab.selection.isEmpty ? "msg.selectFirst" : "msg.oneToRename")
+        case .duplicate, .trash:
+            if isTrash { return Message("trash.noNew") }
+            return tab.selection.isEmpty ? Message("msg.selectFirst") : nil
+        case .newFolder, .newTextFile, .newMarkdownFile: return isTrash ? Message("trash.noNew") : nil
+        case .paste:
+            if isTrash { return Message("trash.noNew") }
+            return Clipboard.files().isEmpty ? Message("msg.nothingToPaste") : nil
+        case .openNewTab, .openOtherPane, .addPlace, .addFavorite:
+            if tab.selection.isEmpty { return Message("msg.selectFirst") }
+            return selectedFolder == nil ? Message("places.onlyFolders") : nil
+        case .undo: return undoTitle == nil ? Message("msg.undoNothing") : nil
+        case .back: return tab.history.back.isEmpty ? Message("msg.noBack") : nil
+        case .forward: return tab.history.forward.isEmpty ? Message("msg.noForward") : nil
+        case .up: return isTrash || tab.folder.isRoot ? none : nil
+        case .emptyTrash:
+            if trash.canEmpty { return nil }
+            return Message(
+                trash.reading == .counting ? "trash.counting" : trash.reading == .unreadable ? "trash.unreadable" : "trash.empty")
+        case .eject: return diskToEject == nil ? none : nil
+        case .equalPanes, .widerPane, .narrowerPane, .switchPane: return window.showsSecondPane ? nil : none
+        case .nextTab, .previousTab: return pane.tabs.count > 1 ? nil : none
+        case .removePlace: return placeInHand == nil ? none : nil
+        case .removeFavorite: return favoriteInHand == nil ? none : nil
+        case .earlier, .later: return placeInHand == nil && favoriteInHand == nil ? none : nil
+        default: return nil
+        }
+    }
+
+    /// The name of a command, with what it is about.
+    func title(_ command: Command) -> String {
+        switch command {
+        case .undo: undoTitle.map { texts["cmd.undo", ["action": $0]] } ?? texts["cmd.undoNone"]
+        case .eject:
+            texts["cmd.eject", ["disk": diskToEject?.name ?? ""]].trimmingCharacters(in: .whitespaces)
+        default: texts[command.textKey]
+        }
+    }
+
+    func isOn(_ command: Command) -> Bool? {
+        switch command {
+        case .hiddenFiles: window.showsHidden
+        case .folderSizes: preferences.folderSizes
+        case .sidebar: window.showsSidebar
+        case .placesRow: window.showsPlaces
+        case .secondPane: window.showsSecondPane
+        default: nil
+        }
+    }
+
+    /// The only selected item, when it is a folder.
+    var selectedFolder: ItemPath? {
+        let selected = tab.selected
+        guard selected.count == 1, let one = selected.first else { return nil }
+        let path = tab.path(one)
+        return one.standsAbove || one.kind == .link && leadsToFolder(path) ? path : nil
+    }
+
+    /// Whether a selected link leads to a folder. The disk is asked once, and the answer comes later.
+    private func leadsToFolder(_ link: ItemPath) -> Bool {
+        if let known = linkedFolders[link] { return known }
+        let files = files
+        let asked = asked
+        lanes["link"].run {
+            await offMain {
+                // A link into a folder that macOS asks about is not followed before it is opened.
+                !asked.mayFollow(link) || files.isFolder(link)
+            }
+        } then: { [weak self] in self?.linkedFolders[link] = $0 }
+        return false
+    }
+
+    // MARK: The one bar
+
+    func commands(matching text: String) -> [BarCommand] {
+        var all: [BarCommand] = []
+        for command in Command.allCases where !command.isSecondKey {
+            func add(_ title: String, _ part: BarCommand.Part?) {
+                guard WordMatch.matches(text, title) else { return }
+                let reason = obstacle(command)
+                all.append(
+                    BarCommand(
+                        command: command, part: part, title: title, key: part == nil ? keys[command]?.symbols : nil,
+                        reason: reason?.key.isEmpty == true ? nil : reason, isOff: reason != nil))
+            }
+            let title = title(command)
+            switch command {
+            case .columns:
+                for column in Column.allCases where column != .name {
+                    add("\(title): \(texts["col.\(column.rawValue)"])", .column(column))
+                }
+            case .sortBy:
+                for column in Column.allCases { add("\(title): \(texts["col.\(column.rawValue)"])", .order(column)) }
+            case .sections:
+                for section in SideSection.allCases {
+                    let isHidden = window.hiddenSections.contains(section.rawValue)
+                    let name = texts[isHidden ? "cmd.showSection" : "cmd.hideSection", ["section": texts[section.textKey]]]
+                    add("\(title): \(name)", .section(section))
+                }
+            default: add(title, nil)
+            }
+        }
+        // What the user typed in full comes first.
+        let typed = TextKey.plain(text)
+        return all.filter { TextKey.plain($0.title) == typed } + all.filter { TextKey.plain($0.title) != typed }
+    }
+
+    func run(_ command: BarCommand) {
+        switch command.part {
+        case .column(let column): toggle(column)
+        case .order(let column): sort(by: column)
+        case .section(let section): toggle(section)
+        case nil: run(command.command)
+        }
+    }
+
+    // MARK: Running a command
+
+    func run(_ command: Command) {
+        if let obstacle = obstacle(command) {
+            if !obstacle.key.isEmpty { say(obstacle) }
+            return
+        }
+        switch command {
+        case .newTab: openTab(tab.folder, in: active)
+        case .newFolder: makeNew(.makeFolder, "name.newFolder")
+        case .newTextFile: makeNew(.makeFile, "name.newText")
+        case .newMarkdownFile: makeNew(.makeFile, "name.newMarkdown")
+        case .open: openSelection()
+        case .openWith: mainWindow?.showOpenWith()
+        case .openNewTab: if let folder = selectedFolder { openTab(folder, in: active) }
+        case .openOtherPane: if let folder = selectedFolder { openInOtherPane(folder) }
+        case .showInFinder: world.reveal(tab.selectedPaths)
+        case .quickLook: toggleLook()
+        case .rename: startRename()
+        case .duplicate: duplicate()
+        case .copyAcross, .copyAcross2: across(.copy)
+        case .moveAcross, .moveAcross2: across(.move)
+        case .addPlace: if let folder = selectedFolder { Task { await addPlace(folder) } }
+        case .addFavorite: if let folder = selectedFolder { Task { await addFavorite(folder) } }
+        case .share: mainWindow?.showShare(tab.selectedPaths)
+        case .trash: moveToTrash(tab.selectedPaths)
+        case .deleteNow: askToDelete()
+        case .emptyTrash: askToEmptyTrash()
+        case .eject: if let disk = diskToEject { eject(disk) }
+        case .closeTab: closeTab()
+        case .closeWindow: mainWindow?.hide()
+        case .undo: undo()
+        case .cut: copyToClipboard(isCut: true)
+        case .copy: copyToClipboard(isCut: false)
+        case .paste: paste()
+        case .copyPath: copyPaths()
+        case .selectAll: selectAll()
+        case .oneBar: openBar()
+        case .findInFiles: openBar(tab.filter)
+        case .goToFolder: openBar("/")
+        case .hiddenFiles: toggleHidden()
+        case .folderSizes: toggleFolderSizes()
+        case .columns, .sortBy, .sections: mainWindow?.showMenu(command)
+        case .reverseSort: reverseOrder()
+        case .sidebar: toggle(\.showsSidebar, .sidebar)
+        case .placesRow: toggle(\.showsPlaces, .places)
+        case .secondPane: toggleSecondPane()
+        case .equalPanes:
+            window.layout.leftShare = 0.5
+            windowChanged()
+        case .widerPane: widen(0.05)
+        case .narrowerPane: widen(-0.05)
+        case .queue: togglePanel(.queue)
+        case .back: goBack()
+        case .forward: goForward()
+        case .up: goUp()
+        case .goTrash: go(to: .trashList)
+        case .recentMoves: if panel == .moves { closePanel() } else { openMoves() }
+        case .switchPane: activate(active.other)
+        case .nextArea: goToArea(1)
+        case .previousArea: goToArea(-1)
+        case .nextTab: nextTab(1)
+        case .previousTab: nextTab(-1)
+        case .removePlace: if let place = placeInHand { removePlace(place) }
+        case .removeFavorite: if let favorite = favoriteInHand { removeFavorite(favorite) }
+        case .earlier: moveInHand(-1)
+        case .later: moveInHand(1)
+        case .settings: mainWindow?.showSettings()
+        case .shareLog: mainWindow?.showShareLog()
+        }
+    }
+
+    private func toggle(_ area: WritableKeyPath<WindowState, Bool>, _ part: Area) {
+        window[keyPath: area].toggle()
+        if !window[keyPath: area], self.area == part { self.area = Area(active) }
+        windowChanged()
+    }
+
+    private func widen(_ step: Double) {
+        let share = window.layout.leftShare + (active == .left ? step : -step)
+        window.layout.dragDivider(toLeftWidth: share * 1000, both: 1000)
+        windowChanged()
+    }
+
+    // MARK: Opening
+
+    func openSelection() {
+        let selected = tab.selected
+        if selected.count == 1 { return open(selected[0]) }
+        for entry in selected where !entry.standsAbove { open(entry) }
+    }
+
+    func open(_ entry: FolderEntry) {
+        let path = tab.path(entry)
+        if entry.standsAbove { return go(to: path) }
+        guard entry.kind == .link else { return openFile(path) }
+        let files = files
+        let side = active
+        Task { if await offMain({ files.isFolder(path) }) { go(to: path, in: side) } else { openFile(path) } }
+    }
+
+    func openFile(_ path: ItemPath, with app: URL? = nil) {
+        Task {
+            let isApp = app == nil && path.name.lowercased().hasSuffix(".app")
+            let isOpen = isApp ? await world.startApp(path) : await world.open(path, with: app)
+            if !isOpen { notice("msg.noProgram", ["name": ItemName.visible(path.name)]) }
+        }
+    }
+
+    func openInOtherPane(_ folder: ItemPath) {
+        let side = active.other
+        if !window.showsSecondPane, side == .right { toggleSecondPane() }
+        openTab(folder, in: side)
+    }
+
+    // MARK: Copying and moving
+
+    /// F5 and F6 (WRF-R05).
+    func across(_ action: Request.Action) {
+        guard mayStart() else { return }
+        let target = otherPane.tab
+        let items = tab.selectedPaths
+        if target.isTrash {
+            return action == .move ? moveToTrash(items) : say("trash.noNew")
+        }
+        transfer(items, action, to: target.folder, isShown: window.showsSecondPane)
+    }
+
+    private func transfer(_ items: [ItemPath], _ action: Request.Action, to folder: ItemPath, isShown: Bool) {
+        let isMove = action == .move
+        let names = items.map(\.name)
+        let note = RunNote(
+            action: isMove ? "action.move" : "action.copy", kind: isMove ? .move : .copy, names: names, folder: folder,
+            done: Message(isMove ? "msg.moved" : "msg.copied", ["what": texts.what(names), "folder": name(of: folder)]))
+        Task { await perform(Request(action, items, to: folder, targetShown: isShown), note) }
+    }
+
+    /// What a drop does, as the planner decides it: a move on the same disk, unless a key or the
+    /// sender says otherwise (WRF-R06, WRF-R91).
+    func isMove(_ items: [ItemPath], to folder: ItemPath, key: Request.Key, from: Request.Sender) -> Bool {
+        if from == .other || key == .option { return false }
+        if key == .command { return true }
+        guard let first = items.first, let one = diskID(first.parent), let other = diskID(folder) else { return false }
+        return one == other
+    }
+
+    /// The disk of a folder by what is known already, for the pointer of a drag.
+    private func diskID(_ folder: ItemPath) -> String? {
+        if let tab = allTabs.first(where: { $0.folder == folder }), let facts = tab.disk { return facts.id }
+        return disk(of: folder).map { diskFacts[$0.mount]?.id ?? $0.mount.absolute }
+    }
+
+    /// The same, from the disks themselves, for the drop.
+    private func isMoveNow(_ items: [ItemPath], to folder: ItemPath, key: Request.Key, from: Request.Sender) async -> Bool {
+        guard from != .other, key == .none, let first = items.first else { return isMove(items, to: folder, key: key, from: from) }
+        let files = files
+        return await offMain {
+            guard let one = try? files.volume(first.parent).id, let other = try? files.volume(folder).id else { return false }
+            return one == other
+        }
+    }
+
+    func drop(
+        _ items: [ItemPath], on folder: ItemPath, key: Request.Key = .none, from: Request.Sender = .werf,
+        app: String? = nil, delivery: WerfCore.OperationQueue.Delivery? = nil
+    ) async {
+        if folder == .trashList {
+            guard mayStart() else { return }
+            if from == .other { return say("trash.noNew") }
+            return await trash(items)
+        }
+        let isMove = await isMoveNow(items, to: folder, key: key, from: from)
+        let names = items.map(\.name)
+        let note = RunNote(
+            action: isMove ? "action.move" : "action.copy", kind: isMove ? .move : .copy, names: names, folder: folder,
+            done: Message(isMove ? "msg.moved" : "msg.copied", ["what": texts.what(names), "folder": name(of: folder)]),
+            delivery: delivery)
+        var request = Request(.drop, items, to: folder, key: key, from: from)
+        request.app = app
+        await perform(request, note)
+    }
+
+    func moveToTrash(_ items: [ItemPath]) {
+        guard mayStart() else { return }
+        Task { await trash(items) }
+    }
+
+    private func trash(_ items: [ItemPath]) async {
+        let names = items.map(\.name)
+        let note = RunNote(
+            action: "action.trash", kind: .trash, names: names,
+            done: Message("msg.trashed", ["what": texts.what(names)]))
+        await perform(Request(.trash, items), note)
+    }
+
+    func duplicate() {
+        guard mayStart() else { return }
+        let items = tab.selectedPaths
+        let note = RunNote(
+            action: "action.duplicate", kind: .duplicate, names: items.map(\.name), folder: tab.folder, selects: true)
+        Task { await perform(Request(.duplicate, items), note) }
+    }
+
+    func askToDelete() {
+        guard mayStart() else { return }
+        let items = tab.selectedPaths
+        guard let first = items.first else { return }
+        let count = items.count
+        let titleKey = texts.key("delete.title", count)
+        let hasTrash = selectionHasTrash
+        let isInTrash = tab.isTrash
+        let bodyKey = hasTrash || isInTrash ? texts.key("delete.body", count) : "delete.bodyNoTrash"
+        let body = texts[bodyKey, ["disk": diskName(first.parent)]]
+        ask(
+            Question(
+                title: texts[titleKey, ["name": ItemName.visible(first.name), "n": texts.number(count)]], titleKey: titleKey,
+                lines: [(bodyKey, body)], go: "delete.go"),
+            then: { [weak self] in
+                guard let self else { return }
+                let note = RunNote(action: "", kind: .deleteNow, names: items.map(\.name))
+                Task { await self.perform(Request(.deleteNow, items, confirm: true), note) }
+            })
+    }
+
+    // MARK: New items and names (WRF-R67)
+
+    private func makeNew(_ action: Request.Action, _ name: String) {
+        guard mayStart() else { return }
+        let folder = tab.folder
+        var request = Request(action, to: folder, name: texts[name])
+        request.isSuggestion = true
+        let note = RunNote(
+            action: "action.new", kind: action == .makeFolder ? .makeFolder : .makeFile, names: [texts[name]],
+            folder: folder, isNewItem: true)
+        Task { await perform(request, note) }
+    }
+
+    func startRename() {
+        let tab = tab
+        guard let id = tab.selection.first, tab.selection.count == 1, !tab.isTrash else { return }
+        tab.reveal = id
+        tab.renaming = .init(id: id)
+    }
+
+    /// Answers whether the name was taken over, or else keeps the field open with the reason.
+    func rename(_ id: String, to name: String, in tab: TabModel) {
+        guard let entry = tab.rows.first(where: { $0.id == id }) else { return tab.renaming = nil }
+        func refuse(_ key: String) { tab.renaming?.refused = Message(key, ["name": ItemName.visible(name)]) }
+        if name.utf8.elementsEqual(entry.name.utf8) { return tab.renaming = nil }
+        if name.trimmingCharacters(in: .whitespaces).isEmpty { return refuse("name.empty") }
+        if name.utf8.contains(UInt8(ascii: "/")) { return refuse("name.slash") }
+        if name == "." || name == ".." { return refuse("name.dots") }
+        if name.utf8.count > 255 { return refuse("name.long") }
+        guard mayStart() else { return tab.renaming = nil }
+        let path = tab.path(entry)
+        let planner = planner
+        let note = RunNote(
+            action: "action.rename", kind: .rename, names: [name], folder: tab.folder,
+            done: Message("msg.renamed", ["name": ItemName.visible(name)]), selects: true)
+        Task {
+            do {
+                // The planner knows what counts as the same name on this disk.
+                _ = try await Self.plan(Request(.rename, [path], name: name), planner)
+            } catch let error as WerfError where error.code == .nameClash {
+                return refuse("name.taken")
+            } catch let error as WerfError where error.code == .nameInvalid {
+                return refuse("name.dots")
+            } catch {
+                tab.renaming = nil
+                return nameStays(entry.name, error)
+            }
+            tab.renaming = nil
+            await perform(Request(.rename, [path], name: name), note)
+        }
+    }
+
+    private func nameStays(_ name: String, _ error: any Error) {
+        let error = error as? WerfError ?? WerfError(.noAccess)
+        notice(
+            "name.renameFailed",
+            ["name": ItemName.visible(name), "reason": texts[Reasons.message(error.code, error.detail, .init())]])
+    }
+
+    // MARK: The clipboard (WRF-R67)
+
+    private func copyToClipboard(isCut: Bool) {
+        let items = tab.selectedPaths
+        let count = Clipboard.write(items)
+        cut = isCut ? (count, items) : nil
+    }
+
+    private func copyPaths() {
+        let paths = tab.selectedPaths
+        Clipboard.write(text: paths.map(\.absolute).joined(separator: "\n"))
+        say(texts.key("msg.pathCopied", paths.count), ["n": texts.number(paths.count)])
+    }
+
+    private func paste() {
+        guard mayStart() else { return }
+        let folder = tab.folder
+        var items = Clipboard.files()
+        var isCut = false
+        if let cut, cut.count == Clipboard.board.changeCount {
+            items = cut.items
+            isCut = true
+        }
+        let names = items.map(\.name)
+        let note = RunNote(
+            action: isCut ? "action.move" : "action.copy", kind: isCut ? .move : .copy, names: names, folder: folder,
+            done: Message(isCut ? "msg.moved" : "msg.copied", ["what": texts.what(names), "folder": name(of: folder)]))
+        cut = nil
+        Task { await perform(Request(.paste, items, to: folder, from: isCut ? .werf : .finder, cut: isCut), note) }
+    }
+
+    // MARK: Panels
+
+    func togglePanel(_ new: Panel) {
+        if panel == new { return closePanel() }
+        closeBar()
+        panel = new
+        area = .panel
+        hand = 0
+    }
+
+    func closePanel() {
+        panel = nil
+        if area == .panel { area = Area(active) }
+    }
+}
+
+enum Clipboard {
+    static var board = NSPasteboard.general
+
+    /// The files that this or another application put there.
+    static func files() -> [ItemPath] {
+        let options: [NSPasteboard.ReadingOptionKey: Any] = [.urlReadingFileURLsOnly: true]
+        let urls = board.readObjects(forClasses: [NSURL.self], options: options) as? [URL] ?? []
+        return urls.compactMap { ItemPath($0) }
+    }
+
+    @discardableResult
+    static func write(_ items: [ItemPath]) -> Int {
+        let board = board
+        board.clearContents()
+        board.writeObjects(items.map { $0.url as NSURL })
+        return board.changeCount
+    }
+
+    static func write(text: String) {
+        board.clearContents()
+        board.setString(text, forType: .string)
+    }
+}

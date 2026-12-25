@@ -1,0 +1,9 @@
+{"timestamp":"2026-12-23T20:03:42.581Z","level":"info","message":"Log started, command: python3 /tmp/werf-fix.py"}
+{"timestamp":"2026-12-23T20:03:42.581Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 /tmp/werf-fix.py"}
+{"timestamp":"2026-12-23T20:03:42.602Z","level":"verbose","message":"python3 /tmp/werf-fix.py exited with status 0"}
+{"timestamp":"2026-12-23T20:03:52.845Z","level":"info","message":"Log started, command: python3 -"}
+{"timestamp":"2026-12-23T20:03:52.845Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -"}
+{"timestamp":"2026-12-23T20:03:52.862Z","level":"verbose","message":"python3 - exited with status 0"}
+{"timestamp":"2026-12-23T20:05:35.498Z","level":"info","message":"Log started, command: python3 -"}
+{"timestamp":"2026-12-23T20:05:35.498Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -"}
+{"timestamp":"2026-12-23T20:05:35.517Z","level":"verbose","message":"python3 - exited with status 0"}

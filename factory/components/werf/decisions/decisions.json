@@ -185,7 +185,7 @@
   "closes": [
    "F-011"
   ],
-  "decision": "Tags, rights and attributes: the item is moved and `notKept` names what was lost. A link that cannot be made: the item fails with `cannotKeep` and stays.",
+  "decision": "Tags and attributes: the item is moved and `notKept` names what was lost. Rights are never named (D22). A link that cannot be made: the item fails with `cannotKeep` and stays.",
   "options": [],
   "basis": "US-7/AC22, ARCHITECTURE 6.2; owner, D21 (23 Dec 2026)",
   "status": "follows the specs",
@@ -254,6 +254,86 @@
   "decision": "Plan with ghost files: 300 ms for 10 items, 2 s for 2,000 items, 95% of 20 runs, start of the program included. The other times of section 7 need the app.",
   "options": [],
   "basis": "ARCHITECTURE 7 (A12)",
+  "status": "follows the specs",
+  "owner_question": "",
+  "affects": [
+   "tests",
+   "data"
+  ],
+  "level": "nfr",
+  "bp_effect": "none"
+ },
+ {
+  "id": "FD13",
+  "topic": "Undo of a merge, and an undo in the list",
+  "closes": [],
+  "decision": "Removed folders come back with their dates and tags; an undo has its own entry in the list of recent moves (D22).",
+  "options": [],
+  "basis": "D22, ARCHITECTURE 6.2",
+  "status": "follows the specs",
+  "owner_question": "",
+  "affects": [
+   "tests",
+   "data"
+  ],
+  "level": "l1",
+  "bp_effect": "none"
+ },
+ {
+  "id": "FD14",
+  "topic": "Choices of the builder in run 1",
+  "closes": [],
+  "decision": "The 18 choices in DEVIATIONS.md of run 1 are confirmed, except 12 (dates and tags at the undo of a merge) and 16 (rights in `notKept`), which D22 changes.",
+  "options": [],
+  "basis": "DEVIATIONS.md of run 1, D22",
+  "status": "follows the specs",
+  "owner_question": "",
+  "affects": [
+   "tests",
+   "data"
+  ],
+  "level": "l1",
+  "bp_effect": "none"
+ },
+ {
+  "id": "E3",
+  "topic": "The app in tests",
+  "closes": [],
+  "decision": "The suite drives WerfTest.app with the contract of ARCHITECTURE 5.9, in a throwaway copy of the virtual Mac. Werf.app holds nothing of 5.9 and is never started by the suite. Nothing outside 5.9, 5.8 and the texts of step 4 may be needed by a test; a gap is reported, not worked around.",
+  "options": [],
+  "basis": "ARCHITECTURE 5.9, OWT-A02",
+  "status": "follows the specs",
+  "owner_question": "",
+  "affects": [
+   "tests",
+   "data"
+  ],
+  "level": "environment",
+  "bp_effect": "none"
+ },
+ {
+  "id": "E4",
+  "topic": "What stays with a person",
+  "closes": [],
+  "decision": "US-3/AC22 (a real network disk), US-10/AC1, AC5 and AC6 (a browser and a mail application), US-14/AC4, AC5, AC7 and AC9 (a timed restore, idle use, an hour with a connection monitor, tasks without a manual) are checked with the owner after the run.",
+  "options": [],
+  "basis": "ARCHITECTURE 7, build.yaml",
+  "status": "follows the specs",
+  "owner_question": "",
+  "affects": [
+   "tests",
+   "data"
+  ],
+  "level": "environment",
+  "bp_effect": "none"
+ },
+ {
+  "id": "Q2",
+  "topic": "Times measured in run 2",
+  "closes": [],
+  "decision": "The times of section 7 for phase 1, from the `time` lines of 5.9, 20 runs each. In the virtual Mac they are an indication; the Mac of the owner decides.",
+  "options": [],
+  "basis": "ARCHITECTURE 5.9, 7",
   "status": "follows the specs",
   "owner_question": "",
   "affects": [

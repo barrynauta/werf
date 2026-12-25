@@ -24,3 +24,68 @@
 - Coverage of WerfCore 98.3 %, mutation score 81 % (sample of 107), both measured by the build itself.
 - The two "secrets" of the scan are in build cache files that are not in the repository. The seven in this export are fingerprints of files in RUN.json.
 - For run 2: the 18 choices in `runs/run1/build/DEVIATIONS.md`, a glossary with the build, and the parts of the real Trash.
+
+## 23 Dec 2026: run 2 prepared, the app
+
+- PR 8 merged. The 18 choices of the builder: 14 technical ones confirmed; Barry answered E1 to E4 on the other four: D22. Four new criteria (US-3 AC24, US-7 AC23, US-9 AC21 and AC22): 263 in all.
+- Architecture 5.9 (new): the contract of the test build WerfTest.app. Reason: in Quadrant 90 criteria could not be automated in the first round, because the specs named no way to fake or see something.
+- A second reader (Sonnet) checked 149 criteria against 5.9: 136 testable, 8 with a gap, 5 for a person; 15 unclear points. All worked in; `build.yaml` has 255 criteria in scope and 8 for a person.
+- Gate passed, dry run complete. Before the start: put the wider driver of the Quadrant suite in `tests/work/support/` of the new run.
+- Waiting for the owner: approval of the changed steps 1 to 4, and the start of run 2. Estimate: 90 to 130 USD, a repair round 40 to 65 USD more.
+- Barry approved the changed steps 1 to 4 and the start of run 2 ("yes", 23 Dec 2026): 255 criteria, 90 to 130 USD.
+- Started 17:31 with engine cc0452a, as an extension of run 1; the wider driver of the Quadrant suite is in `tests/work/support/`.
+
+## 24 Dec 2026: run 2, the app
+
+- 23 Dec 17:31 to 24 Dec 10:34, engine cc0452a. Real agent cost about 56 USD (estimate 90 to 130). The engine reports 98.65, because a resumed agent reports the total of its whole session and those are added up.
+- Verdict **GOOD ENOUGH**: 254 of 255 criteria (99.6 %, minimum 90 %). Scenarios: 364 passed, 0 failed, 13 not run (11 for a person). A second round gave the same results.
+- The criterion without a scenario, US-7 AC15, is a build measure. The build measured it itself: coverage of WerfCore 97.6 %, mutation score 82 % (a sample).
+- The fix round had one failure: a protected folder typed in the one bar (US-3 AC16). Fixed.
+- The run stopped at 01:19, because macOS asked whether codesign may use the signing key. The owner allowed it, and the run went on at 08:40.
+- Security: the five Semgrep findings are in the builder's test scripts and in a package. The scan has no rules for Swift.
+
+Own check by the operator, apart from the suite:
+
+| # | Finding | How sure | Weight |
+|---|---|---|---|
+| O1 | At the first start, without Full Disk Access, macOS asks for access to Downloads. Until it is answered, both panes stay empty and Werf does not react. Cause: `AppModel.watch` opens the folder of a pane to watch it, also when that pane is closed on purpose so that macOS asks nothing. | seen on the owner's Mac | must be fixed: the app has to work the moment it opens |
+| O2 | One journal with a damaged line stops the recovery of all others, at every start, and the app says nothing. Nothing is deleted. | proven with `werfcore-test` | must be fixed |
+| O3 | At a conflict in a settings file, a failed copy is ignored and the file is overwritten. | read in the code | should be fixed |
+| O4 | In a busy folder the counting of folder sizes starts again at every change and may never end. | read in the code | should be fixed |
+| O5 | Recovery after a crash runs on the main thread, so a slow disk freezes the window. | from the design review, not checked | should be fixed |
+
+- Why the suite missed O1: the test build uses a made-up world in a test folder, so macOS never asks there. A first start of the real app belongs in the checks of a personal app.
+- The smoke test passed, `Werf.app` holds nothing of the test build, and no test disk was left mounted.
+- The owner approved a small repair of O1 to O5 ("yes", 24 Dec 2026), for at most 20 USD.
+
+## 24 Dec 2026: run 2b, the repair of O1 to O5
+
+- 10:40 to 13:29, engine cc0452a, a copy of run 2 (`./factory baseline werf run2 run2b`, patch round 1 of 2). Real cost about 14.4 USD: the builder 11.2, the design review 1.5, two reports 1.7. The engine reports 105.67, for the reason named at run 2.
+- Verdict **GOOD ENOUGH**: 254 of 255 criteria. Scenarios: 367 passed, 0 failed, 13 not run (11 for a person). A second round gave the same results. Everything that passed in run 2 still passes.
+- The builder repaired all five, each with a test of its own that fails without the repair. Its choices are at the top of `runs/run2b/build/DEVIATIONS.md`.
+
+| # | Checked by the operator, apart from the builder |
+|---|---|
+| O1 | `Werf.app` opened in a clean copy of the test Mac. Before: macOS asks a question and the main thread hangs in `open()`. After, also with the signed app: no question, and the main thread is free. |
+| O2 | Three new scenarios, `corner_run2b.feature`: all three failed on run 2 and pass now. |
+| O3, O4, O5 | Not checked apart from the builder's own tests. |
+
+Changes by the operator during the run:
+
+- No agent wrote user interface tests again (step 60), because the suite was unchanged except for `corner_run2b.feature`. The first round on the screen was started by hand with `ui_vm.py`.
+- The engine stopped at 12:15 because its files changed: the owner merged a new status view into SAIL from another session. That code only reads. The step was run again with a separate copy of the pinned engine.
+- US-10 AC11 then failed once. Cause: a timing fault in the test. Werf puts the file in place and then removes its temporary folder, and the test looked in between. The step now waits for the end, and also requires that no temporary folder is left. It passed 15 of 15 times, and the second round, the count and the report were made again. The build did not change. The first round is from before this change of the step.
+
+Also checked:
+
+- Werf opened no network connection (`lsof`, five looks after a start) and does not link a network framework. This was needed because the scenario of US-2 AC6 cannot fail.
+- The two "secrets" of the scan are a temporary token of the build agent in a build cache. That cache is not in the repository.
+
+For the next repair, both read in the code by the design review and by the operator, and not reproduced:
+
+| # | Finding | Effect |
+|---|---|---|
+| O6 | When the end line of an item cannot be written to the journal, as with a full start disk, the run throws and its undo data is dropped (`Runner.runItem`, `OperationQueue`). | the undo of that run can be lost |
+| O7 | "Empty Trash" does not go through the queue that quit and eject look at (`TrashKeeper`, `AppModel.quit`). | Werf can quit halfway without a question, and a part of the Trash stays |
+
+Waiting for the owner: his own check of the app, with the eight criteria for a person.

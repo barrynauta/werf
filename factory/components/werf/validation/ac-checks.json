@@ -2,12 +2,12 @@
  "summary": {
   "component": "werf",
   "stories": 14,
-  "acs_live": 259,
+  "acs_live": 263,
   "acs_with_a_finding": 11,
   "findings": 15,
-  "info": 259,
+  "info": 263,
   "by_check": {
-   "AC-S10": 259,
+   "AC-S10": 263,
    "AC-W03": 1,
    "AC-W05": 14
   }
@@ -474,6 +474,13 @@
    "detail": "a limit or time without a value",
    "evidence": "When the user sorts the list by name, by size and by date, each also reversed",
    "level": "pointer"
+  },
+  {
+   "id": "US-3/AC24",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R50, WRF-R10",
+   "level": "info"
   },
   {
    "id": "US-4/AC1",
@@ -1099,6 +1106,13 @@
    "level": "info"
   },
   {
+   "id": "US-7/AC23",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R50",
+   "level": "info"
+  },
+  {
    "id": "US-8/AC1",
    "check": "AC-S10",
    "detail": "1 lines of text outside the clauses (notes, tables, lists)",
@@ -1369,6 +1383,20 @@
    "check": "AC-S10",
    "detail": "1 lines of text outside the clauses (notes, tables, lists)",
    "evidence": "Traces to: WRF-R32, WRF-R50",
+   "level": "info"
+  },
+  {
+   "id": "US-9/AC21",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R32, WRF-R50",
+   "level": "info"
+  },
+  {
+   "id": "US-9/AC22",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R90, WRF-R32",
    "level": "info"
   },
   {

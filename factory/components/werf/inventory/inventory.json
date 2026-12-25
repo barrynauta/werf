@@ -4,7 +4,7 @@
   "stories": 14,
   "stories_replaced": 0,
   "stories_without_ac": 0,
-  "acs_live": 259,
+  "acs_live": 263,
   "acs_struck": 0,
   "acs_label_derived": 0,
   "acs_incomplete": 0,
@@ -1695,6 +1695,34 @@
       "Traces to: WRF-R81"
      ],
      "id": "US-3/AC23"
+    },
+    {
+     "label": "AC24",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC24 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "an exFAT disk with one file photo.jpg that has a Finder tag, and hidden files on",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user opens that disk",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the list shows photo.jpg and no item ._photo.jpg",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R50, WRF-R10"
+     ],
+     "id": "US-3/AC24"
     }
    ],
    "refs": {
@@ -4431,6 +4459,34 @@
       "Traces to: WRF-R50, I1"
      ],
      "id": "US-7/AC22"
+    },
+    {
+     "label": "AC23",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC23 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a file without a tag, and a disk that cannot keep rights",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user copies the file to that disk",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the copy has the same content, and nothing is named as lost",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R50"
+     ],
+     "id": "US-7/AC23"
     }
    ],
    "refs": {
@@ -5603,6 +5659,62 @@
       "Traces to: WRF-R32, WRF-R50"
      ],
      "id": "US-9/AC20"
+    },
+    {
+     "label": "AC21",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC21 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the user merged a folder into another one by a move, and the folder that went had a Finder tag and a modification date of last year",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user presses Cmd-Z",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the folder is back with its files, its tag and its modification date",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R32, WRF-R50"
+     ],
+     "id": "US-9/AC21"
+    },
+    {
+     "label": "AC22",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC22 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the user moved a file and pressed Cmd-Z",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user opens the list of recent moves",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the list has the move and the undo, each with its time",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R90, WRF-R32"
+     ],
+     "id": "US-9/AC22"
     }
    ],
    "refs": {

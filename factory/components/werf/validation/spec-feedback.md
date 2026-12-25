@@ -6,10 +6,10 @@ Step 29 of SAIL, assembled on 23 Dec 2026 by `spec-factory/pipeline/build_feedba
 
 ## In short
 
-- **Input:** 14 stories with 259 live acceptance criteria, 0 API operations, 0 business process requirements, and the CDMs of each API.
+- **Input:** 14 stories with 263 live acceptance criteria, 0 API operations, 0 business process requirements, and the CDMs of each API.
 - **Findings:** 12: **5 to decide before building**, 7 to confirm, 0 small.
 - **Mechanical checks:** 15 hits on the acceptance criteria and 0 on the API and CDM names; the agents triaged them, and the real ones are part of the findings above.
-- **Coverage:** 259 of 259 criteria link to no operation and no process requirement; 0 of 0 operations and 0 of 0 process requirements have no criterion.
+- **Coverage:** 263 of 263 criteria link to no operation and no process requirement; 0 of 0 operations and 0 of 0 process requirements have no criterion.
 
 ## Decide first
 
@@ -76,7 +76,7 @@ From the links between criteria, operations and process requirements (step 12b, 
 
 - Operations with no criterion (0): none
 - Process requirements with no criterion (0): none
-- Criteria with no operation and no process requirement: 259, listed in the review.
+- Criteria with no operation and no process requirement: 263, listed in the review.
 
 ## The data models (CDMs)
 

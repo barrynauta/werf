@@ -177,3 +177,9 @@ Traces to: WRF-R50, I1
 **When** both are moved to that disk  
 **Then** the file is only on the target, and the result says that its tag was not kept  
 **And** the link is still at its old place and ends as failed with the reason cannot keep
+
+**AC23 (corner)**  
+Traces to: WRF-R50  
+**Given** a file without a tag, and a disk that cannot keep rights  
+**When** the user copies the file to that disk  
+**Then** the copy has the same content, and nothing is named as lost

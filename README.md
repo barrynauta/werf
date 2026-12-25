@@ -1,6 +1,6 @@
 # Werf
 
-[![License](https://img.shields.io/github/license/barrynauta/werf)](LICENSE) ![Platform](https://img.shields.io/badge/platform-macOS%2014%2B-lightgrey?logo=apple) ![Swift](https://img.shields.io/badge/Swift-5.9-F05138?logo=swift&logoColor=white)
+[![License](https://img.shields.io/github/license/barrynauta/werf)](LICENSE) ![Platform](https://img.shields.io/badge/platform-macOS%2027%2B-lightgrey?logo=apple) ![Swift](https://img.shields.io/badge/Swift-6-F05138?logo=swift&logoColor=white)
 
 <p align="center"><img src="docs/logo.png" alt="Werf logo: a yellow duckling with a safety helmet next to a wooden boat that carries two blue folders" width="320"></p>
 
@@ -44,17 +44,19 @@ It has grown into the [requirements](01-requirements/REQUIREMENTS.md).
 
 ## Status
 
-23 Dec 2026: there is no app to try yet.
+24 Dec 2026: the first version of the app is built. The owner has not checked it yet, and there is no download.
 
 - The requirements, the architecture, the stories and the screens of the first version are approved, see [README-steps.md](README-steps.md).
-- The core is built: copying, moving, renaming, the Trash, undo, and recovery after a crash. It passes 104 of its 111 criteria, see the [run journal](factory/components/werf/RUN-JOURNAL.md).
-- The app with its window is being built on top of that core. The terminal and Claude come after it.
+- The file manager is built: two panes, tabs, the sidebar, search, and copying, moving, renaming, the Trash, undo and recovery after a crash. It passes 254 of the 255 criteria that can be tested by a machine, with no failed test; the last one is measured by the build itself. Eight more are for a person to check. See the [run journal](factory/components/werf/RUN-JOURNAL.md).
+- The code is in [`factory/components/werf/runs/run2b/build`](factory/components/werf/runs/run2b/build). Building it still needs the owner's own signing certificate. That changes with [Werf Practice](docs/proposal-werf-practice.md), a version to try without risk for your files.
+- Two known weak spots, for the next repair: with a completely full start disk the undo of a copy or move can get lost, and Werf does not ask before it quits while it empties the Trash.
+- The terminal and Claude come after this.
 
 Still open: what the ForkLift trial shows to be missing.
 
 ## What it will look like
 
-The clickable mock-up, as it was on 23 Dec 2026. All folders and files in it are made up; the app itself is being built, and its first version has fewer parts than this picture.
+The clickable mock-up, as it was on 23 Dec 2026. All folders and files in it are made up; the first version of the app has fewer parts than this picture.
 
 <img src="docs/mockup.png" alt="Mock-up of Werf: a sidebar with favorites, recent folders, cloud drives and Claude sessions, a wooden boat to drop files on, and two panes side by side with a project folder and its backup" width="900">
 

@@ -341,7 +341,7 @@ One failed item needs no panel: the notice `msg.itemFailed` names it with its re
 
 ## 6. Criteria mapped to screens
 
-US-7 (20 criteria) is a story of the core and is tested without a window. What the user sees of it is in D6, D7 and SC6. "none" means that a criterion is measured or tested without a screen.
+US-7 (23 criteria) is a story of the core and is tested without a window. What the user sees of it is in D6, D7 and SC6. "none" means that a criterion is measured or tested without a screen.
 
 | Story | Criteria | Screen | Element or state |
 |---|---|---|---|
@@ -394,6 +394,7 @@ US-7 (20 criteria) is a story of the core and is tested without a window. What t
 | US-3 | AC20 | SC2 | size of a folder with online only files |
 | US-3 | AC21 | SC2 | `msg.folderGone` after Back |
 | US-3 | AC23 | SC2 | column headers, folders above files |
+| US-3 | AC24 | SC2 | list |
 | US-4 | AC1, AC2, AC4 | SC1 | divider |
 | US-4 | AC3 | SC1 | edge of the sidebar |
 | US-4 | AC5 | SC2 | columns give way before the name |
@@ -477,6 +478,8 @@ US-7 (20 criteria) is a story of the core and is tested without a window. What t
 | US-9 | AC18 | SC7 | `moves.notNow`, `reason.placeTaken` |
 | US-9 | AC19 | SC7 | `moves.notNow`, `reason.noTrash` |
 | US-9 | AC20 | D7 | `undo.part.one` |
+| US-9 | AC21 | SC2 | Undo |
+| US-9 | AC22 | SC7 | list |
 | US-10 | AC1, AC2 | SC2 | drag out |
 | US-10 | AC3, AC4, AC6, AC12 | SC2 | drop from another app |
 | US-10 | AC5 | SC1 | drop on a place |
@@ -537,4 +540,4 @@ US-7 (20 criteria) is a story of the core and is tested without a window. What t
 | US-14 | AC12 | SC2 | date columns |
 | US-14 | AC14 | SC1 | places row follows the file |
 
-Mapped: 237 of 259 criteria, of which 7 need no screen; the other 22 are US-7.
+Mapped: 240 of 263 criteria, of which 7 need no screen; the other 23 are US-7.
