@@ -1,6 +1,6 @@
-# Werf: user stories (step 3), build phase 1
+# Werf: user stories (step 3)
 
-Status: approved by Barry (product owner), 23 Dec 2026, with D18, D20, D21 and D22. This is **phase 1 only**, the file manager of the build order (ARCHITECTURE.md 8.1). The stories of phases 2 to 5 follow later.
+Status: **phase 1**, the file manager of the build order (ARCHITECTURE.md 8.1), is approved by Barry (product owner), 23 Dec 2026, with D18, D20, D21 and D22. **Phase 2** is a draft of 25 Dec 2026, see [the last section](#build-phase-2-draft). The stories of phases 3 to 5 follow later.
 
 **Who wrote what.** AI drafted these stories from the approved steps 1 and 2; the product owner decides.
 - **main** criteria say what the approved texts already say: a requirement, a flow or one of its failure exits.
@@ -130,3 +130,63 @@ FLOW.04, FLOW.05, FLOW.07, FLOW.11, FLOW.12, FLOW.15 and FLOW.17 to FLOW.19 are 
 - **Test program (I8):** `compare`, `changes` and `check-answer` belong to later phases. `data check` and exit code 2 have no criterion yet; they are tested as part of the program itself.
 - **Proposed criteria of the validation rounds that are not in phase 1:** K8 (the mark "leaves the Mac" on a plan from Claude) and K10 (putting back a session's plan after a restart), both phase 2.
 - **check_ids.py** reports the requirements and flows of the later phases as not covered. That is expected until their stories exist.
+
+## Build phase 2 (draft)
+
+Drafted by AI on 25 Dec 2026 from the approved steps 1 and 2, not approved yet: the boat, the terminal and Claude (ARCHITECTURE.md 8.1). The rules for main and corner criteria are those of phase 1.
+
+| Story | Group | Title | Priority | Main | Corner |
+|---|---|---|---|---|---|
+| [US-15](US-15.md) | The boat and the terminal | Collect files on the boat and launch them | P1 | 11 | 4 |
+| [US-16](US-16.md) | The boat and the terminal | A terminal under the panes | P1 | 14 | 5 |
+| [US-17](US-17.md) | The boat and the terminal | Claude in a tab, where my files are | P1 | 10 | 3 |
+| [US-18](US-18.md) | The boat and the terminal | See where my Claude sessions stand | P1 | 9 | 2 |
+| [US-19](US-19.md) | Claude and my files | Claude sees what I see, after my yes | P1 | 10 | 5 |
+| [US-20](US-20.md) | Claude and my files | Claude proposes, I decide | P1 | 13 | 5 |
+| [US-21](US-21.md) | Claude and my files | See what Claude changed, and put it back | P1 | 14 | 4 |
+| [US-22](US-22.md) | Quality | The new parts are as light, private and safe as the rest | P2 | 8 | 2 |
+| 8 stories | | | | 89 | 30 |
+
+| Requirement or flow | Criteria of phase 2 |
+|---|---|
+| FLOW.05 | US-16 (AC3, AC4, AC10, AC12, AC13); US-17 (AC3, AC9) |
+| FLOW.07 | US-15 (AC4, AC7, AC15) |
+| FLOW.17 | US-17 (AC10); US-18 (AC7); US-19 (AC1, AC3, AC8); US-20 (AC1, AC6, AC11, AC12, AC13) |
+| FLOW.18 | US-21 (AC1, AC8, AC9) |
+| WRF-R03 | US-16 (AC1, AC7) |
+| WRF-R05 | US-16 (AC14) |
+| WRF-R13 | US-16 (AC2); US-17 (AC1) |
+| WRF-R14 | US-16 (AC3, AC4, AC5, AC6, AC16, AC18) |
+| WRF-R15 | US-17 (AC1, AC3, AC4) |
+| WRF-R16 | US-16 (AC12, AC13); US-22 (AC1) |
+| WRF-R24 | US-15 (AC1, AC2, AC7, AC12, AC13, AC15) |
+| WRF-R25 | US-15 (AC3); US-22 (AC2) |
+| WRF-R26 | US-15 (AC4, AC5, AC6, AC8, AC9, AC14); US-20 (AC9, AC10) |
+| WRF-R27 | US-21 (AC14) |
+| WRF-R30 | US-16 (AC10, AC11, AC15); US-17 (AC9, AC13) |
+| WRF-R31 | US-15 (AC14); US-20 (AC18) |
+| WRF-R32 | US-15 (AC6); US-20 (AC5); US-21 (AC11) |
+| WRF-R36 | US-16 (AC14) |
+| WRF-R37 | US-16 (AC9); US-17 (AC7) |
+| WRF-R44 | US-22 (AC1) |
+| WRF-R47 | US-16 (AC19); US-22 (AC4) |
+| WRF-R48 | US-22 (AC2, AC10) |
+| WRF-R49 | US-17 (AC10); US-22 (AC3) |
+| WRF-R52 | US-16 (AC16, AC17); US-17 (AC12); US-19 (AC12, AC13, AC14); US-20 (AC14, AC15) |
+| WRF-R53 | US-15 (AC8, AC9); US-17 (AC5); US-19 (AC2); US-20 (AC16); US-22 (AC5, AC9) |
+| WRF-R54 | US-22 (AC8) |
+| WRF-R56 | US-22 (AC7) |
+| WRF-R58 | US-22 (AC6, AC9) |
+| WRF-R61 | US-16 (AC1) |
+| WRF-R63 | US-16 (AC2, AC8) |
+| WRF-R66 | US-18 (AC1) |
+| WRF-R73 | US-20 (AC3, AC4); US-21 (AC3) |
+| WRF-R76 | US-15 (AC1, AC10, AC11) |
+| WRF-R82 | US-19 (AC1, AC2, AC3, AC4, AC5, AC6, AC7, AC8, AC9, AC10, AC11, AC13, AC15) |
+| WRF-R83 | US-20 (AC1, AC2, AC3, AC4, AC5, AC6, AC7, AC8, AC9, AC11, AC12, AC13, AC14, AC15, AC16, AC17, AC18) |
+| WRF-R84 | US-21 (AC1, AC2, AC3, AC4, AC5, AC6, AC7, AC8, AC9, AC10, AC11, AC12, AC13, AC14, AC15, AC16, AC17, AC18) |
+| WRF-R85 | US-18 (AC1, AC2, AC3, AC4, AC5, AC6, AC7, AC10, AC11) |
+| WRF-R88 | US-17 (AC2, AC7, AC8, AC11, AC13) |
+| WRF-R89 | US-17 (AC5, AC6, AC12); US-18 (AC3, AC8, AC9) |
+
+Every requirement that ARCHITECTURE.md 8.1 gives to phase 2 has at least one criterion. The points K8 and K10 of the validation rounds are US-20 AC16 and US-21 AC15.
