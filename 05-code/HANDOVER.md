@@ -34,3 +34,16 @@ Both good enough. Run 2b is the build to use: 254 of 255 criteria, no failed sce
 ## Run 2c, result (25 Dec 2026)
 
 Good enough: 254 of 255 criteria, no failed scenario, the same in a second round. It repairs O6 (undo lost on a full start disk) and O7 (quit while the Trash is being emptied). Run 2c is now the build to use.
+
+## Run 3, build phase 2: the boat, the terminal and Claude (proposed 25 Dec 2026)
+
+| Item | State |
+|---|---|
+| Steps | 4 approved on 25 Dec 2026; 1 and 2 changed by D25 and D26; 3 waits for the owner's yes, together with this price |
+| Scope | US-15 to US-22: 153 criteria, of which about 146 are tested by the suite. By a person: US-22 AC2, AC4, AC5, AC8 and AC12, and once with a real key the "Allow" of a session and the Enter on a plan (5.9) |
+| Also | the whole suite of phase 1 runs again, and the new icon goes in |
+| Expected cost | 70 to 100 USD, with the review of the specs before the build and one repair round. The run stops and asks at 110 USD |
+| Basis | the app part of phase 1: runs 2, 2b and 2c cost 71 USD for 144 new criteria, 0.49 per criterion. 146 times 0.49 is 72; the rest is for three programs that work together (Werf, WerfLink, Claude Code) and a larger code base to read |
+| Expected time | 7 to 10 hours on the owner's Mac: run 2 took about 6.5 hours of work by agents and tests, its repair about 3 |
+| Largest risks | the seven tests of 9.2 without a result; an update of Claude Code that changes its session files or hooks. The other risks were tried in phase 0 and passed |
+| Needed from the owner | signing in Terminal at the Mac, and the checks above |
