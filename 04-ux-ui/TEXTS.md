@@ -1,6 +1,6 @@
 # Werf: texts (step 4, build phase 1)
 
-The same 456 texts as [texts.json](texts.json), with the place where each one is shown. English only. The build takes them from the JSON file, so change both.
+The same 461 texts as [texts.json](texts.json), with the place where each one is shown. English only. The build takes them from the JSON file, so change both.
 
 - `{...}` is filled in by Werf. `{what}` is a name in quotes for one item, else "3 items".
 - A key that ends in `.one` is the form for one, in `.many` for several. A key that ends in `.aria` is read by VoiceOver and not shown.
@@ -218,6 +218,7 @@ The same 456 texts as [texts.json](texts.json), with the place where each one is
 | `status.hidden` | {n} hidden | behind the number of items |
 | `status.copying` | Copying {done} of {n} | right end |
 | `status.moving` | Moving {done} of {n} | right end |
+| `status.emptying` | Emptying the Trash: {done} of {n} | right end |
 | `status.paused` | Paused at {done} of {n} | right end |
 | `status.waiting` | {n} more waiting | right end |
 | `status.showQueue.aria` | Show copies and moves | VoiceOver |
@@ -387,6 +388,7 @@ The same 456 texts as [texts.json](texts.json), with the place where each one is
 | `queue.empty` | Nothing is running. | SC6 |
 | `queue.copy` | Copying {what} to {folder} | row |
 | `queue.move` | Moving {what} to {folder} | row |
+| `queue.emptying` | Emptying the Trash | row |
 | `queue.progress` | {done} of {n} items, {size} of {total} | row |
 | `queue.left` | about {time} left | row |
 | `queue.now` | Now: {name} | row |
@@ -502,8 +504,11 @@ The same 456 texts as [texts.json](texts.json), with the place where each one is
 | `undoCopy.go` | Delete Copies | D4, button |
 | `quit.title` | Werf is still copying | D1 |
 | `quit.titleMove` | Werf is still moving files | D1 |
+| `quit.titleEmptying` | Werf is still emptying the Trash | D1 |
 | `quit.body` | {what} to {folder}: {done} of {n} items done. | D1, one line per run |
+| `quit.bodyEmptying` | {what}: {done} of {n} items deleted. | D1, when the Trash is being emptied |
 | `quit.explain` | If you quit now, finished items stay and the others are not touched. | D1 |
+| `quit.explainEmptying` | If you quit now, what is not deleted yet stays in the Trash. | D1, when the Trash is being emptied |
 | `quit.full` | The copy has paused, because {disk} is full. | D1, when it shows again |
 | `quit.finish` | Finish, Then Quit | D1, button |
 | `quit.now` | Quit Now | D1, button |

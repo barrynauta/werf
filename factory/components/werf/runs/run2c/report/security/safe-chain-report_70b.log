@@ -1,0 +1,21 @@
+{"timestamp":"2026-12-25T13:21:45.919Z","level":"info","message":"Log started, command: python3 -I -"}
+{"timestamp":"2026-12-25T13:21:45.919Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -I -"}
+{"timestamp":"2026-12-25T13:21:45.935Z","level":"verbose","message":"python3 -I - exited with status 0"}
+{"timestamp":"2026-12-25T13:21:49.643Z","level":"info","message":"Log started, command: python3 -I -"}
+{"timestamp":"2026-12-25T13:21:49.643Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -I -"}
+{"timestamp":"2026-12-25T13:21:49.664Z","level":"verbose","message":"python3 -I - exited with status 0"}
+{"timestamp":"2026-12-25T13:21:54.631Z","level":"info","message":"Log started, command: python3 -I -"}
+{"timestamp":"2026-12-25T13:21:54.631Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -I -"}
+{"timestamp":"2026-12-25T13:21:54.651Z","level":"verbose","message":"python3 -I - exited with status 0"}
+{"timestamp":"2026-12-25T13:22:00.403Z","level":"info","message":"Log started, command: python3 -I -"}
+{"timestamp":"2026-12-25T13:22:00.403Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -I -"}
+{"timestamp":"2026-12-25T13:22:00.422Z","level":"verbose","message":"python3 -I - exited with status 0"}
+{"timestamp":"2026-12-25T13:22:06.618Z","level":"info","message":"Log started, command: python3 -I -"}
+{"timestamp":"2026-12-25T13:22:06.619Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -I -"}
+{"timestamp":"2026-12-25T13:22:06.633Z","level":"verbose","message":"python3 -I - exited with status 0"}
+{"timestamp":"2026-12-25T13:22:06.741Z","level":"info","message":"Log started, command: python3 -I -c \nimport json;d=json.load(open('report/security/final/semgrep.json'));print(json.dumps(d)[:1800])\ng=json.load(open('report/security/final/gitleaks.json'));print([(x['RuleID'],x['File'][-60:]) for x in g])"}
+{"timestamp":"2026-12-25T13:22:06.741Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -I -c \nimport json;d=json.load(open('report/security/final/semgrep.json'));print(json.dumps(d)[:1800])\ng=json.load(open('report/security/final/gitleaks.json'));print([(x['RuleID'],x['File'][-60:]) for x in g])"}
+{"timestamp":"2026-12-25T13:22:06.759Z","level":"verbose","message":"python3 -I -c \nimport json;d=json.load(open('report/security/final/semgrep.json'));print(json.dumps(d)[:1800])\ng=json.load(open('report/security/final/gitleaks.json'));print([(x['RuleID'],x['File'][-60:]) for x in g]) exited with status 0"}
+{"timestamp":"2026-12-25T13:22:08.534Z","level":"info","message":"Log started, command: python3 -I -c \nimport json;d=json.load(open('report/security/final/semgrep.json'))\nfor r in d['results']: print(r['extra']['severity'],r['check_id'].split('.')[-1],r['path'])"}
+{"timestamp":"2026-12-25T13:22:08.534Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -I -c \nimport json;d=json.load(open('report/security/final/semgrep.json'))\nfor r in d['results']: print(r['extra']['severity'],r['check_id'].split('.')[-1],r['path'])"}
+{"timestamp":"2026-12-25T13:22:08.551Z","level":"verbose","message":"python3 -I -c \nimport json;d=json.load(open('report/security/final/semgrep.json'))\nfor r in d['results']: print(r['extra']['severity'],r['check_id'].split('.')[-1],r['path']) exited with status 0"}
