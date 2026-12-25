@@ -26,7 +26,7 @@ Status: **phase 1**, the file manager of the build order (ARCHITECTURE.md 8.1), 
 | [US-12](US-12.md) | Working fast | Go anywhere and do anything from the keyboard | P1 | 12 | 4 |
 | [US-13](US-13.md) | Working fast | Make, open and rename items | P1 | 13 | 7 |
 | [US-14](US-14.md) | Settings and quality | My settings, my data and an app I can rely on | P2 | 12 | 3 |
-| 14 stories | | | | 183 | 70 |
+| 14 stories | | | | 183 | 80 |
 
 US-7 is a story of the shared core, tested with the test program. The others are about the app. Open points: [QUESTIONS.md](QUESTIONS.md).
 
@@ -137,56 +137,61 @@ Drafted by AI on 25 Dec 2026 from the approved steps 1 and 2, not approved yet: 
 
 | Story | Group | Title | Priority | Main | Corner |
 |---|---|---|---|---|---|
-| [US-15](US-15.md) | The boat and the terminal | Collect files on the boat and launch them | P1 | 11 | 4 |
-| [US-16](US-16.md) | The boat and the terminal | A terminal under the panes | P1 | 14 | 5 |
-| [US-17](US-17.md) | The boat and the terminal | Claude in a tab, where my files are | P1 | 10 | 3 |
-| [US-18](US-18.md) | The boat and the terminal | See where my Claude sessions stand | P1 | 9 | 2 |
-| [US-19](US-19.md) | Claude and my files | Claude sees what I see, after my yes | P1 | 10 | 5 |
-| [US-20](US-20.md) | Claude and my files | Claude proposes, I decide | P1 | 13 | 5 |
-| [US-21](US-21.md) | Claude and my files | See what Claude changed, and put it back | P1 | 14 | 4 |
-| [US-22](US-22.md) | Quality | The new parts are as light, private and safe as the rest | P2 | 8 | 2 |
-| 8 stories | | | | 89 | 30 |
+| [US-15](US-15.md) | The boat and the terminal | Collect files on the boat and launch them | P1 | 14 | 6 |
+| [US-16](US-16.md) | The boat and the terminal | A terminal under the panes | P1 | 19 | 6 |
+| [US-17](US-17.md) | The boat and the terminal | Claude in a tab, where my files are | P1 | 12 | 4 |
+| [US-18](US-18.md) | The boat and the terminal | See where my Claude sessions stand | P1 | 10 | 2 |
+| [US-19](US-19.md) | Claude and my files | Claude sees what I see, after my yes | P1 | 18 | 2 |
+| [US-20](US-20.md) | Claude and my files | Claude proposes, I decide | P1 | 21 | 4 |
+| [US-21](US-21.md) | Claude and my files | See what Claude changed, and put it back | P1 | 18 | 5 |
+| [US-22](US-22.md) | Quality | The new parts are as light, private and safe as the rest | P2 | 10 | 2 |
+| 8 stories | | | | 122 | 31 |
 
 | Requirement or flow | Criteria of phase 2 |
 |---|---|
+| FLOW.02 | US-16 (AC20) |
 | FLOW.05 | US-16 (AC3, AC4, AC10, AC12, AC13); US-17 (AC3, AC9) |
-| FLOW.07 | US-15 (AC4, AC7, AC15) |
-| FLOW.17 | US-17 (AC10); US-18 (AC7); US-19 (AC1, AC3, AC8); US-20 (AC1, AC6, AC11, AC12, AC13) |
+| FLOW.07 | US-15 (AC4, AC7, AC15, AC19) |
+| FLOW.17 | US-17 (AC10); US-18 (AC7); US-19 (AC1, AC3, AC8, AC17); US-20 (AC1, AC6, AC11, AC12, AC13) |
 | FLOW.18 | US-21 (AC1, AC8, AC9) |
 | WRF-R03 | US-16 (AC1, AC7) |
 | WRF-R05 | US-16 (AC14) |
-| WRF-R13 | US-16 (AC2); US-17 (AC1) |
+| WRF-R13 | US-16 (AC2, AC19); US-17 (AC1) |
 | WRF-R14 | US-16 (AC3, AC4, AC5, AC6, AC16, AC18) |
 | WRF-R15 | US-17 (AC1, AC3, AC4) |
 | WRF-R16 | US-16 (AC12, AC13); US-22 (AC1) |
 | WRF-R24 | US-15 (AC1, AC2, AC7, AC12, AC13, AC15) |
 | WRF-R25 | US-15 (AC3); US-22 (AC2) |
-| WRF-R26 | US-15 (AC4, AC5, AC6, AC8, AC9, AC14); US-20 (AC9, AC10) |
+| WRF-R26 | US-15 (AC4, AC5, AC6, AC8, AC9, AC14, AC16, AC17, AC18, AC19); US-20 (AC9, AC10) |
 | WRF-R27 | US-21 (AC14) |
-| WRF-R30 | US-16 (AC10, AC11, AC15); US-17 (AC9, AC13) |
-| WRF-R31 | US-15 (AC14); US-20 (AC18) |
+| WRF-R28 | US-21 (AC21) |
+| WRF-R30 | US-16 (AC10, AC11, AC15, AC24); US-17 (AC9, AC13, AC15); US-20 (AC24) |
+| WRF-R31 | US-15 (AC14); US-20 (AC18, AC23) |
 | WRF-R32 | US-15 (AC6); US-20 (AC5); US-21 (AC11) |
-| WRF-R36 | US-16 (AC14) |
-| WRF-R37 | US-16 (AC9); US-17 (AC7) |
-| WRF-R44 | US-22 (AC1) |
-| WRF-R47 | US-16 (AC19); US-22 (AC4) |
+| WRF-R36 | US-16 (AC14, AC23); US-22 (AC11) |
+| WRF-R37 | US-16 (AC9, AC21); US-17 (AC7) |
+| WRF-R44 | US-16 (AC25); US-22 (AC1) |
+| WRF-R46 | US-15 (AC20) |
+| WRF-R47 | US-22 (AC4) |
 | WRF-R48 | US-22 (AC2, AC10) |
 | WRF-R49 | US-17 (AC10); US-22 (AC3) |
-| WRF-R52 | US-16 (AC16, AC17); US-17 (AC12); US-19 (AC12, AC13, AC14); US-20 (AC14, AC15) |
+| WRF-R51 | US-21 (AC22) |
+| WRF-R52 | US-16 (AC16, AC17, AC25); US-17 (AC12); US-19 (AC12, AC13, AC14, AC20); US-20 (AC14, AC15) |
 | WRF-R53 | US-15 (AC8, AC9); US-17 (AC5); US-19 (AC2); US-20 (AC16); US-22 (AC5, AC9) |
-| WRF-R54 | US-22 (AC8) |
-| WRF-R56 | US-22 (AC7) |
+| WRF-R55 | US-22 (AC12) |
+| WRF-R56 | US-22 (AC7, AC11) |
 | WRF-R58 | US-22 (AC6, AC9) |
-| WRF-R61 | US-16 (AC1) |
+| WRF-R61 | US-16 (AC1, AC20) |
 | WRF-R63 | US-16 (AC2, AC8) |
-| WRF-R66 | US-18 (AC1) |
-| WRF-R73 | US-20 (AC3, AC4); US-21 (AC3) |
+| WRF-R66 | US-18 (AC1, AC12) |
+| WRF-R73 | US-20 (AC3, AC4, AC16); US-21 (AC3) |
 | WRF-R76 | US-15 (AC1, AC10, AC11) |
-| WRF-R82 | US-19 (AC1, AC2, AC3, AC4, AC5, AC6, AC7, AC8, AC9, AC10, AC11, AC13, AC15) |
-| WRF-R83 | US-20 (AC1, AC2, AC3, AC4, AC5, AC6, AC7, AC8, AC9, AC11, AC12, AC13, AC14, AC15, AC16, AC17, AC18) |
-| WRF-R84 | US-21 (AC1, AC2, AC3, AC4, AC5, AC6, AC7, AC8, AC9, AC10, AC11, AC12, AC13, AC14, AC15, AC16, AC17, AC18) |
-| WRF-R85 | US-18 (AC1, AC2, AC3, AC4, AC5, AC6, AC7, AC10, AC11) |
-| WRF-R88 | US-17 (AC2, AC7, AC8, AC11, AC13) |
-| WRF-R89 | US-17 (AC5, AC6, AC12); US-18 (AC3, AC8, AC9) |
+| WRF-R82 | US-19 (AC1, AC2, AC3, AC4, AC5, AC6, AC7, AC8, AC9, AC10, AC11, AC13, AC15, AC16, AC17, AC18, AC19) |
+| WRF-R83 | US-19 (AC20); US-20 (AC1, AC2, AC3, AC4, AC5, AC6, AC7, AC8, AC9, AC11, AC12, AC13, AC14, AC15, AC16, AC17, AC18, AC19, AC20, AC21, AC22, AC23, AC24, AC25) |
+| WRF-R84 | US-21 (AC1, AC2, AC3, AC4, AC5, AC6, AC7, AC8, AC9, AC10, AC11, AC12, AC13, AC14, AC15, AC16, AC17, AC18, AC19, AC20, AC21, AC22, AC23) |
+| WRF-R85 | US-18 (AC1, AC2, AC3, AC4, AC5, AC6, AC7, AC10, AC11, AC12) |
+| WRF-R88 | US-15 (AC17); US-17 (AC2, AC7, AC8, AC11, AC13) |
+| WRF-R89 | US-15 (AC16); US-17 (AC5, AC6, AC12, AC14, AC16); US-18 (AC3, AC8, AC9) |
+| WRF-R92 | US-16 (AC20, AC21, AC22) |
 
-Every requirement that ARCHITECTURE.md 8.1 gives to phase 2 has at least one criterion. The points K8 and K10 of the validation rounds are US-20 AC16 and US-21 AC15.
+Every requirement that ARCHITECTURE.md 8.1 gives to phase 2 has at least one criterion. Validation round: [03-r2](../validation/03-r2/VERIFIED.md).

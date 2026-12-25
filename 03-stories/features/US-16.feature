@@ -104,7 +104,7 @@ Feature: US-16 [macOS] A terminal under the panes
 
   @AC_US-16_AC17 @corner @WRF-R52
   Scenario: US-16 AC17 (corner)
-    Given Werf has Full Disk Access
+    Given Werf has Full Disk Access, and the setting that gives it to terminal programs is off
     When the user reads a file in the terminal that needs that access
     Then macOS refuses it, as in a terminal without that access
 
@@ -114,8 +114,45 @@ Feature: US-16 [macOS] A terminal under the panes
     When the user opens a terminal tab
     Then the shell works, and a quiet line says that it does not follow the folder
 
-  @AC_US-16_AC19 @corner @WRF-R47
+  @AC_US-16_AC19 @corner @WRF-R13
   Scenario: US-16 AC19 (corner)
-    Given a program has written 200,000 lines in a terminal tab
+    Given a program has written the numbers 1 to 200,000 in a terminal tab, one per line
     When the user scrolls to the top
-    Then the oldest line there is one of the last 10,000
+    Then the first full line there is a number from 189,900 to 190,100
+
+  @AC_US-16_AC20 @main @WRF-R61 @WRF-R92 @FLOW.02
+  Scenario: US-16 AC20 (main)
+    Given the lower area is shown, with a program that runs in its terminal
+    When the user clicks the button for the lower area in the toolbar
+    Then the area is hidden, the button shows that it is off
+    And the program goes on
+
+  @AC_US-16_AC21 @main @WRF-R92 @WRF-R37
+  Scenario: US-16 AC21 (main)
+    Given the user made the lower area higher and its left half wider
+    When the user quits Werf and opens it again
+    Then the lower area is there with the same height and halves
+
+  @AC_US-16_AC22 @main @WRF-R92
+  Scenario: US-16 AC22 (main)
+    Given the lower area has another height than at the first start
+    When the user double clicks its top edge
+    Then it has the height of the first start
+
+  @AC_US-16_AC23 @main @WRF-R36
+  Scenario: US-16 AC23 (main)
+    Given the keyboard is in the terminal
+    When the user presses the key for the previous area
+    Then the active pane or the area before the terminal has the keyboard, and the shell got nothing
+
+  @AC_US-16_AC24 @main @WRF-R30
+  Scenario: US-16 AC24 (main)
+    Given a program runs in a terminal tab, and the quit question is shown
+    When the user picks "Quit Now"
+    Then the program and Werf have ended within 10 seconds
+
+  @AC_US-16_AC25 @corner @WRF-R44 @WRF-R52
+  Scenario: US-16 AC25 (corner)
+    Given the setting that gives terminal programs Werf's Full Disk Access is off
+    When the user switches it on with a real click and opens a new terminal tab
+    Then a program in that tab can read a file that needs that access

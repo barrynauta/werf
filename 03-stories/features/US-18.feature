@@ -19,7 +19,7 @@ Feature: US-18 [macOS] See where my Claude sessions stand
 
   @AC_US-18_AC3 @main @WRF-R85 @WRF-R89
   Scenario: US-18 AC3 (main)
-    Given a session is working
+    Given a session in Warp is working, and Claude Code has no connection with Werf
     When the session asks for a permission
     Then the list shows within 5 seconds that it waits for the user and asks something
 
@@ -70,3 +70,9 @@ Feature: US-18 [macOS] See where my Claude sessions stand
     Given a session file holds a state that Werf does not know
     When the user looks at the list
     Then that session is shown as unknown, and the others are right
+
+  @AC_US-18_AC12 @main @WRF-R66 @WRF-R85
+  Scenario: US-18 AC12 (main)
+    Given the section with the sessions is shown
+    When the user hides it
+    Then it is gone from the sidebar, also after a restart, and "Show Section" brings it back

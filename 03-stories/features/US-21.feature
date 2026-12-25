@@ -7,7 +7,7 @@ Feature: US-21 [macOS] See what Claude changed, and put it back
 
   @AC_US-21_AC1 @main @WRF-R84 @FLOW.18
   Scenario: US-21 AC1 (main)
-    Given a session changed 1 text file, made 1 and moved 1
+    Given a session changed 1 text file and made 1 with its own file editing, and moved 1 with a plan in Werf
     When the user opens the changes of that session
     Then the 3 items are listed, each with what happened to it
 
@@ -26,10 +26,10 @@ Feature: US-21 [macOS] See what Claude changed, and put it back
 
   @AC_US-21_AC4 @main @WRF-R84
   Scenario: US-21 AC4 (main)
-    Given a session changed 1 file, made 1 and moved 1
+    Given a session changed 1 file and made 1 with its own file editing, and moved 1 with a plan in Werf
     When the user picks "Put everything back" and presses Enter
     Then the changed file has its old content, and the moved file is in its old folder
-    And the new file is in the Trash
+    And the new file and the version that was replaced are in the Trash
 
   @AC_US-21_AC5 @main @WRF-R84
   Scenario: US-21 AC5 (main)
@@ -53,7 +53,7 @@ Feature: US-21 [macOS] See what Claude changed, and put it back
   Scenario: US-21 AC8 (main)
     Given a session changed a file, and after that the user changed it too
     When the user picks "Put back"
-    Then both versions are shown, and nothing changes before the user chooses
+    Then both versions are shown with two choices, "Keep mine" and "Put the old one back", and nothing changes before the user picks one
 
   @AC_US-21_AC9 @main @WRF-R84 @FLOW.18
   Scenario: US-21 AC9 (main)
@@ -114,3 +114,33 @@ Feature: US-21 [macOS] See what Claude changed, and put it back
     Given Werf does not answer
     When a session changes a file
     Then the session goes on after at most 2 seconds
+
+  @AC_US-21_AC19 @main @WRF-R84
+  Scenario: US-21 AC19 (main)
+    Given a session moved a file in its folder with the command `mv`
+    When the user picks "Put everything back" and presses Enter
+    Then the file is at its old place with its content, and what stood at the new place is in the Trash
+
+  @AC_US-21_AC20 @main @WRF-R84
+  Scenario: US-21 AC20 (main)
+    Given a session changed 1 file and made 1 on a disk without a Trash
+    When the user picks "Put everything back" and presses Enter
+    Then both files are unchanged, and Werf lists them with the reason
+
+  @AC_US-21_AC21 @main @WRF-R84 @WRF-R28
+  Scenario: US-21 AC21 (main)
+    Given a session's plan put a file in the Trash after it had changed that file
+    When the user empties the Trash in Werf
+    Then the earlier version of that file is gone as well
+
+  @AC_US-21_AC22 @corner @WRF-R84 @WRF-R51
+  Scenario: US-21 AC22 (corner)
+    Given a session changed a file, and the Mac then sleeps for 8 days
+    When the Mac wakes with Werf still open
+    Then within 1 hour the change and its earlier version are gone
+
+  @AC_US-21_AC23 @main @A12 @WRF-R84
+  Scenario: US-21 AC23 (main)
+    Given a session in a folder of 20,000 items
+    When the session runs 20 commands one after another
+    Then Werf adds at most 1 second to 19 of them, and never more than 2 seconds

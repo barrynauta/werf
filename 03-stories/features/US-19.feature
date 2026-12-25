@@ -67,8 +67,8 @@ Feature: US-19 [macOS] Claude sees what I see, after my yes
     When the user turns the connection off in the settings
     Then both get the answer that the connection is off
 
-  @AC_US-19_AC11 @corner @WRF-R82
-  Scenario: US-19 AC11 (corner)
+  @AC_US-19_AC11 @main @WRF-R82
+  Scenario: US-19 AC11 (main)
     Given folder A is always allowed
     When a session that started in a subfolder of A asks
     Then the notice is shown
@@ -79,9 +79,9 @@ Feature: US-19 [macOS] Claude sees what I see, after my yes
     When the program asks what the user sees
     Then the notice calls it an unknown program with its process name, and it gets nothing before a yes
 
-  @AC_US-19_AC13 @corner @WRF-R52 @WRF-R82
-  Scenario: US-19 AC13 (corner)
-    Given the notice of a session is shown
+  @AC_US-19_AC13 @main @WRF-R52 @WRF-R82
+  Scenario: US-19 AC13 (main)
+    Given the notice of a session is shown, and the setting for screen sharing and access tools is off
     When another program sends a click on "Allow"
     Then the session is not allowed, and Werf says why
 
@@ -89,10 +89,41 @@ Feature: US-19 [macOS] Claude sees what I see, after my yes
   Scenario: US-19 AC14 (corner)
     Given folder A is not always allowed
     When another program adds A to the permissions file of Werf
-    Then a session in A is not allowed, and Werf asks the user once
+    Then a session in A is not allowed, and one notice asks whether A may stay on the list, with "Allow" and "Remove"
 
-  @AC_US-19_AC15 @corner @WRF-R82
-  Scenario: US-19 AC15 (corner)
+  @AC_US-19_AC15 @main @WRF-R82
+  Scenario: US-19 AC15 (main)
     Given the user allowed a session in Warp
     When the session starts a new conversation with `/clear` and asks again
     Then it gets an answer without a notice
+
+  @AC_US-19_AC16 @main @WRF-R82
+  Scenario: US-19 AC16 (main)
+    Given Werf shows what it will add to Claude Code
+    When the user says yes
+    Then exactly the shown entries are added
+    And a new session in Warp can ask Werf
+
+  @AC_US-19_AC17 @main @WRF-R82 @FLOW.17
+  Scenario: US-19 AC17 (main)
+    Given the connection for sessions outside Werf is not set up, and the user has not been offered it before
+    When the user clicks a session in the sidebar that runs in Warp
+    Then a quiet line offers to connect it, and does not come back after a no
+
+  @AC_US-19_AC18 @main @WRF-R82
+  Scenario: US-19 AC18 (main)
+    Given folder A is always allowed
+    When the user takes A off the list in the settings
+    Then a new session that starts in A gets the notice
+
+  @AC_US-19_AC19 @main @WRF-R82
+  Scenario: US-19 AC19 (main)
+    Given a session in Warp is allowed and still runs
+    When the user takes back its permission
+    Then its next question gets no name and no path
+
+  @AC_US-19_AC20 @main @WRF-R83 @WRF-R52
+  Scenario: US-19 AC20 (main)
+    Given the setting for screen sharing and access tools is on, and the notice of a session is shown
+    When an access tool presses "Allow"
+    Then the session is allowed

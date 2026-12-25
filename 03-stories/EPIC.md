@@ -1,6 +1,6 @@
 # US-0: [Epic] A file manager that can take the place of Finder for a day
 
-Draft, 23 Dec 2026. Build phase 1 only.
+Build phase 1, 23 Dec 2026. Phase 2 is [below](#build-phase-2-draft-25-dec-2026).
 
 **As a** user,
 **I want** to manage my files in two panes, with my places, my cloud drives and a way back from every mistake,

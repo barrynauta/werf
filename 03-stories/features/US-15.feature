@@ -54,7 +54,7 @@ Feature: US-15 [macOS] Collect files on the boat and launch them
 
   @AC_US-15_AC8 @main @WRF-R26 @WRF-R53
   Scenario: US-15 AC8 (main)
-    Given 2 items are on the boat, and a Claude tab is open at an empty prompt
+    Given 2 items are on the boat, and one Claude tab is open, with an empty prompt
     When the user picks "Send to Claude"
     Then the 2 paths stand at the prompt as text
     And nothing is sent until the user presses Enter there
@@ -100,3 +100,35 @@ Feature: US-15 [macOS] Collect files on the boat and launch them
     Given 2 items on an external disk are on the boat
     When the user ejects the disk
     Then both items stay on the boat, shown as missing
+
+  @AC_US-15_AC16 @main @WRF-R26 @WRF-R89
+  Scenario: US-15 AC16 (main)
+    Given 2 items are on the boat, and Claude asks a question in its tab
+    When the user picks "Send to Claude"
+    Then the 2 paths are copied, a message says so, and the question is still open
+
+  @AC_US-15_AC17 @corner @WRF-R26 @WRF-R88
+  Scenario: US-15 AC17 (corner)
+    Given 2 items are on the boat, and no Claude tab is open
+    When the user picks "Send to Claude"
+    Then Werf offers to open a Claude tab in the folder in view, and starts none before the user's yes
+
+  @AC_US-15_AC18 @corner @WRF-R26
+  Scenario: US-15 AC18 (corner)
+    Given 2 items are on the boat, and two Claude tabs wait at an empty prompt
+    When the user picks "Send to Claude"
+    Then the paths stand at the prompt of the tab that was used last, and that tab is in front
+
+  @AC_US-15_AC19 @main @FLOW.07 @WRF-R26
+  Scenario: US-15 AC19 (main)
+    Given 3 items are on the boat
+    And 1 of them is in a folder where the user may not delete
+    When the user picks "Move here"
+    Then the 2 others are moved
+    And the third is still on the boat and in its folder, and the result names it with the reason
+
+  @AC_US-15_AC20 @main @WRF-R46
+  Scenario: US-15 AC20 (main)
+    Given 200 items are on the boat
+    When the user picks "Move here"
+    Then the 200 items are in the open folder

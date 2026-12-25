@@ -86,9 +86,9 @@ Feature: US-20 [macOS] Claude proposes, I decide
     When a session asks Werf for something
     Then it gets the answer that Werf is not running, and Werf does not start
 
-  @AC_US-20_AC14 @corner @WRF-R83 @WRF-R52
-  Scenario: US-20 AC14 (corner)
-    Given the ghost files of a session's plan are shown
+  @AC_US-20_AC14 @main @WRF-R83 @WRF-R52
+  Scenario: US-20 AC14 (main)
+    Given the ghost files of a session's plan are shown, and the setting for screen sharing and access tools is off
     When another program sends an Enter
     Then the plan does not run, and Werf says why
 
@@ -98,16 +98,17 @@ Feature: US-20 [macOS] Claude proposes, I decide
     When the session shows a plan that moves a file into the folder with Werf's own data
     Then the plan is refused, and no notice is shown
 
-  @AC_US-20_AC16 @corner @WRF-R53 @WRF-R83
-  Scenario: US-20 AC16 (corner)
-    Given a session shows a plan that copies a file to a cloud folder
+  @AC_US-20_AC16 @main @WRF-R53 @WRF-R73 @WRF-R83
+  Scenario: US-20 AC16 (main)
+    Given a session shows a plan of 51 steps, and 1 of them copies a file to a folder that is a link to a cloud folder
     When the user opens the plan
-    Then that step has the mark "leaves the Mac"
+    Then every folder that items leave or go to is named, without scrolling
+    And the cloud folder has the mark "leaves the Mac"
 
   @AC_US-20_AC17 @corner @WRF-R83
   Scenario: US-20 AC17 (corner)
-    Given 10 plans of sessions wait
-    When a session shows another plan
+    Given 10 plans wait, at most 3 of each session
+    When another session shows a plan
     Then it is refused with the reason, and the 10 plans still wait
 
   @AC_US-20_AC18 @corner @WRF-R83 @WRF-R31
@@ -115,3 +116,46 @@ Feature: US-20 [macOS] Claude proposes, I decide
     Given a session shows a plan that moves a file to a name that is taken
     When the user opens the plan and presses Enter
     Then nothing runs before the clash has a choice
+
+  @AC_US-20_AC19 @main @WRF-R83
+  Scenario: US-20 AC19 (main)
+    Given a session has a tab of its own that is not active
+    When the session sorts that tab by size
+    Then the tab is sorted by size, and the tabs of the user are unchanged
+
+  @AC_US-20_AC20 @main @WRF-R83
+  Scenario: US-20 AC20 (main)
+    Given a session is allowed
+    When the session selects an item in a tab of the user
+    Then it is refused with the reason, and the selection is unchanged
+
+  @AC_US-20_AC21 @main @WRF-R83
+  Scenario: US-20 AC21 (main)
+    Given the user has clicked the tab of a session, so it is in the active pane
+    When the session selects an item there
+    Then it is refused with the reason, and the selection is unchanged
+
+  @AC_US-20_AC22 @main @WRF-R83
+  Scenario: US-20 AC22 (main)
+    Given the ghost files of one plan are shown, and a second plan waits
+    When the user opens the notice of the second plan
+    Then the first plan stays open, and Werf says that it needs a decision first
+
+  @AC_US-20_AC23 @main @WRF-R31 @WRF-R83
+  Scenario: US-20 AC23 (main)
+    Given a disk without a Trash
+    And a session shows a plan that moves one file there to the Trash and replaces another
+    When the user opens the plan and presses Enter
+    Then both files are unchanged, and the result names them with the reason
+
+  @AC_US-20_AC24 @main @WRF-R30 @WRF-R83
+  Scenario: US-20 AC24 (main)
+    Given a plan of a session waits
+    When the user quits Werf
+    Then the session is told that the plan is cancelled, and no file is changed
+
+  @AC_US-20_AC25 @corner @WRF-R83
+  Scenario: US-20 AC25 (corner)
+    Given 3 plans of one session wait
+    When that session shows a fourth plan
+    Then it is refused with the reason

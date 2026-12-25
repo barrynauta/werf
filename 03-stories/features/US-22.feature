@@ -37,9 +37,9 @@ Feature: US-22 [macOS] The new parts are as light, private and safe as the rest
 
   @AC_US-22_AC6 @main @WRF-R58 @NAT-11
   Scenario: US-22 AC6 (main)
-    Given something failed in Werf
+    Given a move failed because the target disk is full
     When the user opens the log of macOS for Werf
-    Then the event is there with its code, without a name or a path
+    Then the event is there with the code `diskFull`, without a name or a path
 
   @AC_US-22_AC7 @main @WRF-R56
   Scenario: US-22 AC7 (main)
@@ -47,7 +47,7 @@ Feature: US-22 [macOS] The new parts are as light, private and safe as the rest
     When the user goes through the boat, the lower area, the session list and the changes view
     Then every control has a name that says what it does
 
-  @AC_US-22_AC8 @main @WRF-R54
+  @AC_US-22_AC8 @main @D24
   Scenario: US-22 AC8 (main)
     Given Werf runs
     When the user looks at the Dock
@@ -55,12 +55,24 @@ Feature: US-22 [macOS] The new parts are as light, private and safe as the rest
 
   @AC_US-22_AC9 @corner @WRF-R58 @WRF-R53
   Scenario: US-22 AC9 (corner)
-    Given a session was allowed, proposed a plan and changed files with odd names
+    Given a session was allowed, a plan of it with odd file names was run, and one of its changes was put back
     When the user picks "Share log"
-    Then the log holds these events and none of the names, paths or texts
+    Then the log holds these three events and none of the names, paths or texts
 
   @AC_US-22_AC10 @corner @WRF-R48
   Scenario: US-22 AC10 (corner)
     Given a stack file made by a newer version of Werf
     When the user opens Werf
     Then Werf says so, reads it and does not write over it
+
+  @AC_US-22_AC11 @main @WRF-R36 @WRF-R56
+  Scenario: US-22 AC11 (main)
+    Given files are on the boat, and a session's plan waits
+    When the user uses only the keyboard
+    Then "Launch", the notice of the plan, the session list and the changes view can all be reached and used
+
+  @AC_US-22_AC12 @main @WRF-R55
+  Scenario: US-22 AC12 (main)
+    Given a person who has not read a manual
+    When the person does the main tasks of phase 2
+    Then all of them succeed

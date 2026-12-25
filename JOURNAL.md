@@ -245,4 +245,4 @@ One entry per event, newest last. Entries are never rewritten; a correction is a
 - Barry approved the requirements of Werf Practice (D23, WRF-R93 to WRF-R99, P1 to P3) and wants workspaces in a next version, see `docs/`. Neither is worked into the seven steps yet.
 - 25 Dec 2026: run 2c repairs the two weak spots O6 and O7, good enough with 254 of 255 criteria. Barry started to use the app himself.
 - 25 Dec 2026: app icon chosen by Barry: a wooden boat with two blue folders, seen from the front, on harbour blue. Made by Barry with Gemini from a text by Claude, original in `inputs/logo/`. The boat is a little larger than in the original (cut to 88 percent, centred on the boat); only 16 and 32 pixels use the largest cut (78 percent). It goes into the app with phase 2.
-- 25 Dec 2026: phase 2 started at Barry's ask. Step 3 drafted: 8 stories (US-15 to US-22) with 119 criteria, 89 main and 30 corner; questions S5 to S8. The icon is D24.
+- 25 Dec 2026: phase 2 started at Barry's ask. Step 3 drafted: 8 stories (US-15 to US-22) with 153 criteria, 122 main and 31 corner, after validation round 03-r2 (two lenses, no blockers); questions S5 to S10. The icon is D24.

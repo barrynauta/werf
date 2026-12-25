@@ -84,3 +84,21 @@ Feature: US-17 [macOS] Claude in a tab, where my files are
     Given Claude waits at its prompt with no question open, and nothing else runs
     When the user quits Werf
     Then Werf ends without a question
+
+  @AC_US-17_AC14 @main @WRF-R89
+  Scenario: US-17 AC14 (main)
+    Given Claude is working in a tab, with no question open
+    When the user drags a file onto the tab
+    Then the path stands at the prompt, and the work goes on
+
+  @AC_US-17_AC15 @main @WRF-R30
+  Scenario: US-17 AC15 (main)
+    Given Claude is working in a tab
+    When the user closes the window
+    Then the session goes on, and its tab is there when the window comes back
+
+  @AC_US-17_AC16 @corner @WRF-R89
+  Scenario: US-17 AC16 (corner)
+    Given the state of the session in a tab is unknown
+    When the user drags a file onto the tab
+    Then the path is copied, and a message says so
