@@ -166,7 +166,7 @@ Session states come from Claude Code's own (S6):
 |---|---|
 | `busy`, `shell` | working |
 | `idle` | waiting for the user |
-| a permission question or another question is open (hook report) | waiting for the user, marked "asks something" |
+| a permission question or another question is open: the hook report, or `waiting` in the session file (D25, A16) | waiting for the user, marked "asks something". The hook report counts first when there is one |
 | process is gone | finished, kept 24 hours |
 | anything else, or the file cannot be read | unknown |
 
@@ -668,6 +668,18 @@ The suite drives a second app, `WerfTest.app`, made from the same source with th
 | `holdCounting` | folders whose size stays "counting" while they are in this list | none |
 | `holdSaves` | files of 5.3, such as `settings`, whose changes stay unsaved while they are in this list | none |
 
+For phase 2 (D25, A15), also in `test.json`:
+
+| Field | Means | Left out |
+|---|---|---|
+| `realInput` | `false` treats every key and click as sent by a program; `true` treats the ones of the test as real, for the check of 6.5 | the mark of macOS counts |
+| `programs` | `{"terminals": ["Terminal"], "claude": path or null}`: which external terminals are installed, and the stand-in for Claude Code | Terminal only, no Claude Code |
+| `shell` | path of the shell of the user | `/bin/zsh` |
+| `sessions` | the folder that stands for `~/.claude/sessions` | an empty folder in the test folder |
+| `signedAs` | process names that count as signed Claude Code in 6.4 | none |
+
+A person does the "Allow" of a session and the Enter on a plan once with a real key in the release app, because `realInput` leaves exactly that check out.
+
 While `now` is set, the working time of a run is the sum of the steps that `now` makes while the run works, also when `speed` is `0`.
 
 **`do.jsonl`.** Each line has an `id`, and the app answers with `{"seen":"done","id":"1"}` or `{"seen":"error","id":"1","why":"..."}`. `done` comes when the command has been taken: for a drop, when the ghost files are shown, the run is in the queue or Werf has refused it, not when the run ends.
@@ -695,6 +707,9 @@ While `now` is set, the working time of a run is the sum of the steps that `now`
 | `{"seen":"search","words":"...","query":"..."}` | a search; `query` is the exact question for Spotlight, also in `fixed` and `silent` |
 | `{"seen":"connection","to":"..."}` | any network connection that Werf's own code starts |
 | `{"seen":"time","what":"folderShown","ms":12}` | measured inside the app from the key or click to the drawn result; `what` is `ready` (from the start of the process), `folderShown`, `selected`, `barShown`, `filterShown` or `ghostsShown` |
+| `{"seen":"airDrop","paths":["..."]}` * | the AirDrop window would open |
+| `{"seen":"openedIn","app":"Warp","path":"..."}` * | a folder is opened in an external terminal |
+| `{"seen":"answer","session":"...","key":"ans.off"}` | a session gets an answer; `key` is the text key, or null when it succeeds |
 | `{"seen":"ended"}` | the last line of a normal end |
 
 **The state.** For checks that a screen reader cannot make. What a person can read on screen is checked through the accessibility interface.
@@ -711,7 +726,7 @@ While `now` is set, the working time of a run is the sum of the steps that `now`
     "dropLine": { "in": "favorites", "before": 2 } } } }
 ```
 
-`strength` is the drawing of the pane in percent. `pathHighlight` is the number of the last, highlighted part of the path. `columns` uses the names of the `col.*` texts. `dropLine` is `null` when there is none, else `in` is `places` or `favorites`, and `before` the place in that row, from 1. A pane that is not shown has only `shown`.
+`strength` is the drawing of the pane in percent. `pathHighlight` is the number of the last, highlighted part of the path. `columns` uses the names of the `col.*` texts. `dropLine` is `null` when there is none, else `in` is `places` or `favorites`, and `before` the place in that row, from 1. A pane that is not shown has only `shown`. From phase 2 the state also has `boat` (`items` with path, `byClaude` and `missing`, `bytes`, `step` from 0 to 5), `lower` (`shown`, `height`, `halves` with their tabs: `kind`, `folder`, `follows`, `front`, `program`, and `text`, the last 200 lines) and `sessions` (`name`, `folder`, `app`, `state`).
 
 **Names for the accessibility interface.** Every control has a visible or VoiceOver text from `texts.json` as its label, and an identifier. A test may rely on both.
 

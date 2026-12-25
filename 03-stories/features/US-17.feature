@@ -27,7 +27,7 @@ Feature: US-17 [macOS] Claude in a tab, where my files are
   @AC_US-17_AC4 @main @WRF-R15
   Scenario: US-17 AC4 (main)
     Given the quiet line offers a new session in folder B
-    When the user picks "Yes"
+    When the user picks "New Session"
     Then a new Claude tab runs in B, and the tab in A goes on
 
   @AC_US-17_AC5 @main @WRF-R89 @WRF-R53

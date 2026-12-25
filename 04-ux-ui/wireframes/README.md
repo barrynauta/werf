@@ -12,3 +12,18 @@ Layout and texts only, for what the mock-up does not show. Grey is not a colour 
 | [quit-running.svg](quit-running.svg) | D1 |
 | [empty-trash.svg](empty-trash.svg) | D3 |
 | [recovery.svg](recovery.svg) | D6 |
+
+## Build phase 2 (draft)
+
+In the colours of Harbour and with the texts of [texts.json](../texts.json), so they read like the real thing. Spaces and icons are only roughly right.
+
+| File | Shows |
+|---|---|
+| [window-phase-2.svg](window-phase-2.svg) | SC1, SC10 to SC12: the whole window, with a plan of a session that waits |
+| [boat.svg](boat.svg) | SC10: six depths, the Launch menu, the panel |
+| [session-asks.svg](session-asks.svg) | SC1: a session asks, an unknown program asks, a click that is refused |
+| [plan-claude.svg](plan-claude.svg) | SC5 with a plan of a session |
+| [changes.svg](changes.svg) | SC13, and a file that the user changed too |
+| [settings-claude.svg](settings-claude.svg) | SC9, the fifth tab |
+| [quit-programs.svg](quit-programs.svg) | D1 with programs and sessions |
+| [connect-claude.svg](connect-claude.svg) | D11. The command lines are an example |

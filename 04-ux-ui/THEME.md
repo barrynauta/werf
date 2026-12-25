@@ -101,3 +101,4 @@ Grey buttons have 2.5 to 1. The rule does not count for controls that cannot be 
 |---|---|---|
 | Duck with the barrel | D3, left of the text, 96 high; VoiceOver skips it, because it only decorates | [art/trash-duck.png](art/trash-duck.png), transparent |
 | Barrel closed, barrel open | SC3, the Trash, 40 high; VoiceOver reads the name and size of the Trash, not the picture | [art/trash-barrel-closed.png](art/trash-barrel-closed.png), [art/trash-barrel-open.png](art/trash-barrel-open.png), transparent; both have the same size and the barrel at the same spot, so one replaces the other |
+| Boat, two layers (phase 2, draft) | SC10, 180 wide; the boat behind, the waves in front, so it goes down into the water. VoiceOver reads the load, not the picture | [art/boat-hull.png](art/boat-hull.png), [art/boat-water.png](art/boat-water.png), transparent, cut from the approved mock-up |

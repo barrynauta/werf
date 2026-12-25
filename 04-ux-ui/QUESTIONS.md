@@ -10,3 +10,9 @@ Only choices that no approved text and not the mock-up settles. The approver dec
 | U4 | Where does the Trash stand? The texts ask for a Trash with its size and an "Empty" button; the mock-up has none. | At the bottom of the sidebar, always in view. In phase 2 the boat comes above it. | It is where the boat will be, so you look there anyway, and you can drop items on it. A no needs another place, for example the status line, which is smaller and hard to drop on. When the sidebar is hidden, the Trash opens from the menu or the one bar. | design | WRF-R28, WRF-R76, US-11, SC3 | 23 Dec 2026: accepted as proposed. |
 
 Approver cell: empty or "proposed" while open; "<date>: accepted as proposed", "<date>: yes", or "<date>: changed to ..." once decided.
+
+## Build phase 2 (draft)
+
+| # | Question | Proposed answer | Why, and the cost of a no | Level | Affects | Approver |
+|---|---|---|---|---|---|---|
+| U5 | The stories say "Add to Stack", the mock-up says "Put on the boat". What does the menu say? | "Put on the Boat", with Cmd-B. The word "stack" is then nowhere on the screen. | You see a boat and not a stack, and every task must work without a manual (S10). A no means "Add to Stack", as in Path Finder's drop stack. | story | US-15, WRF-R24, SC10 | |
