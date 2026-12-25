@@ -8,19 +8,19 @@
  "02": {
   "by": "Barry (architect)",
   "date": "2026-12-25",
-  "hash": "3639fad26e34",
+  "hash": "8ac38a82afad",
   "inputs": "28e9cca42440"
  },
  "03": {
   "by": "Barry (product owner)",
   "date": "2026-12-25",
-  "hash": "3713ad5d4657",
-  "inputs": "cab59153b99d"
+  "hash": "2cc8a468efce",
+  "inputs": "06a1fbdea5ac"
  },
  "04": {
   "by": "Barry (designer)",
   "date": "2026-12-25",
-  "hash": "054ca81ea908",
-  "inputs": "9b2ebecde61a"
+  "hash": "d0584f8f3ab4",
+  "inputs": "de3024bd421b"
  }
 }
