@@ -9,59 +9,56 @@
 <text x="99" y="154" font-size="12" fill="#eef4fa" text-anchor="middle" xml:space="preserve">empty</text>
 <rect x="184" y="48" width="150" height="120" rx="10" fill="url(#w)"/>
 <clipPath id="c1"><rect x="184" y="48" width="150" height="82"/></clipPath><g clip-path="url(#c1)">
-<clipPath id="k2"><rect x="191" y="30" width="136" height="88.3"/></clipPath><g clip-path="url(#k2)"><g transform="translate(0 2)"><use href="#hull" transform="translate(191 70) scale(0.2875)"/>
-<rect x="249.7" y="81.5" width="8.6" height="10.9" rx="2" fill="#dfe9f3" stroke="#5d7488" stroke-width=".7"/>
-<rect x="255.7" y="81.2" width="8.6" height="10.9" rx="2" fill="#ffd98a" stroke="#5d7488" stroke-width=".7"/>
+<clipPath id="k2"><rect x="191" y="30" width="136" height="88.3"/></clipPath><g clip-path="url(#k2)"><g transform="translate(0 3)"><use href="#hull" transform="translate(191 70) scale(0.2875)"/>
+<g transform="translate(251.7 76.9) scale(0.2875)" stroke="#24323f" stroke-width="2.5" stroke-linejoin="round"><path d="M3 0h29l13 13v47H3z" fill="#f4f8fc"/><path d="M32 0v13h13" fill="#c9d6e2"/><path d="M11 24h26M11 33h26M11 42h18" stroke="#8fa3b5" stroke-width="3" fill="none"/></g>
 <use href="#front" transform="translate(191 70) scale(0.2875)"/></g></g><use href="#water" transform="translate(191 70) scale(0.2875)"/>
 </g>
 <rect x="184" y="118" width="150" height="50" rx="0" fill="#1c5480" opacity="0.0"/>
 <text x="259" y="154" font-size="12" fill="#eef4fa" text-anchor="middle" xml:space="preserve">up to 10 MB</text>
 <rect x="344" y="48" width="150" height="120" rx="10" fill="url(#w)"/>
 <clipPath id="c2"><rect x="344" y="48" width="150" height="82"/></clipPath><g clip-path="url(#c2)">
-<clipPath id="k3"><rect x="351" y="30" width="136" height="88.3"/></clipPath><g clip-path="url(#k3)"><g transform="translate(0 4)"><use href="#hull" transform="translate(351 70) scale(0.2875)"/>
-<rect x="403.6" y="81.2" width="8.6" height="10.9" rx="2" fill="#dfe9f3" stroke="#5d7488" stroke-width=".7"/>
-<rect x="409.7" y="81.5" width="8.6" height="10.9" rx="2" fill="#ffd98a" stroke="#5d7488" stroke-width=".7"/>
-<rect x="415.7" y="81.2" width="8.6" height="10.9" rx="2" fill="#bfe6c8" stroke="#5d7488" stroke-width=".7"/>
-<rect x="421.7" y="80.1" width="8.6" height="10.9" rx="2" fill="#f3c9c4" stroke="#5d7488" stroke-width=".7"/>
+<clipPath id="k3"><rect x="351" y="30" width="136" height="88.3"/></clipPath><g clip-path="url(#k3)"><g transform="translate(0 6)"><use href="#hull" transform="translate(351 70) scale(0.2875)"/>
+<g transform="translate(415.7 68.8) scale(0.2875)" stroke="#24323f" stroke-width="2.5" stroke-linejoin="round"><path d="M0 12a5 5 0 0 1 5-5h14l6 7h18a5 5 0 0 1 5 5v41H0z" fill="#4fa3dc"/><path d="M0 24h48v36H0z" fill="#79c0ee"/></g>
+<g transform="translate(405.3 76.9) scale(0.2875)" stroke="#24323f" stroke-width="2.5" stroke-linejoin="round"><path d="M3 0h29l13 13v47H3z" fill="#f4f8fc"/><path d="M32 0v13h13" fill="#c9d6e2"/><path d="M11 24h26M11 33h26M11 42h18" stroke="#8fa3b5" stroke-width="3" fill="none"/></g>
+<g transform="translate(418.0 76.3) scale(0.2875)" stroke="#24323f" stroke-width="2.5" stroke-linejoin="round"><path d="M0 12a5 5 0 0 1 5-5h14l6 7h18a5 5 0 0 1 5 5v41H0z" fill="#4fa3dc"/><path d="M0 24h48v36H0z" fill="#79c0ee"/></g>
 <use href="#front" transform="translate(351 70) scale(0.2875)"/></g></g><use href="#water" transform="translate(351 70) scale(0.2875)"/>
 </g>
 <rect x="344" y="118" width="150" height="50" rx="0" fill="#1c5480" opacity="0.0"/>
 <text x="419" y="154" font-size="12" fill="#eef4fa" text-anchor="middle" xml:space="preserve">up to 100 MB</text>
 <rect x="504" y="48" width="150" height="120" rx="10" fill="url(#w)"/>
 <clipPath id="c3"><rect x="504" y="48" width="150" height="82"/></clipPath><g clip-path="url(#c3)">
-<clipPath id="k4"><rect x="511" y="30" width="136" height="88.3"/></clipPath><g clip-path="url(#k4)"><g transform="translate(0 6)"><use href="#hull" transform="translate(511 70) scale(0.2875)"/>
-<rect x="563.6" y="81.2" width="8.6" height="10.9" rx="2" fill="#dfe9f3" stroke="#5d7488" stroke-width=".7"/>
-<rect x="569.7" y="81.5" width="8.6" height="10.9" rx="2" fill="#ffd98a" stroke="#5d7488" stroke-width=".7"/>
-<rect x="575.7" y="81.2" width="8.6" height="10.9" rx="2" fill="#bfe6c8" stroke="#5d7488" stroke-width=".7"/>
-<rect x="581.7" y="80.1" width="8.6" height="10.9" rx="2" fill="#f3c9c4" stroke="#5d7488" stroke-width=".7"/>
-<rect x="587.8" y="77.8" width="8.6" height="10.9" rx="2" fill="#dfe9f3" stroke="#5d7488" stroke-width=".7"/>
+<clipPath id="k4"><rect x="511" y="30" width="136" height="88.3"/></clipPath><g clip-path="url(#k4)"><g transform="translate(0 9)"><use href="#hull" transform="translate(511 70) scale(0.2875)"/>
+<g transform="translate(569.4 68.8) scale(0.2875)" stroke="#24323f" stroke-width="2.5" stroke-linejoin="round"><path d="M0 12a5 5 0 0 1 5-5h14l6 7h18a5 5 0 0 1 5 5v41H0z" fill="#4fa3dc"/><path d="M0 24h48v36H0z" fill="#79c0ee"/></g>
+<g transform="translate(582.0 67.0) scale(0.2875)" stroke="#24323f" stroke-width="2.5" stroke-linejoin="round"><path d="M3 0h29l13 13v47H3z" fill="#ffe2a3"/><path d="M32 0v13h13" fill="#c9d6e2"/><path d="M11 24h26M11 33h26M11 42h18" stroke="#8fa3b5" stroke-width="3" fill="none"/></g>
+<g transform="translate(565.3 76.9) scale(0.2875)" stroke="#24323f" stroke-width="2.5" stroke-linejoin="round"><path d="M3 0h29l13 13v47H3z" fill="#f4f8fc"/><path d="M32 0v13h13" fill="#c9d6e2"/><path d="M11 24h26M11 33h26M11 42h18" stroke="#8fa3b5" stroke-width="3" fill="none"/></g>
+<g transform="translate(578.0 76.3) scale(0.2875)" stroke="#24323f" stroke-width="2.5" stroke-linejoin="round"><path d="M0 12a5 5 0 0 1 5-5h14l6 7h18a5 5 0 0 1 5 5v41H0z" fill="#4fa3dc"/><path d="M0 24h48v36H0z" fill="#79c0ee"/></g>
 <use href="#front" transform="translate(511 70) scale(0.2875)"/></g></g><use href="#water" transform="translate(511 70) scale(0.2875)"/>
 </g>
 <rect x="504" y="118" width="150" height="50" rx="0" fill="#1c5480" opacity="0.0"/>
 <text x="579" y="154" font-size="12" fill="#eef4fa" text-anchor="middle" xml:space="preserve">up to 1 GB</text>
 <rect x="664" y="48" width="150" height="120" rx="10" fill="url(#w)"/>
 <clipPath id="c4"><rect x="664" y="48" width="150" height="82"/></clipPath><g clip-path="url(#c4)">
-<clipPath id="k5"><rect x="671" y="30" width="136" height="88.3"/></clipPath><g clip-path="url(#k5)"><g transform="translate(0 8)"><use href="#hull" transform="translate(671 70) scale(0.2875)"/>
-<rect x="717.6" y="80.4" width="8.6" height="10.9" rx="2" fill="#dfe9f3" stroke="#5d7488" stroke-width=".7"/>
-<rect x="723.6" y="81.2" width="8.6" height="10.9" rx="2" fill="#ffd98a" stroke="#5d7488" stroke-width=".7"/>
-<rect x="729.7" y="81.5" width="8.6" height="10.9" rx="2" fill="#bfe6c8" stroke="#5d7488" stroke-width=".7"/>
-<rect x="735.7" y="81.2" width="8.6" height="10.9" rx="2" fill="#f3c9c4" stroke="#5d7488" stroke-width=".7"/>
-<rect x="741.7" y="80.1" width="8.6" height="10.9" rx="2" fill="#dfe9f3" stroke="#5d7488" stroke-width=".7"/>
-<rect x="747.8" y="77.8" width="8.6" height="10.9" rx="2" fill="#ffd98a" stroke="#5d7488" stroke-width=".7"/>
+<clipPath id="k5"><rect x="671" y="30" width="136" height="88.3"/></clipPath><g clip-path="url(#k5)"><g transform="translate(0 12)"><use href="#hull" transform="translate(671 70) scale(0.2875)"/>
+<g transform="translate(723.0 68.8) scale(0.2875)" stroke="#24323f" stroke-width="2.5" stroke-linejoin="round"><path d="M0 12a5 5 0 0 1 5-5h14l6 7h18a5 5 0 0 1 5 5v41H0z" fill="#4fa3dc"/><path d="M0 24h48v36H0z" fill="#79c0ee"/></g>
+<g transform="translate(735.7 68.8) scale(0.2875)" stroke="#24323f" stroke-width="2.5" stroke-linejoin="round"><path d="M3 0h29l13 13v47H3z" fill="#ffe2a3"/><path d="M32 0v13h13" fill="#c9d6e2"/><path d="M11 24h26M11 33h26M11 42h18" stroke="#8fa3b5" stroke-width="3" fill="none"/></g>
+<g transform="translate(748.3 65.1) scale(0.2875)" stroke="#24323f" stroke-width="2.5" stroke-linejoin="round"><path d="M3 0h29l13 13v47H3z" fill="#f4f8fc"/><path d="M32 0v13h13" fill="#c9d6e2"/><path d="M11 24h26M11 33h26M11 42h18" stroke="#8fa3b5" stroke-width="3" fill="none"/></g>
+<g transform="translate(719.0 76.9) scale(0.2875)" stroke="#24323f" stroke-width="2.5" stroke-linejoin="round"><path d="M3 0h29l13 13v47H3z" fill="#f4f8fc"/><path d="M32 0v13h13" fill="#c9d6e2"/><path d="M11 24h26M11 33h26M11 42h18" stroke="#8fa3b5" stroke-width="3" fill="none"/></g>
+<g transform="translate(731.7 76.9) scale(0.2875)" stroke="#24323f" stroke-width="2.5" stroke-linejoin="round"><path d="M0 12a5 5 0 0 1 5-5h14l6 7h18a5 5 0 0 1 5 5v41H0z" fill="#4fa3dc"/><path d="M0 24h48v36H0z" fill="#79c0ee"/></g>
+<g transform="translate(744.3 74.4) scale(0.2875)" stroke="#24323f" stroke-width="2.5" stroke-linejoin="round"><path d="M3 0h29l13 13v47H3z" fill="#ffe2a3"/><path d="M32 0v13h13" fill="#c9d6e2"/><path d="M11 24h26M11 33h26M11 42h18" stroke="#8fa3b5" stroke-width="3" fill="none"/></g>
 <use href="#front" transform="translate(671 70) scale(0.2875)"/></g></g><use href="#water" transform="translate(671 70) scale(0.2875)"/>
 </g>
 <rect x="664" y="118" width="150" height="50" rx="0" fill="#1c5480" opacity="0.0"/>
 <text x="739" y="154" font-size="12" fill="#eef4fa" text-anchor="middle" xml:space="preserve">up to 10 GB</text>
 <rect x="824" y="48" width="150" height="120" rx="10" fill="url(#w)"/>
 <clipPath id="c5"><rect x="824" y="48" width="150" height="82"/></clipPath><g clip-path="url(#c5)">
-<clipPath id="k6"><rect x="831" y="30" width="136" height="88.3"/></clipPath><g clip-path="url(#k6)"><g transform="translate(0 10)"><use href="#hull" transform="translate(831 70) scale(0.2875)"/>
-<rect x="877.6" y="80.4" width="8.6" height="10.9" rx="2" fill="#dfe9f3" stroke="#5d7488" stroke-width=".7"/>
-<rect x="883.6" y="81.2" width="8.6" height="10.9" rx="2" fill="#ffd98a" stroke="#5d7488" stroke-width=".7"/>
-<rect x="889.7" y="81.5" width="8.6" height="10.9" rx="2" fill="#bfe6c8" stroke="#5d7488" stroke-width=".7"/>
-<rect x="895.7" y="81.2" width="8.6" height="10.9" rx="2" fill="#f3c9c4" stroke="#5d7488" stroke-width=".7"/>
-<rect x="901.7" y="80.1" width="8.6" height="10.9" rx="2" fill="#dfe9f3" stroke="#5d7488" stroke-width=".7"/>
-<rect x="907.8" y="77.8" width="8.6" height="10.9" rx="2" fill="#ffd98a" stroke="#5d7488" stroke-width=".7"/>
-<rect x="913.8" y="75.2" width="8.6" height="10.9" rx="2" fill="#bfe6c8" stroke="#5d7488" stroke-width=".7"/>
+<clipPath id="k6"><rect x="831" y="30" width="136" height="88.3"/></clipPath><g clip-path="url(#k6)"><g transform="translate(0 15)"><use href="#hull" transform="translate(831 70) scale(0.2875)"/>
+<g transform="translate(883.0 68.8) scale(0.2875)" stroke="#24323f" stroke-width="2.5" stroke-linejoin="round"><path d="M0 12a5 5 0 0 1 5-5h14l6 7h18a5 5 0 0 1 5 5v41H0z" fill="#4fa3dc"/><path d="M0 24h48v36H0z" fill="#79c0ee"/></g>
+<g transform="translate(895.7 68.8) scale(0.2875)" stroke="#24323f" stroke-width="2.5" stroke-linejoin="round"><path d="M3 0h29l13 13v47H3z" fill="#ffe2a3"/><path d="M32 0v13h13" fill="#c9d6e2"/><path d="M11 24h26M11 33h26M11 42h18" stroke="#8fa3b5" stroke-width="3" fill="none"/></g>
+<g transform="translate(908.3 65.1) scale(0.2875)" stroke="#24323f" stroke-width="2.5" stroke-linejoin="round"><path d="M3 0h29l13 13v47H3z" fill="#f4f8fc"/><path d="M32 0v13h13" fill="#c9d6e2"/><path d="M11 24h26M11 33h26M11 42h18" stroke="#8fa3b5" stroke-width="3" fill="none"/></g>
+<g transform="translate(874.7 76.9) scale(0.2875)" stroke="#24323f" stroke-width="2.5" stroke-linejoin="round"><path d="M3 0h29l13 13v47H3z" fill="#f4f8fc"/><path d="M32 0v13h13" fill="#c9d6e2"/><path d="M11 24h26M11 33h26M11 42h18" stroke="#8fa3b5" stroke-width="3" fill="none"/></g>
+<g transform="translate(886.0 76.9) scale(0.2875)" stroke="#24323f" stroke-width="2.5" stroke-linejoin="round"><path d="M0 12a5 5 0 0 1 5-5h14l6 7h18a5 5 0 0 1 5 5v41H0z" fill="#4fa3dc"/><path d="M0 24h48v36H0z" fill="#79c0ee"/></g>
+<g transform="translate(897.3 76.5) scale(0.2875)" stroke="#24323f" stroke-width="2.5" stroke-linejoin="round"><path d="M3 0h29l13 13v47H3z" fill="#ffe2a3"/><path d="M32 0v13h13" fill="#c9d6e2"/><path d="M11 24h26M11 33h26M11 42h18" stroke="#8fa3b5" stroke-width="3" fill="none"/></g>
+<g transform="translate(908.6 73.1) scale(0.2875)" stroke="#24323f" stroke-width="2.5" stroke-linejoin="round"><path d="M3 0h29l13 13v47H3z" fill="#f4f8fc"/><path d="M32 0v13h13" fill="#c9d6e2"/><path d="M11 24h26M11 33h26M11 42h18" stroke="#8fa3b5" stroke-width="3" fill="none"/></g>
 <use href="#front" transform="translate(831 70) scale(0.2875)"/></g></g><use href="#water" transform="translate(831 70) scale(0.2875)"/>
 </g>
 <rect x="824" y="118" width="150" height="50" rx="0" fill="#1c5480" opacity="0.0"/>

@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 650" width="760" height="650" font-family="-apple-system, Helvetica, Arial, sans-serif"><title>Settings, tab Terminal and Claude</title><defs><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c2946"/><stop offset=".55" stop-color="#124066"/><stop offset="1" stop-color="#27658f"/></linearGradient></defs><rect width="100%" height="100%" fill="#0a1a2c"/>
-<rect x="12" y="12" width="736" height="626" rx="12" fill="#17222f"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 740" width="760" height="740" font-family="-apple-system, Helvetica, Arial, sans-serif"><title>Settings, tab Terminal and Claude</title><defs><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c2946"/><stop offset=".55" stop-color="#124066"/><stop offset="1" stop-color="#27658f"/></linearGradient></defs><rect width="100%" height="100%" fill="#0a1a2c"/>
+<rect x="12" y="12" width="736" height="716" rx="12" fill="#17222f"/>
 <circle cx="32" cy="34" r="6" fill="#ff5f57"/>
 <circle cx="52" cy="34" r="6" fill="#febc2e"/>
 <circle cx="72" cy="34" r="6" fill="#28c840"/>
@@ -28,7 +28,7 @@
 <text x="36" y="290" font-size="13" fill="#eef4fa" text-anchor="start" xml:space="preserve">Claude may see Werf and propose changes</text>
 <rect x="684" y="275" width="40" height="22" rx="11" fill="#ffcc33"/>
 <circle cx="713" cy="286" r="9" fill="#fff"/>
-<text x="36" y="308" font-size="12" fill="#a9bacb" text-anchor="start" xml:space="preserve">Claude tabs in Werf may at once. Sessions in other apps ask first.</text>
+<text x="36" y="308" font-size="12" fill="#a9bacb" text-anchor="start" xml:space="preserve">Claude tabs in Werf can do so right away. Sessions in other apps ask first.</text>
 <text x="36" y="342" font-size="13" fill="#eef4fa" text-anchor="start" xml:space="preserve">Sessions in other apps are not connected.</text>
 <rect x="593" y="324" width="131" height="28" rx="14.0" fill="#ffcc33"/>
 <text x="658.5" y="342.5" font-size="13" fill="#2a1d00" text-anchor="middle" font-weight="600" xml:space="preserve">Connect Claude…</text>
@@ -45,9 +45,21 @@
 <text x="36" y="524" font-size="13" fill="#eef4fa" text-anchor="start" xml:space="preserve">Keep a copy before Claude runs a command</text>
 <rect x="684" y="509" width="40" height="22" rx="11" fill="#ffcc33"/>
 <circle cx="713" cy="520" r="9" fill="#fff"/>
-<text x="36" y="542" font-size="12" fill="#a9bacb" text-anchor="start" xml:space="preserve">So you can bring back files that a command deletes. Kept 7 days, 1 GB at most.</text>
-<text x="36" y="576" font-size="13" fill="#eef4fa" text-anchor="start" xml:space="preserve">Accept clicks and keys from screen sharing and access tools</text>
-<rect x="684" y="561" width="40" height="22" rx="11" fill="#3d5166"/>
-<circle cx="695" cy="572" r="9" fill="#fff"/>
-<text x="36" y="594" font-size="12" fill="#a9bacb" text-anchor="start" xml:space="preserve">Needed when you say yes to Claude from another computer, or with VoiceOver. Off is safer.</text>
+<text x="36" y="542" font-size="12" fill="#a9bacb" text-anchor="start" xml:space="preserve">So you can bring back files that a command deletes.</text>
+<text x="36" y="576" font-size="13" fill="#eef4fa" text-anchor="start" xml:space="preserve">Keep changes and earlier versions for</text>
+<rect x="648.66" y="558" width="75.34" height="26" rx="7" fill="#253446"/>
+<text x="658.66" y="576" font-size="13" fill="#eef4fa" text-anchor="start" xml:space="preserve">7 days</text>
+<text x="714" y="576" font-size="11" fill="#a9bacb" text-anchor="end" xml:space="preserve">▾</text>
+<text x="36" y="612" font-size="13" fill="#eef4fa" text-anchor="start" xml:space="preserve">Use at most, in GB</text>
+<rect x="683.11" y="594" width="40.89" height="26" rx="7" fill="#253446"/>
+<text x="693.11" y="612" font-size="13" fill="#eef4fa" text-anchor="start" xml:space="preserve">1</text>
+<text x="714" y="612" font-size="11" fill="#a9bacb" text-anchor="end" xml:space="preserve">▾</text>
+<text x="36" y="648" font-size="13" fill="#eef4fa" text-anchor="start" xml:space="preserve">No earlier version of a file larger than, in MB</text>
+<rect x="669.33" y="630" width="54.67" height="26" rx="7" fill="#253446"/>
+<text x="679.33" y="648" font-size="13" fill="#eef4fa" text-anchor="start" xml:space="preserve">100</text>
+<text x="714" y="648" font-size="11" fill="#a9bacb" text-anchor="end" xml:space="preserve">▾</text>
+<text x="36" y="684" font-size="13" fill="#eef4fa" text-anchor="start" xml:space="preserve">Accept clicks and keys from screen sharing and access tools</text>
+<rect x="684" y="669" width="40" height="22" rx="11" fill="#3d5166"/>
+<circle cx="695" cy="680" r="9" fill="#fff"/>
+<text x="36" y="702" font-size="12" fill="#a9bacb" text-anchor="start" xml:space="preserve">Needed when you say yes to Claude from another computer, or with VoiceOver. Off is safer.</text>
 </svg>

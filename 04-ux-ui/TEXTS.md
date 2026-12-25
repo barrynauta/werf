@@ -1,6 +1,6 @@
 # Werf: texts (step 4, build phases 1 and 2)
 
-The same 659 texts as [texts.json](texts.json), with the place where each one is shown. English only. The build takes them from the JSON file, so change both.
+The same 685 texts as [texts.json](texts.json), with the place where each one is shown. English only. The build takes them from the JSON file, so change both.
 
 - `{...}` is filled in by Werf. `{what}` is a name in quotes for one item, else "3 items".
 - A key that ends in `.one` is the form for one, in `.many` for several. A key that ends in `.aria` is read by VoiceOver and not shown.
@@ -637,14 +637,15 @@ The same 659 texts as [texts.json](texts.json), with the place where each one is
 | `boat.unloaded` | The boat is empty. The files are still in their folders. | message |
 | `boat.sent` | {n} paths are ready in {session}. Press Enter there to send them. | message |
 | `boat.sent.one` | 1 path is ready in {session}. Press Enter there to send it. | message |
-| `boat.sentAsks` | {session} asks you something. The paths are copied: answer first, then paste them. | message |
 | `boat.noClaude` | No Claude tab is open. Open one in {folder}? | notice |
 | `boat.openClaude` | Open Claude Tab | notice, button |
 | `boat.check.title` | Claude put {n} of these items on the boat | D10 |
 | `boat.check.title.one` | Claude put 1 of these items on the boat | D10 |
 | `boat.check.body` | Untick what you want to leave on the boat. | D10 |
-| `boat.check.go` | Go On with {n} | D10, button |
-| `boat.check.go.one` | Go On with 1 | D10, button |
+| `boat.check.move` | Move {n} | D10, button |
+| `boat.check.copy` | Copy {n} | D10, button |
+| `boat.check.send` | Send {n} to Claude | D10, button |
+| `boat.check.airDrop` | AirDrop {n} | D10, button |
 
 ## Phase 2: lower area, terminal and Claude tabs
 
@@ -667,9 +668,17 @@ The same 659 texts as [texts.json](texts.json), with the place where each one is
 | `low.stopped` | This session stopped when Werf quit. The conversation is kept. | Claude tab |
 | `low.continue` | Continue | Claude tab, button |
 | `low.noClaudeCode` | Claude Code is not found on this Mac. Everything else in Werf works. | notice |
-| `low.asksCopied` | {session} asks you something. The path is copied: answer first, then paste it. | message |
-| `low.nameCopied` | {name} has a character that could act as a key press. Its path is copied, not placed. | message |
-| `low.unsureCopied` | Werf cannot see if {session} is ready. The path is copied. | message |
+| `low.asksCopied` | {session} asks you something. {n} paths are copied: answer first, then paste them. | message, also from the boat |
+| `low.asksCopied.one` | {session} asks you something. The path is copied: answer first, then paste it. | message, also from the boat |
+| `low.nameCopied` | {name} has a character that could act as a key press. Nothing is placed: {n} paths are copied. | message, also from the boat |
+| `low.nameCopied.one` | {name} has a character that could act as a key press. Nothing is placed: the path is copied. | message, also from the boat |
+| `low.unsureCopied` | Werf cannot see if {session} is ready. {n} paths are copied. | message, also from the boat |
+| `low.unsureCopied.one` | Werf cannot see if {session} is ready. The path is copied. | message, also from the boat |
+| `low.ended` | This session has ended. | quiet line in a Claude tab |
+| `low.cannotContinue` | This conversation cannot be continued: Claude Code no longer has it. | quiet line in a Claude tab |
+| `low.claudeTab.asks.aria` | Claude: {folder}, asks you | VoiceOver, a tab with the yellow dot |
+| `cmd.continue` | Continue Claude | Terminal |
+| `cmd.newSessionHere` | New Claude Session in This Folder | Terminal |
 | `low.sees` | {session} looked at Werf at {time} | quiet line in its tab; for a session elsewhere the status line |
 | `low.changes` | What Changed | Claude tab, button |
 | `low.noKeep` | Files that a command deletes here cannot be brought back: {why}. | quiet line |
@@ -677,10 +686,13 @@ The same 659 texts as [texts.json](texts.json), with the place where each one is
 | `low.why.disk` | this is the top of a disk | {why} |
 | `low.why.large` | the folder holds more than 20,000 items | {why} |
 | `low.why.cloud` | the folder is in a cloud drive | {why} |
-| `low.why.otherDisk` | the folder is on another disk | {why} |
+| `low.why.otherDisk` | the folder is on another disk than your home folder | {why} |
 | `low.why.off` | keeping a copy is switched off in Settings | {why} |
 | `low.end.title` | {program} is still running | D9 |
+| `low.end.titleClaude` | {session} is still working | D9, a Claude tab |
+| `low.end.titleAsks` | {session} is waiting for your answer | D9, a Claude tab |
 | `low.end.body` | Closing this tab ends it. | D9 |
+| `low.end.bodyClaude` | Closing this tab stops it. The conversation is kept. | D9, a Claude tab |
 | `low.end.go` | End and Close | D9, button |
 
 ## Phase 2: Claude sessions in the sidebar
@@ -693,7 +705,7 @@ The same 659 texts as [texts.json](texts.json), with the place where each one is
 | `sess.asks` | asks you | state |
 | `sess.finished` | finished | state |
 | `sess.unknown` | unknown | state |
-| `sess.row.aria` | {session}, {state}, in {app} | VoiceOver |
+| `sess.row.aria` | {session}, {state}, folder {folder}, in {app} | VoiceOver |
 | `sess.none` | No session in the last 24 hours | empty section |
 | `sess.unreadable` | Claude's sessions cannot be read. The rest of Werf works. | line in the section |
 | `sess.copied` | Path copied. Paste it in {session} in {app}. | message |
@@ -714,7 +726,7 @@ The same 659 texts as [texts.json](texts.json), with the place where each one is
 | `allow.done` | {session} can see Werf until it ends. | message |
 | `allow.refused` | {session} gets nothing. | message |
 | `allow.takenBack` | {session} can no longer see Werf. | message |
-| `allow.notReal` | Nothing was allowed: that click came from another program. Click it yourself at the Mac. | notice |
+| `allow.notReal` | Nothing was allowed: that click came from another program. Click it yourself at the Mac. For VoiceOver or screen sharing, see Settings, Terminal and Claude. | notice |
 | `allow.fileChanged` | Another program put {folder} on the list of folders that are always allowed. May it stay there? | notice |
 | `allow.remove` | Remove | notice, button |
 
@@ -722,8 +734,8 @@ The same 659 texts as [texts.json](texts.json), with the place where each one is
 
 | Key | Text | Where |
 |---|---|---|
-| `plan.notice` | {session} proposes {n} changes: {what} | notice |
-| `plan.notice.one` | {session} proposes 1 change: {what} | notice |
+| `plan.notice` | {session} proposes {n} changes: “{title}” | notice |
+| `plan.notice.one` | {session} proposes 1 change: “{title}” | notice |
 | `plan.look` | Look | notice, button |
 | `plan.dismiss` | Dismiss | notice, button |
 | `plan.ghost` | {session} proposes {n} changes | ghost line |
@@ -732,10 +744,13 @@ The same 659 texts as [texts.json](texts.json), with the place where each one is
 | `plan.to` | To | ghost line, second row, before the folders |
 | `plan.trash` | the Trash | ghost line, as a target |
 | `plan.leavesMac` | leaves the Mac | mark behind a cloud folder |
+| `plan.hidden` | hidden folder | mark behind a folder and on its rows |
+| `plan.system` | programs start from here | mark behind a folder in the Library and on its rows |
+| `plan.withdrawn` | {session} has ended, so its plan is gone. Nothing has changed. | message |
 | `plan.done` | {n} changes made. ⌘Z to undo | message |
 | `plan.done.one` | 1 change made. ⌘Z to undo | message |
 | `plan.cancelled` | Nothing has changed. {session} knows that you said no. | message |
-| `plan.notReal` | Nothing has changed: that Enter came from another program. Press it yourself at the Mac. | notice |
+| `plan.notReal` | Nothing has changed: that Enter came from another program. Press it yourself at the Mac. For VoiceOver or screen sharing, see Settings, Terminal and Claude. | notice |
 | `plan.tab` | Claude | mark on a tab that a session opened |
 | `plan.tabHidden` | {session} opened {folder} in the second pane. | quiet notice, when that pane is hidden |
 
@@ -753,7 +768,9 @@ The same 659 texts as [texts.json](texts.json), with the place where each one is
 | `ans.waitOwn` | 3 plans of this session wait for the user. Wait for an answer first. | to the session |
 | `ans.waitAll` | 10 plans wait for the user. Try again later. | to the session |
 | `ans.tooLong` | A plan can have 2,000 steps at most. | to the session |
-| `ans.ownData` | A plan cannot touch Werf's own data. | to the session |
+| `ans.tooManyFolders` | A plan can name 30 folders at most. Split it. | to the session |
+| `ans.badStep` | Step {n} cannot be done: {reason}. | to the session |
+| `ans.ownData` | A plan cannot touch the data of Werf or of Claude Code. | to the session |
 | `ans.boatFull` | The boat holds 200 items from sessions at most. | to the session |
 | `ans.tabsFull` | A session can have 5 tabs at most. | to the session |
 | `ans.waiting` | The user has not decided yet. | to the session |
@@ -765,8 +782,9 @@ The same 659 texts as [texts.json](texts.json), with the place where each one is
 | Key | Text | Where |
 |---|---|---|
 | `chg.title` | What {session} changed | SC13 |
-| `chg.intro` | The last 7 days, in {folder} | SC13 |
-| `chg.empty` | No changes in the last 7 days | SC13 |
+| `chg.which` | Session | SC13, menu with every session that has changes |
+| `chg.intro` | The last {days} days, in {folder} | SC13 |
+| `chg.empty` | No changes in the last {days} days | SC13 |
 | `chg.kind.changed` | Changed | SC13 |
 | `chg.kind.made` | New | SC13 |
 | `chg.kind.moved` | Moved from {folder} | SC13 |
@@ -780,8 +798,8 @@ The same 659 texts as [texts.json](texts.json), with the place where each one is
 | `chg.now` | Now | SC13, above the new lines |
 | `chg.noText` | There is no text to compare. | SC13 |
 | `chg.tooLarge` | Too large to show line by line. | SC13 |
-| `chg.noVersion.size` | Cannot be put back: files above 100 MB are not kept. | SC13 |
-| `chg.noVersion.space` | Cannot be put back: the earlier version was removed to stay below 1 GB. | SC13 |
+| `chg.noVersion.size` | Cannot be put back: files above {size} are not kept. | SC13 |
+| `chg.noVersion.space` | Cannot be put back: the earlier version was removed to stay below {size}. | SC13 |
 | `chg.noVersion.none` | Cannot be put back: Werf has no earlier version. | SC13 |
 | `chg.noVersion.trash` | Cannot be put back: the Trash was emptied. | SC13 |
 | `chg.putBack` | Put Back | SC13, button per item |
@@ -801,7 +819,11 @@ The same 659 texts as [texts.json](texts.json), with the place where each one is
 | `conn.entries` | This is added to Claude Code: | D11 |
 | `conn.go` | Connect | D11, button |
 | `conn.done` | Claude is connected. It works in sessions that you start from now on. | message |
-| `conn.failed` | Claude is not connected: {reason}. Nothing has changed. | notice |
+| `conn.failed` | Claude is not connected: {reason}. What was added is taken out again. | notice |
+| `conn.outFailed` | Claude is still connected: {reason}. Try again, or remove the plugin “werf” in Claude Code. | notice |
+| `conn.why.notFound` | Claude Code is not found on this Mac | {reason} |
+| `conn.why.refused` | Claude Code gave an error | {reason} |
+| `conn.why.noAnswer` | Claude Code did not answer | {reason} |
 | `conn.outTitle` | Disconnect Claude? | D11, taking it out |
 | `conn.outBody` | Werf takes out only what it added. Your own settings of Claude Code stay. | D11, taking it out |
 | `conn.outGo` | Disconnect | D11, button |
@@ -817,7 +839,7 @@ The same 659 texts as [texts.json](texts.json), with the place where each one is
 | `set.terminalAccess` | Programs in the terminal may use Werf's Full Disk Access | settings |
 | `set.terminalAccess.help` | Off is safer. Counts for new terminal tabs. | settings |
 | `set.claudeOn` | Claude may see Werf and propose changes | settings |
-| `set.claudeOn.help` | Claude tabs in Werf may at once. Sessions in other apps ask first. | settings |
+| `set.claudeOn.help` | Claude tabs in Werf can do so right away. Sessions in other apps ask first. | settings |
 | `set.notConnected` | Sessions in other apps are not connected. | settings |
 | `set.connected` | Sessions in other apps are connected. | settings |
 | `set.connect` | Connect Claude… | button |
@@ -830,7 +852,10 @@ The same 659 texts as [texts.json](texts.json), with the place where each one is
 | `set.takeBack` | Take Back | button |
 | `set.takeBack.aria` | Take Back the permission of {name} | settings |
 | `set.keepCopy` | Keep a copy before Claude runs a command | settings |
-| `set.keepCopy.help` | So you can bring back files that a command deletes. Kept 7 days, 1 GB at most. | settings |
+| `set.keepCopy.help` | So you can bring back files that a command deletes. | settings |
+| `set.changeDays` | Keep changes and earlier versions for | settings |
+| `set.changeSpace` | Use at most, in GB | settings |
+| `set.changeSize` | No earlier version of a file larger than, in MB | settings |
 | `set.remote` | Accept clicks and keys from screen sharing and access tools | settings |
 | `set.remote.help` | Needed when you say yes to Claude from another computer, or with VoiceOver. Off is safer. | settings |
 | `set.realClick` | Nothing has changed: switch this on with your own click at the Mac. | notice |
@@ -844,5 +869,6 @@ The same 659 texts as [texts.json](texts.json), with the place where each one is
 | `quit.session` | {session} is working in {folder} | D1, one line per session |
 | `quit.sessionAsks` | {session} asks you something in {folder} | D1, one line per session |
 | `quit.explainPrograms` | If you quit now, these stop. You can continue a Claude conversation later. | D1 |
+| `quit.explainAfter` | When the copies are done, the programs and sessions stop too. | D1, with copies and programs together |
 | `data.kind.stack` | boat | {what} in the texts about own data |
 | `data.kind.permissions` | permissions | {what} in the texts about own data |

@@ -140,6 +140,7 @@ flowchart LR
 | Boat | Left and Right between the load and "Launch" | opens the panel or the menu | back to the active pane |
 | Session list | as the sidebar | as a click | back to the active pane |
 | Terminal, Claude tab | belong to the program | belong to the program | belongs to the program |
+| Claude tab that has stopped or ended | no use | Enter presses its button | next control |
 | Panel of SC13 | Up and Down through the items | Space on a button | next control |
 
 | Action | Key | Where | From |
@@ -150,8 +151,8 @@ flowchart LR
 | New Tab, Close Tab | Cmd-T, Cmd-W | now also the lower area, when it has the keyboard | this step |
 | Next Tab, Previous Tab | Ctrl-Tab, Ctrl-Shift-Tab | the same | this step |
 
-**In a terminal** Werf keeps only its keys with Cmd, and Ctrl-Tab. Every other key goes to the program, also Esc, Tab, Enter, F5 and F6. Cmd-C, Cmd-V and Cmd-A are for the text there, and Cmd-K opens the one bar. Opening a folder, a drop or a notice never moves the keyboard into or out of a terminal.
+**In a terminal** Werf keeps only its keys with Cmd, and Ctrl-Tab. Every other key goes to the program, also Esc, Tab, Enter, F5 and F6. Cmd-C, Cmd-V and Cmd-A are for the text there. Cmd-Z, Cmd-X, Cmd-D, Cmd-B and the keys with Backspace do nothing there, so no file changes by a key that was meant for the text (P7). Cmd-K opens the one bar. Opening a folder or a notice that appears never moves the keyboard into or out of a terminal. Ghost files that the user asked for, by a drop, "Look", "Launch" or "Put Back", always take it to the active pane, so Enter is never typed into a shell.
 
-**Without a key at the start:** Split the Lower Area, Close This Half, Stay in This Folder, New Terminal Tab, Open in the external terminal, What Claude Changed, Launch and its actions, Empty the Boat. All are in the menu bar and in the one bar.
+**Without a key at the start:** Split the Lower Area, Close This Half, Stay in This Folder, New Terminal Tab, Open in the external terminal, What Claude Changed, Continue Claude (`cmd.continue`), New Claude Session in This Folder (`cmd.newSessionHere`), Launch and its actions, Empty the Boat. All are in the menu bar and in the one bar.
 
 **Checked for clashes:** Cmd-B, Cmd-J and Option-Cmd-J stand once in the tables, and macOS does not use them.

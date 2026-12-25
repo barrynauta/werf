@@ -16,7 +16,7 @@
 <rect x="856" y="188" width="42" height="28" rx="14.0" fill="#33465b"/>
 <text x="877.0" y="206.5" font-size="13" fill="#eef4fa" text-anchor="middle" xml:space="preserve">No</text>
 <rect x="20" y="240" width="960" height="50" rx="12" fill="#17222f" stroke="#2b3a4b"/>
-<text x="40" y="270.0" font-size="13" fill="#eef4fa" text-anchor="start" font-weight="600" xml:space="preserve">⚠ Nothing was allowed: that click came from another program. Click it yourself at the Mac.</text>
+<text x="40" y="270.0" font-size="13" fill="#eef4fa" text-anchor="start" font-weight="600" xml:space="preserve">⚠ Nothing was allowed: that click came from another program. Click it yourself at the Mac. For VoiceOver or screen sharing, see Settings, Terminal and Claude.</text>
 <rect x="906" y="251.0" width="62" height="28" rx="14.0" fill="#33465b"/>
 <text x="937.0" y="269.5" font-size="13" fill="#eef4fa" text-anchor="middle" xml:space="preserve">Close</text>
 </svg>

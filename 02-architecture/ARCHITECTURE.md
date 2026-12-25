@@ -505,7 +505,7 @@ WerfLink speaks MCP over standard input and output. These seven tools are the wh
 | `select_items` | `tab`, `paths` | number selected | own tabs only |
 | `set_view` | `tab`, `view`, `sort` | done | own tabs only |
 | `add_to_stack` | `paths` | number added, marked "Claude" | stack of 200 from sessions |
-| `show_plan` | `title`, `steps` | `accepted`, `cancelled`, `waiting` or `refused` with reason, plan id | 2,000 steps, 3 waiting plans per session, 10 in total |
+| `show_plan` | `title`, `steps` | `accepted`, `cancelled`, `waiting` or `refused` with reason, plan id | 2,000 steps, 30 folders, 3 waiting plans per session, 10 in total |
 | `plan_result` | `plan` | state, and per step `done`, `skipped` or `failed` with reason | own plans only |
 
 An item is `{path, name, size, modified, kind}`. Never contents. A listing of a folder is not a tool, because a session can list a folder itself.

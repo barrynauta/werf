@@ -85,7 +85,7 @@ The rest goes on. One item: the notice `msg.itemFailed`, with its name and reaso
 
 ## P10 Phase 2 (draft): Claude and the terminal
 
-- **P1 grows:** a notice of a session that asks may have three buttons, and a second line. It has no cross: one of the buttons closes it. When its session ends, it goes away.
+- **P1 grows:** a notice of a session that asks may have three buttons and a second line, and a notice of a plan has two. They have no cross: one of the buttons closes it. When its session ends, it goes away.
 - **Quiet line:** the fourth way to say something, only inside a tab of the lower area. One line at the top, small and dim, never over the text of the program. For what is good to know and needs no answer.
 - **Who speaks:** everything that comes from a session names that session first. The word "Claude" in yellow marks tabs and items that a session put there.
 - **Never by itself:** Werf sends nothing to Claude or to a shell, starts no session and presses no Enter. Paths are placed or copied, and the message says which of the two.
