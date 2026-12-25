@@ -109,3 +109,10 @@ Waiting for the owner: his own check of the app, with the eight criteria for a p
 - `QUALITY.md` of the build still describes run 2b, and `smoke.sh` was not run on run 2c.
 
 Run 2c is the build to use. Waiting for the owner: the eight criteria for a person.
+
+## 25 Dec 2026: run 3 prepared, build phase 2
+
+- Barry approved the stories, the screens, the price (70 to 100 USD, 7 to 10 hours) and the start: "Yes, no stop needed".
+- A second reader (Sonnet) checked the 153 criteria against the test contract: 18 gaps and 9 contradictions, all worked in (`validation/05-r3`, D27). 146 new criteria in scope, 7 for a person.
+- 93 files copied, sha256 in `specs/SOURCES.json`. Gate passed.
+- The engine is a separate copy at cc0452a, so work on SAIL cannot stop this run.

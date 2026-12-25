@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1052 470" width="1052" height="470" font-family="-apple-system, Helvetica, Arial, sans-serif"><title>A plan of a Claude session as ghost files</title><defs><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c2946"/><stop offset=".55" stop-color="#124066"/><stop offset="1" stop-color="#27658f"/></linearGradient></defs><rect width="100%" height="100%" fill="#0a1a2c"/>
+<rect x="12" y="12" width="1028" height="446" rx="12" fill="#17222f"/>
+<path d="M12 20L526 20" stroke="#ffcc33" stroke-width="2"/>
+<text x="24" y="42" font-size="13" fill="#a9bacb" text-anchor="start" xml:space="preserve">Home › </text>
+<text x="72.23" y="42" font-size="13" fill="#eef4fa" text-anchor="start" font-weight="600" xml:space="preserve">Downloads</text>
+<text x="26" y="68" font-size="11.5" fill="#a9bacb" text-anchor="start" xml:space="preserve">Name</text>
+<text x="510" y="68" font-size="11.5" fill="#a9bacb" text-anchor="end" xml:space="preserve">Size</text>
+<path d="M12 76L526 76" stroke="#2b3a4b" stroke-width="1"/>
+<path d="M526 20L1040 20" stroke="#2b3a4b" stroke-width="1"/>
+<text x="538" y="42" font-size="13" fill="#a9bacb" text-anchor="start" xml:space="preserve">Home › Documents › </text>
+<text x="668.91" y="42" font-size="13" fill="#eef4fa" text-anchor="start" xml:space="preserve">Archive</text>
+<text x="540" y="68" font-size="11.5" fill="#a9bacb" text-anchor="start" xml:space="preserve">Name</text>
+<text x="1024" y="68" font-size="11.5" fill="#a9bacb" text-anchor="end" xml:space="preserve">Size</text>
+<path d="M526 76L1040 76" stroke="#2b3a4b" stroke-width="1"/>
+<rect x="540" y="88" width="14" height="10.5" rx="2" fill="#6db7ea"/>
+<rect x="540" y="86" width="6.3" height="4" rx="1" fill="#6db7ea"/>
+<text x="562" y="97" font-size="13" fill="#eef4fa" text-anchor="start" xml:space="preserve">2025</text>
+<text x="1024" y="97" font-size="12" fill="#a9bacb" text-anchor="end" xml:space="preserve">18.0 MB</text>
+<path d="M526 20L526 350" stroke="#2b3a4b" stroke-width="1"/>
+<rect x="26" y="86" width="11.200000000000001" height="14" rx="2" fill="#dfe9f3" stroke="#8fa6bb"/>
+<text x="48" y="98" font-size="13" fill="#a9bacb" text-anchor="start" text-decoration="line-through" xml:space="preserve">invoice-03.pdf</text>
+<text x="510" y="98" font-size="12" fill="#a9bacb" text-anchor="end" xml:space="preserve">leaves</text>
+<rect x="532" y="106" width="502" height="25" rx="6" fill="none" stroke="#ffcc33" stroke-dasharray="5 4"/>
+<rect x="540" y="111" width="11.200000000000001" height="14" rx="2" fill="#dfe9f3" stroke="#8fa6bb"/>
+<text x="562" y="123" font-size="13" fill="#eef4fa" text-anchor="start" xml:space="preserve">invoice-03.pdf</text>
+<text x="1024" y="123" font-size="12" fill="#ffcc33" text-anchor="end" font-weight="600" xml:space="preserve">new</text>
+<rect x="26" y="114" width="11.200000000000001" height="14" rx="2" fill="#dfe9f3" stroke="#8fa6bb"/>
+<text x="48" y="126" font-size="13" fill="#a9bacb" text-anchor="start" text-decoration="line-through" xml:space="preserve">invoice-04.pdf</text>
+<text x="510" y="126" font-size="12" fill="#a9bacb" text-anchor="end" xml:space="preserve">leaves</text>
+<rect x="532" y="134" width="502" height="25" rx="6" fill="none" stroke="#ffcc33" stroke-dasharray="5 4"/>
+<rect x="540" y="139" width="11.200000000000001" height="14" rx="2" fill="#dfe9f3" stroke="#8fa6bb"/>
+<text x="562" y="151" font-size="13" fill="#eef4fa" text-anchor="start" xml:space="preserve">invoice-04.pdf</text>
+<text x="1024" y="151" font-size="12" fill="#ffcc33" text-anchor="end" font-weight="600" xml:space="preserve">new</text>
+<rect x="26" y="142" width="11.200000000000001" height="14" rx="2" fill="#dfe9f3" stroke="#8fa6bb"/>
+<text x="48" y="154" font-size="13" fill="#a9bacb" text-anchor="start" text-decoration="line-through" xml:space="preserve">Permit.pdf</text>
+<text x="510" y="154" font-size="12" fill="#a9bacb" text-anchor="end" xml:space="preserve">leaves</text>
+<rect x="532" y="162" width="502" height="25" rx="6" fill="none" stroke="#ffcc33" stroke-dasharray="5 4"/>
+<rect x="540" y="167" width="11.200000000000001" height="14" rx="2" fill="#dfe9f3" stroke="#8fa6bb"/>
+<text x="562" y="179" font-size="13" fill="#eef4fa" text-anchor="start" xml:space="preserve">Permit.pdf</text>
+<text x="1024" y="179" font-size="12" fill="#ffcc33" text-anchor="end" font-weight="600" xml:space="preserve">new</text>
+<rect x="26" y="170" width="11.200000000000001" height="14" rx="2" fill="#dfe9f3" stroke="#8fa6bb"/>
+<text x="48" y="182" font-size="13" fill="#a9bacb" text-anchor="start" text-decoration="line-through" xml:space="preserve">lease 2024.pdf</text>
+<text x="510" y="182" font-size="12" fill="#a9bacb" text-anchor="end" xml:space="preserve">leaves</text>
+<rect x="532" y="190" width="502" height="25" rx="6" fill="none" stroke="#ffcc33" stroke-dasharray="5 4"/>
+<rect x="540" y="195" width="11.200000000000001" height="14" rx="2" fill="#dfe9f3" stroke="#8fa6bb"/>
+<text x="562" y="207" font-size="13" fill="#eef4fa" text-anchor="start" xml:space="preserve">lease 2024.pdf</text>
+<text x="1024" y="207" font-size="12" fill="#ffcc33" text-anchor="end" font-weight="600" xml:space="preserve">new</text>
+<rect x="24" y="362" width="1004" height="84" rx="16" fill="#253446" stroke="#2b3a4b"/>
+<text x="44" y="390" font-size="14" fill="#eef4fa" text-anchor="start" font-weight="600" xml:space="preserve">boat-shed proposes 5 changes</text>
+<text x="44" y="412" font-size="12" fill="#a9bacb" text-anchor="start" xml:space="preserve">From</text>
+<text x="82" y="412" font-size="12" fill="#eef4fa" text-anchor="start" font-weight="600" xml:space="preserve">Downloads</text>
+<text x="44" y="432" font-size="12" fill="#a9bacb" text-anchor="start" xml:space="preserve">To</text>
+<text x="82" y="432" font-size="12" fill="#eef4fa" text-anchor="start" font-weight="600" xml:space="preserve">Archive (4)     Dropbox/House (1)</text>
+<rect x="300" y="418" width="112" height="20" rx="10" fill="#ffcc33"/>
+<text x="356" y="432" font-size="11.5" fill="#2a1d00" text-anchor="middle" font-weight="600" xml:space="preserve">leaves the Mac</text>
+<rect x="890" y="390" width="124" height="28" rx="14.0" fill="#ffcc33"/>
+<text x="952.0" y="408.5" font-size="13" fill="#2a1d00" text-anchor="middle" font-weight="600" xml:space="preserve">Make it real ⏎</text>
+<rect x="778" y="390" width="104" height="28" rx="14.0" fill="#33465b"/>
+<text x="830.0" y="408.5" font-size="13" fill="#eef4fa" text-anchor="middle" xml:space="preserve">Cancel  esc</text>
+</svg>
