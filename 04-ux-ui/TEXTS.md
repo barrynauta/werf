@@ -1,6 +1,6 @@
 # Werf: texts (step 4, build phases 1 and 2)
 
-The same 685 texts as [texts.json](texts.json), with the place where each one is shown. English only. The build takes them from the JSON file, so change both.
+The same 687 texts as [texts.json](texts.json), with the place where each one is shown. English only. The build takes them from the JSON file, so change both.
 
 - `{...}` is filled in by Werf. `{what}` is a name in quotes for one item, else "3 items".
 - A key that ends in `.one` is the form for one, in `.many` for several. A key that ends in `.aria` is read by VoiceOver and not shown.
@@ -674,6 +674,8 @@ The same 685 texts as [texts.json](texts.json), with the place where each one is
 | `low.nameCopied.one` | {name} has a character that could act as a key press. Nothing is placed: the path is copied. | message, also from the boat |
 | `low.unsureCopied` | Werf cannot see if {session} is ready. {n} paths are copied. | message, also from the boat |
 | `low.unsureCopied.one` | Werf cannot see if {session} is ready. The path is copied. | message, also from the boat |
+| `low.programCopied` | {program} runs here. {n} paths are copied. | message |
+| `low.programCopied.one` | {program} runs here. The path is copied. | message |
 | `low.ended` | This session has ended. | quiet line in a Claude tab |
 | `low.cannotContinue` | This conversation cannot be continued: Claude Code no longer has it. | quiet line in a Claude tab |
 | `low.claudeTab.asks.aria` | Claude: {folder}, asks you | VoiceOver, a tab with the yellow dot |

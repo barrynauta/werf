@@ -526,6 +526,8 @@
   "low.nameCopied.one": "{name} has a character that could act as a key press. Nothing is placed: the path is copied.",
   "low.unsureCopied": "Werf cannot see if {session} is ready. {n} paths are copied.",
   "low.unsureCopied.one": "Werf cannot see if {session} is ready. The path is copied.",
+  "low.programCopied": "{program} runs here. {n} paths are copied.",
+  "low.programCopied.one": "{program} runs here. The path is copied.",
   "low.ended": "This session has ended.",
   "low.cannotContinue": "This conversation cannot be continued: Claude Code no longer has it.",
   "low.claudeTab.asks.aria": "Claude: {folder}, asks you",

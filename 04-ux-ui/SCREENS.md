@@ -643,7 +643,7 @@ VoiceOver names the halves `low.left.aria` and `low.right.aria`, and a cross `lo
 
 | Action | Core call | Next |
 |---|---|---|
-| Drop items on a terminal | 6.7 | the paths stand at the prompt, quoted for the shell, nothing runs |
+| Drop items on a terminal | 6.7 | the paths stand at the prompt, quoted for the shell, nothing runs; else, while a program runs, copied: `low.programCopied`; a name with a line end: `low.nameCopied` |
 | Drop items on a Claude tab | 6.7 | one path per item at the prompt, nothing is sent; else copied: `low.asksCopied`, `low.nameCopied`, `low.unsureCopied` |
 | `cmd.openIn` | macOS | the folder in the external terminal; `low.appMissing` with `low.useOther` |
 | Close a tab with a program | 6.11 | D9; without a program it closes at once. A shell that ends closes its tab. A Claude tab asks only when Claude is working or asks something, as at Quit |
