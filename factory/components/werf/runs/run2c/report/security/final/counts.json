@@ -1,0 +1,102 @@
+{
+ "semgrep": {
+  "total": 5,
+  "by_severity": {
+   "MEDIUM": 1,
+   "WARNING": 3,
+   "ERROR": 1
+  },
+  "errors": 1,
+  "configs": [
+   "p/owasp-top-ten",
+   "p/java",
+   "p/typescript"
+  ]
+ },
+ "secrets": {
+  "total": 8
+ },
+ "opengrep": {
+  "total": 0,
+  "by_severity": {},
+  "errors": 0,
+  "configs": [
+   "~/src/opengrep-rules/java",
+   "~/src/opengrep-rules/typescript",
+   "~/src/opengrep-rules/javascript"
+  ]
+ },
+ "findings": {
+  "0f2892c998d8dc13": {
+   "tool": "semgrep",
+   "rule": "dependabot-missing-cooldown",
+   "severity": "MEDIUM",
+   "file": ".build/checkouts/swift-argument-parser/.github/dependabot.yml",
+   "line": 3
+  },
+  "3bd10ea256dc6959": {
+   "tool": "semgrep",
+   "rule": "github-actions-mutable-action-tag",
+   "severity": "WARNING",
+   "file": ".build/checkouts/swift-argument-parser/.github/workflows/pull_request.yml",
+   "line": 46
+  },
+  "1f6a8676579b7328": {
+   "tool": "semgrep",
+   "rule": "insecure-file-permissions",
+   "severity": "WARNING",
+   "file": "Tests/app/rest.py",
+   "line": 140
+  },
+  "4732ee2483cba328": {
+   "tool": "semgrep",
+   "rule": "dangerous-subprocess-use-tainted-env-args",
+   "severity": "ERROR",
+   "file": "Tests/app/werf.py",
+   "line": 104
+  },
+  "30ac9151228804a9": {
+   "tool": "gitleaks",
+   "rule": "generic-api-key",
+   "severity": "SECRET",
+   "file": ".build/plugins/cache/GenerateDoccReference-state.json",
+   "line": 54
+  },
+  "c4546c19a3f4d536": {
+   "tool": "gitleaks",
+   "rule": "gcp-api-key",
+   "severity": "SECRET",
+   "file": ".build/plugins/cache/GenerateDoccReference-state.json",
+   "line": 66
+  },
+  "29ef47d518ca909e": {
+   "tool": "gitleaks",
+   "rule": "gitlab-feed-token",
+   "severity": "SECRET",
+   "file": ".build/plugins/cache/GenerateDoccReference-state.json",
+   "line": 68
+  },
+  "c0db24e60b40a039": {
+   "tool": "gitleaks",
+   "rule": "generic-api-key",
+   "severity": "SECRET",
+   "file": ".build/plugins/cache/GenerateManual-state.json",
+   "line": 54
+  },
+  "5a74e8d0fa70768b": {
+   "tool": "gitleaks",
+   "rule": "gcp-api-key",
+   "severity": "SECRET",
+   "file": ".build/plugins/cache/GenerateManual-state.json",
+   "line": 66
+  },
+  "69b3e1e5b4d02af3": {
+   "tool": "gitleaks",
+   "rule": "gitlab-feed-token",
+   "severity": "SECRET",
+   "file": ".build/plugins/cache/GenerateManual-state.json",
+   "line": 68
+  }
+ },
+ "observed": {}
+}

@@ -44,13 +44,13 @@ It has grown into the [requirements](01-requirements/REQUIREMENTS.md).
 
 ## Status
 
-24 Dec 2026: the first version of the app is built. The owner has not checked it yet, and there is no download.
+25 Dec 2026: the first version of the app is built, and the owner is trying it out. There is no download yet.
 
 - The requirements, the architecture, the stories and the screens of the first version are approved, see [README-steps.md](README-steps.md).
 - The file manager is built: two panes, tabs, the sidebar, search, and copying, moving, renaming, the Trash, undo and recovery after a crash. It passes 254 of the 255 criteria that can be tested by a machine, with no failed test; the last one is measured by the build itself. Eight more are for a person to check. See the [run journal](factory/components/werf/RUN-JOURNAL.md).
-- The code is in [`factory/components/werf/runs/run2b/build`](factory/components/werf/runs/run2b/build). Building it still needs the owner's own signing certificate. That changes with [Werf Practice](docs/proposal-werf-practice.md), a version to try without risk for your files.
-- Two known weak spots, for the next repair: with a completely full start disk the undo of a copy or move can get lost, and Werf does not ask before it quits while it empties the Trash.
-- The terminal and Claude come after this.
+- The code is in [`factory/components/werf/runs/run2c/build`](factory/components/werf/runs/run2c/build). Building it still needs the owner's own signing certificate. That changes with [Werf Practice](docs/proposal-werf-practice.md), a version to try without risk for your files.
+- Two weak spots of the first build are repaired: the undo of a copy or move no longer gets lost when the start disk is full, and Werf no longer quits without a question while it empties the Trash.
+- Next come the boat to collect files on, the terminal and Claude.
 
 Still open: what the ForkLift trial shows to be missing.
 

@@ -30,3 +30,7 @@ Start after the yes, from `factory/`: `./factory extend werf run1 run2`, then `.
 ## Runs 2 and 2b, result (24 Dec 2026)
 
 Both good enough. Run 2b is the build to use: 254 of 255 criteria, no failed scenario. See the [run journal](../factory/components/werf/RUN-JOURNAL.md).
+
+## Run 2c, result (25 Dec 2026)
+
+Good enough: 254 of 255 criteria, no failed scenario, the same in a second round. It repairs O6 (undo lost on a full start disk) and O7 (quit while the Trash is being emptied). Run 2c is now the build to use.

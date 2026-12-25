@@ -243,3 +243,5 @@ One entry per event, newest last. Entries are never rewritten; a correction is a
 - Barry approved steps 1 to 4, with D18 to D20 and the three pictures. Next is step 5, the build plan.
 - 24 Dec 2026: steps 5 and 6, the app of phase 1 is built and repaired (runs 2 and 2b), good enough with 254 of 255 criteria. Waiting for Barry's own check. See `factory/components/werf/RUN-JOURNAL.md`.
 - Barry approved the requirements of Werf Practice (D23, WRF-R93 to WRF-R99, P1 to P3) and wants workspaces in a next version, see `docs/`. Neither is worked into the seven steps yet.
+- 25 Dec 2026: run 2c repairs the two weak spots O6 and O7, good enough with 254 of 255 criteria. Barry started to use the app himself.
+- 25 Dec 2026: app icon chosen by Barry: a wooden boat with two blue folders, seen from the front, on harbour blue. Made by Barry with Gemini from a text by Claude, original in `inputs/logo/`. The boat is a little larger than in the original (cut to 88 percent, centred on the boat); only 16 and 32 pixels use the largest cut (78 percent). It goes into the app with phase 2.
