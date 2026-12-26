@@ -4,7 +4,7 @@ Not part of the current version. Each one is weighed against the core of Werf be
 
 | Idea | From | What it would be | Core or extra? | Next step |
 |---|---|---|---|---|
-| Workspaces with files, websites and apps | Barry, 23 Dec 2026, after a post about [DockStacks](https://dockstacks.app) | WRF-R38 saves a fixed pair of folders. A workspace could also hold pinned files, websites and apps, and open them all with one shortcut; later also a terminal and a Claude tab. | Pinned files support the core. Starting websites and apps is an extra: that is a launcher, not a file manager. | **Wanted for a next version** (Barry, 24 Dec 2026), not for this one. Barry tries ClingSpace and DockStacks with two real projects (to-do of 18 Jan 2027). What he uses there decides what goes in. Requirements and a cost estimate come after that, for his approval. |
+| Workspaces with files, websites and apps | Barry, 23 Dec 2026, after a post about [DockStacks](https://dockstacks.app) | WRF-R38 saves a fixed pair of folders. A workspace could also hold pinned files, websites and apps, and open them all with one shortcut; later also a terminal and a Claude tab. | Pinned files support the core. Starting websites and apps is an extra: that is a launcher, not a file manager. | **In build phase 3** since 26 Dec 2026 (D30, US-34). Not in it: a terminal and a Claude tab that open with the workspace, and one file per workspace. Before: Barry tries ClingSpace and DockStacks with two real projects (to-do of 18 Jan 2027). What he uses there decides what goes in. Requirements and a cost estimate come after that, for his approval. |
 
 ## Workspaces: notes for the requirements
 

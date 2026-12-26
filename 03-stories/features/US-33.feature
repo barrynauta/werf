@@ -44,7 +44,7 @@ Feature: US-33 [macOS] The new parts are as light, private and safe as the rest
   @AC_US-33_AC7 @main @WRF-R55
   Scenario: US-33 AC7 (main)
     Given a person who has not read a manual
-    When the person does each task of the stories US-24 to US-32 once
+    When the person does each task of the stories US-24 to US-32 and US-34 once
     Then all of them succeed; a task that needs an explanation is a fault
 
   @AC_US-33_AC8 @corner @WRF-R29
