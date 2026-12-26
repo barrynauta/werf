@@ -162,4 +162,16 @@ Still open from the design review of run 3, none repaired:
 
 The raw lists of Semgrep, Opengrep and gitleaks are not in the repository: almost all of their lines are about packages of others, and those are not in the repository either.
 
-Run 3b is the build to use. Waiting for the owner: 15 criteria for a person, his approval of the 42 reference pictures, and one real session of Claude Code. Every test of phase 2 used a stand-in.
+Run 3b was the build to use until run 3c, below. Waiting for the owner: 15 criteria for a person, his approval of the 42 reference pictures, and one real session of Claude Code. Every test of phase 2 used a stand-in.
+
+## 26 Dec 2026: run 3c, a program in a tab did not know its folder
+
+- Found by the owner in daily use: in a Claude tab in a folder below Downloads, the start hooks of Claude Code hung.
+- Cause, shown step by step: Werf did not pass the name of the folder (`PWD`) to the programs in a tab. Where macOS does not let zsh read the folder, zsh calls it `.`, and pyenv 2.6.27 looks for its settings from `.` without end. No scenario covered it, because every test folder can be read.
+- A copy of run 3b (`baseline werf run3b run3c`, patch round 2 of 2). Claude Code changed the code itself: one line in `TerminalProcess.swift` and one in `Programs.swift`. No agent of the factory wrote.
+- Two new unit tests in `TerminalTests.swift`; both failed before the repair. All 336 unit tests pass. There is no new scenario in the suite.
+- Round 1 of 26 Dec, 08:31 to 09:20: **GOOD ENOUGH** by the measuring programs. 561 scenarios passed, 0 failed, 20 not run (18 of them for a person); 400 of 401 criteria, as in run 3b. Suite and programs had the same checksums at the start and the end.
+- Round 2, at the same time in a second test Mac: the same, 0 failed. Its first start of the screen tests stopped at once, because the operator had not copied a settings file; it ran again from 08:45 to 09:31 with the same programs.
+- As run 3b, this round ran without the engine: no new design review, no scan by Semgrep and Sonar, and `acceptance.md` wrongly says "factory alone (no hand fix recorded)". `RUN.json` holds the steps of run 3.
+
+Run 3c is the build to use, and the base of run 4 (phase 3). The checks for the owner named above still stand.

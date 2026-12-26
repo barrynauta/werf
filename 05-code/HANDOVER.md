@@ -50,4 +50,8 @@ Good enough: 254 of 255 criteria, no failed scenario, the same in a second round
 
 ## Runs 3 and 3b, result (26 Dec 2026)
 
-Run 3 is good enough: 400 of 401 criteria, no failed scenario, the same in a second round, for about 75 USD. Run 3b repairs two faults that the design review found (P1 and P2, D29). Run 3b is the build to use: `factory/components/werf/runs/run3b/build`. The 15 criteria for a person and the 42 reference pictures wait for the owner. See the [run journal](../factory/components/werf/RUN-JOURNAL.md).
+Run 3 is good enough: 400 of 401 criteria, no failed scenario, the same in a second round, for about 75 USD. Run 3b repairs two faults that the design review found (P1 and P2, D29). Run 3b was the build to use until run 3c. The 15 criteria for a person and the 42 reference pictures wait for the owner. See the [run journal](../factory/components/werf/RUN-JOURNAL.md).
+
+## Run 3c, result (26 Dec 2026)
+
+Good enough, with the same numbers as run 3b. Programs in a tab now get the name of their folder; before, start hooks could hang in a folder that macOS protects. Run 3c is the build to use: `factory/components/werf/runs/run3c/build`.
