@@ -70,11 +70,13 @@ Everything Werf asks of the Mac goes through one place in the code (`World`), an
 
 New work: the practice world and its content, "Start again", the start screen, the second way of signing, and the tests above.
 
-**Estimate: 15 to 30 USD**, including one fix round. This is a guess by comparison: the app build of 23 Dec cost about 51 USD so far, for 263 criteria. This part would have about 20 criteria, but it starts with reading all the code.
+**New estimate, 26 Dec 2026: 10 to 20 USD by hand from run 3b, 25 to 45 USD with the factory** (question S11). Both are guesses by comparison: the repair run 2b cost 14.4 USD, and phase 2 about 75 USD for 153 criteria. Werf Practice has 25.
+
+The estimate of 24 Dec was 15 to 30 USD, including one fix round. This is a guess by comparison: the app build of 23 Dec cost about 51 USD so far, for 263 criteria. This part would have about 20 criteria, but it starts with reading all the code.
 
 ## To prove early
 
-Not tried yet, and checked first in the build because the design depends on it:
+Tried on 26 Dec 2026 with a small app in the sandbox: all of it works, see the notes of [US-23](../03-stories/US-23.md). One surprise: Spotlight also gives names from outside the practice folder, so the app itself has to keep a search inside. What was to be proven:
 
 - file events, Spotlight and Quick Look inside the sandbox. If Spotlight does not work there, search in Werf Practice walks through the practice folder;
 - the standard folders in an app's container can be links to the real Desktop and Downloads. The practice folder is therefore a folder of its own, and those links are never shown.
