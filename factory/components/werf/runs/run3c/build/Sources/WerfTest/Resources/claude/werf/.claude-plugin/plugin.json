@@ -1,0 +1,5 @@
+{
+  "name": "werf",
+  "version": "0.2.0",
+  "description": "Lets Claude see what you see in Werf, after your yes, and propose changes"
+}
