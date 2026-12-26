@@ -171,3 +171,10 @@ Run 3b is the build to use. Waiting for the owner: 15 criteria for a person, his
 - The exception of the engine's guard now also names run 4: the same four paths and the same checksums as in run 3, checked again on 26 Dec before the change. Barry asked for it.
 - The input scan (step 10a) ran for the first time on this component. Its four hits are examples in the engine's own texts (E5); no file of Werf has a hit. Gate passed.
 - The factory runs from its own worktree (`_tools/werf-p3.sh`), so work on other branches cannot change its input.
+
+## Run 4, the guard stopped the write step (26 December 2026, 12:39)
+
+- Both writers were ready. The engine then found one configuration file that is not on the list: `.mcp.json` in `build/work/.build/stage-parts/38147`.
+- It is a copy of Werf's own reviewed plugin file (same SHA-256, 92b2896c). The test helper `Tests/app/werf.py` copies the parts of the app there and removes them when it ends. Process 38147 was cut off before that.
+- The operator moved that folder out of the run and changed nothing in the guard. No other new configuration file was there.
+- The engine had logged the code writer as ended without an error, but had not yet put it in `RUN.json`. The operator copied that record from `RUNLOG.jsonl`, as in run 3, so the step is not done twice.
