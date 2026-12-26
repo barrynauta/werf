@@ -163,3 +163,11 @@ Still open from the design review of run 3, none repaired:
 The raw lists of Semgrep, Opengrep and gitleaks are not in the repository: almost all of their lines are about packages of others, and those are not in the repository either.
 
 Run 3b is the build to use. Waiting for the owner: 15 criteria for a person, his approval of the 42 reference pictures, and one real session of Claude Code. Every test of phase 2 used a stand-in.
+
+## 26 Dec 2026: run 4 prepared, build phase 3
+
+- Barry approved the screens on the sketches and the start: "please go ahead, no need for input". Expected 70 to 100 USD in API prices, on his Claude subscription; he set no stop.
+- 155 new criteria in 11 stories, 152 for the suite. A second reader found 24 points in the last round, no blockers; all worked in (`validation/04-r3`).
+- The exception of the engine's guard now also names run 4: the same four paths and the same checksums as in run 3, checked again on 26 Dec before the change. Barry asked for it.
+- The input scan (step 10a) ran for the first time on this component. Its four hits are examples in the engine's own texts (E5); no file of Werf has a hit. Gate passed.
+- The factory runs from its own worktree (`_tools/werf-p3.sh`), so work on other branches cannot change its input.

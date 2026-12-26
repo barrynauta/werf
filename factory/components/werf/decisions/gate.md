@@ -4,9 +4,9 @@
 
 | Check | Result |
 |---|---|
-| Decisions | 20 (follows the specs 20) |
-| Blockers closed | 5 of 5 (0 only as accepted risk) |
-| Majors with a default | 7 of 7 |
+| Decisions | 21 (follows the specs 21) |
+| Blockers closed | 7 of 7 (0 only as accepted risk) |
+| Majors with a default | 9 of 9 |
 | Glossary terms decided | 0 of 0 |
 | Decisions citing unknown finding ids | 0 |
 | AI risk (tier, data level, providers) | passed: minimal, level 1, anthropic-api |
@@ -44,7 +44,7 @@ Each decision lands at the lowest level that can hold it. A business process cha
 | OpenAPI: fields, status codes, limits, error format | 0 |  |
 | Non-functional requirements: quality targets | 2 | Q1, Q2 |
 | Outer layer, project-wide: API, coding and security guidelines and the technology stack (libraries, versions, repository layout) | 0 |  |
-| Technical design: security, resilience, logging, integration mechanics | 0 |  |
+| Technical design: security, resilience, logging, integration mechanics | 1 | E5 |
 | Glossary: terms and names | 0 |  |
 | Build and test environment only, not a specification | 4 | E1, E2, E3, E4 |
 | How SAIL reads the sources, not a specification | 0 |  |

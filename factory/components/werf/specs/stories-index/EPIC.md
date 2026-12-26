@@ -42,3 +42,22 @@ What that means:
 - Claude proposes and I decide: US-20.
 - What Claude changed can be put back: US-21.
 - Werf stays light, private and quiet: US-22.
+
+# Build phase 3 (26 Dec 2026)
+
+**As a** user,
+**I want** to see what is in my files and to look at a folder in the way that fits it,
+**so that** I no longer need Path Finder.
+
+What that means:
+
+- The file I select is in view next to the panes: US-24.
+- Notes and code can be read at once: US-25.
+- One panel tells everything about a file: US-26.
+- Cloud files come in only when I want it: US-27.
+- The sidebar and the rows suit me: US-28.
+- A folder shows as icons, a list or columns: US-29.
+- Items stand together by kind, date, size or tag: US-30.
+- Finder's tags work here too: US-31.
+- I choose how Werf looks: US-32.
+- Werf stays light, private and quiet: US-33.

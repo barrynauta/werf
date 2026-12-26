@@ -1,6 +1,6 @@
-# Werf: texts (step 4, build phases 1 and 2)
+# Werf: texts (step 4, build phases 1 to 3)
 
-The same 687 texts as [texts.json](texts.json), with the place where each one is shown. English only. The build takes them from the JSON file, so change both.
+The same 832 texts as [texts.json](texts.json), with the place where each one is shown. English only. The build takes them from the JSON file, so change both.
 
 - `{...}` is filled in by Werf. `{what}` is a name in quotes for one item, else "3 items".
 - A key that ends in `.one` is the form for one, in `.many` for several. A key that ends in `.aria` is read by VoiceOver and not shown.
@@ -874,3 +874,193 @@ The same 687 texts as [texts.json](texts.json), with the place where each one is
 | `quit.explainAfter` | When the copies are done, the programs and sessions stop too. | D1, with copies and programs together |
 | `data.kind.stack` | boat | {what} in the texts about own data |
 | `data.kind.permissions` | permissions | {what} in the texts about own data |
+
+## Phase 3: commands
+
+| Key | Text | Where |
+|---|---|---|
+| `cmd.previewArea` | Show or Hide Preview Area | View, one bar |
+| `cmd.getInfo` | Get Info | File, right-click on an item and on empty space |
+| `cmd.viewIcons` | as Icons | View |
+| `cmd.viewList` | as List | View |
+| `cmd.viewColumns` | as Columns | View |
+| `cmd.arrangeBy` | Arrange By | View |
+| `cmd.keepOffline` | Keep Offline | File, right-click on a cloud file |
+| `cmd.stopKeeping` | Stop Keeping Offline | the same, on a file that is kept |
+| `cmd.removeDownload` | Remove Download | File, right-click on a cloud file |
+| `cmd.tags` | Tags | File, right-click on an item |
+| `cmd.newPreviewTab` | New Preview Tab | plus of the lower area |
+| `cmd.newInfoTab` | New Info Tab | plus of the lower area |
+| `cmd.saveWorkspace` | Save as Workspace… | File, plus on the title Workspaces |
+| `cmd.openAll` | Open All | right-click on a workspace |
+| `cmd.useFolders` | Use These Folders | right-click on a workspace |
+| `cmd.addUrl` | Add Web Page… | right-click on a workspace |
+| `cmd.pinSelected` | Pin Selected Items | right-click on a workspace |
+| `cmd.renameWorkspace` | Rename… | right-click on a workspace |
+| `cmd.removeWorkspace` | Remove Workspace | right-click on a workspace |
+| `cmd.editNote` | Edit Note… | right-click on a pinned item |
+| `cmd.unpin` | Take Off | right-click on a pinned item |
+
+## Phase 3: toolbar
+
+| Key | Text | Where |
+|---|---|---|
+| `tool.preview.aria` | Preview area | toolbar |
+| `tool.view.aria` | View of the active pane | toolbar |
+| `tool.arrange.aria` | Arrange | toolbar |
+| `tool.iconSize.aria` | Size of the thumbnails | toolbar, with icons only |
+
+## Phase 3: preview
+
+| Key | Text | Where |
+|---|---|---|
+| `look.tab` | Preview | tab in the lower area |
+| `look.edge.aria` | Edge of the preview area | preview area |
+| `look.film.aria` | Pictures in this folder | filmstrip |
+| `look.play.aria` | Play | button on a film or sound |
+| `look.pause.aria` | Pause | the same button while it plays |
+| `look.nothing` | Select a file to see it here. | preview |
+| `look.severalShown` | {n} selected, this is {name} | under the preview |
+| `look.folder` | {n} items | folder in the preview |
+| `look.folder.one` | 1 item | folder in the preview |
+| `look.cannot` | This file cannot be shown. It may be damaged. | preview |
+| `look.plain` | Plain text | button above a page, on or off |
+| `look.tooLargeForColour` | Too large for colours, shown as plain text. | under the preview |
+| `look.picture` | Picture: {text} | in place of a picture that is not loaded |
+| `look.isOnline` | This file is only online. | preview |
+| `look.download` | Download {size} | button in the preview |
+| `look.downloading` | Downloading… | preview |
+| `look.downloadFailed` | Not downloaded: {reason}. The file is still online. | preview |
+| `look.noNetwork` | There is no network, so this file cannot be downloaded now. | preview |
+| `look.askMore` | Werf downloaded {size} for previews in this folder. Go on? | in the preview |
+| `look.askMore.yes` | Go On | in the preview |
+| `look.askMore.no` | Stop Here | in the preview |
+| `look.stopped` | Previews of online files are off for this folder until Werf quits. | preview, with look.download |
+
+## Phase 3: Info
+
+| Key | Text | Where |
+|---|---|---|
+| `info.tab` | Info | tab in the lower area |
+| `info.size` | Size | Info |
+| `info.several` | {n} items, {size} together | Info |
+| `info.created` | Created | Info |
+| `info.changed` | Changed | Info |
+| `info.added` | Added | Info |
+| `info.opened` | Last opened | Info |
+| `info.kind` | Kind | Info |
+| `info.path` | Path | Info |
+| `info.tags` | Tags | Info |
+| `info.rights` | You may | Info |
+| `info.rights.write` | read and change | Info |
+| `info.rights.read` | only read | Info |
+| `info.rights.none` | nothing | Info |
+| `info.meta` | All metadata | title that opens |
+| `info.noIndex` | This disk has no Spotlight index, so there is no more to show. | Info |
+| `info.noMeta` | Spotlight knows no more about this file. | Info |
+| `info.copy.aria` | Copy {field} | button behind a value |
+| `info.copied` | {field} is copied. | message |
+
+## Phase 3: cloud files
+
+| Key | Text | Where |
+|---|---|---|
+| `item.kept.aria` | stays on this Mac | mark on a row |
+| `cloud.kept` | {what} stays on this Mac. | message |
+| `cloud.removed` | {what} is only online now. | message |
+| `cloud.partFailed` | {n} done, {m} not: | title of D7 |
+| `cloud.why.notUploaded` | not completely in the cloud yet | reason, grey menu line |
+| `cloud.why.drive` | {drive} does not offer this | reason, grey menu line |
+| `cloud.why.noNetwork` | there is no network | reason |
+| `cloud.why.notCloud` | not in a cloud drive | reason, grey menu line |
+| `cloud.why.already` | already only online | reason, grey menu line |
+
+## Phase 3: views and groups
+
+| Key | Text | Where |
+|---|---|---|
+| `arrange.none` | None | Arrange |
+| `arrange.kind` | Kind | Arrange |
+| `arrange.date` | Date | Arrange |
+| `arrange.size` | Size | Arrange |
+| `arrange.tag` | Tag | Arrange |
+| `arrange.notColumns` | Columns cannot be arranged. Pick icons or list. | grey button |
+| `group.folders` | Folders | title of a group |
+| `group.today` | Today | title of a group |
+| `group.yesterday` | Yesterday | title of a group |
+| `group.week` | Last 7 days | title of a group |
+| `group.month` | Last 30 days | title of a group |
+| `group.sizeLarge` | Above 1 GB | title of a group |
+| `group.sizeMiddle` | 1 MB to 1 GB | title of a group |
+| `group.sizeSmall` | Below 1 MB | title of a group |
+| `group.noTag` | No tag | title of a group |
+| `columns.gone` | {folder} is gone. This is the nearest folder that is still there. | message |
+
+## Phase 3: tags
+
+| Key | Text | Where |
+|---|---|---|
+| `side.tags` | Tags | sidebar |
+| `col.tags` | Tags | column |
+| `tags.new` | New tag | field in the menu |
+| `tags.set` | {what}: tag {tag} is set. | message |
+| `tags.taken` | {what}: tag {tag} is taken away. | message |
+| `tags.partly.aria` | {tag}, on some of the selected items | menu |
+| `tags.mark.aria` | Tags: {tags} | mark on a row |
+| `action.tags` | Change of Tags | Undo {action} |
+
+## Phase 3: sidebar and workspaces
+
+| Key | Text | Where |
+|---|---|---|
+| `side.fold.aria` | {section}, folded | title of a section |
+| `side.unfold.aria` | {section}, open | title of a section |
+| `side.waiting` | {n} waiting | folded title of Claude sessions |
+| `side.waiting.one` | 1 waiting | folded title of Claude sessions |
+| `side.workspaces` | Workspaces | sidebar |
+| `side.newWorkspace.aria` | Save as Workspace | plus on the title |
+| `ws.name` | Name of the workspace | D12 |
+| `ws.save` | Save | D12 |
+| `ws.nameTaken` | There is already a workspace called {name}. | D12 |
+| `ws.saved` | {name} is saved: {left} and {right}. | message |
+| `ws.savedOne` | {name} is saved: {left}. | message |
+| `ws.pinned` | {what} is pinned in {name}. The original stays where it is. | message |
+| `ws.already` | {what} is already in {name}. | message |
+| `ws.missing` | missing | behind a pinned item |
+| `ws.folderGone` | {folder} is gone. This is the nearest folder that is still there. | message |
+| `ws.url` | Address | D13 |
+| `ws.urlWrong` | Type an address that starts with https:// or http:// | D13 |
+| `ws.add` | Add | D13 |
+| `ws.note` | Note | D13 |
+| `ws.openMany` | Open {n} items? | D14 |
+| `ws.openMany.body` | {name} has {n} pinned items. Each opens in its own app. | D14 |
+| `ws.openAll` | Open All | D14 |
+| `ws.notYours` | You did not add this to {name} | D15 |
+| `ws.notYours.body` | Another program did. Open it only if you know it. | D15 |
+| `ws.openThese` | Open | D15 |
+| `ws.updated` | {name} now opens {left} and {right}. | message |
+| `ws.updatedOne` | {name} now opens {left}. | message |
+| `ws.removed` | {name} is removed. Your files are where they were. | message |
+| `data.kind.workspaces` | workspaces | {what} in the texts about own data |
+
+## Phase 3: settings and themes
+
+| Key | Text | Where |
+|---|---|---|
+| `set.tab.look` | Look | tab in Settings |
+| `set.theme` | Theme | Look |
+| `theme.harbour` | Harbour | Look |
+| `theme.system` | System | Look |
+| `theme.night` | Night Shift | Look |
+| `theme.drydock` | Drydock | Look |
+| `set.picture` | Own picture behind the sidebar | Look |
+| `set.picture.choose` | Choose… | Look |
+| `set.picture.remove` | Take Away | Look |
+| `set.picture.wrong` | {name} is not a picture that Werf can read. Nothing has changed. | Look |
+| `set.rows` | Rows | Look |
+| `set.rows.compact` | Compact | Look |
+| `set.rows.comfortable` | Comfortable | Look |
+| `set.preview` | Preview | Lists |
+| `set.previewLimit` | Download for a preview without asking, up to, in MB | Lists |
+| `set.previewWait` | After staying on a file for, in seconds | Lists |
+| `set.previewFolder` | Ask to go on after, in MB per folder | Lists |
