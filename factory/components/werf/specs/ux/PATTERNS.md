@@ -82,3 +82,13 @@ The rest goes on. One item: the notice `msg.itemFailed`, with its name and reaso
 - A long name loses its middle, so the extension stays in view. Pointing shows it whole.
 - Characters that are invisible or turn the direction of a text show as a small box with their code (6.9). A name is never read as a command or as markup.
 - "Keep Both" and Duplicate add "copy", then "copy 2", before the extension.
+
+## P10 Phase 2: Claude and the terminal
+
+- **P1 grows:** a notice of a session that asks may have three buttons and a second line, and a notice of a plan has two. They have no cross: one of the buttons closes it. When its session ends, it goes away.
+- **Quiet line:** the fourth way to say something, only inside a tab of the lower area. One line at the top, small and dim, never over the text of the program. For what is good to know and needs no answer.
+- **Who speaks:** everything that comes from a session names that session first. The word "Claude" in yellow marks tabs and items that a session put there.
+- **Never by itself:** Werf sends nothing to Claude or to a shell, starts no session and presses no Enter. Paths are placed or copied, and the message says which of the two.
+- **Text from a session** (its name, the title of a plan) is shown as plain text of at most 80 characters, with the marks of P9 for characters that cannot be seen.
+- **Without a manual** (S10): every button names what it does, and every refusal says what to do next.
+- **States of a session** are words, not only colours. "asks you" also has a filled label.

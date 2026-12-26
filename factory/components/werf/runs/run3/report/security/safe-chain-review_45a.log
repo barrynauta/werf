@@ -1,0 +1,6 @@
+{"timestamp":"2026-12-25T17:01:47.690Z","level":"info","message":"Log started, command: python3 -m behave --dry-run features"}
+{"timestamp":"2026-12-25T17:01:47.690Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -m behave --dry-run features"}
+{"timestamp":"2026-12-25T17:01:47.702Z","level":"verbose","message":"python3 -m behave --dry-run features exited with status 1"}
+{"timestamp":"2026-12-25T17:02:09.882Z","level":"info","message":"Log started, command: python3 -"}
+{"timestamp":"2026-12-25T17:02:09.882Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -"}
+{"timestamp":"2026-12-25T17:02:09.901Z","level":"verbose","message":"python3 - exited with status 0"}

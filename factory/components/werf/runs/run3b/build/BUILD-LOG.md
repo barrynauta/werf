@@ -1,0 +1,231 @@
+# Build log
+
+## Run 3b, two faults that the design review of run 3 found
+
+Claude Code changed the code itself. No agent of the factory wrote.
+
+| | Run 3 | Run 3b |
+|---|---|---|
+| one line of `changes.jsonl` cut off, then a start | the earlier version of that file is gone | both versions stay |
+| `changes.jsonl` cannot be read, then a start | all earlier versions are gone | all stay, and come back in the list once it can be read |
+| pasted text with a hidden end mark and a command | the command runs | the text stands at the prompt |
+
+Three scenarios on a real screen (`corner_run3b.feature` of the suite) and three own tests show this. All failed on run 3.
+
+`aHiddenTargetShowsGhostsAndEscLeavesAllAlone` failed 2 of 9 times: it looked before the second pane was there. It waits for the pane now. The code is as it was.
+
+## Run 3, after the second run of the black-box suite
+
+Two scenarios failed.
+
+- **US-15/AC19, a fault of Werf.** An item that could not leave its folder was "locked by another user". It is not locked: the folder does not let it go. A move now says "no access to it" (SCREENS 7). An item that is locked itself still says so (US-11/AC10).
+- **US-16/AC20, no fault found.** The button hid the area in 150 of 150 tries on the stage, and on the real screen of a virtual Mac in all tries where the click reached it. In a new virtual Mac the banner of macOS "See what's new in macOS 27" comes over the right end of the toolbar. A click on the place of the button then lands on the banner, and the area stays. After the banner was gone, the same click hid it. That is the likely cause; the run of the suite itself was not seen.
+
+| Check | Result |
+|---|---|
+| `swift test`, 331 tests in 51 suites | passed, `WerfCore` 97.7 % of the lines |
+| 124 app scenarios on the stage | all passed in one run |
+| 23 scenarios of US-13 to US-16 on a real screen, and `./smoke.sh` | passed in a virtual Mac |
+| `./stack.sh up` | built, signed and placed |
+
+## Run 3, after the first run of the black-box suite
+
+161 scenarios failed. Of 160 the suite says "not automated yet": it stops at its own first step, so it says nothing about Werf. The last one, US-14/AC1, gives the second pane Option-Cmd-J. That is the key of New Claude Tab (NAVIGATION 5), so it is not free, and Werf refuses it as US-14/AC2 asks. `us14_values_and_restart` now shows both: the refusal, and a free key that works before and after a restart.
+
+Two faults of Werf came up while our own scenarios ran again. Both were there before run 3, and both are fixed in `Panes.swift`:
+
+1. After New Text File the name field stayed away in 9 of 60 tries, and nothing was selected. macOS told about the change while Werf already read the folder again. The second read made the first one void, and the end of the run did not wait for the second. After the repair 60 of 60 were right (US-13/AC2).
+2. An order chosen while the folder was read again went back to the old one on the screen (US-3/AC7).
+
+`RereadTests` failed on the old code and passes now.
+
+Two scenarios (`us21_after_a_restart`, `us09_moves_later`) quit in the same moment that a file arrived. The run had not ended then, and Werf asked, as it must (6.11). They wait half a second now. After that both passed 40 of 40.
+
+| Check | Result |
+|---|---|
+| `swift test`, 331 tests in 51 suites | passed, `WerfCore` 97.6 % of the lines |
+| 123 app scenarios on the stage | all passed, two full runs in a row |
+| Real screen in a virtual Mac, `./smoke.sh`, pictures | not run again |
+
+**Not placed at that time; done in the next round.** The release build works, but `stack.sh up` stopped nine times at the signing of the helper in `Werf.app`: macOS asks a person whether codesign may use the key. So `build/Werf.app` and `build/WerfTest.app` are still those of before the two repairs. `werfcore-test` is up to date. A person has to choose Always Allow and run `./stack.sh up` again.
+
+The numbers below are those of before this round.
+
+## Run 3
+
+### What was done
+
+1. A trial of SwiftTerm and the MCP SDK, then the rules in the core: sessions, permission, plans, changes, the boat, the lower area.
+2. The system layer: the socket, who calls, copies, shells. Then WerfLink.
+3. The app: boat, lower area, list of sessions, plans, changes view, fifth settings tab, icon.
+4. A stand-in for Claude Code, and scenarios for US-15 to US-22.
+5. The unit tests, a mutation run on the safety rules, measurements, reference pictures, the scan and the documents.
+
+### Results
+
+| Check | Result |
+|---|---|
+| `./stack.sh up` from a clean state, and a second time | passed; the second time nothing was built |
+| `./smoke.sh` | passed as a whole in both virtual Macs. On this Mac its app part ran on the stage only, because a person uses the screen |
+| `swift test`, 328 tests in 50 suites | passed, `WerfCore` 97.6 % of the lines |
+| 123 app scenarios on the stage | 122 passed in the last full run. The other one lost its answer when the app ended; after a repair of the scenario it passed |
+| The same 123 scenarios on a real screen, 69 of US-1 to US-14 and 54 of US-15 to US-22 | all of US-1 to US-14 passed in one run. Of US-15 to US-22 one failed, by a fault in the scenario; after its repair it passed 18 times |
+| Reference pictures | 42 made, no difference when made again |
+| Werf.app in a virtual Mac where it had no files | opens without a question and makes its own files |
+| Fix rounds after the first complete build | 5 |
+
+### Faults that our own tests found, all fixed
+
+1. An undo of a plan left the folder that the plan had made.
+2. "Put Everything Back" put away a new folder before the items in it had left.
+3. While the socket was made, the whole process had other rights for new files for a moment. A file that another thread made then had them too.
+4. The boat window had no name for VoiceOver.
+5. The question "wants to see Werf" kept the old name of a session that got another one.
+6. Cmd-Z pressed right behind a quick move found nothing to undo. It happened in 2 of 12 tries on a busy Mac, and was there before run 3. After the repair 100 of 100 were right.
+7. The two hooks around one command could together take 3.8 seconds when Werf is stuck. The limit is 2. Now they take at most 1.85.
+8. A full disk was in the log only at the end of the run, not when it paused.
+
+Compile errors, and faults in the tests and the driver, are not counted.
+
+### On the real screen
+
+The scenarios also ran with real keys, clicks and drags, in two throwaway copies of the virtual Mac. The first run had 10 failures. One was a click on a setting that had gone behind the main window. Two were covered by the Dock or by a banner of macOS ("See what's new"). The others were steps faster than macOS closes a window or updates a list. They were repaired in the scenarios and in the driver. In Werf only the fade of the settings window went away.
+
+### What is not proven, or weak
+
+- **No real Claude Code was used.** The brief forbids it. The session files, hooks and options are those of ARCHITECTURE 5.5 to 5.9. The first real session, and "Connect Claude", must be seen by a person.
+- **The access of shells.** A test asks macOS which program is responsible for a shell. No file that needs Full Disk Access was read (US-16/AC17, AC25 are for a person).
+- **The virtual Mac froze once.** During the scenario of Quick Look its WindowServer hung, and with it WerfTest. After a restart the same scenario passed six times, and then the whole run. The cause is not known. The virtual graphics are the likely one.
+- **Early in this run a test window took the keyboard of the person at this Mac.** One word that they typed landed in a made-up window of the stage. Since then its windows are invisible and cannot get the keyboard.
+- The limit of 2 seconds for hooks was missed once, on a Mac with a load of 48. That was before repair 7.
+- Real sleep, a real iTerm or Warp, and real AirDrop were not tried.
+- Connect Claude, the link desk and the lower area have a low line coverage in the unit tests. The scenarios cover them, but run in another process.
+
+### Where I guessed
+
+The list "Run 3: choices where the specs were silent" in DEVIATIONS.md.
+
+## Run 2c: the repair of O6 and O7
+
+Made by the operator (Claude Code) at the owner's ask, without a code writer of the factory.
+
+| Fault | What was wrong | What changed |
+|---|---|---|
+| O6 | A journal that took no line broke off the run and dropped its undo. Three faults beside it had the same cause: the last lines of a run did the same, an undo that could not begin was used up, and a replaced item stayed in the Trash without being named | The line is owed and written before the next one. The undo is kept whatever ends a run. An undo that cannot begin stays. The replaced item goes back |
+| O7 | "Empty Trash" had a queue of its own, which quit and eject did not look at | It runs in the queue of the app, in a lane where no other work waits for it, and the window shows it |
+
+## Run 2b: the repair round
+
+| Fault | What was wrong | What changed |
+|---|---|---|
+| O1 | The app opened protected folders to watch them, and asked disks on the main thread | One rule, `AskedFolders`, says what Werf may touch before the user opens it. Both worlds use it. Every question to a disk about a user's folder now runs on another thread. |
+| O2 | One damaged journal stopped the whole recovery | It is kept as `<run>.jsonl.broken-<date>` and told once. The other runs are recovered. A failed read, or a run whose recovery fails, does not stop the others either. |
+| O3 | A failed copy of a conflict was ignored, and the file was overwritten | The file is written only when the copy is there and was read back. Otherwise the user is told, and the next save tries again. |
+| O4 | Every event started the count of folder sizes again | A count that runs goes on. A folder is counted again after it, after a rest of at least a second and at least as long as its last count (at most a minute). |
+| O5 | Recovery ran on the main thread. The test confirmed it | It runs on another thread. A new change waits until it has ended. The panes show in the meantime. |
+
+Found on the way, and part of the same faults:
+
+- A broken data file that could not be set aside was overwritten at the next save (O3).
+- The size of a folder above a protected one, such as the home folder in `/Users`, was counted through it (O1).
+- Typing `/` in the one bar looked at every place and favorite (O1).
+- What another application delivered is not deleted when a damaged journal may be about it (O2).
+
+The new tests were run once with the five repairs taken out. Each fault then had at least one failing test.
+
+**Not placed.** The release build works, but `stack.sh up` stopped twice at the signing of `werfcore-test`: macOS asks a person whether codesign may use the key. The second try came about one minute after the first, not two. So `build/` still holds the apps and the tool of run 2, without these repairs. Choose "Always Allow", then run `./stack.sh up` and `./smoke.sh`.
+
+`smoke.sh` was not run in this folder, for it would test the old files. Its steps for the tool, and the check that Werf.app holds nothing of the test build, passed on the new release files in a temporary folder. Its steps for the app passed on the stage.
+
+Results: 223 tests in 26 suites passed. All 69 app scenarios passed on the stage, none on the real screen.
+
+What is not proven: Werf.app itself was not started, so the first start on a real Mac must be seen by a person. No disk that really hangs was used; the test build holds the reading of a folder instead.
+
+## Run 2
+
+### What was done
+
+1. The core changes of D22, and what the app needs from the core (EXTEND-NOTES.md).
+2. Reading folders, file events, Spotlight, cloud drives, Finder's lists and the data files.
+3. The app and its test build, from one set of sources.
+4. Three ways to test the app: its model in the test process, the app with the driver inside (the stage), and the app with a real keyboard and pointer.
+5. Measurements, the mutation sample, the scan and the documents.
+
+### Faults that our own tests found, all fixed
+
+1. Undo from the Trash was refused when the test folder was reached through a link.
+2. File events were lost while the watched folders changed.
+3. A busy large folder was read again many times at once.
+4. A change in the old folder could cancel the opening of another one.
+5. A drag with Cmd of a selected item took it out of the selection first.
+6. The progress in the status line was hidden for VoiceOver.
+7. Back and Forward did not have the identifiers of 5.9.
+8. "For all" also changed clashes that already had a choice.
+9. The list of recent moves did not follow the clock.
+10. A rename that ended late took the selection from the user.
+11. The settings of keys further down, and the menu of the empty space, could not be reached through accessibility.
+12. A failed download for a drag to another application was tried twice.
+13. The one bar hung over the first row of the list, and let clicks at its edge fall through to it. Only the run on the real screen showed this.
+
+After the first run of the black-box suite of run 2:
+
+14. A protected folder whose path was typed in the one bar was called "no such folder" (US-3/AC16). Werf now says that macOS protects it, with the button.
+15. In the test build a link to a protected folder still opened it. Only the test build had this fault.
+
+Compile errors and faults in the tests are not counted.
+
+### What is not proven, or weak
+
+- **The scenarios on the real screen.** The first full run passed 60 of 64. One failure was fault 13. For the other three the scenario was wrong, not Werf: two asked for an empty text, one started a drag while macOS still showed the end of the last one. After the repair, and with four new scenarios, all 68 passed in one run on the final signed build.
+- **The signing key.** macOS asked at times whether codesign may use the key "Barry Local Code Signing": from 18:36 to about 19:35 and from 19:58 to about 20:17. Only a person may answer that, so the build waited. Without "Always Allow" it can ask again at the next build. It asked again on 23 December at about 23:18, and two hours later nobody had answered. The build with the fixes 14 and 15 was placed on 24 December at 08:40.
+- **One test failed once.** "A recovery with nothing to do" of ToolTests got no exit code 0 from a plain move, while many disk images and a scan ran beside it. It passed in every run after that, and 1,200 of the same moves worked. The cause is not known. The test prints the answer of the program now.
+- The views have no coverage number, because the scenarios run the app as a process of its own.
+- Sharing, notifications, Finder's lists, Spotlight and cloud drives are answered by `test.json` in the tests. With the real ones Werf was only started, on an empty home folder.
+- Werf waits up to 30 seconds for another program that holds a file. That time was not tested.
+- Menus were tested by one app at a time. When several copies run at once, macOS closes the menu of one when another opens.
+
+### Where I guessed
+
+The list "Run 2: choices where the specs were silent" in DEVIATIONS.md.
+
+## Run 1
+
+### What was done
+
+1. The core with the storage in memory, and its tests.
+2. The real storage and `werfcore-test`.
+3. The contract suite on memory, APFS and exFAT, and tests through the program.
+4. Measurements, the mutation sample, the scan and the documents.
+
+### Faults that our own tests found, all fixed
+
+1. Undo of a merge by move did nothing, because the removed folder was not there at the check.
+2. A new or doubled item whose name was taken late got "a copy copy".
+3. A failure while an old item was put back could hide a test stop.
+4. "Replace all" on folders without a Trash was refused inside a merge.
+5. On exFAT the hidden `._` files were listed, and so could be copied as items.
+6. The state folder was readable by others.
+7. A lock that could not be taken closed its file twice.
+8. The download mark lost its time and source at a copy.
+9. Undo of a move with replace between two disks stopped halfway: the moved file was in both places, and the old file stayed in the Trash. Nothing was lost. The test that found this was written because of the mutation sample.
+
+After the first run of the black-box suite:
+
+10. A pause during a hold stopped the run but gave no `paused` line (US-8/AC2). A pause with a resume right behind it could miss that line too. Every pause is told now.
+
+Compile errors and faults in tests are not counted.
+
+### Where I guessed
+
+The list in DEVIATIONS.md. The ones that matter most for run 2 are 3, 4, 6 and 15.
+
+### What is not proven, or weak
+
+- The mutation score is 81 % on a sample. It is just above the target.
+- KILL of the real program covers a move with a replace. For copy, merge and undo the stop is made inside the test process.
+- No power cut was tried. The flushes are there, and their order is tested in memory.
+- No network disk, no cloud folder and no real sleep was tried.
+- The lines of `werfcore-test` are not in the coverage number (0 % there), because it runs as a process of its own. `ToolTests` runs every command, but the text output was only looked at by hand.
+- While other programs hold a file, Werf waits up to 30 seconds. That time was not tested.
+- `hdiutil` sometimes fails when many images are mounted at once. The tests now mount one at a time and try three times.
+- The tests need `sandbox-exec`, which Apple calls deprecated.

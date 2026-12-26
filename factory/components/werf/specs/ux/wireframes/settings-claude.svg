@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 740" width="760" height="740" font-family="-apple-system, Helvetica, Arial, sans-serif"><title>Settings, tab Terminal and Claude</title><defs><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c2946"/><stop offset=".55" stop-color="#124066"/><stop offset="1" stop-color="#27658f"/></linearGradient></defs><rect width="100%" height="100%" fill="#0a1a2c"/>
+<rect x="12" y="12" width="736" height="716" rx="12" fill="#17222f"/>
+<circle cx="32" cy="34" r="6" fill="#ff5f57"/>
+<circle cx="52" cy="34" r="6" fill="#febc2e"/>
+<circle cx="72" cy="34" r="6" fill="#28c840"/>
+<text x="380" y="39" font-size="13" fill="#eef4fa" text-anchor="middle" font-weight="600" xml:space="preserve">Werf Settings</text>
+<text x="76.11500000000001" y="75" font-size="13" fill="#a9bacb" text-anchor="middle" xml:space="preserve">General</text>
+<text x="194.24" y="75" font-size="13" fill="#a9bacb" text-anchor="middle" xml:space="preserve">Places and Sidebar</text>
+<text x="305.475" y="75" font-size="13" fill="#a9bacb" text-anchor="middle" xml:space="preserve">Lists</text>
+<text x="368.48" y="75" font-size="13" fill="#a9bacb" text-anchor="middle" xml:space="preserve">Keys</text>
+<rect x="402.26" y="56" width="154.91" height="28" rx="14" fill="#ffcc33"/>
+<text x="479.715" y="75" font-size="13" fill="#2a1d00" text-anchor="middle" font-weight="600" xml:space="preserve">Terminal and Claude</text>
+<path d="M12 96L748 96" stroke="#2b3a4b" stroke-width="1"/>
+<text x="36" y="126" font-size="13" fill="#eef4fa" text-anchor="start" xml:space="preserve">Open folders in</text>
+<rect x="634.88" y="108" width="89.12" height="26" rx="7" fill="#253446"/>
+<text x="644.88" y="126" font-size="13" fill="#eef4fa" text-anchor="start" xml:space="preserve">Terminal</text>
+<text x="714" y="126" font-size="11" fill="#a9bacb" text-anchor="end" xml:space="preserve">▾</text>
+<text x="36" y="162" font-size="13" fill="#eef4fa" text-anchor="start" xml:space="preserve">Lines to keep per terminal tab</text>
+<rect x="648.66" y="144" width="75.34" height="26" rx="7" fill="#253446"/>
+<text x="658.66" y="162" font-size="13" fill="#eef4fa" text-anchor="start" xml:space="preserve">10,000</text>
+<text x="714" y="162" font-size="11" fill="#a9bacb" text-anchor="end" xml:space="preserve">▾</text>
+<text x="36" y="198" font-size="13" fill="#eef4fa" text-anchor="start" xml:space="preserve">Programs in the terminal may use Werf&#x27;s Full Disk Access</text>
+<rect x="684" y="183" width="40" height="22" rx="11" fill="#3d5166"/>
+<circle cx="695" cy="194" r="9" fill="#fff"/>
+<text x="36" y="216" font-size="12" fill="#a9bacb" text-anchor="start" xml:space="preserve">Off is safer. Counts for new terminal tabs.</text>
+<path d="M36 236L724 236" stroke="#2b3a4b" stroke-width="1"/>
+<text x="36" y="262" font-size="12" fill="#a9bacb" text-anchor="start" font-weight="600" xml:space="preserve">Claude</text>
+<text x="36" y="290" font-size="13" fill="#eef4fa" text-anchor="start" xml:space="preserve">Claude may see Werf and propose changes</text>
+<rect x="684" y="275" width="40" height="22" rx="11" fill="#ffcc33"/>
+<circle cx="713" cy="286" r="9" fill="#fff"/>
+<text x="36" y="308" font-size="12" fill="#a9bacb" text-anchor="start" xml:space="preserve">Claude tabs in Werf can do so right away. Sessions in other apps ask first.</text>
+<text x="36" y="342" font-size="13" fill="#eef4fa" text-anchor="start" xml:space="preserve">Sessions in other apps are not connected.</text>
+<rect x="593" y="324" width="131" height="28" rx="14.0" fill="#ffcc33"/>
+<text x="658.5" y="342.5" font-size="13" fill="#2a1d00" text-anchor="middle" font-weight="600" xml:space="preserve">Connect Claude…</text>
+<text x="36" y="384" font-size="13" fill="#eef4fa" text-anchor="start" font-weight="600" xml:space="preserve">Folders that are always allowed</text>
+<rect x="40" y="401" width="14" height="10.5" rx="2" fill="#6db7ea"/>
+<rect x="40" y="399" width="6.3" height="4" rx="1" fill="#6db7ea"/>
+<text x="62" y="410" font-size="13" fill="#eef4fa" text-anchor="start" xml:space="preserve">~/Projects/harbour-site</text>
+<rect x="655" y="392" width="69" height="28" rx="14.0" fill="#33465b"/>
+<text x="689.5" y="410.5" font-size="13" fill="#eef4fa" text-anchor="middle" xml:space="preserve">Remove</text>
+<text x="36" y="450" font-size="13" fill="#eef4fa" text-anchor="start" font-weight="600" xml:space="preserve">Sessions that are allowed now</text>
+<text x="40" y="476" font-size="13" fill="#eef4fa" text-anchor="start" xml:space="preserve">boat-shed, Warp</text>
+<rect x="634" y="458" width="90" height="28" rx="14.0" fill="#33465b"/>
+<text x="679.0" y="476.5" font-size="13" fill="#eef4fa" text-anchor="middle" xml:space="preserve">Take Back</text>
+<text x="36" y="524" font-size="13" fill="#eef4fa" text-anchor="start" xml:space="preserve">Keep a copy before Claude runs a command</text>
+<rect x="684" y="509" width="40" height="22" rx="11" fill="#ffcc33"/>
+<circle cx="713" cy="520" r="9" fill="#fff"/>
+<text x="36" y="542" font-size="12" fill="#a9bacb" text-anchor="start" xml:space="preserve">So you can bring back files that a command deletes.</text>
+<text x="36" y="576" font-size="13" fill="#eef4fa" text-anchor="start" xml:space="preserve">Keep changes and earlier versions for</text>
+<rect x="648.66" y="558" width="75.34" height="26" rx="7" fill="#253446"/>
+<text x="658.66" y="576" font-size="13" fill="#eef4fa" text-anchor="start" xml:space="preserve">7 days</text>
+<text x="714" y="576" font-size="11" fill="#a9bacb" text-anchor="end" xml:space="preserve">▾</text>
+<text x="36" y="612" font-size="13" fill="#eef4fa" text-anchor="start" xml:space="preserve">Use at most, in GB</text>
+<rect x="683.11" y="594" width="40.89" height="26" rx="7" fill="#253446"/>
+<text x="693.11" y="612" font-size="13" fill="#eef4fa" text-anchor="start" xml:space="preserve">1</text>
+<text x="714" y="612" font-size="11" fill="#a9bacb" text-anchor="end" xml:space="preserve">▾</text>
+<text x="36" y="648" font-size="13" fill="#eef4fa" text-anchor="start" xml:space="preserve">No earlier version of a file larger than, in MB</text>
+<rect x="669.33" y="630" width="54.67" height="26" rx="7" fill="#253446"/>
+<text x="679.33" y="648" font-size="13" fill="#eef4fa" text-anchor="start" xml:space="preserve">100</text>
+<text x="714" y="648" font-size="11" fill="#a9bacb" text-anchor="end" xml:space="preserve">▾</text>
+<text x="36" y="684" font-size="13" fill="#eef4fa" text-anchor="start" xml:space="preserve">Accept clicks and keys from screen sharing and access tools</text>
+<rect x="684" y="669" width="40" height="22" rx="11" fill="#3d5166"/>
+<circle cx="695" cy="680" r="9" fill="#fff"/>
+<text x="36" y="702" font-size="12" fill="#a9bacb" text-anchor="start" xml:space="preserve">Needed when you say yes to Claude from another computer, or with VoiceOver. Off is safer.</text>
+</svg>

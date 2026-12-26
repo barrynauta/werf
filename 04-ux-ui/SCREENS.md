@@ -541,3 +541,284 @@ US-7 (23 criteria) is a story of the core and is tested without a window. What t
 | US-14 | AC14 | SC1 | places row follows the file |
 
 Mapped: 240 of 263 criteria, of which 7 need no screen; the other 23 are US-7.
+
+## 7. Build phase 2: the boat, the terminal and Claude
+
+Status: approved by Barry (designer), 25 Dec 2026. For US-15 to US-22. Sections 1 to 6 stay as they are, except for the rows named here. Look: the same mock-up, which already shows the boat, the lower area, the session list and the panel with changes. Sketches with the real texts: [wireframes/](wireframes/README.md).
+
+### 7.1 What changes in the screens of phase 1
+
+| Screen | Change |
+|---|---|
+| SC1 Window | toolbar button `tool.lower.aria` (Cmd-J), filled when on, left of "Second pane". The lower area (SC11) stands under the panes, not under the sidebar. Off at the first start. Menu `menu.terminal` in the menu bar |
+| SC1 Status line | after a session outside Werf looked: `low.sees`, for 10 seconds |
+| SC1 Notices | two new kinds, below: a session that asks, and a plan of a session |
+| SC2 Pane | right-click: `cmd.putOnBoat`; on a folder and on empty space also `cmd.openIn` and `cmd.newClaude`. A tab that a session opened has the mark `plan.tab` in yellow before its name |
+| SC3 Sidebar | section `side.sessions` (SC12) after Cloud drives, before Recent. The boat (SC10) at the bottom, above the Trash; neither scrolls away |
+| SC5 Ghost files | also for a plan of a session, see 7.3 |
+| SC9 Settings | fifth tab, see 7.4 |
+| D1 Quit | also names programs and sessions, see 7.5 |
+
+**Notice of a session that asks** ([sketch](wireframes/session-asks.svg)): `allow.ask`, below it `allow.explain`; buttons `allow.yes`, `allow.always`, `allow.no`. For a program that is not Claude Code: `allow.askUnknown`, without `allow.always`. After a choice `allow.done` or `allow.refused`. A click or key that a program sent: `allow.notReal`, and the notice stays. A folder that another program put on the list: `allow.fileChanged` with `allow.yes` and `allow.remove`.
+
+**Notice of a plan:** `plan.notice` with `plan.look` and `plan.dismiss`. The title is the session's own words, so it stands in quotes. It never takes the keyboard. When the session ends or withdraws the plan, the notice goes away; ghost files that are open close with `plan.withdrawn`. "Look" opens SC5; while another plan is open it gives `msg.planOpen`. "Dismiss" tells the session `ans.cancelled` and shows `plan.cancelled`.
+
+**A session opens a folder** while the second pane is hidden: `plan.tabHidden` with `common.show`, which brings the pane back.
+
+### 7.2 New screens
+
+#### SC10 Boat
+
+- **Purpose:** collect items from several folders, then do one thing with all of them.
+- **Reached from:** the sidebar (`boat.aria`), always in view; Cmd-B and `cmd.putOnBoat` also work with the sidebar hidden. Sketch: [boat.svg](wireframes/boat.svg). Pictures, made by Barry: [boat-empty.png](art/boat-empty.png), [boat-10mb.png](art/boat-10mb.png), [boat-100mb.png](art/boat-100mb.png), [boat-1gb.png](art/boat-1gb.png), [boat-10gb.png](art/boat-10gb.png), [boat-more.png](art/boat-more.png).
+
+| Element | Text key | Notes |
+|---|---|---|
+| Picture | none | one of six, by the total size; it does not show how many items there are. 180 points wide, 100 high |
+| Line under it | `boat.empty`, `boat.load`, `boat.loadCounting` | |
+| Button | `boat.launch` | only with items on board |
+| Launch menu | `boat.moveHere`, `boat.copyHere`, `boat.toClaude`, `boat.airDrop`, `boat.unload` | "here" is the folder of the active pane; its name stands dimmed behind the first two |
+| Panel, after a click on the picture or the line | `boat.title`, `boat.intro`; per item name, folder, size, `boat.byClaude`, `boat.missing`, `boat.takeOff.aria`; `common.close` | a click on an item shows it in the active pane |
+
+**How deep it lies.** Six steps by the total size, each with its own picture:
+
+| Total size | Picture |
+|---|---|
+| no items | `boat-empty` |
+| up to 10 MB, also 0 bytes or not known yet | `boat-10mb` |
+| up to 100 MB | `boat-100mb` |
+| up to 1 GB | `boat-1gb` |
+| up to 10 GB | `boat-10gb` |
+| above | `boat-more` |
+
+While Werf counts, the size so far decides. All six have the same frame, 559 by 311 pixels, so only the boat and its load change place. The next picture fades in; with "Reduce motion" it changes at once.
+
+**In a low window**, below 600 points, the picture goes and the line and the button stay on one row. So sections of the sidebar stay in view.
+
+| State | What the user sees | Text keys |
+|---|---|---|
+| Items added | the boat rocks once; with "Reduce motion" it does not | `boat.added`, `boat.already` |
+| Item gone, or its disk | struck through in the panel; it stays until the user takes it off | `boat.missing`, `reason.gone` in D7 |
+| Launch, a name exists | SC5, as for any move | |
+| Items that Claude put there | D10 comes first, for every action | |
+| Own list not readable or newer | the notices of SC1 | `data.kind.stack` |
+
+| Action | Core call | Next |
+|---|---|---|
+| Drop, Cmd-B | I2 `save(stack)` | on board; the files stay where they are |
+| Move Here; Copy Here | Planner, queue | runs at once, or SC5, by the rules of phase 1; the user's folders in view do not change. What moved is off the boat, what stayed is still on it. After a copy all stay. Cmd-Z puts the files back, not the load |
+| Send to Claude | 6.7 | the paths stand at the prompt of the Claude tab that was used last, which comes to the front: `boat.sent`. When they cannot stand there they are copied, as with a drop in SC11: `low.asksCopied`, `low.nameCopied`, `low.unsureCopied`. A stopped or ended tab does not count. No Claude tab: `boat.noClaude` with `boat.openClaude`; the paths are placed at the first empty prompt of the new tab, or copied when it asks something first or gives no prompt within 30 seconds |
+| AirDrop | macOS | its own window |
+| Empty the Boat | I2 `save(stack)` | `boat.unloaded` |
+
+#### SC11 Lower area: terminals and Claude
+
+- **Purpose:** work in a shell or with Claude next to the files.
+- **Reached from:** Cmd-J, the toolbar, `cmd.lowerArea`, `cmd.newTerminal`, `cmd.newClaude`. Sketch: [window-phase-2.svg](wireframes/window-phase-2.svg).
+
+| Element | Text key | Notes |
+|---|---|---|
+| Tabs | the folder name; when a program runs, its name. Claude: `low.claudeTab` | a yellow dot when Claude asks something there, for VoiceOver `low.claudeTab.asks.aria` |
+| Plus behind the tabs | `low.new.aria` | menu: `cmd.newTerminal`, `cmd.newClaude` |
+| Pin on a terminal tab | `low.pin.aria`, `cmd.stayHere` | filled when the tab stays in its folder |
+| Right end | `low.split.aria`, `cmd.split`; with two halves `cmd.closeHalf`; in a Claude tab `low.changes` | "Close This Half" moves its tabs to the other half, so nothing stops |
+| Edges | `low.edge.aria`, `low.divider.aria` | drag; a double click gives the start size: a third of the height, two equal halves. Smallest: 120 high, 240 wide |
+| Quiet line, at the top of a tab | see the states | small and dim, with at most one button; a cross closes it |
+
+VoiceOver names the halves `low.left.aria` and `low.right.aria`, and a cross `low.closeTab.aria`.
+
+| State | What the user sees | Text keys |
+|---|---|---|
+| Opened the first time | one terminal in the folder of the active pane | |
+| Later starts | the same tabs, halves and sizes. Terminals have a new shell; Claude tabs stand still until the user continues | `low.stopped`, `low.continue` |
+| Claude has ended in its tab, by itself or by an error | the tab stays with all its text | `low.ended`, `low.continue` |
+| The conversation is gone | the tab stays | `low.cannotContinue`, `low.newSession` |
+| Which folder | every terminal without a pin follows, also one that is not in front. A new tab starts in the folder of the active pane. The Trash is not followed; a new tab then starts in Home | |
+| Another shell than zsh | works, does not follow | `low.noFollow` |
+| The active pane shows another folder than the Claude tab | nothing changes; an offer | `low.otherFolder`, `low.newSession` |
+| Claude Code not found | the tab does not open; a notice | `low.noClaudeCode` |
+| Nothing can be kept for commands | said once, when the session starts | `low.noKeep`, `low.why.home`, `low.why.disk`, `low.why.large`, `low.why.cloud`, `low.why.otherDisk`, `low.why.off` |
+| A session asked what the user sees | said until the next time | `low.sees` |
+| The last tab is closed | the lower area goes away; Cmd-J opens it with a new terminal | |
+
+| Action | Core call | Next |
+|---|---|---|
+| Drop items on a terminal | 6.7 | the paths stand at the prompt, quoted for the shell, nothing runs; else, while a program runs, copied: `low.programCopied`; a name with a line end: `low.nameCopied` |
+| Drop items on a Claude tab | 6.7 | one path per item at the prompt, nothing is sent; else copied: `low.asksCopied`, `low.nameCopied`, `low.unsureCopied` |
+| `cmd.openIn` | macOS | the folder in the external terminal; `low.appMissing` with `low.useOther` |
+| Close a tab with a program | 6.11 | D9; without a program it closes at once. A shell that ends closes its tab. A Claude tab asks only when Claude is working or asks something, as at Quit |
+
+#### SC12 Claude sessions, a section of the sidebar
+
+- **Purpose:** see which session needs the user.
+- **Reached from:** SC3. Sketch: [window-phase-2.svg](wireframes/window-phase-2.svg).
+
+| Element | Text key | Notes |
+|---|---|---|
+| Row | the name of the session, else its folder; `sess.working`, `sess.turn`, `sess.asks`, `sess.finished`, `sess.unknown`; `sess.row.aria` | who needs the user stands first. "asks you" is a yellow label, the other states are plain words. The folder stands dimmed behind a name that differs from it. Pointing shows the whole path and the app |
+| Empty; not readable | `sess.none`; `sess.unreadable` | |
+
+| Action | Next |
+|---|---|
+| Click | its folder in the active pane; a session in a Werf tab also brings that tab to the front. For one elsewhere, when nothing is connected, once: `sess.offer` with `sess.offerGo` (D11) |
+| Drop items on a row | a Werf tab: as in SC11, and the tab comes to the front. Elsewhere: `sess.copied` |
+| Right-click | `cmd.changes`; when it is allowed `cmd.takeBackYes`, then `allow.takenBack` |
+
+#### SC13 What Claude changed
+
+- **Purpose:** see what a session did to the files, and put it back. A panel over the panes, as in the mock-up.
+- **Reached from:** `low.changes` in a Claude tab, `cmd.changes`. From the menu Go it opens with the Claude tab in front, else with the session that changed something last; `chg.which` goes to every other session with kept changes, also one that has left the sidebar. Grey with `chg.empty` when there are none. Sketch: [changes.svg](wireframes/changes.svg).
+
+| Element | Text key | Notes |
+|---|---|---|
+| Title, line under it | `chg.title`, `chg.intro` | |
+| List, left | name; `chg.kind.changed`, `chg.kind.made`, `chg.kind.moved`, `chg.kind.renamed`, `chg.kind.trashed`, `chg.kind.deleted`, `chg.kind.back`; `chg.probably` | newest first; a file that changed more than once is one row |
+| Lines, right | `chg.before`, `chg.now`; `chg.noText`, `chg.tooLarge` | old lines with a minus and red, new lines with a plus and green |
+| Per item | `chg.putBack`, or a reason: `chg.noVersion.size`, `chg.noVersion.space`, `chg.noVersion.none`, `chg.noVersion.trash` | |
+| Foot | `chg.cannot`, `chg.all`, `common.close` | what cannot go back is named before the user starts |
+
+| State | Text keys |
+|---|---|
+| Nothing changed | `chg.empty` |
+| The user changed the file after the session | `chg.both`, with both versions; `chg.mine`, `chg.old`. In "Put Everything Back" such an item is a choice in the ghost line, with the same two buttons |
+
+Actions: "Put Back" and "Put Everything Back" close the panel and open SC5; Enter runs it, Cmd-Z undoes it. The version that is replaced goes to the Trash.
+
+### 7.3 A plan of a session in SC5
+
+Sketch: [plan-claude.svg](wireframes/plan-claude.svg). As any ghost files, with these differences:
+
+| Element | Text key | Notes |
+|---|---|---|
+| First row | `plan.ghost` | in place of `ghost.move` |
+| Second row | `plan.from`, `plan.to` and every folder; `plan.trash` | all folders are named before Enter. With more than one row they stand in columns, up to half the window, so nothing needs scrolling. A plan with more than 30 folders is refused: `ans.tooManyFolders`. Marks: `plan.leavesMac`; `plan.hidden` for a hidden folder and `plan.system` for the Library (6.10), also on the ghost rows |
+| Panes | new tabs, so the user's own tabs keep their folder: the source with the most items in the active pane, the target with the most items in the other. A click on a folder in the second row shows that one. Without a target, such as a rename or the Trash, only the source. The tabs close when the plan is decided | |
+
+| State | Text keys |
+|---|---|
+| Done; cancelled | `plan.done`; `plan.cancelled` |
+| Enter that a program sent | `plan.notReal`; the plan stays open |
+| Skipped or failed items | D7, and the same reasons to the session |
+
+What a session is told, word for word: `ans.notRunning`, `ans.notAllowed`, `ans.refused`, `ans.off`, `ans.noTool`, `ans.userTab`, `ans.inUse`, `ans.waitOwn`, `ans.waitAll`, `ans.tooLong`, `ans.tooManyFolders`, `ans.badStep`, `ans.ownData`, `ans.boatFull`, `ans.tabsFull`, `ans.waiting`, `ans.cancelled`, `ans.version`.
+
+### 7.4 SC9 Settings, tab "Terminal and Claude"
+
+`set.tab.claude`. Sketch: [settings-claude.svg](wireframes/settings-claude.svg).
+
+| Setting | Start value |
+|---|---|
+| `set.terminalApp` | Terminal; the list holds the ones that are installed |
+| `set.lines` | 10,000 (1,000 to 100,000) |
+| `set.terminalAccess` | off |
+| `set.claudeOn` | on |
+| `set.notConnected` with `set.connect`, or `set.connected` with `set.disconnect` | not connected; both open D11 |
+| `set.always` with `set.remove`; `set.now` with `set.takeBack`; `set.none` | empty |
+| `set.keepCopy` | on |
+| `set.changeDays`; `set.changeSpace`; `set.changeSize` | 7 days (1 to 30); 1 GB (1 to 20); 100 MB (1 to 1,000) |
+| `set.remote` | off |
+
+Switching on `set.terminalAccess`, `set.claudeOn` or `set.remote` needs a real click or key; else `set.realClick`. Switching off always works.
+
+### 7.5 Dialogs
+
+| Dialog | Shown when | Texts | Buttons and what they do |
+|---|---|---|---|
+| D1 Quit ([sketch](wireframes/quit-programs.svg)) | now also when a program runs in a terminal, or a Claude tab is working or asks something | `quit.titleRunning`, `quit.program`, `quit.session`, `quit.sessionAsks`, `quit.explainPrograms`; copies as before | `quit.now`, `common.cancel`; `quit.finish` only when something is copied: it ends the programs after the copies, and `quit.explainAfter` says so. With copies and programs together the title is `quit.titleRunning`, with the lines of both |
+| D9 Close a tab | a program runs in it, or Claude is working or asks something | `low.end.title`, `low.end.body`; for Claude `low.end.titleClaude` or `low.end.titleAsks`, and `low.end.bodyClaude` | `low.end.go`; `common.cancel` |
+| D10 Items from Claude on the boat | Move Here, Copy Here, Send to Claude or AirDrop with such items | `boat.check.title`, `boat.check.body`, a list with ticks, all on | `boat.check.move`, `boat.check.copy`, `boat.check.send` or `boat.check.airDrop`, for what is ticked; grey when nothing is. `common.cancel` |
+| D11 Connect Claude ([sketch](wireframes/connect-claude.svg)) | `set.connect`, `sess.offerGo`; and `set.disconnect` | `conn.title`, `conn.body`, `conn.commands`, `conn.entries`; taking it out: `conn.outTitle`, `conn.outBody`, `conn.commands` | `conn.go`, then `conn.done` or `conn.failed`; `conn.outGo`, then `conn.outDone` or `conn.outFailed`; `common.cancel`. The reasons: `conn.why.notFound`, `conn.why.refused`, `conn.why.noAnswer`. When the second command fails, Werf takes back the first |
+
+In D9 and D11 Enter and Esc press Cancel (P3). In D1 without a copy, Enter presses Cancel too. In D10 Enter goes on, because the user has just seen the list and sends or moves nothing else, and Esc cancels.
+
+### 7.6 Chosen by AI, can be changed
+
+| # | Choice |
+|---|---|
+| 15 | The boat lies in six depths, one picture each (7.2) |
+| 16 | After "Copy Here" the load stays; "Empty the Boat" is in the menu |
+| 17 | The states are "working", "your turn", "asks you", "finished", "unknown" |
+| 18 | Cmd-T and Cmd-W work on the area that has the keyboard: a pane tab, or a tab in the lower area |
+| 19 | New Claude Tab has Option-Cmd-J; Split has no key |
+| 20 | "Close This Half" keeps its tabs |
+| 21 | A notice about a session may have three buttons (P1) |
+| 22 | Closing a tab in which Claude is working asks first, as for a program |
+
+### 7.7 Criteria mapped to screens
+
+| Story | Criteria | Screen | Element or state |
+|---|---|---|---|
+| US-15 | AC1, AC2, AC12, AC20 | SC10 | drop; `boat.load`, `boat.already` |
+| US-15 | AC3 | SC10 | later starts |
+| US-15 | AC4, AC5, AC6 | SC10 | Launch menu; undo as in SC2 |
+| US-15 | AC7, AC15 | SC10 | mark `boat.missing`; `msg.itemFailed` with `reason.gone` |
+| US-15 | AC8, AC16, AC17, AC18 | SC10, SC11 | `boat.sent`, `low.asksCopied`, `boat.noClaude` |
+| US-15 | AC9 | SC10 | `boat.airDrop`, the window of macOS |
+| US-15 | AC10 | SC4 | command `cmd.putOnBoat`, message `boat.added` |
+| US-15 | AC11 | SC10 | six depths |
+| US-15 | AC13 | SC10 | panel, cross behind the item |
+| US-15 | AC14 | SC5 | ghost files |
+| US-15 | AC19 | SC2 | `msg.itemFailed` with `reason.noAccess` |
+| US-16 | AC1 | SC1 | first start: no lower area |
+| US-16 | AC2, AC20, AC22 | SC1, SC11 | button and key; double click on the top edge |
+| US-16 | AC3, AC4, AC5 | SC11 | a terminal that follows |
+| US-16 | AC6 | SC11 | pin, `cmd.stayHere` |
+| US-16 | AC7, AC8 | SC11 | tabs and halves |
+| US-16 | AC9, AC21 | SC11 | later starts |
+| US-16 | AC10, AC24 | D1 | `quit.program` |
+| US-16 | AC11 | SC1 | closed window |
+| US-16 | AC12 | SC2 | `cmd.openIn` |
+| US-16 | AC13 | SC1 | notice `low.appMissing` |
+| US-16 | AC14, AC23 | SC11 | keyboard, NAVIGATION.md section 5 |
+| US-16 | AC15 | D9 | all |
+| US-16 | AC16, AC17, AC19 | SC11 | what the terminal shows |
+| US-16 | AC18 | SC11 | `low.noFollow` |
+| US-16 | AC25 | SC9 | `set.terminalAccess` |
+| US-17 | AC1, AC2, AC4 | SC11 | `cmd.newClaude`, `low.newSession` |
+| US-17 | AC3 | SC11 | quiet line `low.otherFolder` |
+| US-17 | AC5, AC14 | SC11 | drop on the tab |
+| US-17 | AC6, AC12, AC16 | SC11 | `low.asksCopied`, `low.nameCopied`, `low.unsureCopied` |
+| US-17 | AC7, AC8, AC11 | SC11 | `low.stopped`, `low.continue` |
+| US-17 | AC9, AC13 | D1 | `quit.session`; no question when nothing runs |
+| US-17 | AC10 | SC11 | `low.noClaudeCode` |
+| US-17 | AC15 | SC1 | closed window |
+| US-18 | AC1, AC2, AC3, AC6, AC10, AC11 | SC12 | rows and states |
+| US-18 | AC4, AC5 | SC12 | click |
+| US-18 | AC7 | SC12 | `sess.unreadable` |
+| US-18 | AC8, AC9 | SC12 | drop on a row |
+| US-18 | AC12 | SC3 | `cmd.hideSection`, `cmd.showSection` |
+| US-19 | AC1, AC2 | SC11 | `low.sees` |
+| US-19 | AC3, AC4, AC5, AC6, AC11, AC12, AC15 | SC1 | session notice |
+| US-19 | AC7 | SC1, SC9 | `allow.always` |
+| US-19 | AC8, AC9, AC16 | D11 | both directions |
+| US-19 | AC10 | SC9 | `set.claudeOn`, `ans.off` |
+| US-19 | AC13, AC20 | SC1, SC9 | `allow.notReal`, `set.remote` |
+| US-19 | AC14 | SC1 | `allow.fileChanged` |
+| US-19 | AC17 | SC12 | `sess.offer` |
+| US-19 | AC18, AC19 | SC9 | lists with `set.remove`, `set.takeBack` |
+| US-20 | AC1, AC2 | SC1 | plan notice |
+| US-20 | AC3, AC4, AC6, AC16, AC18 | SC5 | plan of a session |
+| US-20 | AC5 | SC2 | Undo |
+| US-20 | AC7, AC8, AC19 | SC2 | tab with the mark `plan.tab` |
+| US-20 | AC9 | SC10 | mark `boat.byClaude` |
+| US-20 | AC10 | D10 | all |
+| US-20 | AC11, AC13, AC15, AC17, AC20, AC21, AC25 | none | the `ans.*` texts, to the session |
+| US-20 | AC12, AC23 | SC2, D7 | one item: `msg.itemFailed`, more: D7; `reason.changed`, `reason.noTrash` |
+| US-20 | AC14 | SC5 | `plan.notReal` |
+| US-20 | AC22 | SC1 | `msg.planOpen` |
+| US-20 | AC24 | none | `ans.cancelled` |
+| US-21 | AC1, AC2, AC6, AC9, AC12, AC13, AC14, AC17, AC19, AC21, AC22 | SC13 | list and lines |
+| US-21 | AC3, AC4, AC5, AC15 | SC13, SC5 | Put Back, then ghost files |
+| US-21 | AC7, AC16 | SC11 | `low.noKeep` |
+| US-21 | AC8 | SC13 | both versions |
+| US-21 | AC10 | SC13, SC5 | `chg.cannot` |
+| US-21 | AC11 | SC2 | Undo |
+| US-21 | AC18, AC23 | none | measured |
+| US-21 | AC20 | D7 | `reason.noTrash` |
+| US-22 | AC1 | SC9 | `set.terminalApp` |
+| US-22 | AC2, AC10 | SC1 | own data, `data.newer` |
+| US-22 | AC3, AC4, AC5, AC6, AC9 | none | measured or tested without a screen |
+| US-22 | AC7 | all | P6, P10 |
+| US-22 | AC8 | none | the icon in the Dock |
+| US-22 | AC11 | SC1, SC10, SC12, SC13 | NAVIGATION.md section 5 |
+| US-22 | AC12 | all | a person |

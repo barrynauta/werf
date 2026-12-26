@@ -78,7 +78,7 @@ This table is the glossary (DDD-01 to DDD-04). Identity is the key by which outs
 | Step | one change in a plan | number in the plan | kind, source, target, fingerprint of the source and, at a clash, of the item in the target; clash, choice |
 | Run | an accepted plan in the queue | the plan's uuid | items, progress, state |
 | Undo step | how to reverse one run | the run's uuid | reverse steps with fingerprints |
-| Claude session | one Claude Code session on this Mac | process id with start time; its session id can change while it runs | folder, name, state, runs in Werf, permission |
+| Claude session | one Claude Code session on this Mac | process id with start time; its session id can change while it runs. A session that goes on with `--resume <id>` takes over the changes of that id | folder, name, state, runs in Werf, permission |
 | Change | one item that a session changed | uuid | session, path, old place, kind, certainty (`reported`, `probably`), version id or place in the Trash, state |
 | Earlier version | the kept copy of an item from before a change | uuid | original path, fingerprint, size, date |
 | Content permission | the user's yes to read contents | folder path | given at |
@@ -90,7 +90,7 @@ Value sets, the same in core, files and tools:
 | Step kind | `copy`, `move`, `rename`, `makeFolder`, `trash`; and for the user only `deleteNow`, `emptyTrash`, `duplicate`, `makeFile`, `zip`, `extract`, `setTags` |
 | Choice at a clash | `replace`, `skip`, `keepBoth`, `merge` (two folders). "Compare" opens both items and leaves the choice open |
 | Run item state | `pending`, `running`, `done`, `skipped`, `failed`, `cancelled` |
-| Session state | `working`, `waiting`, `finished`, `unknown` |
+| Session state | `working`, `turn` (your turn), `asks` (a question is open), `finished`, `unknown` |
 | Session permission | `none`, `asked`, `allowed`, `refused` |
 | Cloud state | `local`, `onlineOnly`, `downloading`, `none` |
 
@@ -144,9 +144,12 @@ stateDiagram-v2
   none --> asked: first call from elsewhere
   asked --> allowed: user says yes
   asked --> refused: user says no
-  allowed --> none: session ends, user takes it back, or connection off
+  allowed --> refused: user takes it back
+  allowed --> none: session ends
   refused --> none: session ends
 ```
+
+A session whose permission was taken back stays refused until it ends, also in a Werf tab and in a folder that is always allowed. The switch `claudeOn` (5.3) is not a state: while it is off, every call gets `ans.off`; switched on again, each session has the permission it had.
 
 Change (WRF-R84):
 
@@ -165,8 +168,8 @@ Session states come from Claude Code's own (S6):
 | Claude Code says | Werf shows |
 |---|---|
 | `busy`, `shell` | working |
-| `idle` | waiting for the user |
-| a permission question or another question is open (hook report) | waiting for the user, marked "asks something" |
+| `idle` | `turn`, "your turn" |
+| a question is open: a hook report says so, or `waiting` in the session file (D25, A16) | `asks`. A hook report counts only while it says that a question is open; for everything else the session file counts, because no hook says that work goes on |
 | process is gone | finished, kept 24 hours |
 | anything else, or the file cannot be read | unknown |
 
@@ -458,7 +461,7 @@ Data folder: `~/.config/werf` (A9), rights 0700, files 0600. In the test build (
 | `stack.json` | stack items | path |
 | `folders.json` | folder memory, the 5,000 most recent | path |
 | `window.json` | areas and their sizes, hidden sidebar sections, tabs, folders | uuid of the tab |
-| `permissions.json` | content permissions, folders whose sessions are always allowed, first question answered, connection on or off | path or name |
+| `permissions.json` | content permissions, folders whose sessions are always allowed, first question answered, plugin connected or not | path or name |
 | `pictures/` | own picture of the sidebar | file name |
 
 Grammar, the same for every file:
@@ -477,6 +480,17 @@ kind    = "settings" | "places" | "favorites" | "workspaces" | "recipes"
     "name": "Old PDFs", "request": "move all PDFs older than a year to Archive" } ] }
 ```
 
+Entries of phase 2, each also with `changed`:
+
+```json
+{ "id": "/Users/x/a.txt", "path": "/Users/x/a.txt", "addedBy": "user" }
+{ "id": "always:/Users/x/A", "kind": "alwaysFolder", "folder": "/Users/x/A" }
+{ "id": "connected", "kind": "plugin", "on": true }
+{ "id": "claudeOn", "value": true }
+```
+
+The first is in `stack.json` (`addedBy` is `user` or `claude`), the next two are in `permissions.json`, the last in `settings.json`. The new settings there: `terminalApp`, `terminalLines`, `terminalAccess`, `claudeOn`, `keepCopy`, `changeDays`, `changeSpaceGB`, `changeSizeMB`, `remoteInput`. `claudeOn` is the switch "Claude may see Werf"; `connected` says only that the plugin is installed for other apps. Sizes on the boat and the limits of earlier versions count the length of files, not the space on disk.
+
 Reading rules (NAT-16): the previous version is accepted; unknown fields and entries are kept and written back; a newer version is read only, and Werf says so. A broken file is set aside as `<name>.broken-<date>` and the last good copy in memory is used, else the defaults. For `permissions.json` the default is "no" (OWT-A10). Entries merge by id. An entry that is missing from a valid file that changed outside is removed, unless Werf changed it after its last save. When both sides changed one entry, Werf keeps its own, saves the other file as `<name>.conflict-<date>` and says so. Conflict copies made by a sync app are noticed by their name pattern and named in the same notice.
 
 State folder, on this Mac only, not a part of a restore: `~/Library/Application Support/Werf`, rights 0700, excluded from Time Machine. Werf holds a lock on this folder, so only one Werf uses it at a time: a second one brings the first to the front and ends. Recovery (6.2) runs only with the lock.
@@ -488,7 +502,7 @@ State folder, on this Mac only, not a part of a restore: `~/Library/Application 
 | `moves.jsonl` | the list of recent moves (WRF-R90): time, kind, old and new place, fingerprint; written when a run ends, also when recovery ends it, and always before the journal of that run is removed | 30 days, a setting |
 | `sessions.json` | sessions seen, with end time | 24 hours after the end |
 | `access.json` | what the user last chose for the values of 6.5 | always |
-| `log/werf.log`, then `werf.1.log` and up | one JSON line per event: `{"time":"2026-12-23T14:05:00Z","kind":"copy","result":"done","count":3,"code":null,"ms":120}`; no names, paths or contents. `kind` is a step kind of 3.1, `undo`, `putBack`, `search`, `start`, `quit`, `save`, `eject` or `security`; `result` is `done`, `skipped`, `failed`, `cancelled` or `refused`; `code` is a code of 4.10 | 5 files of 1 MB |
+| `log/werf.log`, then `werf.1.log` and up | one JSON line per event: `{"time":"2026-12-23T14:05:00Z","kind":"copy","result":"done","count":3,"code":null,"ms":120}`; no names, paths or contents. `kind` is a step kind of 3.1, `undo`, `putBack`, `search`, `start`, `quit`, `save`, `eject` or `security`; `result` is `done`, `skipped`, `failed`, `cancelled` or `refused`; `code` is a code of 4.10, and for `security` one of `callRefused`, `permissionGiven`, `permissionTakenBack`, `notRealRefused`, `contentsGiven` | 5 files of 1 MB |
 | `preview/` | items unpacked from a zip for a preview | emptied at start and at quit |
 | `link.sock` | the local socket | while Werf runs |
 
@@ -505,12 +519,25 @@ WerfLink speaks MCP over standard input and output. These seven tools are the wh
 | `select_items` | `tab`, `paths` | number selected | own tabs only |
 | `set_view` | `tab`, `view`, `sort` | done | own tabs only |
 | `add_to_stack` | `paths` | number added, marked "Claude" | stack of 200 from sessions |
-| `show_plan` | `title`, `steps` | `accepted`, `cancelled`, `waiting` or `refused` with reason, plan id | 2,000 steps, 3 waiting plans per session, 10 in total |
+| `show_plan` | `title`, `steps` | `accepted`, `cancelled`, `waiting` or `refused` with reason, plan id | 2,000 steps, 30 folders, 3 waiting plans per session, 10 in total |
 | `plan_result` | `plan` | state, and per step `done`, `skipped` or `failed` with reason | own plans only |
 
-An item is `{path, name, size, modified, kind}`. Never contents. A listing of a folder is not a tool, because a session can list a folder itself.
+Each answer is one MCP text content that holds JSON:
 
-A step: `{"kind": "move", "from": "/Users/x/a.pdf", "to": "/Users/x/Archive/a.pdf"}`; `rename` has the same form, `makeFolder` only `to`, `trash` only `from`. Paths are absolute. When the second pane is hidden, `open_folder` still makes the tab there, and a mark shows it (step 4).
+| Tool | Answer |
+|---|---|
+| `look` | `{"activePane":"left","panes":{"left":{"shown":true,"tabs":[{"id":"<uuid>","folder":"/x","owner":"user","front":true,"view":"list","sort":{"column":"name","ascending":true}}]},"right":{...}},"selected":[item],"selectedTotal":1,"stack":[item with "addedBy"]}` |
+| `open_folder` | `{"tab":"<uuid>"}` |
+| `select_items` | `{"selected":2}` |
+| `set_view` | `{"done":true}`. Its input is `{"tab":"<uuid>","view":"list","sort":{"column":"size","ascending":false}}`; `view` and `sort` may each be left out; in phase 2 `list` is the only view; columns are those of 5.9 |
+| `add_to_stack` | `{"added":2}` |
+| `show_plan`, `plan_result` | `{"state":"accepted","plan":"<uuid>","steps":[{"n":1,"state":"done","reason":null}]}`; `state` is `waiting`, `cancelled` or `accepted`; a step is `pending`, `running`, `done`, `skipped`, `failed` or `cancelled`, with a code of 4.10 as `reason`. `show_plan` answers `accepted` at the user's yes, when steps may still run |
+
+A refusal is the same kind of answer with `isError: true` and, as its text, the English text of the `ans.*` key. A tool name that is not in the list gets `ans.noTool` in this form, not a protocol error.
+
+An item is `{path, name, size, modified, kind}`; `modified` is a time as in 5.3, `kind` is `file`, `folder` or `link`. Never contents. A listing of a folder is not a tool, because a session can list a folder itself.
+
+A step: `{"kind": "move", "from": "/Users/x/a.pdf", "to": "/Users/x/Archive/a.pdf"}`; `copy` and `rename` have the same form, `makeFolder` only `to`, `trash` only `from`. Paths are absolute. When the second pane is hidden, `open_folder` still makes the tab there, and a mark shows it (step 4).
 
 ### 5.5 Local socket and hook reports (I5)
 
@@ -523,7 +550,19 @@ A Unix socket with one JSON message per line, 4 MB at most, with a `version`. JS
 | `before` | WerfLink as a hook | session id, folder, tool, path or command | what to copy and under which version id, or nothing |
 | `copied` | WerfLink as a hook | version id, complete or not | none |
 | `after` | WerfLink as a hook | the same, with success or failure | none |
-| `state` | WerfLink as a hook | question opened or closed, turn ended, session ended | none |
+| `state` | WerfLink as a hook | question opened or closed, turn ended, session started or ended | none |
+
+**How it is called.** WerfLink is one program, `Contents/Helpers/WerfLink` in the app, with three ways to start: `WerfLink mcp` (the MCP server), `WerfLink hook` (reads one JSON object from standard input, always ends with code 0 and prints nothing) and `WerfLink shell ...` (starts a program in a tab, 6.7; its arguments are the builder's choice). The formats below are those of Claude Code 2.1.358, compared on 25 Dec 2026 with its documentation and with real files; Werf ignores fields it does not know.
+
+| Hook event | Fields that Werf uses, next to `hook_event_name`, `session_id` and `cwd` |
+|---|---|
+| `PreToolUse`, `PostToolUse`, `PostToolUseFailure` | `tool_name`, `tool_input`, `tool_use_id`. `Edit` and `Write` have `tool_input.file_path`, `Bash` has `tool_input.command`, `AskUserQuestion` has `questions` |
+| `PermissionRequest` | `tool_name`, `tool_input`; there is no `tool_use_id` |
+| `Notification` | `notification_type`, such as `permission_prompt` |
+| `SessionStart` | `source`: `startup`, `resume`, `clear`, `compact` or `fork` |
+| `Stop`, `StopFailure`, `Interrupt`, `SessionEnd` | none |
+
+At `SessionEnd` Claude Code gives all hooks 1.5 seconds together, so WerfLink takes at most 1 second there.
 
 Hooks used: before a tool, after a tool and after a failed tool, for file edits and commands; before a tool that asks the user something; permission request; notification; stop, stop after an error, and interrupt; session start and end. Claude Code starts WerfLink directly, without a shell (the `args` form). They never block Claude: when Werf is absent, slow or broken, WerfLink ends normally. The interrupt hook is required: after Esc it is the only report that comes, and without it a later change counts for the interrupted command (tested, 9.2).
 
@@ -536,7 +575,14 @@ A question counts as open from the permission request, or from the call of a too
 | Session | How it gets the plugin |
 |---|---|
 | A Claude tab in Werf | started with `--plugin-dir`, for that session only; nothing is installed |
-| Any other session | after the user's yes: the app's folder is added as a local marketplace and the plugin is installed for the user, with Claude Code's own commands. Werf shows the commands and the entries first, and takes them out with the matching commands |
+| Any other session | after the user's yes to the commands in the table below: the app's folder is added as a local marketplace and the plugin is installed for the user, with Claude Code's own commands. Werf shows the commands and the entries first, and takes them out with the matching commands |
+
+| To | Werf runs, one after the other |
+|---|---|
+| connect | `claude plugin marketplace add <app>/Contents/Resources/claude`, then `claude plugin install werf@werf --scope user` |
+| disconnect | `claude plugin uninstall werf@werf --scope user`, then `claude plugin marketplace remove werf` |
+
+`<app>/Contents/Resources/claude` holds `.claude-plugin/marketplace.json` (name `werf`) and the plugin in the folder `werf` (`.claude-plugin/plugin.json`, `.mcp.json`, `hooks/hooks.json`); `--plugin-dir` gets that inner folder. Code 0 is success, any other code is `conn.why.refused`, no end within 30 seconds is `conn.why.noAnswer`. Werf edits no file of Claude Code itself; whether it is connected is in its own file (5.3).
 
 A `--plugin-dir` plugin replaces an installed one with the same name, so one session never reports twice (tested, 9.2). Installing also writes a copy to Claude Code's own cache, so the plugin's version changes with every version of Werf.
 
@@ -564,7 +610,7 @@ Each is one type behind one protocol, so that a format change breaks one place (
 |---|---|---|
 | Finder's favorites | S1; read again on a file event | last good list |
 | Recent documents | Spotlight, last used date (Q26); recent folders from Werf's own history (A8) | section is empty and says so |
-| Claude sessions | only `~/.claude/sessions/<pid>.json` (S6); never the `.key` files next to them. Only `interactive` and `bg`, only when the process lives; a session with another Claude Code process above it is left out | `unknown`, and the hook reports still work |
+| Claude sessions | only `~/.claude/sessions/<pid>.json` (S6); never the `.key` files next to them. Only `interactive` and `bg`, only when the process lives; a session with another Claude Code process above it is left out. Used fields: `pid`, `sessionId`, `cwd`, `kind`, `status`, `updatedAt` (milliseconds), and `name` and `waitingFor` when they are there. The app of a session is the nearest process above it that belongs to an app bundle, else the parent process | `unknown`, and the hook reports still work |
 | git | `git status --porcelain=v2 -z`, without optional locks, with the file monitor and hooks switched off by option; only when the column or lens is on; 10 s. Never in a cloud drive, because there it downloaded online only files (tested, 9.2). Elsewhere WerfLink starts it with the download of online only files switched off, a macOS setting per process | status is empty with a reason |
 | Finding files | Spotlight through macOS, limited to the open folder or to the whole Mac; at most 200 results, the rest counted; 10 s. Typed text goes in as data, never as a piece of query language (D7). Whether a disk is indexed is asked per disk (`mdutil -s`); a folder that the user keeps out of Spotlight looks the same as "nothing found" | says so |
 | Cloud state | S3 | shown as an ordinary file |
@@ -668,6 +714,30 @@ The suite drives a second app, `WerfTest.app`, made from the same source with th
 | `holdCounting` | folders whose size stays "counting" while they are in this list | none |
 | `holdSaves` | files of 5.3, such as `settings`, whose changes stay unsaved while they are in this list | none |
 
+For phase 2 (D25, A15), also in `test.json`:
+
+| Field | Means | Left out |
+|---|---|---|
+| `realInput` | for the check of 6.5. `true`: every key and mouse click counts as real. `false`: every one counts as sent by a program. A press through the accessibility interface never counts as real, whatever this field says. A test changes the field between two steps | the mark of macOS counts |
+| `programs` | `{"terminals": ["Terminal"], "claude": path or null}`: which external terminals are installed, and the stand-in for Claude Code | Terminal only, no Claude Code |
+| `shell` | path of the shell of the user | `/bin/zsh` |
+| `sessions` | the folder that stands for `~/.claude/sessions`. A folder that does not exist is an empty list; one that may not be listed (rights 000) cannot be read | an empty folder in the test folder |
+| `sessionApps` | `{"4711": "Warp"}`: process id of a session to the name of its app, before the rule of 5.7 | the rule of 5.7 |
+| `signedAs` | names that count as signed Claude Code in 6.4: the file name of the program, or of the script that an interpreter runs | none |
+
+**The stand-in for Claude Code** belongs to the test, and does what the real one does:
+
+- *In a tab:* Werf starts it as in 6.7. It switches marked paste on (`ESC[?2004h`) and writes its own session file, by a rename: `{"pid":4711,"sessionId":"s-1","cwd":"/x/home/Documents/A","name":"boat-shed","kind":"interactive","status":"idle","updatedAt":1766664000000}`. `status` is `busy`, `shell`, `idle` or `waiting`, the last with `"waitingFor":"permission prompt"`.
+- *Outside Werf:* the test starts it itself, and names its app in `sessionApps`.
+- *Calling Werf:* it starts `WerfTest.app/Contents/Helpers/WerfLink mcp` and `WerfLink hook` as its own children, without a shell, and sends the MCP messages and hook reports of 5.4 and 5.5. After its start it sends `SessionStart`.
+- *Connecting:* `<stand-in> plugin ...` gets the arguments of 5.5; the test decides the exit code, or no answer.
+
+Every program that `WerfTest.app` starts has `HOME=<test folder>/home` and `WERF_TEST_FOLDER=<test folder>`. A stand-in outside Werf gets both from the test. The WerfLink of the test build finds the socket through `WERF_TEST_FOLDER` (`<test folder>/state/link.sock`) and without it acts as if Werf is not running; the WerfLink of the release app does not know the name. The path of the test folder is at most 80 bytes, because macOS limits the path of a socket.
+
+A person does the "Allow" of a session and the Enter on a plan once with a real key in the release app, because `realInput` leaves exactly that check out.
+
+**Time in phase 2.** A step of `now` of an hour or more runs the hourly check of 5.3 within 1 second, and so does `wake`. The end times of sessions, the ages of versions and the 30 seconds of "Send to Claude" follow `now`. The 2 seconds of WerfLink, the 90 seconds of `show_plan` and the 30 seconds of the plugin commands are real.
+
 While `now` is set, the working time of a run is the sum of the steps that `now` makes while the run works, also when `speed` is `0`.
 
 **`do.jsonl`.** Each line has an `id`, and the app answers with `{"seen":"done","id":"1"}` or `{"seen":"error","id":"1","why":"..."}`. `done` comes when the command has been taken: for a drop, when the ghost files are shown, the run is in the queue or Werf has refused it, not when the run ends.
@@ -695,6 +765,9 @@ While `now` is set, the working time of a run is the sum of the steps that `now`
 | `{"seen":"search","words":"...","query":"..."}` | a search; `query` is the exact question for Spotlight, also in `fixed` and `silent` |
 | `{"seen":"connection","to":"..."}` | any network connection that Werf's own code starts |
 | `{"seen":"time","what":"folderShown","ms":12}` | measured inside the app from the key or click to the drawn result; `what` is `ready` (from the start of the process), `folderShown`, `selected`, `barShown`, `filterShown` or `ghostsShown` |
+| `{"seen":"airDrop","paths":["..."]}` * | the AirDrop window would open |
+| `{"seen":"openedIn","app":"Warp","path":"..."}` * | a folder is opened in an external terminal |
+| `{"seen":"answer","session":"...","key":"ans.off"}` | a session gets an answer; `session` is the session id of the calling process, `key` the text key, or null when it succeeds |
 | `{"seen":"ended"}` | the last line of a normal end |
 
 **The state.** For checks that a screen reader cannot make. What a person can read on screen is checked through the accessibility interface.
@@ -711,7 +784,17 @@ While `now` is set, the working time of a run is the sum of the steps that `now`
     "dropLine": { "in": "favorites", "before": 2 } } } }
 ```
 
-`strength` is the drawing of the pane in percent. `pathHighlight` is the number of the last, highlighted part of the path. `columns` uses the names of the `col.*` texts. `dropLine` is `null` when there is none, else `in` is `places` or `favorites`, and `before` the place in that row, from 1. A pane that is not shown has only `shown`.
+`strength` is the drawing of the pane in percent. `pathHighlight` is the number of the last, highlighted part of the path. `columns` uses the names of the `col.*` texts. `dropLine` is `null` when there is none, else `in` is `places` or `favorites`, and `before` the place in that row, from 1. A pane that is not shown has only `shown`. From phase 2 the state also has:
+
+```json
+{ "boat": { "items": [ { "path": "/x/a.txt", "byClaude": false, "missing": false } ], "bytes": 12, "step": 1 },
+  "lower": { "shown": true, "height": 300, "halves": [ { "width": 600, "tabs": [
+      { "kind": "terminal", "folder": "/x/home/Documents", "follows": true, "front": true,
+        "program": null, "pid": 4712, "state": null, "screen": ["the lines in view"], "text": ["the last 200 lines"] } ] } ] },
+  "sessions": [ { "name": "boat-shed", "folder": "/x/home/Documents/A", "app": "Warp", "state": "turn" } ] }
+```
+
+`step` is 0 to 5, one per picture of the boat (step 4, 7.2). `kind` is `terminal` or `claude`. `folder` is where the shell or Claude is now. `program` is the file name of the program in front of the shell, else `null`. `state` is a session state of 3.1, and also `ended` for a Claude tab whose Claude has ended; for a terminal it is `null`. `screen` is what is in view, also after scrolling. Each entry of `panes.*.tabs` also has `id`, `owner`, `sort` and `selected`.
 
 **Names for the accessibility interface.** Every control has a visible or VoiceOver text from `texts.json` as its label, and an identifier. A test may rely on both.
 
@@ -722,7 +805,7 @@ While `now` is set, the working time of a run is the sum of the steps that `now`
 | Identifier | Element |
 |---|---|
 | `places`, `places:<n>` | the row, and its buttons from 1 |
-| `sidebar`, `sidebar:<section>`, `sidebar:<section>:<n>`, `sidebar:<section>:<n>:eject` | sections are `favorites`, `cloud`, `devices`, `shared`, `recent`, `trash` |
+| `sidebar`, `sidebar:<section>`, `sidebar:<section>:<n>`, `sidebar:<section>:<n>:eject` | sections are `favorites`, `cloud`, `devices`, `shared`, `sessions`, `recent`, `trash` |
 | `left:list`, `left:row:<name>`, `left:tab:<n>`, `left:path:<n>`, `left:back`, `left:forward`, `left:column:<name>` | a pane and its parts, also with `right`. `path:<n>` counts all parts of the path, also those behind "more", which are then not there |
 | `size`, `changed`, `created`, `added`, `kind`, `onlineOnly` | the parts inside a row |
 | `left:ghost:<name>` | a ghost file |
@@ -730,6 +813,24 @@ While `now` is set, the working time of a run is the sum of the steps that `now`
 | `bar.field`, `bar.line:<n>`, `bar.scope`, `bar.kind`, `bar.date`, `bar.result:<n>` | the one bar: its field, its lines, the switch, the two menus, the results |
 | `notice:<n>`, `message`, `status`, `queue`, `queue:<n>`, `moves`, `moves:<n>`, `quicklook`, `dialog` | the rest |
 | `settings:<setting>` | a setting, with its name in `settings.json`; `settings:key:<command>` for a shortcut |
+
+Phase 2:
+
+| Identifier | Element |
+|---|---|
+| `boat`, `boat.picture`, `boat.load`, `boat.panel` | the boat as a whole (drop goes here), its picture, the line, the panel |
+| `boat.item:<name>`, `boat.item:<name>:takeOff`, `boat.check:<name>` | a row in the panel, its button, a tick in D10 |
+| `lower`, `lower.edge`, `lower.divider` | the lower area, its upper edge, the line between the halves |
+| `lower:left:tab:<n>`, with `:close` and `:pin`; `lower:left:new`, `lower:left:split`, `lower:left:content`, `lower:left:changes`, `lower:left:continue` | the parts of a half, also with `right`. With one half, it is `left` |
+| `lower:left:quiet`, `lower:left:quiet:button`, `lower:left:quiet:close` | the quiet line of a half, its button and its close button |
+| `sidebar:sessions:<n>` | a session |
+| `notice:<n>:<text key>` | a button in a notice, such as `notice:1:allow.yes` |
+| `ghost.plan.from`, `ghost.plan.to`, `ghost.plan.folder:<n>`, `ghost.plan.mark:<n>` | the parts of a plan of a session |
+| `chg.which`, `chg.row:<name>`, with `:putBack`, `:mine` and `:old`; `chg.before`, `chg.now` | the changes view |
+| `settings:always:<n>`, `settings:always:<n>:remove`, `settings:now:<n>`, `settings:now:<n>:takeBack` | the two lists of the fifth tab |
+| `conn.title`, `dialog:commands`, `dialog:entries` | the title and the two parts of D11 |
+
+A button with a fixed text has its text key as identifier, as above, in the half or notice it stands in when it can stand more than once. Real drags end on `boat`, `lower:<half>:content`, `lower:<half>:tab:<n>` or `sidebar:sessions:<n>`.
 
 Rows that are scrolled out of view may be missing from the accessibility interface. A test then scrolls, or asks the state for the number of rows.
 
@@ -801,7 +902,7 @@ macOS file events cover open folders, the data folder, the sessions folder and F
 | Which session | the process id leads to its session file or, when newer, to the last hook report of that process. The id in `hello` is only a hint: it stays the old one after `/clear` | name and folder in the notice are right |
 | In a Werf tab | the process comes from the shell of a tab, with no other Claude Code in between | the user opened it |
 
-The first two failing: refused. The third or fourth failing: shown as "unknown program" with its process name; the user may still say yes. The yes belongs to the running Claude Code, its process id with start time, and ends with it. A new conversation with `/clear` does not end it. "Always allow for this folder" gives the yes to a session that passes all checks above and started in exactly that folder; an unknown program never gets it. When Werf is not certain in which folder the session started, for example because it only has a later hook report, the user is asked as usual. All this stops a program that asks openly, not one that the user runs with the same rights and that means harm (section 9).
+The first two failing: refused. The third or fourth failing: shown as "unknown program" with its process name; the user may still say yes. The yes belongs to the running Claude Code, its process id with start time, and ends with it. A new conversation with `/clear` does not end it. "Always allow for this folder" gives the yes to a session that passes all checks above and started in exactly that folder; an unknown program never gets it. The start folder is the `cwd` of the `SessionStart` report with source `startup` or `resume` from that process. Without such a report, for example because Werf was closed then, the user is asked as usual; the `cwd` of the session file is not enough. All this stops a program that asks openly, not one that the user runs with the same rights and that means harm (section 9).
 
 ### 6.5 Only the user's own Enter (WRF-R83)
 
@@ -816,10 +917,14 @@ These values are in files that another program can edit (5.3). Werf keeps in its
 | A plan from a session ran in Werf | no extra copy. When the run ends, its moves, renames, new folders and items that went to the Trash are added to the list as `reported`, with old and new place. Putting back uses these, also after a restart. When the Trash was emptied, the item is only listed |
 | Claude edits or writes a file | a copy from just before, made by WerfLink (5.5): a clone on the same disk, else a plain copy, up to 100 MB |
 | Claude runs a command (A1) | a clone of the session's folder just before. After the command Werf compares sizes and dates, keeps only the items that were changed or deleted, up to 100 MB each, and removes the rest |
-| No file event in the folder during the command, after macOS has handed over the events that still wait | the clone is thrown away without comparing |
+| Nothing changed during the command | Werf always compares the folder with its list, because a missed file event would hide a deleted file, and then throws the clone away (D28) |
 | No report after the tool, for example when the user refused the permission | at the end of the turn or session Werf compares, keeps the copy when something changed and removes it when not |
 
-Clones share their disk space with the original until one of them changes. Commands that run at the same moment in one folder share one clone. No folder clone is made when the folder is the home folder or a disk's top folder, holds more than 20,000 items, lies in a cloud drive or on another disk than the state folder; then the command's effects are only listed, and Werf says so in a quiet line when the session starts. The folder clone is a setting, on at the start; switched off, the same line shows (D12). Changes found through a command are marked "probably this session", because another program can write in the same moments.
+Clones share their disk space with the original until one of them changes. Commands that run at the same moment in one folder share one clone. No folder clone is made when the folder is the home folder or a disk's top folder, holds more than 20,000 items, lies in a cloud drive or on another disk than the state folder; then the command's effects are only listed, and Werf says so in a quiet line when the session starts. Above 150,000 items, for the home folder and for a disk that needs Full Disk Access while Werf does not have it, they are not listed either (D28). The folder clone is a setting, on at the start; switched off, the same line shows (D12). Changes found through a command are marked "probably this session", because another program can write in the same moments.
+
+Recorded is every session whose hooks reach Werf while `claudeOn` is on, whether it is allowed to look or not: it learns nothing from it, and the user can put its changes back. While the switch is off, nothing is recorded.
+
+A list of changes that cannot be read, in whole or in part, is never taken for an empty one. The unreadable part is set aside and no version is removed while it is there. A later start that can read it brings its changes back; past the age of a version it goes, with the copies that only it names (D29). A list that cannot be written is written again at the next change and when Werf ends.
 
 At 1 GB the oldest versions go first. A final delete in Werf also removes the versions of that item and of everything below a deleted folder, found by path and by file id. This works for "Delete now" and "Empty" in Werf, not for Finder.
 
@@ -832,8 +937,11 @@ The changes view shows the differences of a text file line by line. The core wor
 | Component | SwiftTerm (MIT), a view for AppKit, behind one type of our own. ADR-002. Werf sets its text and background colours from the theme; without that Claude Code's text was too light |
 | Start | WerfLink starts the user's login shell in the tab without passing on Werf's Full Disk Access (A3) |
 | Follow | Werf's start file for zsh loads the user's own files and then a small listener. The shell itself checks that its line is empty and changes folder. The path travels as data and is never typed or run (T1). In another shell than zsh, following is off and says so |
-| Claude tab | `claude` runs through the user's shell, with a session id that Werf chose. Werf notes the new id after `/clear`, so that "continue" after a restart resumes the latest conversation |
-| Dropped paths | sent as a marked paste (bracketed paste) without a line end, only when the state is `working` or `waiting` without an open question; else, also when the state is not certain, copied. A name with control characters is always copied, never pasted |
+| When a tab follows | only at the moment that the folder of the active pane changes, also by going to the other pane or tab. Opening Werf, opening a tab and restoring tabs move no tab. A pinned tab never follows |
+| Claude tab | `<shell> -l -i -c 'exec <claude> --session-id <uuid> --plugin-dir <plugin>'`, in the folder of the tab; "Continue" has `--resume <latest id>` in place of `--session-id`. Because of `exec` no shell is left when Claude ends: the tab then says so, and nothing can be typed or dropped into it. Werf notes the new id after `/clear`, so that "Continue" after a restart resumes the latest conversation |
+| Dropped paths | absolute, each in single quotes (a `'` as `'\''`), joined by one space, without a line end; the same form in a terminal, at Claude and when copied. Sent as a marked paste (bracketed paste). In a Claude tab only when the program has switched marked paste on and the state is `working` or `turn`; else, also when the state is `unknown`, copied. In a terminal tab only while no program runs in front of the shell; else copied. A name with control characters is always copied, never pasted |
+| Pasted text | loses every control character except tabs and line ends, so it cannot end the marked paste by itself and run what follows (D29) |
+| Used last | the Claude tab that last had the keyboard; a tab that never had it counts from when it was opened |
 | Memory | 10,000 lines per tab, a setting |
 
 ### 6.8 Previews
@@ -851,6 +959,8 @@ Quick Look gives previews and thumbnails. Before any call Werf checks the cloud 
 | NAT-18 | everything from sessions, answers, git, Spotlight and file names is checked data; control and direction characters in names are shown visibly |
 | NAT-19 | a theme is one set of design tokens (step 4) |
 | Notifications (WRF-R30) | through macOS, on this Mac only: the number of items, no names or paths. macOS asks the user the first time a long run starts; after a no, Werf stays silent and the settings say so |
+
+The log of macOS gets the same events as the log folder: subsystem is the bundle id (`be.nauta.werf`, for the test build `be.nauta.werf.test`), category the `kind` of 5.3, level default, all of it public: `kind=move result=failed code=diskFull count=1`. No names or paths.
 
 Security events are logged with a code: call refused, permission given or taken back, marked Enter refused, content permission given (OWT-A09).
 
@@ -878,8 +988,8 @@ Security events are logged with a code: call refused, permission given or taken 
 | Moment | Werf does |
 |---|---|
 | The window closes | hides it; the queue, terminals, connection and recording go on |
-| Quit, nothing runs | saves the window state, closes the journal, removes copies that are in use and the socket, ends |
-| Quit, something runs | delays the end and shows one dialog. It lists the queue, each terminal with a program in front of its shell, and each Claude tab that is `working` or has a question open |
+| Quit, nothing runs | answers `cancelled` to sessions with a waiting plan, saves the window state, closes the journal, removes copies that are in use and the socket, ends |
+| Quit, something runs | delays the end and shows one dialog. It lists the queue, each terminal tab with a program in front of its shell, and each Claude tab that is `working` or `asks`; one that is `unknown` counts as working. The rule for programs is not for Claude tabs, so an idle one is no reason to ask. Closing a tab (D9) goes by the same rules |
 | Finish the copies and then quit | takes no new work, lets a paused run go on, ends when the queue is empty; a run that pauses on a full disk brings the dialog back |
 | Quit now | stops the queue as a cancel does (6.2); answers `cancelled` to sessions with a waiting plan; sends the programs in the tabs a hang-up, waits 5 seconds, then ends them; removes copies that are in use |
 | Log out, restart or shut down | the same dialog; without an answer macOS cancels the log out or stops Werf, and the next start recovers (4.2) |
@@ -976,7 +1086,7 @@ All proposed. The level of all is design, unless named.
 | 0 Trial app | the open tests of 9.2 that need an app | none finished | each test has a result, or its fallback is used until it has one (D17) |
 | 1 File manager | two panes, list view, file changes with ghost files, queue, undo, Trash, tabs, right-click menu, one bar with filter, folder and commands; places, sidebar, cloud drives, finding files, list of recent moves, dragging with other applications, the floating Quick Look with the space bar | WRF-R01, WRF-R02, WRF-R04 to WRF-R08, WRF-R09, WRF-R10, WRF-R11 (floating Quick Look, nothing is downloaded), WRF-R17, WRF-R18, WRF-R21, WRF-R27, WRF-R28, WRF-R30 to WRF-R37, WRF-R44, WRF-R60 to WRF-R62, WRF-R66 (without tags, sessions and stack), WRF-R67, WRF-R70, WRF-R71 (without `?` and "Ask Claude"), WRF-R73, WRF-R81, WRF-R86 (Spotlight), WRF-R90, WRF-R91, WRF-R92, and the quality targets WRF-R45 to WRF-R58 for the parts built so far; each later phase meets them for its own parts | Barry can use it for a day instead of Finder |
 | 2 Claude and terminal | terminal and Claude tabs, stack, look, propose, changes view, sessions | WRF-R03, WRF-R13 to WRF-R16, WRF-R24 to WRF-R26, WRF-R63, WRF-R76, WRF-R82 to WRF-R85, WRF-R88, WRF-R89 | a session proposes a plan, and its own edits can be put back |
-| 3 Daily comfort | preview area, other views, actions on cloud files, tags, themes | the rest of WRF-R11, WRF-R12, WRF-R19, WRF-R20, WRF-R38, WRF-R42, WRF-R59, WRF-R64, WRF-R65, the tags of WRF-R66, WRF-R68, WRF-R69, WRF-R79, WRF-R80 | it can replace Path Finder |
+| 3 Daily comfort | preview area, other views, actions on cloud files, tags, themes | the rest of WRF-R11, WRF-R12, WRF-R19, WRF-R20, WRF-R38, WRF-R42, WRF-R59, WRF-R64, WRF-R65, the tags and the folding sections of WRF-R66 (D26), WRF-R68, WRF-R69, WRF-R79, WRF-R80 | it can replace Path Finder |
 | 4 Extras | compare and sync, divider, lenses, marks, zip, git, duck | WRF-R39, WRF-R41, WRF-R43, WRF-R72, WRF-R74, WRF-R75, WRF-R77 | as the stories say |
 | 5 Plain words | requests, recipes, "Ask Claude" for a vague search | WRF-R78, WRF-R87, the last part of WRF-R86, and `?` and "Ask Claude" of WRF-R71 | as the stories say |
 
@@ -987,7 +1097,7 @@ Menu items, window areas and the parts of the one bar appear with the phase that
 ### 9.1 Limits that stay
 
 - A program that runs with the user's rights can always change files, Werf's data and Werf itself. Sections 6.4 and 6.5 make it visible and harder, not impossible.
-- What a command changes outside the session's folder, in a cloud drive, in a very large folder, or after it went to the background is at best listed. The same holds for work done while Werf was closed.
+- What a command changes outside the session's folder, in a cloud drive, in a very large folder, or after it went to the background is at best listed. Above 150,000 items, and for the home folder, it is not listed (D28). The same holds for work done while Werf was closed.
 - The copy before a change is made before Claude Code asks for permission. What the user changes while that question is open can show as a change of the session. Putting back shows ghost files first, and the version that is replaced goes to the Trash.
 - The connection reads Claude Code's process, signature and files. An update of Claude Code can break this; then sessions show as `unknown` or must be allowed by hand. Check it after each update.
 - Without a safe rename (some network disks and formats), another program can take a name in the short moment between check and rename.

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 250" width="620" height="250" font-family="-apple-system, Helvetica, Arial, sans-serif"><title>Quit while programs run</title><defs><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c2946"/><stop offset=".55" stop-color="#124066"/><stop offset="1" stop-color="#27658f"/></linearGradient></defs><rect width="100%" height="100%" fill="#0a1a2c"/>
+<rect x="12" y="12" width="596" height="226" rx="14" fill="#17222f" stroke="#2b3a4b"/>
+<text x="36" y="48" font-size="15" fill="#eef4fa" text-anchor="start" font-weight="600" xml:space="preserve">Something is still running in Werf</text>
+<text x="36" y="80" font-size="13" fill="#eef4fa" text-anchor="start" xml:space="preserve">•  python3 build.py in the terminal tab harbour-site</text>
+<text x="36" y="104" font-size="13" fill="#eef4fa" text-anchor="start" xml:space="preserve">•  harbour-site is working in ~/Projects/harbour-site</text>
+<text x="36" y="128" font-size="13" fill="#eef4fa" text-anchor="start" xml:space="preserve">•  boat-shed asks you something in ~/Projects/boat-shed</text>
+<text x="36" y="164" font-size="12" fill="#a9bacb" text-anchor="start" xml:space="preserve">If you quit now, these stop. You can continue a Claude conversation later.</text>
+<rect x="505" y="190" width="83" height="28" rx="14.0" fill="#ffcc33"/>
+<text x="546.5" y="208.5" font-size="13" fill="#2a1d00" text-anchor="middle" font-weight="600" xml:space="preserve">Cancel ⏎</text>
+<rect x="414" y="190" width="83" height="28" rx="14.0" fill="#33465b"/>
+<text x="455.5" y="208.5" font-size="13" fill="#eef4fa" text-anchor="middle" xml:space="preserve">Quit Now</text>
+</svg>

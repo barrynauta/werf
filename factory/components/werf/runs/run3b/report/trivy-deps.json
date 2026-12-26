@@ -1,0 +1,195 @@
+{
+  "SchemaVersion": 2,
+  "Trivy": {
+    "Version": "0.76.2"
+  },
+  "ReportID": "01a2b0ad-15a0-7b4e-b9b8-880a7cedb4f0",
+  "CreatedAt": "2026-12-26T05:47:43.008742+01:00",
+  "ArtifactName": "~/src/spec-factory-runs/werf-werf-run3b/build/work",
+  "ArtifactType": "filesystem",
+  "Results": [
+    {
+      "Target": "Package.resolved",
+      "Class": "lang-pkgs",
+      "Type": "swift",
+      "Packages": [
+        {
+          "ID": "github.com/apple/swift-argument-parser@1.8.2",
+          "Name": "github.com/apple/swift-argument-parser",
+          "Identifier": {
+            "PURL": "pkg:swift/github.com/apple/swift-argument-parser@1.8.2",
+            "UID": "7e6897b7bc7daaa7"
+          },
+          "Version": "1.8.2",
+          "Locations": [
+            {
+              "StartLine": 4,
+              "EndLine": 12
+            }
+          ],
+          "AnalyzedBy": "swift"
+        },
+        {
+          "ID": "github.com/apple/swift-asn1@1.8.1",
+          "Name": "github.com/apple/swift-asn1",
+          "Identifier": {
+            "PURL": "pkg:swift/github.com/apple/swift-asn1@1.8.1",
+            "UID": "10689df715ab3a2d"
+          },
+          "Version": "1.8.1",
+          "Locations": [
+            {
+              "StartLine": 13,
+              "EndLine": 21
+            }
+          ],
+          "AnalyzedBy": "swift"
+        },
+        {
+          "ID": "github.com/apple/swift-atomics@1.3.1",
+          "Name": "github.com/apple/swift-atomics",
+          "Identifier": {
+            "PURL": "pkg:swift/github.com/apple/swift-atomics@1.3.1",
+            "UID": "9adc0e5a86ce66b"
+          },
+          "Version": "1.3.1",
+          "Locations": [
+            {
+              "StartLine": 22,
+              "EndLine": 30
+            }
+          ],
+          "AnalyzedBy": "swift"
+        },
+        {
+          "ID": "github.com/apple/swift-collections@1.7.8",
+          "Name": "github.com/apple/swift-collections",
+          "Identifier": {
+            "PURL": "pkg:swift/github.com/apple/swift-collections@1.7.8",
+            "UID": "ea4dc0e0ed9ad760"
+          },
+          "Version": "1.7.8",
+          "Locations": [
+            {
+              "StartLine": 31,
+              "EndLine": 39
+            }
+          ],
+          "AnalyzedBy": "swift"
+        },
+        {
+          "ID": "github.com/apple/swift-crypto@5.4.0",
+          "Name": "github.com/apple/swift-crypto",
+          "Identifier": {
+            "PURL": "pkg:swift/github.com/apple/swift-crypto@5.4.0",
+            "UID": "86d90c9905db129e"
+          },
+          "Version": "5.4.0",
+          "Locations": [
+            {
+              "StartLine": 40,
+              "EndLine": 48
+            }
+          ],
+          "AnalyzedBy": "swift"
+        },
+        {
+          "ID": "github.com/apple/swift-log@1.18.0",
+          "Name": "github.com/apple/swift-log",
+          "Identifier": {
+            "PURL": "pkg:swift/github.com/apple/swift-log@1.18.0",
+            "UID": "b60b233663c64d6e"
+          },
+          "Version": "1.18.0",
+          "Locations": [
+            {
+              "StartLine": 49,
+              "EndLine": 57
+            }
+          ],
+          "AnalyzedBy": "swift"
+        },
+        {
+          "ID": "github.com/apple/swift-nio@2.106.1",
+          "Name": "github.com/apple/swift-nio",
+          "Identifier": {
+            "PURL": "pkg:swift/github.com/apple/swift-nio@2.106.1",
+            "UID": "ba74663e95dda6b5"
+          },
+          "Version": "2.106.1",
+          "Locations": [
+            {
+              "StartLine": 58,
+              "EndLine": 66
+            }
+          ],
+          "AnalyzedBy": "swift"
+        },
+        {
+          "ID": "github.com/apple/swift-system@1.9.1",
+          "Name": "github.com/apple/swift-system",
+          "Identifier": {
+            "PURL": "pkg:swift/github.com/apple/swift-system@1.9.1",
+            "UID": "dd5b72e86182b300"
+          },
+          "Version": "1.9.1",
+          "Locations": [
+            {
+              "StartLine": 76,
+              "EndLine": 84
+            }
+          ],
+          "AnalyzedBy": "swift"
+        },
+        {
+          "ID": "github.com/jpsim/Yams@6.4.1",
+          "Name": "github.com/jpsim/Yams",
+          "Identifier": {
+            "PURL": "pkg:swift/github.com/jpsim/Yams@6.4.1",
+            "UID": "367c8ef3877c2288"
+          },
+          "Version": "6.4.1",
+          "Locations": [
+            {
+              "StartLine": 94,
+              "EndLine": 102
+            }
+          ],
+          "AnalyzedBy": "swift"
+        },
+        {
+          "ID": "github.com/migueldeicaza/SwiftTerm@1.21.0",
+          "Name": "github.com/migueldeicaza/SwiftTerm",
+          "Identifier": {
+            "PURL": "pkg:swift/github.com/migueldeicaza/SwiftTerm@1.21.0",
+            "UID": "4164b322db368cf8"
+          },
+          "Version": "1.21.0",
+          "Locations": [
+            {
+              "StartLine": 85,
+              "EndLine": 93
+            }
+          ],
+          "AnalyzedBy": "swift"
+        },
+        {
+          "ID": "github.com/modelcontextprotocol/swift-sdk@1.0.0",
+          "Name": "github.com/modelcontextprotocol/swift-sdk",
+          "Identifier": {
+            "PURL": "pkg:swift/github.com/modelcontextprotocol/swift-sdk@1.0.0",
+            "UID": "493e823dcab267d3"
+          },
+          "Version": "1.0.0",
+          "Locations": [
+            {
+              "StartLine": 67,
+              "EndLine": 75
+            }
+          ],
+          "AnalyzedBy": "swift"
+        }
+      ]
+    }
+  ]
+}

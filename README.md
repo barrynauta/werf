@@ -44,13 +44,15 @@ It has grown into the [requirements](01-requirements/REQUIREMENTS.md).
 
 ## Status
 
-25 Dec 2026: the first version of the app is built, and the owner is trying it out. There is no download yet.
+26 Dec 2026: the first version of the app is built and in use by the owner. The second part, with the boat, the terminal and Claude, is built and tested, and waits for the owner's own check. There is no download yet.
 
 - The requirements, the architecture, the stories and the screens of the first version are approved, see [README-steps.md](README-steps.md).
-- The file manager is built: two panes, tabs, the sidebar, search, and copying, moving, renaming, the Trash, undo and recovery after a crash. It passes 254 of the 255 criteria that can be tested by a machine, with no failed test; the last one is measured by the build itself. Eight more are for a person to check. See the [run journal](factory/components/werf/RUN-JOURNAL.md).
-- The code is in [`factory/components/werf/runs/run2c/build`](factory/components/werf/runs/run2c/build). Building it still needs the owner's own signing certificate. That changes with [Werf Practice](docs/proposal-werf-practice.md), a version to try without risk for your files.
+- The file manager is built: two panes, tabs, the sidebar, search, and copying, moving, renaming, the Trash, undo and recovery after a crash.
+- The second part is built as well: a boat to collect files on, a terminal below the panes, and Claude Code sessions next to your files. A session can propose a plan that you see as ghost files before anything moves, and what a session changed can be put back. It was tested with a stand-in for Claude Code, not yet with a real session.
+- Together they pass 400 of the 401 criteria that can be tested by a machine, with no failed test; the last one is measured by the build itself. Fifteen more are for a person to check. See the [run journal](factory/components/werf/RUN-JOURNAL.md).
+- The code is in [`factory/components/werf/runs/run3b/build`](factory/components/werf/runs/run3b/build). Building it still needs the owner's own signing certificate. That changes with [Werf Practice](docs/proposal-werf-practice.md), a version to try without risk for your files.
 - Two weak spots of the first build are repaired: the undo of a copy or move no longer gets lost when the start disk is full, and Werf no longer quits without a question while it empties the Trash.
-- Next come the boat to collect files on, the terminal and Claude.
+- Next come a preview area and more ways to view a folder.
 
 Still open: what the ForkLift trial shows to be missing.
 

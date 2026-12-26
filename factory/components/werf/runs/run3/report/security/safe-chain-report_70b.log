@@ -1,0 +1,18 @@
+{"timestamp":"2026-12-26T02:46:52.067Z","level":"info","message":"Log started, command: python3 -I /tmp/werf_an.py"}
+{"timestamp":"2026-12-26T02:46:52.067Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -I /tmp/werf_an.py"}
+{"timestamp":"2026-12-26T02:46:52.111Z","level":"verbose","message":"python3 -I /tmp/werf_an.py exited with status 0"}
+{"timestamp":"2026-12-26T02:47:01.389Z","level":"info","message":"Log started, command: python3 -I -"}
+{"timestamp":"2026-12-26T02:47:01.389Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -I -"}
+{"timestamp":"2026-12-26T02:47:01.409Z","level":"verbose","message":"python3 -I - exited with status 0"}
+{"timestamp":"2026-12-26T02:47:01.541Z","level":"info","message":"Log started, command: python3 -I -c \nimport json;d=json.load(open('report/verification.json'));print(list(d.keys()));print(json.dumps({k:v for k,v in d.items() if k.lower().startswith('dec')})[:1500])"}
+{"timestamp":"2026-12-26T02:47:01.541Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -I -c \nimport json;d=json.load(open('report/verification.json'));print(list(d.keys()));print(json.dumps({k:v for k,v in d.items() if k.lower().startswith('dec')})[:1500])"}
+{"timestamp":"2026-12-26T02:47:01.555Z","level":"verbose","message":"python3 -I -c \nimport json;d=json.load(open('report/verification.json'));print(list(d.keys()));print(json.dumps({k:v for k,v in d.items() if k.lower().startswith('dec')})[:1500]) exited with status 0"}
+{"timestamp":"2026-12-26T02:47:02.917Z","level":"info","message":"Log started, command: python3 -I -c \nimport json\nd=json.load(open('report/trivy-deps.json'))\nfor r in d.get('Results',[]):\n  v=r.get('Vulnerabilities') or []\n  for x in v:\n    if x['Severity'] in('HIGH','CRITICAL'):print(r['Target'],x['Severity'],x['VulnerabilityID'],x['PkgName'],x.get('InstalledVersion'),x.get('FixedVersion'),x.get('Title','')[:100])\n"}
+{"timestamp":"2026-12-26T02:47:02.918Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -I -c \nimport json\nd=json.load(open('report/trivy-deps.json'))\nfor r in d.get('Results',[]):\n  v=r.get('Vulnerabilities') or []\n  for x in v:\n    if x['Severity'] in('HIGH','CRITICAL'):print(r['Target'],x['Severity'],x['VulnerabilityID'],x['PkgName'],x.get('InstalledVersion'),x.get('FixedVersion'),x.get('Title','')[:100])\n"}
+{"timestamp":"2026-12-26T02:47:02.932Z","level":"verbose","message":"python3 -I -c \nimport json\nd=json.load(open('report/trivy-deps.json'))\nfor r in d.get('Results',[]):\n  v=r.get('Vulnerabilities') or []\n  for x in v:\n    if x['Severity'] in('HIGH','CRITICAL'):print(r['Target'],x['Severity'],x['VulnerabilityID'],x['PkgName'],x.get('InstalledVersion'),x.get('FixedVersion'),x.get('Title','')[:100])\n exited with status 0"}
+{"timestamp":"2026-12-26T02:47:09.830Z","level":"info","message":"Log started, command: python3 -I -"}
+{"timestamp":"2026-12-26T02:47:09.831Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -I -"}
+{"timestamp":"2026-12-26T02:47:09.856Z","level":"verbose","message":"python3 -I - exited with status 0"}
+{"timestamp":"2026-12-26T02:47:40.507Z","level":"info","message":"Log started, command: python3 -I -"}
+{"timestamp":"2026-12-26T02:47:40.507Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -I -"}
+{"timestamp":"2026-12-26T02:47:40.523Z","level":"verbose","message":"python3 -I - exited with status 0"}

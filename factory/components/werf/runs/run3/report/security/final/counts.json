@@ -1,0 +1,1338 @@
+{
+ "semgrep": {
+  "total": 62,
+  "by_severity": {
+   "WARNING": 42,
+   "MEDIUM": 6,
+   "ERROR": 14
+  },
+  "errors": 27,
+  "configs": [
+   "p/owasp-top-ten",
+   "p/java",
+   "p/typescript"
+  ]
+ },
+ "secrets": {
+  "total": 2260
+ },
+ "opengrep": {
+  "total": 44,
+  "by_severity": {
+   "WARNING": 43,
+   "INFO": 1
+  },
+  "errors": 0,
+  "configs": [
+   "~/src/opengrep-rules/java",
+   "~/src/opengrep-rules/typescript",
+   "~/src/opengrep-rules/javascript"
+  ]
+ },
+ "findings": {
+  "d546501300f3658c": {
+   "tool": "semgrep",
+   "rule": "github-actions-mutable-action-tag",
+   "severity": "WARNING",
+   "file": ".build/checkouts/SwiftTerm/.github/workflows/docc.yml",
+   "line": 72
+  },
+  "6631a91a4a06b278": {
+   "tool": "semgrep",
+   "rule": "github-actions-mutable-action-tag",
+   "severity": "WARNING",
+   "file": ".build/checkouts/SwiftTerm/.github/workflows/xcode.yml",
+   "line": 18
+  },
+  "8165ce032a172f70": {
+   "tool": "semgrep",
+   "rule": "github-actions-mutable-action-tag",
+   "severity": "WARNING",
+   "file": ".build/checkouts/Yams/.github/workflows/bazel.yml",
+   "line": 71
+  },
+  "84c2b11e70147e8a": {
+   "tool": "semgrep",
+   "rule": "github-actions-mutable-action-tag",
+   "severity": "WARNING",
+   "file": ".build/checkouts/Yams/.github/workflows/cmake.yml",
+   "line": 71
+  },
+  "1cd26e99736b4644": {
+   "tool": "semgrep",
+   "rule": "github-actions-mutable-action-tag",
+   "severity": "WARNING",
+   "file": ".build/checkouts/Yams/.github/workflows/jazzy.yml",
+   "line": 54
+  },
+  "32271ae64a57ba1b": {
+   "tool": "semgrep",
+   "rule": "github-actions-mutable-action-tag",
+   "severity": "WARNING",
+   "file": ".build/checkouts/Yams/.github/workflows/nightly.yml",
+   "line": 36
+  },
+  "7092f55ef22ba677": {
+   "tool": "semgrep",
+   "rule": "github-actions-mutable-action-tag",
+   "severity": "WARNING",
+   "file": ".build/checkouts/Yams/.github/workflows/swiftlint.yml",
+   "line": 20
+  },
+  "ad1b31ef0a374f2b": {
+   "tool": "semgrep",
+   "rule": "github-actions-mutable-action-tag",
+   "severity": "WARNING",
+   "file": ".build/checkouts/Yams/.github/workflows/swiftlint_analyze.yml",
+   "line": 30
+  },
+  "72664ec337ebdccf": {
+   "tool": "semgrep",
+   "rule": "github-actions-mutable-action-tag",
+   "severity": "WARNING",
+   "file": ".build/checkouts/Yams/.github/workflows/swiftpm.yml",
+   "line": 87
+  },
+  "d8ce816410488321": {
+   "tool": "semgrep",
+   "rule": "github-actions-mutable-action-tag",
+   "severity": "WARNING",
+   "file": ".build/checkouts/Yams/.github/workflows/xcodebuild.yml",
+   "line": 68
+  },
+  "0f2892c998d8dc13": {
+   "tool": "semgrep",
+   "rule": "dependabot-missing-cooldown",
+   "severity": "MEDIUM",
+   "file": ".build/checkouts/swift-argument-parser/.github/dependabot.yml",
+   "line": 3
+  },
+  "3bd10ea256dc6959": {
+   "tool": "semgrep",
+   "rule": "github-actions-mutable-action-tag",
+   "severity": "WARNING",
+   "file": ".build/checkouts/swift-argument-parser/.github/workflows/pull_request.yml",
+   "line": 46
+  },
+  "f64dd2d04df66fc8": {
+   "tool": "semgrep",
+   "rule": "github-actions-mutable-action-tag",
+   "severity": "WARNING",
+   "file": ".build/checkouts/swift-asn1/.github/workflows/pull_request_label.yml",
+   "line": 21
+  },
+  "afdfdee24579a79b": {
+   "tool": "semgrep",
+   "rule": "dependabot-missing-cooldown",
+   "severity": "MEDIUM",
+   "file": ".build/checkouts/swift-collections/.github/dependabot.yml",
+   "line": 3
+  },
+  "b28112cfa716c1d7": {
+   "tool": "semgrep",
+   "rule": "github-actions-mutable-action-tag",
+   "severity": "WARNING",
+   "file": ".build/checkouts/swift-collections/.github/workflows/pull_request.yml",
+   "line": 162
+  },
+  "e99dfe828a76074b": {
+   "tool": "semgrep",
+   "rule": "github-actions-mutable-action-tag",
+   "severity": "WARNING",
+   "file": ".build/checkouts/swift-crypto/.github/workflows/pull_request_label.yml",
+   "line": 21
+  },
+  "cd62d2b37d4d1b40": {
+   "tool": "semgrep",
+   "rule": "dependabot-missing-cooldown",
+   "severity": "MEDIUM",
+   "file": ".build/checkouts/swift-log/.github/dependabot.yml",
+   "line": 3
+  },
+  "82bd8c0e93b6a10a": {
+   "tool": "semgrep",
+   "rule": "dependabot-missing-cooldown",
+   "severity": "MEDIUM",
+   "file": ".build/checkouts/swift-nio/.github/dependabot.yml",
+   "line": 3
+  },
+  "1bc5da3f5a6247cf": {
+   "tool": "semgrep",
+   "rule": "gha-curl-pipe-shell",
+   "severity": "ERROR",
+   "file": ".build/checkouts/swift-nio/.github/workflows/benchmarks.yml",
+   "line": 112
+  },
+  "01a2aef7147f371b": {
+   "tool": "semgrep",
+   "rule": "gha-curl-pipe-shell",
+   "severity": "ERROR",
+   "file": ".build/checkouts/swift-nio/.github/workflows/cmake_tests.yml",
+   "line": 58
+  },
+  "ca6e9aafe35afbdd": {
+   "tool": "semgrep",
+   "rule": "gha-curl-pipe-shell",
+   "severity": "ERROR",
+   "file": ".build/checkouts/swift-nio/.github/workflows/cxx_interop.yml",
+   "line": 109
+  },
+  "afea811b850b45cb": {
+   "tool": "semgrep",
+   "rule": "gha-curl-pipe-shell",
+   "severity": "ERROR",
+   "file": ".build/checkouts/swift-nio/.github/workflows/macos_benchmarks.yml",
+   "line": 242
+  },
+  "8c73977056481deb": {
+   "tool": "semgrep",
+   "rule": "gha-curl-pipe-shell",
+   "severity": "ERROR",
+   "file": ".build/checkouts/swift-nio/.github/workflows/main.yml",
+   "line": 52
+  },
+  "2283d917c7936117": {
+   "tool": "semgrep",
+   "rule": "gha-curl-pipe-shell",
+   "severity": "ERROR",
+   "file": ".build/checkouts/swift-nio/.github/workflows/pull_request.yml",
+   "line": 107
+  },
+  "c2015328edb2e90c": {
+   "tool": "semgrep",
+   "rule": "gha-curl-pipe-shell",
+   "severity": "ERROR",
+   "file": ".build/checkouts/swift-nio/.github/workflows/release_builds.yml",
+   "line": 157
+  },
+  "e31c4de5acd37931": {
+   "tool": "semgrep",
+   "rule": "gha-curl-pipe-shell",
+   "severity": "ERROR",
+   "file": ".build/checkouts/swift-nio/.github/workflows/swift_matrix.yml",
+   "line": 169
+  },
+  "fb141078d760fa2b": {
+   "tool": "semgrep",
+   "rule": "gha-curl-pipe-shell",
+   "severity": "ERROR",
+   "file": ".build/checkouts/swift-nio/.github/workflows/unit_tests.yml",
+   "line": 197
+  },
+  "f472c758d2a1b115": {
+   "tool": "semgrep",
+   "rule": "dependabot-missing-cooldown",
+   "severity": "MEDIUM",
+   "file": ".build/checkouts/swift-sdk/.github/dependabot.yml",
+   "line": 20
+  },
+  "43b50dbf6f9014a2": {
+   "tool": "semgrep",
+   "rule": "gha-curl-pipe-shell",
+   "severity": "ERROR",
+   "file": ".build/checkouts/swift-sdk/.github/workflows/ci.yml",
+   "line": 207
+  },
+  "3438f2286ecf8f24": {
+   "tool": "semgrep",
+   "rule": "github-actions-mutable-action-tag",
+   "severity": "WARNING",
+   "file": ".build/checkouts/swift-system/.github/workflows/pull_request.yml",
+   "line": 75
+  },
+  "105a5024ad806c7b": {
+   "tool": "semgrep",
+   "rule": "insecure-file-permissions",
+   "severity": "WARNING",
+   "file": "Tests/app/boat.py",
+   "line": 108
+  },
+  "1f6a8676579b7328": {
+   "tool": "semgrep",
+   "rule": "insecure-file-permissions",
+   "severity": "WARNING",
+   "file": "Tests/app/rest.py",
+   "line": 140
+  },
+  "75111c44521979bd": {
+   "tool": "semgrep",
+   "rule": "insecure-file-permissions",
+   "severity": "WARNING",
+   "file": "Tests/app/sessions.py",
+   "line": 84
+  },
+  "cf5be6f7933e51ca": {
+   "tool": "semgrep",
+   "rule": "dangerous-subprocess-use-tainted-env-args",
+   "severity": "ERROR",
+   "file": "Tests/app/standin/claude",
+   "line": 72
+  },
+  "4732ee2483cba328": {
+   "tool": "semgrep",
+   "rule": "dangerous-subprocess-use-tainted-env-args",
+   "severity": "ERROR",
+   "file": "Tests/app/werf.py",
+   "line": 119
+  },
+  "161063a9fc857eb8": {
+   "tool": "gitleaks",
+   "rule": "generic-api-key",
+   "severity": "SECRET",
+   "file": ".build/checkouts/swift-asn1/Tests/SwiftASN1Tests/Test Helper Types/PKCS8PrivateKey.swift",
+   "line": 44
+  },
+  "19273a59b5e3bfd8": {
+   "tool": "gitleaks",
+   "rule": "generic-api-key",
+   "severity": "SECRET",
+   "file": ".build/checkouts/swift-asn1/Tests/SwiftASN1Tests/ASN1Tests.swift",
+   "line": 193
+  },
+  "8e390bf8276e47c7": {
+   "tool": "gitleaks",
+   "rule": "private-key",
+   "severity": "SECRET",
+   "file": ".build/checkouts/swift-asn1/Tests/SwiftASN1Tests/ASN1Tests.swift",
+   "line": 864
+  },
+  "d806bef563576b11": {
+   "tool": "gitleaks",
+   "rule": "generic-api-key",
+   "severity": "SECRET",
+   "file": ".build/checkouts/swift-crypto/Sources/CCryptoBoringSSL/crypto/obj/obj_dat.h",
+   "line": 7445
+  },
+  "4a7f74dadcf05ab3": {
+   "tool": "gitleaks",
+   "rule": "generic-api-key",
+   "severity": "SECRET",
+   "file": ".build/checkouts/swift-crypto/Sources/Crypto/HPKE/Ciphersuite/KEM/Conformances/HPKE-NIST-EC-KEMs.swift",
+   "line": 126
+  },
+  "32818ed97e041f79": {
+   "tool": "gitleaks",
+   "rule": "generic-api-key",
+   "severity": "SECRET",
+   "file": ".build/checkouts/swift-crypto/Sources/Crypto/HPKE/Ciphersuite/KEM/Conformances/HPKE-NIST-EC-KEMs.swift",
+   "line": 163
+  },
+  "622766628f697af2": {
+   "tool": "gitleaks",
+   "rule": "generic-api-key",
+   "severity": "SECRET",
+   "file": ".build/checkouts/swift-crypto/Sources/Crypto/ASN1/PKCS8PrivateKey.swift",
+   "line": 47
+  },
+  "00dcd91d766f3e81": {
+   "tool": "gitleaks",
+   "rule": "generic-api-key",
+   "severity": "SECRET",
+   "file": ".build/checkouts/swift-crypto/Sources/Crypto/ASN1/PKCS8PrivateKey.swift",
+   "line": 54
+  },
+  "af219da3b48c7bbf": {
+   "tool": "gitleaks",
+   "rule": "generic-api-key",
+   "severity": "SECRET",
+   "file": ".build/checkouts/swift-crypto/Sources/Crypto/KEM/XWing.swift",
+   "line": 171
+  },
+  "ed4be71ca16297cf": {
+   "tool": "gitleaks",
+   "rule": "generic-api-key",
+   "severity": "SECRET",
+   "file": ".build/checkouts/swift-crypto/Sources/Crypto/KEM/XWing.swift",
+   "line": 208
+  },
+  "6a8a677793f79611": {
+   "tool": "gitleaks",
+   "rule": "generic-api-key",
+   "severity": "SECRET",
+   "file": ".build/checkouts/swift-crypto/Sources/Crypto/KEM/BoringSSL/MLKEM_wrapper.swift",
+   "line": 145
+  },
+  "99268fefeefecf65": {
+   "tool": "gitleaks",
+   "rule": "generic-api-key",
+   "severity": "SECRET",
+   "file": ".build/checkouts/swift-crypto/Sources/Crypto/ASN1/SEC1PrivateKey.swift",
+   "line": 34
+  },
+  "41b916e8dfb11ab9": {
+   "tool": "gitleaks",
+   "rule": "generic-api-key",
+   "severity": "SECRET",
+   "file": ".build/checkouts/swift-crypto/Sources/Crypto/Keys/EC/X25519Keys.swift",
+   "line": 79
+  },
+  "b87443cccd25dc8c": {
+   "tool": "gitleaks",
+   "rule": "generic-api-key",
+   "severity": "SECRET",
+   "file": ".build/checkouts/swift-crypto/Sources/Crypto/KEM/BoringSSL/MLKEM_boring.swift",
+   "line": 349
+  },
+  "7d1227b3b1e0f254": {
+   "tool": "gitleaks",
+   "rule": "generic-api-key",
+   "severity": "SECRET",
+   "file": ".build/checkouts/swift-crypto/Sources/Crypto/Signatures/BoringSSL/MLDSA_wrapper.swift",
+   "line": 72
+  },
+  "62b3cf3604c2c6aa": {
+   "tool": "gitleaks",
+   "rule": "generic-api-key",
+   "severity": "SECRET",
+   "file": ".build/checkouts/swift-crypto/Sources/Crypto/HPKE/Ciphersuite/KEM/Conformances/HPKE-KEM-Curve25519.swift",
+   "line": 29
+  },
+  "343cafc58f233eb9": {
+   "tool": "gitleaks",
+   "rule": "generic-api-key",
+   "severity": "SECRET",
+   "file": ".build/checkouts/swift-crypto/Sources/Crypto/HPKE/Ciphersuite/KEM/Conformances/HPKE-KEM-Curve25519.swift",
+   "line": 66
+  },
+  "852692099583a75c": {
+   "tool": "gitleaks",
+   "rule": "generic-api-key",
+   "severity": "SECRET",
+   "file": ".build/checkouts/swift-crypto/Sources/Crypto/Keys/EC/Ed25519Keys.swift",
+   "line": 40
+  },
+  "0f6338a23f802995": {
+   "tool": "gitleaks",
+   "rule": "generic-api-key",
+   "severity": "SECRET",
+   "file": ".build/checkouts/swift-crypto/Sources/Crypto/Signatures/BoringSSL/MLDSA_boring.swift",
+   "line": 381
+  },
+  "6347f7547a157600": {
+   "tool": "gitleaks",
+   "rule": "generic-api-key",
+   "severity": "SECRET",
+   "file": ".build/checkouts/swift-crypto/Tests/CryptoExtrasTests/AES_CTRTests.swift",
+   "line": 133
+  },
+  "564ef6664e387908": {
+   "tool": "gitleaks",
+   "rule": "private-key",
+   "severity": "SECRET",
+   "file": ".build/checkouts/swift-crypto/Tests/CryptoExtrasTests/EncryptedPEMTests.swift",
+   "line": 83
+  },
+  "75c4167b8af882ce": {
+   "tool": "gitleaks",
+   "rule": "generic-api-key",
+   "severity": "SECRET",
+   "file": ".build/checkouts/swift-crypto/Sources/CryptoExtras/OPRFs/VOPRF+API.swift",
+   "line": 126
+  },
+  "9989f253838ad526": {
+   "tool": "gitleaks",
+   "rule": "private-key",
+   "severity": "SECRET",
+   "file": ".build/checkouts/swift-crypto/Tests/CryptoExtrasTests/Curve25519PEMTests.swift",
+   "line": 112
+  },
+  "b564dcf9f1037539": {
+   "tool": "gitleaks",
+   "rule": "private-key",
+   "severity": "SECRET",
+   "file": ".build/checkouts/swift-crypto/Tests/CryptoExtrasTests/TestRSABlindSigning.swift",
+   "line": 123
+  },
+  "65597f5b853cff99": {
+   "tool": "gitleaks",
+   "rule": "private-key",
+   "severity": "SECRET",
+   "file": ".build/checkouts/swift-crypto/Tests/CryptoExtrasTests/PKCS8DERRepresentationTests.swift",
+   "line": 187
+  },
+  "250cd7d7ac6c0e1c": {
+   "tool": "gitleaks",
+   "rule": "generic-api-key",
+   "severity": "SECRET",
+   "file": ".build/checkouts/swift-crypto/Tests/CryptoExtrasVectors/AESCFB128KeySbox128.txt",
+   "line": 259
+  },
+  "c78ee9d17ec54c1d": {
+   "tool": "gitleaks",
+   "rule": "generic-api-key",
+   "severity": "SECRET",
+   "file": ".build/checkouts/swift-crypto/Tests/CryptoExtrasVectors/AESCFB128KeySbox256.txt",
+   "line": 199
+  },
+  "ead4fa1151882c4c": {
+   "tool": "gitleaks",
+   "rule": "generic-api-key",
+   "severity": "SECRET",
+   "file": ".build/checkouts/swift-crypto/Tests/CryptoExtrasVectors/AESCFB128KeySbox192.txt",
+   "line": 295
+  },
+  "9081d42301c3b91d": {
+   "tool": "gitleaks",
+   "rule": "private-key",
+   "severity": "SECRET",
+   "file": ".build/checkouts/swift-crypto/Tests/CryptoExtrasTests/TestRSAEncryption.swift",
+   "line": 270
+  },
+  "829b0690649892f3": {
+   "tool": "gitleaks",
+   "rule": "generic-api-key",
+   "severity": "SECRET",
+   "file": ".build/checkouts/swift-crypto/Tests/CryptoTests/ECDH/secpECDH_Runner.swift",
+   "line": 34
+  },
+  "68f15ba2e3dd22da": {
+   "tool": "gitleaks",
+   "rule": "generic-api-key",
+   "severity": "SECRET",
+   "file": ".build/checkouts/swift-crypto/Tests/CryptoTests/ASN1/ASN1Tests.swift",
+   "line": 66
+  },
+  "bebec093947301fd": {
+   "tool": "gitleaks",
+   "rule": "generic-api-key",
+   "severity": "SECRET",
+   "file": ".build/checkouts/swift-crypto/Tests/CryptoTests/ASN1/ASN1Tests.swift",
+   "line": 199
+  },
+  "bd4a27580caf7d81": {
+   "tool": "gitleaks",
+   "rule": "generic-api-key",
+   "severity": "SECRET",
+   "file": ".build/checkouts/swift-crypto/Tests/CryptoTests/ASN1/ASN1Tests.swift",
+   "line": 202
+  },
+  "0c81ee63735dda1c": {
+   "tool": "gitleaks",
+   "rule": "private-key",
+   "severity": "SECRET",
+   "file": ".build/checkouts/swift-crypto/Tests/CryptoTests/ASN1/ASN1Tests.swift",
+   "line": 478
+  },
+  "9ae96948e6de35be": {
+   "tool": "gitleaks",
+   "rule": "generic-api-key",
+   "severity": "SECRET",
+   "file": ".build/checkouts/swift-crypto/Tests/CryptoExtrasVectors/rsa_pss_2048_sha1_mgf1_20_test.json",
+   "line": 16
+  },
+  "bb8035b6b14b1f72": {
+   "tool": "gitleaks",
+   "rule": "generic-api-key",
+   "severity": "SECRET",
+   "file": ".build/checkouts/swift-crypto/Tests/CryptoExtrasVectors/rsa_pss_2048_sha1_mgf1_20_test.json",
+   "line": 17
+  },
+  "c82561a7b7c03470": {
+   "tool": "gitleaks",
+   "rule": "generic-api-key",
+   "severity": "SECRET",
+   "file": ".build/checkouts/swift-crypto/Tests/CryptoTests/Encodings/ECKeyEncodingsTests.swift",
+   "line": 111
+  },
+  "71e1625a716931a9": {
+   "tool": "gitleaks",
+   "rule": "generic-api-key",
+   "severity": "SECRET",
+   "file": ".build/checkouts/swift-crypto/Tests/CryptoTests/Encodings/ECKeyEncodingsTests.swift",
+   "line": 112
+  },
+  "14d1b5f059673f63": {
+   "tool": "gitleaks",
+   "rule": "generic-api-key",
+   "severity": "SECRET",
+   "file": ".build/checkouts/swift-crypto/Tests/CryptoTests/Encodings/ECKeyEncodingsTests.swift",
+   "line": 122
+  },
+  "3f0d8fb8f77e53d7": {
+   "tool": "gitleaks",
+   "rule": "generic-api-key",
+   "severity": "SECRET",
+   "file": ".build/checkouts/swift-crypto/Tests/CryptoTests/Encodings/ECKeyEncodingsTests.swift",
+   "line": 123
+  },
+  "38f5e75a4da13e14": {
+   "tool": "gitleaks",
+   "rule": "generic-api-key",
+   "severity": "SECRET",
+   "file": ".build/checkouts/swift-crypto/Tests/CryptoTests/Encodings/ECKeyEncodingsTests.swift",
+   "line": 132
+  },
+  "8ab35d441f88602f": {
+   "tool": "gitleaks",
+   "rule": "generic-api-key",
+   "severity": "SECRET",
+   "file": ".build/checkouts/swift-crypto/Tests/CryptoTests/Encodings/ECKeyEncodingsTests.swift",
+   "line": 133
+  },
+  "93678af545fd36db": {
+   "tool": "gitleaks",
+   "rule": "generic-api-key",
+   "severity": "SECRET",
+   "file": ".build/checkouts/swift-crypto/Tests/CryptoTests/Encodings/ECKeyEncodingsTests.swift",
+   "line": 142
+  },
+  "a245cd995316b9d9": {
+   "tool": "gitleaks",
+   "rule": "generic-api-key",
+   "severity": "SECRET",
+   "file": ".build/checkouts/swift-crypto/Tests/CryptoTests/Encodings/ECKeyEncodingsTests.swift",
+   "line": 113
+  },
+  "20f344bf36f9eb67": {
+   "tool": "gitleaks",
+   "rule": "generic-api-key",
+   "severity": "SECRET",
+   "file": ".build/checkouts/swift-crypto/Tests/CryptoTests/Encodings/ECKeyEncodingsTests.swift",
+   "line": 124
+  },
+  "2ea7a09dfdf41e55": {
+   "tool": "gitleaks",
+   "rule": "generic-api-key",
+   "severity": "SECRET",
+   "file": ".build/checkouts/swift-crypto/Tests/CryptoTests/Encodings/ECKeyEncodingsTests.swift",
+   "line": 134
+  },
+  "35495fcf2a32423b": {
+   "tool": "gitleaks",
+   "rule": "generic-api-key",
+   "severity": "SECRET",
+   "file": ".build/checkouts/swift-crypto/Tests/CryptoTests/Encodings/ECKeyEncodingsTests.swift",
+   "line": 912
+  },
+  "3dae293117d16051": {
+   "tool": "gitleaks",
+   "rule": "private-key",
+   "severity": "SECRET",
+   "file": ".build/checkouts/swift-crypto/Tests/CryptoTests/Encodings/ECKeyEncodingsTests.swift",
+   "line": 895
+  },
+  "eac5365a7e0128d1": {
+   "tool": "gitleaks",
+   "rule": "generic-api-key",
+   "severity": "SECRET",
+   "file": ".build/checkouts/swift-crypto/Tests/Test Vectors/ansx963_2001_sha256.txt",
+   "line": 264
+  },
+  "7423dcee065514e7": {
+   "tool": "gitleaks",
+   "rule": "generic-api-key",
+   "severity": "SECRET",
+   "file": ".build/checkouts/swift-crypto/Tests/Test Vectors/ansx963_2001_sha384.txt",
+   "line": 234
+  },
+  "10ceb6061f41240c": {
+   "tool": "gitleaks",
+   "rule": "generic-api-key",
+   "severity": "SECRET",
+   "file": ".build/checkouts/swift-crypto/Tests/Test Vectors/ansx963_2001_sha512.txt",
+   "line": 204
+  },
+  "3a28b1d4cd144378": {
+   "tool": "gitleaks",
+   "rule": "generic-api-key",
+   "severity": "SECRET",
+   "file": ".build/checkouts/swift-crypto/Tests/CryptoExtrasVectors/rsa_pss_2048_sha256_mgf1_32_test.json",
+   "line": 15
+  },
+  "2f31881e92b85221": {
+   "tool": "gitleaks",
+   "rule": "generic-api-key",
+   "severity": "SECRET",
+   "file": ".build/checkouts/swift-crypto/Tests/CryptoExtrasVectors/rsa_pss_2048_sha256_mgf1_32_test.json",
+   "line": 16
+  },
+  "5183260c5ca2bbc6": {
+   "tool": "gitleaks",
+   "rule": "private-key",
+   "severity": "SECRET",
+   "file": ".build/checkouts/swift-crypto/Tests/CryptoExtrasTests/TestRSASigning.swift",
+   "line": 1127
+  },
+  "32d79571f1baed7d": {
+   "tool": "gitleaks",
+   "rule": "generic-api-key",
+   "severity": "SECRET",
+   "file": ".build/checkouts/swift-crypto/Tests/CryptoExtrasVectors/aes_cmac_test.json",
+   "line": 2833
+  },
+  "c16112b23dbd9504": {
+   "tool": "gitleaks",
+   "rule": "generic-api-key",
+   "severity": "SECRET",
+   "file": ".build/checkouts/swift-crypto/Tests/CryptoExtrasVectors/rsa_oaep_2048_sha256_mgf1sha256_test.json",
+   "line": 36
+  },
+  "aa3af657a554458f": {
+   "tool": "gitleaks",
+   "rule": "private-key",
+   "severity": "SECRET",
+   "file": ".build/checkouts/swift-crypto/Tests/CryptoExtrasVectors/rsa_oaep_2048_sha256_mgf1sha256_test.json",
+   "line": 35
+  },
+  "7ae3dbc9f8592211": {
+   "tool": "gitleaks",
+   "rule": "generic-api-key",
+   "severity": "SECRET",
+   "file": ".build/checkouts/swift-crypto/Tests/CryptoExtrasVectors/rsa_oaep_2048_sha1_mgf1sha1_test.json",
+   "line": 36
+  },
+  "71327ce4af868b7d": {
+   "tool": "gitleaks",
+   "rule": "private-key",
+   "severity": "SECRET",
+   "file": ".build/checkouts/swift-crypto/Tests/CryptoExtrasVectors/rsa_oaep_2048_sha1_mgf1sha1_test.json",
+   "line": 35
+  },
+  "1ab92fa5669223f4": {
+   "tool": "gitleaks",
+   "rule": "generic-api-key",
+   "severity": "SECRET",
+   "file": ".build/checkouts/swift-crypto/Tests/CryptoExtrasVectors/aes_gcm_siv_test.json",
+   "line": 1900
+  },
+  "418d55fbf25095ff": {
+   "tool": "gitleaks",
+   "rule": "generic-api-key",
+   "severity": "SECRET",
+   "file": ".build/checkouts/swift-crypto/Tests/Test Vectors/ansx963_2001_sha1.txt",
+   "line": 354
+  },
+  "e5deae9b3495b757": {
+   "tool": "gitleaks",
+   "rule": "generic-api-key",
+   "severity": "SECRET",
+   "file": ".build/checkouts/swift-crypto/Tests/CryptoExtrasVectors/rsa_pss_2048_sha256_mgf1_0_test.json",
+   "line": 15
+  },
+  "7b696bc2f6e71eb2": {
+   "tool": "gitleaks",
+   "rule": "generic-api-key",
+   "severity": "SECRET",
+   "file": ".build/checkouts/swift-crypto/Tests/CryptoExtrasVectors/rsa_pss_2048_sha256_mgf1_0_test.json",
+   "line": 16
+  },
+  "1ad7679c8bef109e": {
+   "tool": "gitleaks",
+   "rule": "generic-api-key",
+   "severity": "SECRET",
+   "file": ".build/checkouts/swift-crypto/Tests/CryptoExtrasVectors/rsa_pss_3072_sha256_mgf1_32_test.json",
+   "line": 15
+  },
+  "92b9058722683467": {
+   "tool": "gitleaks",
+   "rule": "generic-api-key",
+   "severity": "SECRET",
+   "file": ".build/checkouts/swift-crypto/Tests/CryptoExtrasVectors/rsa_pss_3072_sha256_mgf1_32_test.json",
+   "line": 16
+  },
+  "b3de9c712d4314a5": {
+   "tool": "gitleaks",
+   "rule": "generic-api-key",
+   "severity": "SECRET",
+   "file": ".build/checkouts/swift-crypto/Tests/CryptoExtrasVectors/aes_cbc_pkcs5_test.json",
+   "line": 2076
+  },
+  "fb8cb771bd99c3bd": {
+   "tool": "gitleaks",
+   "rule": "generic-api-key",
+   "severity": "SECRET",
+   "file": ".build/checkouts/swift-crypto/Tests/CryptoExtrasVectors/rsa_pss_4096_sha512_mgf1_32_test.json",
+   "line": 15
+  },
+  "d7774d5cd857fd69": {
+   "tool": "gitleaks",
+   "rule": "generic-api-key",
+   "severity": "SECRET",
+   "file": ".build/checkouts/swift-crypto/Tests/CryptoExtrasVectors/rsa_pss_4096_sha512_mgf1_32_test.json",
+   "line": 16
+  },
+  "2824bbe4dbff02b0": {
+   "tool": "gitleaks",
+   "rule": "generic-api-key",
+   "severity": "SECRET",
+   "file": ".build/checkouts/swift-crypto/Tests/CryptoExtrasVectors/rsa_signature_3072_sha256_test.json",
+   "line": 1942
+  },
+  "1699a8154076a80b": {
+   "tool": "gitleaks",
+   "rule": "generic-api-key",
+   "severity": "SECRET",
+   "file": ".build/checkouts/swift-crypto/Tests/CryptoExtrasVectors/rsa_signature_3072_sha256_test.json",
+   "line": 1943
+  },
+  "986df21281cb0779": {
+   "tool": "gitleaks",
+   "rule": "generic-api-key",
+   "severity": "SECRET",
+   "file": ".build/checkouts/swift-crypto/Tests/CryptoExtrasVectors/rsa_signature_3072_sha512_test.json",
+   "line": 1950
+  },
+  "259cd6d2bb54d460": {
+   "tool": "gitleaks",
+   "rule": "generic-api-key",
+   "severity": "SECRET",
+   "file": ".build/checkouts/swift-crypto/Tests/CryptoExtrasVectors/rsa_signature_3072_sha512_test.json",
+   "line": 1951
+  },
+  "51de3bd09ba5c1e8": {
+   "tool": "gitleaks",
+   "rule": "generic-api-key",
+   "severity": "SECRET",
+   "file": ".build/checkouts/swift-crypto/Tests/CryptoExtrasVectors/rsa_signature_2048_sha256_test.json",
+   "line": 1971
+  },
+  "5313a9f05342b93b": {
+   "tool": "gitleaks",
+   "rule": "generic-api-key",
+   "severity": "SECRET",
+   "file": ".build/checkouts/swift-crypto/Tests/CryptoExtrasVectors/rsa_signature_2048_sha256_test.json",
+   "line": 1972
+  },
+  "59fd04d784b6bc04": {
+   "tool": "gitleaks",
+   "rule": "generic-api-key",
+   "severity": "SECRET",
+   "file": ".build/checkouts/swift-crypto/Tests/CryptoExtrasVectors/rsa_pss_4096_sha256_mgf1_32_test.json",
+   "line": 15
+  },
+  "867e97ef3a4d83de": {
+   "tool": "gitleaks",
+   "rule": "generic-api-key",
+   "severity": "SECRET",
+   "file": ".build/checkouts/swift-crypto/Tests/CryptoExtrasVectors/rsa_pss_4096_sha256_mgf1_32_test.json",
+   "line": 16
+  },
+  "be5211200a63f0a9": {
+   "tool": "gitleaks",
+   "rule": "generic-api-key",
+   "severity": "SECRET",
+   "file": ".build/checkouts/swift-crypto/Tests/CryptoExtrasVectors/rsa_signature_4096_sha512_test.json",
+   "line": 16
+  },
+  "d0727ef15dae2bef": {
+   "tool": "gitleaks",
+   "rule": "generic-api-key",
+   "severity": "SECRET",
+   "file": ".build/checkouts/swift-crypto/Tests/CryptoExtrasVectors/rsa_signature_4096_sha512_test.json",
+   "line": 17
+  },
+  "cb670ed696d18635": {
+   "tool": "gitleaks",
+   "rule": "generic-api-key",
+   "severity": "SECRET",
+   "file": ".build/checkouts/swift-crypto/Tests/CryptoExtrasVectors/rsa_signature_test.json",
+   "line": 3626
+  },
+  "2c3fdbfea6cb2030": {
+   "tool": "gitleaks",
+   "rule": "generic-api-key",
+   "severity": "SECRET",
+   "file": ".build/checkouts/swift-crypto/Tests/CryptoExtrasVectors/rsa_signature_test.json",
+   "line": 3627
+  },
+  "0c8161f3b0dbf82f": {
+   "tool": "gitleaks",
+   "rule": "generic-api-key",
+   "severity": "SECRET",
+   "file": ".build/checkouts/swift-crypto/Tests/CryptoExtrasVectors/rsa_signature_2048_sha512_test.json",
+   "line": 1950
+  },
+  "6aef917097487fe6": {
+   "tool": "gitleaks",
+   "rule": "generic-api-key",
+   "severity": "SECRET",
+   "file": ".build/checkouts/swift-crypto/Tests/CryptoExtrasVectors/rsa_signature_2048_sha512_test.json",
+   "line": 1951
+  },
+  "5989a2d61e80e4cf": {
+   "tool": "gitleaks",
+   "rule": "generic-api-key",
+   "severity": "SECRET",
+   "file": ".build/checkouts/swift-crypto/Tests/CryptoExtrasVectors/rsa_pss_misc_test.json",
+   "line": 3503
+  },
+  "a637bfc663420ced": {
+   "tool": "gitleaks",
+   "rule": "generic-api-key",
+   "severity": "SECRET",
+   "file": ".build/checkouts/swift-crypto/Tests/CryptoExtrasVectors/rsa_pss_misc_test.json",
+   "line": 3504
+  },
+  "cfe4400a19f80759": {
+   "tool": "gitleaks",
+   "rule": "generic-api-key",
+   "severity": "SECRET",
+   "file": ".build/checkouts/swift-crypto/Tests/CryptoExtrasVectors/rsa_pss_misc_test.json",
+   "line": 3135
+  },
+  "cdf5cb119e13b507": {
+   "tool": "gitleaks",
+   "rule": "generic-api-key",
+   "severity": "SECRET",
+   "file": ".build/checkouts/swift-crypto/Tests/CryptoExtrasVectors/rsa_oaep_misc_test.json",
+   "line": 9099
+  },
+  "6dfe4516bf2fe8bb": {
+   "tool": "gitleaks",
+   "rule": "private-key",
+   "severity": "SECRET",
+   "file": ".build/checkouts/swift-crypto/Tests/CryptoExtrasVectors/rsa_oaep_misc_test.json",
+   "line": 9098
+  },
+  "20ed7c4a8da89895": {
+   "tool": "gitleaks",
+   "rule": "generic-api-key",
+   "severity": "SECRET",
+   "file": ".build/checkouts/swift-crypto/Tests/Test Vectors/aes_gcm_test.json",
+   "line": 4828
+  },
+  "9c61c468160941e1": {
+   "tool": "gitleaks",
+   "rule": "generic-api-key",
+   "severity": "SECRET",
+   "file": ".build/checkouts/swift-crypto/Tests/Test Vectors/chacha20_poly1305_test.json",
+   "line": 3199
+  },
+  "8c26969bee868a1f": {
+   "tool": "gitleaks",
+   "rule": "generic-api-key",
+   "severity": "SECRET",
+   "file": ".build/checkouts/swift-crypto/Tests/CryptoTests/HPKE/hpke-test-vectors.json",
+   "line": 1
+  },
+  "7816f91c58604259": {
+   "tool": "gitleaks",
+   "rule": "generic-api-key",
+   "severity": "SECRET",
+   "file": ".build/checkouts/swift-crypto/Tests/CryptoTests/HPKE/hpke-test-vectors.json",
+   "line": 1
+  },
+  "0cbf5afaf8196d36": {
+   "tool": "gitleaks",
+   "rule": "generic-api-key",
+   "severity": "SECRET",
+   "file": ".build/checkouts/swift-crypto/Tests/CryptoTests/HPKE/hpke-test-vectors.json",
+   "line": 1
+  },
+  "b9aff4ef55ca8d59": {
+   "tool": "gitleaks",
+   "rule": "generic-api-key",
+   "severity": "SECRET",
+   "file": ".build/checkouts/swift-crypto/Tests/CryptoTests/HPKE/hpke-test-vectors.json",
+   "line": 1
+  },
+  "5332c7bf79f89197": {
+   "tool": "gitleaks",
+   "rule": "generic-api-key",
+   "severity": "SECRET",
+   "file": ".build/checkouts/swift-crypto/Tests/CryptoTests/HPKE/hpke-test-vectors.json",
+   "line": 1
+  },
+  "3df571b8ad52cd82": {
+   "tool": "gitleaks",
+   "rule": "generic-api-key",
+   "severity": "SECRET",
+   "file": ".build/checkouts/swift-crypto/Tests/Test Vectors/chacha20_poly1305_test.json",
+   "line": 3195
+  },
+  "f3f279dd313290c1": {
+   "tool": "gitleaks",
+   "rule": "generic-api-key",
+   "severity": "SECRET",
+   "file": ".build/checkouts/swift-crypto/Tests/Test Vectors/aes_gcm_test.json",
+   "line": 3822
+  },
+  "cd1d408d8c3026c6": {
+   "tool": "gitleaks",
+   "rule": "generic-api-key",
+   "severity": "SECRET",
+   "file": ".build/checkouts/swift-crypto/Tests/CryptoExtrasVectors/rsa_pss_misc_test.json",
+   "line": 1848
+  },
+  "de526b6ead7ea9fc": {
+   "tool": "gitleaks",
+   "rule": "generic-api-key",
+   "severity": "SECRET",
+   "file": ".build/checkouts/swift-nio/Tests/NIOWebSocketTests/WebSocketServerEndToEndTests.swift",
+   "line": 650
+  },
+  "32d7af5ad86a375d": {
+   "tool": "gitleaks",
+   "rule": "generic-api-key",
+   "severity": "SECRET",
+   "file": ".build/checkouts/swift-nio/Tests/NIOWebSocketTests/WebSocketClientEndToEndTests.swift",
+   "line": 711
+  },
+  "0039797d7761adea": {
+   "tool": "gitleaks",
+   "rule": "generic-api-key",
+   "severity": "SECRET",
+   "file": ".build/checkouts/swift-nio/Tests/NIOWebSocketTests/WebSocketClientEndToEndTests.swift",
+   "line": 712
+  },
+  "c5187f6b18b03de1": {
+   "tool": "gitleaks",
+   "rule": "generic-api-key",
+   "severity": "SECRET",
+   "file": ".build/checkouts/swift-nio/Tests/NIOWebSocketTests/WebSocketClientEndToEndTests.swift",
+   "line": 786
+  },
+  "1d126675e3c1d997": {
+   "tool": "gitleaks",
+   "rule": "generic-api-key",
+   "severity": "SECRET",
+   "file": ".build/checkouts/swift-crypto/Tests/CryptoExtrasVectors/rsa_oaep_misc_test.json",
+   "line": 8439
+  },
+  "1814d29f9536af8c": {
+   "tool": "gitleaks",
+   "rule": "generic-api-key",
+   "severity": "SECRET",
+   "file": ".build/checkouts/swift-crypto/Tests/CryptoTests/HPKE/hpke-test-vectors.json",
+   "line": 1
+  },
+  "e2a9c3725248a6b7": {
+   "tool": "gitleaks",
+   "rule": "generic-api-key",
+   "severity": "SECRET",
+   "file": ".build/checkouts/swift-crypto/Tests/CryptoTests/HPKE/hpke-test-vectors.json",
+   "line": 1
+  },
+  "986afa962719d2b0": {
+   "tool": "gitleaks",
+   "rule": "generic-api-key",
+   "severity": "SECRET",
+   "file": ".build/checkouts/swift-crypto/Tests/CryptoTests/HPKE/hpke-test-vectors.json",
+   "line": 1
+  },
+  "30ac9151228804a9": {
+   "tool": "gitleaks",
+   "rule": "generic-api-key",
+   "severity": "SECRET",
+   "file": ".build/plugins/cache/GenerateDoccReference-state.json",
+   "line": 57
+  },
+  "c0db24e60b40a039": {
+   "tool": "gitleaks",
+   "rule": "generic-api-key",
+   "severity": "SECRET",
+   "file": ".build/plugins/cache/GenerateManual-state.json",
+   "line": 57
+  }
+ },
+ "observed": {
+  "5cb46f10cfa3a3dc": {
+   "tool": "opengrep",
+   "rule": "lazy-load-module",
+   "severity": "WARNING",
+   "file": ".build/checkouts/swift-sdk/interop/ts-client/client.mjs",
+   "line": 73
+  },
+  "14b67266229f9e5a": {
+   "tool": "opengrep",
+   "rule": "detect-non-literal-require",
+   "severity": "WARNING",
+   "file": ".build/checkouts/swift-sdk/interop/ts-client/client.mjs",
+   "line": 73
+  },
+  "b60f5905415ce6ba": {
+   "tool": "opengrep",
+   "rule": "lazy-load-module",
+   "severity": "WARNING",
+   "file": ".build/checkouts/swift-sdk/interop/ts-client/client.mjs",
+   "line": 74
+  },
+  "6b432cc7a9531e4d": {
+   "tool": "opengrep",
+   "rule": "detect-non-literal-require",
+   "severity": "WARNING",
+   "file": ".build/checkouts/swift-sdk/interop/ts-client/client.mjs",
+   "line": 74
+  },
+  "e5206eb20b7976b0": {
+   "tool": "opengrep",
+   "rule": "lazy-load-module",
+   "severity": "WARNING",
+   "file": ".build/checkouts/swift-sdk/interop/ts-client/client.mjs",
+   "line": 75
+  },
+  "e577e9317957d13e": {
+   "tool": "opengrep",
+   "rule": "detect-non-literal-require",
+   "severity": "WARNING",
+   "file": ".build/checkouts/swift-sdk/interop/ts-client/client.mjs",
+   "line": 75
+  },
+  "453680fe9188b2cb": {
+   "tool": "opengrep",
+   "rule": "lazy-load-module",
+   "severity": "WARNING",
+   "file": ".build/checkouts/swift-sdk/interop/ts-client/client.mjs",
+   "line": 76
+  },
+  "24159c0ebc4518bf": {
+   "tool": "opengrep",
+   "rule": "detect-non-literal-require",
+   "severity": "WARNING",
+   "file": ".build/checkouts/swift-sdk/interop/ts-client/client.mjs",
+   "line": 76
+  },
+  "3f3687183515b052": {
+   "tool": "opengrep",
+   "rule": "lazy-load-module",
+   "severity": "WARNING",
+   "file": ".build/checkouts/swift-sdk/interop/ts-client/client.mjs",
+   "line": 77
+  },
+  "ed169193d455ca70": {
+   "tool": "opengrep",
+   "rule": "detect-non-literal-require",
+   "severity": "WARNING",
+   "file": ".build/checkouts/swift-sdk/interop/ts-client/client.mjs",
+   "line": 77
+  },
+  "e6793d0bbd359a97": {
+   "tool": "opengrep",
+   "rule": "lazy-load-module",
+   "severity": "WARNING",
+   "file": ".build/checkouts/swift-sdk/interop/ts-client/client.mjs",
+   "line": 83
+  },
+  "4ec878632812aee3": {
+   "tool": "opengrep",
+   "rule": "detect-non-literal-require",
+   "severity": "WARNING",
+   "file": ".build/checkouts/swift-sdk/interop/ts-client/client.mjs",
+   "line": 83
+  },
+  "0a72579457d17b78": {
+   "tool": "opengrep",
+   "rule": "lazy-load-module",
+   "severity": "WARNING",
+   "file": ".build/checkouts/swift-sdk/interop/ts-client/client.mjs",
+   "line": 84
+  },
+  "fd47189c9ddccdc3": {
+   "tool": "opengrep",
+   "rule": "detect-non-literal-require",
+   "severity": "WARNING",
+   "file": ".build/checkouts/swift-sdk/interop/ts-client/client.mjs",
+   "line": 84
+  },
+  "cacff1fa0b54c155": {
+   "tool": "opengrep",
+   "rule": "lazy-load-module",
+   "severity": "WARNING",
+   "file": ".build/checkouts/swift-sdk/interop/ts-client/client.mjs",
+   "line": 85
+  },
+  "3bc44b38b63101e8": {
+   "tool": "opengrep",
+   "rule": "detect-non-literal-require",
+   "severity": "WARNING",
+   "file": ".build/checkouts/swift-sdk/interop/ts-client/client.mjs",
+   "line": 85
+  },
+  "c3cdd8ef7e75de73": {
+   "tool": "opengrep",
+   "rule": "lazy-load-module",
+   "severity": "WARNING",
+   "file": ".build/checkouts/swift-sdk/interop/ts-client/client.mjs",
+   "line": 91
+  },
+  "4343b3102ac140c9": {
+   "tool": "opengrep",
+   "rule": "detect-non-literal-require",
+   "severity": "WARNING",
+   "file": ".build/checkouts/swift-sdk/interop/ts-client/client.mjs",
+   "line": 91
+  },
+  "f813e529ca082ac8": {
+   "tool": "opengrep",
+   "rule": "lazy-load-module",
+   "severity": "WARNING",
+   "file": ".build/checkouts/swift-sdk/interop/ts-client/client.mjs",
+   "line": 92
+  },
+  "2e389788ab16826b": {
+   "tool": "opengrep",
+   "rule": "detect-non-literal-require",
+   "severity": "WARNING",
+   "file": ".build/checkouts/swift-sdk/interop/ts-client/client.mjs",
+   "line": 92
+  },
+  "c6f717245a755ecd": {
+   "tool": "opengrep",
+   "rule": "lazy-load-module",
+   "severity": "WARNING",
+   "file": ".build/checkouts/swift-sdk/interop/ts-client/client.mjs",
+   "line": 93
+  },
+  "5ec0c9d1165e18fc": {
+   "tool": "opengrep",
+   "rule": "detect-non-literal-require",
+   "severity": "WARNING",
+   "file": ".build/checkouts/swift-sdk/interop/ts-client/client.mjs",
+   "line": 93
+  },
+  "fc8d342acce0aa62": {
+   "tool": "opengrep",
+   "rule": "lazy-load-module",
+   "severity": "WARNING",
+   "file": ".build/checkouts/swift-sdk/interop/ts-client/client.mjs",
+   "line": 94
+  },
+  "93c6b8dfef4609a7": {
+   "tool": "opengrep",
+   "rule": "detect-non-literal-require",
+   "severity": "WARNING",
+   "file": ".build/checkouts/swift-sdk/interop/ts-client/client.mjs",
+   "line": 94
+  },
+  "ac790471fa6e0d75": {
+   "tool": "opengrep",
+   "rule": "lazy-load-module",
+   "severity": "WARNING",
+   "file": ".build/checkouts/swift-sdk/interop/ts-client/client.mjs",
+   "line": 99
+  },
+  "5c2c3aa751b494b7": {
+   "tool": "opengrep",
+   "rule": "detect-non-literal-require",
+   "severity": "WARNING",
+   "file": ".build/checkouts/swift-sdk/interop/ts-client/client.mjs",
+   "line": 99
+  },
+  "3293a799938b40f7": {
+   "tool": "opengrep",
+   "rule": "lazy-load-module",
+   "severity": "WARNING",
+   "file": ".build/checkouts/swift-sdk/interop/ts-client/client.mjs",
+   "line": 197
+  },
+  "994c3d07ab3021bf": {
+   "tool": "opengrep",
+   "rule": "detect-non-literal-require",
+   "severity": "WARNING",
+   "file": ".build/checkouts/swift-sdk/interop/ts-client/client.mjs",
+   "line": 197
+  },
+  "5c788f79b7e603a3": {
+   "tool": "opengrep",
+   "rule": "lazy-load-module",
+   "severity": "WARNING",
+   "file": ".build/checkouts/swift-sdk/interop/ts-client/client.mjs",
+   "line": 205
+  },
+  "598a8fa8d8249091": {
+   "tool": "opengrep",
+   "rule": "lazy-load-module",
+   "severity": "WARNING",
+   "file": ".build/checkouts/swift-sdk/interop/ts-client/client.mjs",
+   "line": 208
+  },
+  "ce6a43264344f547": {
+   "tool": "opengrep",
+   "rule": "lazy-load-module",
+   "severity": "WARNING",
+   "file": ".build/checkouts/swift-sdk/interop/ts-client/client.mjs",
+   "line": 209
+  },
+  "02e3b1fe9073406c": {
+   "tool": "opengrep",
+   "rule": "lazy-load-module",
+   "severity": "WARNING",
+   "file": ".build/checkouts/swift-sdk/interop/ts-client/client.mjs",
+   "line": 215
+  },
+  "b9320f77478e5f3f": {
+   "tool": "opengrep",
+   "rule": "lazy-load-module",
+   "severity": "WARNING",
+   "file": ".build/checkouts/swift-sdk/interop/ts-client/client.mjs",
+   "line": 216
+  },
+  "9ba09b8bc4461872": {
+   "tool": "opengrep",
+   "rule": "lazy-load-module",
+   "severity": "WARNING",
+   "file": ".build/checkouts/swift-sdk/interop/ts-client/client.mjs",
+   "line": 222
+  },
+  "c77a1652c2a1e838": {
+   "tool": "opengrep",
+   "rule": "lazy-load-module",
+   "severity": "WARNING",
+   "file": ".build/checkouts/swift-sdk/interop/ts-client/client.mjs",
+   "line": 229
+  },
+  "ee80ccc596c0b57c": {
+   "tool": "opengrep",
+   "rule": "lazy-load-module",
+   "severity": "WARNING",
+   "file": ".build/checkouts/swift-sdk/interop/ts-client/client.mjs",
+   "line": 231
+  },
+  "91e1f064f7374651": {
+   "tool": "opengrep",
+   "rule": "lazy-load-module",
+   "severity": "WARNING",
+   "file": ".build/checkouts/swift-sdk/interop/ts-client/client.mjs",
+   "line": 240
+  },
+  "f70f0d8fbd785798": {
+   "tool": "opengrep",
+   "rule": "lazy-load-module",
+   "severity": "WARNING",
+   "file": ".build/checkouts/swift-sdk/interop/ts-client/client.mjs",
+   "line": 248
+  },
+  "34fa59dd35ee9417": {
+   "tool": "opengrep",
+   "rule": "lazy-load-module",
+   "severity": "WARNING",
+   "file": ".build/checkouts/swift-sdk/interop/ts-client/client.mjs",
+   "line": 249
+  },
+  "eda2a4621b56df26": {
+   "tool": "opengrep",
+   "rule": "lazy-load-module",
+   "severity": "WARNING",
+   "file": ".build/checkouts/swift-sdk/interop/ts-client/client.mjs",
+   "line": 253
+  },
+  "680669dcfaf0caee": {
+   "tool": "opengrep",
+   "rule": "lazy-load-module",
+   "severity": "WARNING",
+   "file": ".build/checkouts/swift-sdk/interop/ts-client/client.mjs",
+   "line": 265
+  },
+  "97eeffc93753823a": {
+   "tool": "opengrep",
+   "rule": "lazy-load-module",
+   "severity": "WARNING",
+   "file": ".build/checkouts/swift-sdk/interop/ts-client/client.mjs",
+   "line": 270
+  },
+  "a63ede69c4baa8e0": {
+   "tool": "opengrep",
+   "rule": "lazy-load-module",
+   "severity": "WARNING",
+   "file": ".build/checkouts/swift-sdk/interop/ts-client/client.mjs",
+   "line": 282
+  },
+  "aed4cc80baf623da": {
+   "tool": "opengrep",
+   "rule": "missing-template-string-indicator",
+   "severity": "INFO",
+   "file": ".build/checkouts/swift-sdk/scripts/server-card-examples.mjs",
+   "line": 48
+  }
+ }
+}

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640" width="1000" height="640" font-family="-apple-system, Helvetica, Arial, sans-serif"><title>What Claude changed: the list with its lines, and a file that both changed</title><defs><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c2946"/><stop offset=".55" stop-color="#124066"/><stop offset="1" stop-color="#27658f"/></linearGradient></defs><rect width="100%" height="100%" fill="#0a1a2c"/>
+<rect x="12" y="12" width="976" height="400" rx="16" fill="#17222f" stroke="#2b3a4b"/>
+<text x="32" y="42" font-size="15" fill="#eef4fa" text-anchor="start" font-weight="600" xml:space="preserve">What harbour-site changed</text>
+<text x="32" y="62" font-size="12" fill="#a9bacb" text-anchor="start" xml:space="preserve">The last 7 days, in ~/Projects/harbour-site</text>
+<path d="M12 76L988 76" stroke="#2b3a4b" stroke-width="1"/>
+<path d="M470 76L470 356" stroke="#2b3a4b" stroke-width="1"/>
+<rect x="18" y="84" width="446" height="48" rx="9" fill="#2b4a69"/>
+<rect x="30" y="100" width="11.200000000000001" height="14" rx="2" fill="#dfe9f3" stroke="#8fa6bb"/>
+<text x="54" y="104" font-size="13" fill="#eef4fa" text-anchor="start" font-weight="600" xml:space="preserve">README.md</text>
+<text x="54" y="122" font-size="12" fill="#eef4fa" text-anchor="start" xml:space="preserve">Changed</text>
+<rect x="373" y="94" width="83" height="28" rx="14.0" fill="#33465b"/>
+<text x="414.5" y="112.5" font-size="13" fill="#eef4fa" text-anchor="middle" xml:space="preserve">Put Back</text>
+<rect x="30" y="153" width="11.200000000000001" height="14" rx="2" fill="#dfe9f3" stroke="#8fa6bb"/>
+<text x="54" y="157" font-size="13" fill="#eef4fa" text-anchor="start" font-weight="600" xml:space="preserve">build.py</text>
+<text x="54" y="175" font-size="12" fill="#a9bacb" text-anchor="start" xml:space="preserve">Changed</text>
+<rect x="373" y="147" width="83" height="28" rx="14.0" fill="#33465b"/>
+<text x="414.5" y="165.5" font-size="13" fill="#eef4fa" text-anchor="middle" xml:space="preserve">Put Back</text>
+<rect x="30" y="206" width="11.200000000000001" height="14" rx="2" fill="#dfe9f3" stroke="#8fa6bb"/>
+<text x="54" y="210" font-size="13" fill="#eef4fa" text-anchor="start" font-weight="600" xml:space="preserve">timetable.json</text>
+<text x="54" y="228" font-size="12" fill="#a9bacb" text-anchor="start" xml:space="preserve">New</text>
+<rect x="373" y="200" width="83" height="28" rx="14.0" fill="#33465b"/>
+<text x="414.5" y="218.5" font-size="13" fill="#eef4fa" text-anchor="middle" xml:space="preserve">Put Back</text>
+<rect x="30" y="259" width="11.200000000000001" height="14" rx="2" fill="#dfe9f3" stroke="#8fa6bb"/>
+<text x="54" y="263" font-size="13" fill="#eef4fa" text-anchor="start" font-weight="600" xml:space="preserve">old-build.log</text>
+<text x="54" y="281" font-size="12" fill="#a9bacb" text-anchor="start" xml:space="preserve">Deleted, probably this session</text>
+<rect x="373" y="253" width="83" height="28" rx="14.0" fill="#33465b"/>
+<text x="414.5" y="271.5" font-size="13" fill="#eef4fa" text-anchor="middle" xml:space="preserve">Put Back</text>
+<rect x="30" y="312" width="11.200000000000001" height="14" rx="2" fill="#dfe9f3" stroke="#8fa6bb"/>
+<text x="54" y="316" font-size="13" fill="#eef4fa" text-anchor="start" font-weight="600" xml:space="preserve">tour.mov</text>
+<text x="54" y="334" font-size="12" fill="#a9bacb" text-anchor="start" xml:space="preserve">Cannot be put back: files above 100 MB are not kept.</text>
+<text x="486" y="104" font-size="12" fill="#eef4fa" text-anchor="start" font-family="Menlo, monospace" xml:space="preserve"> # Harbour site</text>
+<text x="486" y="128" font-size="12" fill="#eef4fa" text-anchor="start" font-family="Menlo, monospace" xml:space="preserve"> </text>
+<rect x="471" y="136" width="516" height="24" rx="0" fill="#e2574c" opacity="0.26"/>
+<text x="486" y="152" font-size="12" fill="#eef4fa" text-anchor="start" font-family="Menlo, monospace" xml:space="preserve">-Open on weekdays.</text>
+<rect x="471" y="160" width="516" height="24" rx="0" fill="#58c08a" opacity="0.26"/>
+<text x="486" y="176" font-size="12" fill="#eef4fa" text-anchor="start" font-family="Menlo, monospace" xml:space="preserve">+Open Monday to Saturday, 8:00 to 17:00.</text>
+<rect x="471" y="184" width="516" height="24" rx="0" fill="#58c08a" opacity="0.26"/>
+<text x="486" y="200" font-size="12" fill="#eef4fa" text-anchor="start" font-family="Menlo, monospace" xml:space="preserve">+Next launch day: 16 January.</text>
+<text x="486" y="224" font-size="12" fill="#eef4fa" text-anchor="start" font-family="Menlo, monospace" xml:space="preserve"> </text>
+<text x="486" y="248" font-size="12" fill="#eef4fa" text-anchor="start" font-family="Menlo, monospace" xml:space="preserve"> Photos go in images.</text>
+<path d="M12 356L988 356" stroke="#2b3a4b" stroke-width="1"/>
+<text x="32" y="388" font-size="13" fill="#a9bacb" text-anchor="start" xml:space="preserve">1 of 5 cannot be put back</text>
+<rect x="813" y="370" width="159" height="28" rx="14.0" fill="#ffcc33"/>
+<text x="892.5" y="388.5" font-size="13" fill="#2a1d00" text-anchor="middle" font-weight="600" xml:space="preserve">Put Everything Back</text>
+<rect x="743" y="370" width="62" height="28" rx="14.0" fill="#33465b"/>
+<text x="774.0" y="388.5" font-size="13" fill="#eef4fa" text-anchor="middle" xml:space="preserve">Close</text>
+<rect x="12" y="428" width="976" height="196" rx="16" fill="#17222f" stroke="#2b3a4b"/>
+<text x="32" y="458" font-size="14" fill="#eef4fa" text-anchor="start" font-weight="600" xml:space="preserve">You changed README.md after harbour-site did.</text>
+<text x="32" y="484" font-size="12" fill="#a9bacb" text-anchor="start" font-weight="600" xml:space="preserve">Before</text>
+<rect x="32" y="494" width="460" height="76" rx="8" fill="#101923"/>
+<text x="44" y="516" font-size="12" fill="#eef4fa" text-anchor="start" font-family="Menlo, monospace" xml:space="preserve">Open on weekdays.</text>
+<text x="508" y="484" font-size="12" fill="#a9bacb" text-anchor="start" font-weight="600" xml:space="preserve">Now</text>
+<rect x="508" y="494" width="460" height="76" rx="8" fill="#101923"/>
+<text x="520" y="516" font-size="12" fill="#eef4fa" text-anchor="start" font-family="Menlo, monospace" xml:space="preserve">Open Monday to Saturday, 8:00 to 17:00.</text>
+<text x="520" y="538" font-size="12" fill="#eef4fa" text-anchor="start" font-family="Menlo, monospace" xml:space="preserve">Closed on 1 January.</text>
+<rect x="806" y="582" width="166" height="28" rx="14.0" fill="#33465b"/>
+<text x="889.0" y="600.5" font-size="13" fill="#eef4fa" text-anchor="middle" xml:space="preserve">Put the Old One Back</text>
+<rect x="708" y="582" width="90" height="28" rx="14.0" fill="#ffcc33"/>
+<text x="753.0" y="600.5" font-size="13" fill="#2a1d00" text-anchor="middle" font-weight="600" xml:space="preserve">Keep Mine</text>
+</svg>

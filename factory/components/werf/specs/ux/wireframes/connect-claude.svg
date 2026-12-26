@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" font-family="-apple-system, Helvetica, Arial, sans-serif"><title>Connect Claude: what Werf will run and add</title><defs><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c2946"/><stop offset=".55" stop-color="#124066"/><stop offset="1" stop-color="#27658f"/></linearGradient></defs><rect width="100%" height="100%" fill="#0a1a2c"/>
+<rect x="12" y="12" width="696" height="396" rx="16" fill="#17222f" stroke="#2b3a4b"/>
+<text x="36" y="48" font-size="15" fill="#eef4fa" text-anchor="start" font-weight="600" xml:space="preserve">Connect Claude to Werf?</text>
+<text x="36" y="72" font-size="12.5" fill="#a9bacb" text-anchor="start" xml:space="preserve">Claude sessions in other apps can then ask to see Werf. You allow each one yourself.</text>
+<text x="36" y="104" font-size="13" fill="#eef4fa" text-anchor="start" font-weight="600" xml:space="preserve">Werf runs these commands:</text>
+<rect x="36" y="114" width="648" height="62" rx="8" fill="#101923"/>
+<text x="50" y="138" font-size="12" fill="#eef4fa" text-anchor="start" font-family="Menlo, monospace" xml:space="preserve">claude plugin marketplace add /Applications/Werf.app/…/claude</text>
+<text x="50" y="160" font-size="12" fill="#eef4fa" text-anchor="start" font-family="Menlo, monospace" xml:space="preserve">claude plugin install werf@werf --scope user</text>
+<text x="36" y="206" font-size="13" fill="#eef4fa" text-anchor="start" font-weight="600" xml:space="preserve">This is added to Claude Code:</text>
+<rect x="36" y="216" width="648" height="130" rx="8" fill="#101923"/>
+<text x="50" y="240" font-size="12" fill="#eef4fa" text-anchor="start" font-family="Menlo, monospace" xml:space="preserve">plugin       werf</text>
+<text x="50" y="262" font-size="12" fill="#eef4fa" text-anchor="start" font-family="Menlo, monospace" xml:space="preserve">tools        look, open_folder, select_items, set_view,</text>
+<text x="50" y="284" font-size="12" fill="#eef4fa" text-anchor="start" font-family="Menlo, monospace" xml:space="preserve">             add_to_stack, show_plan, plan_result</text>
+<text x="50" y="306" font-size="12" fill="#eef4fa" text-anchor="start" font-family="Menlo, monospace" xml:space="preserve">reports      before and after a file change or a command,</text>
+<text x="50" y="328" font-size="12" fill="#eef4fa" text-anchor="start" font-family="Menlo, monospace" xml:space="preserve">             questions, end of a turn or a session</text>
+<rect x="608" y="362" width="76" height="28" rx="14.0" fill="#ffcc33"/>
+<text x="646.0" y="380.5" font-size="13" fill="#2a1d00" text-anchor="middle" font-weight="600" xml:space="preserve">Connect</text>
+<rect x="531" y="362" width="69" height="28" rx="14.0" fill="#33465b"/>
+<text x="565.5" y="380.5" font-size="13" fill="#eef4fa" text-anchor="middle" xml:space="preserve">Cancel</text>
+</svg>

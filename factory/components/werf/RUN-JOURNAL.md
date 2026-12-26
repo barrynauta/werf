@@ -109,3 +109,57 @@ Waiting for the owner: his own check of the app, with the eight criteria for a p
 - `QUALITY.md` of the build still describes run 2b, and `smoke.sh` was not run on run 2c.
 
 Run 2c is the build to use. Waiting for the owner: the eight criteria for a person.
+
+## 25 Dec 2026: run 3 prepared, build phase 2
+
+- Barry approved the stories, the screens, the price (70 to 100 USD, 7 to 10 hours) and the start: "Yes, no stop needed".
+- A second reader (Sonnet) checked the 153 criteria against the test contract: 18 gaps and 9 contradictions, all worked in (`validation/05-r3`, D27). 146 new criteria in scope, 7 for a person.
+- 93 files copied, sha256 in `specs/SOURCES.json`. Gate passed.
+- The engine is a separate copy at cc0452a, so work on SAIL cannot stop this run.
+
+## 25 and 26 Dec 2026: run 3, build phase 2
+
+- 25 Dec 15:04 to 26 Dec 03:49, engine cc0452a. Verdict **GOOD ENOUGH**: 400 of 401 criteria; the last one, US-7 AC15, is a measure of the build itself. Scenarios: 558 passed, 0 failed, 20 not run (18 of them for a person). The second round gave the same.
+- Real cost about 75 USD, within the approved 70 to 100. The engine reports 129.02, because it counts a session that goes on twice.
+- After the first full screen round two scenarios failed. US-15 AC19 gave a wrong reason for an item that cannot leave its folder; the builder repaired it.
+- The other, US-16 AC20, was no fault of Werf. In a new test Mac macOS shows a Tips message after about five minutes. It lay over the button and took the click; the log of macOS names it. A small helper in the test Mac now presses its Close button (`vm_close_tips.py`), and the scenario passes since.
+
+Changes by the operator (Claude Code, on the owner's go-ahead), all in the pinned copy of the engine and only for this run:
+
+- An exception, with path and checksum, for four files that the engine took for instructions to agents: one in the MCP package, and three copies of Werf's own plugin file. The owner looked at this alarm himself.
+- The time limit of the screen tests went from one to two hours, and their output is kept while they run. The first round had reached the limit, and its results were lost.
+- The suite was sealed again twice, at 01:00 and 01:20. The first time for a try against the Tips message that did not work, the second time to take that try out. The suite ended with the checksum that it had before.
+
+The builder made 14 choices where the specs were silent; all are accepted (D28).
+
+The design review of this run read two faults in the code that no scenario covered:
+
+| # | Finding | Effect |
+|---|---|---|
+| P1 | A list of changes that cannot be read, or one bad line in it, counted as empty (`VersionFolder.read`, `clean`) | the next start removed the earlier versions |
+| P2 | Pasted text could hold the end mark of a paste (`PathText.markedPaste`, `TerminalScreen.paste`) | what followed ran as a command |
+
+## 26 Dec 2026: run 3b, the repair of P1 and P2
+
+- A copy of run 3 (`baseline werf run3 run3b`, patch round 1 of 2). Claude Code changed the code itself; no agent of the factory wrote, so this round cost nothing extra.
+- Three new scenarios on a real screen, `corner_run3b.feature`. All three failed on run 3, and on run 3b they pass. The command in the pasted text really ran on run 3.
+- What was chosen: top of `DEVIATIONS.md` and `BUILD-LOG.md` of the build (D29).
+- `swift test`: 334 tests passed. One older test failed 2 of 9 times because it looked before the second pane was there; it waits now.
+- **This round ran without the engine.** Its exception for the four files names run 3 only, and the operator did not widen it. The same suite and the same measuring programs were called directly. So there is no new design review, no code scan by Semgrep and Sonar, and no report by an agent. `RUN.json` of run 3b holds the steps of run 3.
+- Round of 26 Dec 2026, end 05:47, the same suite and programs at the start and the end: **GOOD ENOUGH** by the measuring programs. 561 scenarios passed, 0 failed, 20 not run (18 of them for a person); the second round gave the same. 400 of 401 criteria; the last one, US-7 AC15, is a measure of the build itself.
+- `acceptance.md` of run 3b says "factory alone (no hand fix recorded)". That is not right: the repair is by hand, as the first line of this section says.
+
+Still open from the design review of run 3, none repaired:
+
+| # | Finding |
+|---|---|
+| P3 | Rules about changes and tools stand in the app, not in the core (NAT-04) |
+| P4 | `changes.jsonl`, `sessions.json` and `access.json` have no version (NAT-16) |
+| P5 | Werf looks once a second for its sessions, and five times a second in each tab, while 6.3 says that there is no polling. The idle load of 0.2 % is within the target |
+| P6 | No line in the log when a file or a setting widens the access of sessions (OWT-A09) |
+| P7 | Fixed sizes in about 39 lines of the views (NAT-19) |
+| P8 | Saving the data of the user can hold up the window, when another program is slow with the same file (NAT-03) |
+
+The raw lists of Semgrep, Opengrep and gitleaks are not in the repository: almost all of their lines are about packages of others, and those are not in the repository either.
+
+Run 3b is the build to use. Waiting for the owner: 15 criteria for a person, his approval of the 42 reference pictures, and one real session of Claude Code. Every test of phase 2 used a stand-in.

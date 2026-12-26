@@ -1,15 +1,16 @@
 {
  "summary": {
   "component": "werf",
-  "stories": 14,
-  "acs_live": 263,
-  "acs_with_a_finding": 11,
-  "findings": 15,
-  "info": 263,
+  "stories": 22,
+  "acs_live": 416,
+  "acs_with_a_finding": 18,
+  "findings": 24,
+  "info": 416,
   "by_check": {
-   "AC-S10": 263,
-   "AC-W03": 1,
-   "AC-W05": 14
+   "AC-S10": 416,
+   "AC-W01": 3,
+   "AC-W03": 3,
+   "AC-W05": 18
   }
  },
  "findings": [
@@ -1957,6 +1958,1140 @@
    "check": "AC-S10",
    "detail": "1 lines of text outside the clauses (notes, tables, lists)",
    "evidence": "Traces to: WRF-R52",
+   "level": "info"
+  },
+  {
+   "id": "US-15/AC1",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R24, WRF-R76",
+   "level": "info"
+  },
+  {
+   "id": "US-15/AC2",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R24",
+   "level": "info"
+  },
+  {
+   "id": "US-15/AC3",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R25",
+   "level": "info"
+  },
+  {
+   "id": "US-15/AC4",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R26, FLOW.07",
+   "level": "info"
+  },
+  {
+   "id": "US-15/AC5",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R26",
+   "level": "info"
+  },
+  {
+   "id": "US-15/AC6",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R26, WRF-R32",
+   "level": "info"
+  },
+  {
+   "id": "US-15/AC7",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R24, FLOW.07",
+   "level": "info"
+  },
+  {
+   "id": "US-15/AC8",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R26, WRF-R53",
+   "level": "info"
+  },
+  {
+   "id": "US-15/AC9",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R26, WRF-R53",
+   "level": "info"
+  },
+  {
+   "id": "US-15/AC10",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R76",
+   "level": "info"
+  },
+  {
+   "id": "US-15/AC11",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R76",
+   "level": "info"
+  },
+  {
+   "id": "US-15/AC11",
+   "check": "AC-W05",
+   "detail": "a limit or time without a value",
+   "evidence": "When the user adds a file that brings the total size into the next step",
+   "level": "pointer"
+  },
+  {
+   "id": "US-15/AC12",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R24",
+   "level": "info"
+  },
+  {
+   "id": "US-15/AC13",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R24",
+   "level": "info"
+  },
+  {
+   "id": "US-15/AC14",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R26, WRF-R31",
+   "level": "info"
+  },
+  {
+   "id": "US-15/AC15",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R24, FLOW.07",
+   "level": "info"
+  },
+  {
+   "id": "US-15/AC16",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R26, WRF-R89",
+   "level": "info"
+  },
+  {
+   "id": "US-15/AC17",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R26, WRF-R88",
+   "level": "info"
+  },
+  {
+   "id": "US-15/AC18",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R26",
+   "level": "info"
+  },
+  {
+   "id": "US-15/AC19",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: FLOW.07, WRF-R26",
+   "level": "info"
+  },
+  {
+   "id": "US-15/AC19",
+   "check": "AC-W03",
+   "detail": "optional or open wording: may",
+   "evidence": "And 1 of them is in a folder where the user may not delete",
+   "level": "pointer"
+  },
+  {
+   "id": "US-15/AC20",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R46",
+   "level": "info"
+  },
+  {
+   "id": "US-16/AC1",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R03, WRF-R61",
+   "level": "info"
+  },
+  {
+   "id": "US-16/AC2",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R13, WRF-R63",
+   "level": "info"
+  },
+  {
+   "id": "US-16/AC3",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R14, FLOW.05",
+   "level": "info"
+  },
+  {
+   "id": "US-16/AC4",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R14, FLOW.05",
+   "level": "info"
+  },
+  {
+   "id": "US-16/AC5",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R14",
+   "level": "info"
+  },
+  {
+   "id": "US-16/AC6",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R14",
+   "level": "info"
+  },
+  {
+   "id": "US-16/AC7",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R03",
+   "level": "info"
+  },
+  {
+   "id": "US-16/AC8",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R63",
+   "level": "info"
+  },
+  {
+   "id": "US-16/AC9",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R37",
+   "level": "info"
+  },
+  {
+   "id": "US-16/AC10",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R30, FLOW.05",
+   "level": "info"
+  },
+  {
+   "id": "US-16/AC11",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R30",
+   "level": "info"
+  },
+  {
+   "id": "US-16/AC12",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R16, FLOW.05",
+   "level": "info"
+  },
+  {
+   "id": "US-16/AC13",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R16, FLOW.05",
+   "level": "info"
+  },
+  {
+   "id": "US-16/AC14",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R05, WRF-R36",
+   "level": "info"
+  },
+  {
+   "id": "US-16/AC15",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R30",
+   "level": "info"
+  },
+  {
+   "id": "US-16/AC16",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R14, WRF-R52",
+   "level": "info"
+  },
+  {
+   "id": "US-16/AC17",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R52",
+   "level": "info"
+  },
+  {
+   "id": "US-16/AC18",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R14",
+   "level": "info"
+  },
+  {
+   "id": "US-16/AC19",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R13",
+   "level": "info"
+  },
+  {
+   "id": "US-16/AC20",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R61, WRF-R92, FLOW.02",
+   "level": "info"
+  },
+  {
+   "id": "US-16/AC21",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R92, WRF-R37",
+   "level": "info"
+  },
+  {
+   "id": "US-16/AC22",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R92",
+   "level": "info"
+  },
+  {
+   "id": "US-16/AC23",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R36",
+   "level": "info"
+  },
+  {
+   "id": "US-16/AC24",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R30",
+   "level": "info"
+  },
+  {
+   "id": "US-16/AC25",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R44, WRF-R52",
+   "level": "info"
+  },
+  {
+   "id": "US-17/AC1",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R13, WRF-R15",
+   "level": "info"
+  },
+  {
+   "id": "US-17/AC2",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R88",
+   "level": "info"
+  },
+  {
+   "id": "US-17/AC3",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R15, FLOW.05",
+   "level": "info"
+  },
+  {
+   "id": "US-17/AC4",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R15",
+   "level": "info"
+  },
+  {
+   "id": "US-17/AC5",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R89, WRF-R53",
+   "level": "info"
+  },
+  {
+   "id": "US-17/AC6",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R89",
+   "level": "info"
+  },
+  {
+   "id": "US-17/AC7",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R88, WRF-R37",
+   "level": "info"
+  },
+  {
+   "id": "US-17/AC8",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R88",
+   "level": "info"
+  },
+  {
+   "id": "US-17/AC9",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R30, FLOW.05",
+   "level": "info"
+  },
+  {
+   "id": "US-17/AC10",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R49, FLOW.17",
+   "level": "info"
+  },
+  {
+   "id": "US-17/AC11",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R88",
+   "level": "info"
+  },
+  {
+   "id": "US-17/AC11",
+   "check": "AC-W01",
+   "detail": "vague word: clear",
+   "evidence": "Given the user started a new conversation with `/clear` in a Claude tab, and then quit Werf",
+   "level": "pointer"
+  },
+  {
+   "id": "US-17/AC11",
+   "check": "AC-W01",
+   "detail": "vague word: clear",
+   "evidence": "Then the newest conversation goes on, not the one from before `/clear`",
+   "level": "pointer"
+  },
+  {
+   "id": "US-17/AC12",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R89, WRF-R52",
+   "level": "info"
+  },
+  {
+   "id": "US-17/AC13",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R30, WRF-R88",
+   "level": "info"
+  },
+  {
+   "id": "US-17/AC14",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R89",
+   "level": "info"
+  },
+  {
+   "id": "US-17/AC15",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R30",
+   "level": "info"
+  },
+  {
+   "id": "US-17/AC16",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R89",
+   "level": "info"
+  },
+  {
+   "id": "US-18/AC1",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R85, WRF-R66",
+   "level": "info"
+  },
+  {
+   "id": "US-18/AC2",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R85",
+   "level": "info"
+  },
+  {
+   "id": "US-18/AC3",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R85, WRF-R89",
+   "level": "info"
+  },
+  {
+   "id": "US-18/AC4",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R85",
+   "level": "info"
+  },
+  {
+   "id": "US-18/AC5",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R85",
+   "level": "info"
+  },
+  {
+   "id": "US-18/AC6",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R85",
+   "level": "info"
+  },
+  {
+   "id": "US-18/AC7",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R85, FLOW.17",
+   "level": "info"
+  },
+  {
+   "id": "US-18/AC8",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R89",
+   "level": "info"
+  },
+  {
+   "id": "US-18/AC9",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R89",
+   "level": "info"
+  },
+  {
+   "id": "US-18/AC10",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R85",
+   "level": "info"
+  },
+  {
+   "id": "US-18/AC11",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R85",
+   "level": "info"
+  },
+  {
+   "id": "US-18/AC12",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R66, WRF-R85",
+   "level": "info"
+  },
+  {
+   "id": "US-19/AC1",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R82, FLOW.17",
+   "level": "info"
+  },
+  {
+   "id": "US-19/AC2",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R82, WRF-R53",
+   "level": "info"
+  },
+  {
+   "id": "US-19/AC2",
+   "check": "AC-W05",
+   "detail": "a limit or time without a value",
+   "evidence": "Then the answer has its path, name, size, date and kind, and nothing of its contents",
+   "level": "pointer"
+  },
+  {
+   "id": "US-19/AC3",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R82, FLOW.17",
+   "level": "info"
+  },
+  {
+   "id": "US-19/AC4",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R82",
+   "level": "info"
+  },
+  {
+   "id": "US-19/AC5",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R82",
+   "level": "info"
+  },
+  {
+   "id": "US-19/AC6",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R82",
+   "level": "info"
+  },
+  {
+   "id": "US-19/AC7",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R82",
+   "level": "info"
+  },
+  {
+   "id": "US-19/AC8",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R82, FLOW.17",
+   "level": "info"
+  },
+  {
+   "id": "US-19/AC9",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R82",
+   "level": "info"
+  },
+  {
+   "id": "US-19/AC10",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R82",
+   "level": "info"
+  },
+  {
+   "id": "US-19/AC11",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R82",
+   "level": "info"
+  },
+  {
+   "id": "US-19/AC12",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R52",
+   "level": "info"
+  },
+  {
+   "id": "US-19/AC13",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R52, WRF-R82",
+   "level": "info"
+  },
+  {
+   "id": "US-19/AC14",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R52",
+   "level": "info"
+  },
+  {
+   "id": "US-19/AC14",
+   "check": "AC-W03",
+   "detail": "optional or open wording: may",
+   "evidence": "Then a session in A is not allowed, and one notice asks whether A may stay on the list, with \"Allow\" and \"Remove\"",
+   "level": "pointer"
+  },
+  {
+   "id": "US-19/AC15",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R82",
+   "level": "info"
+  },
+  {
+   "id": "US-19/AC15",
+   "check": "AC-W01",
+   "detail": "vague word: clear",
+   "evidence": "When the session starts a new conversation with `/clear` and asks again",
+   "level": "pointer"
+  },
+  {
+   "id": "US-19/AC16",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R82",
+   "level": "info"
+  },
+  {
+   "id": "US-19/AC17",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R82, FLOW.17",
+   "level": "info"
+  },
+  {
+   "id": "US-19/AC18",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R82",
+   "level": "info"
+  },
+  {
+   "id": "US-19/AC19",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R82",
+   "level": "info"
+  },
+  {
+   "id": "US-19/AC20",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R83, WRF-R52",
+   "level": "info"
+  },
+  {
+   "id": "US-20/AC1",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R83, FLOW.17",
+   "level": "info"
+  },
+  {
+   "id": "US-20/AC2",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R83",
+   "level": "info"
+  },
+  {
+   "id": "US-20/AC3",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R83, WRF-R73",
+   "level": "info"
+  },
+  {
+   "id": "US-20/AC4",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R83, WRF-R73",
+   "level": "info"
+  },
+  {
+   "id": "US-20/AC5",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R83, WRF-R32",
+   "level": "info"
+  },
+  {
+   "id": "US-20/AC6",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R83, FLOW.17",
+   "level": "info"
+  },
+  {
+   "id": "US-20/AC7",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R83",
+   "level": "info"
+  },
+  {
+   "id": "US-20/AC8",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R83",
+   "level": "info"
+  },
+  {
+   "id": "US-20/AC9",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R83, WRF-R26",
+   "level": "info"
+  },
+  {
+   "id": "US-20/AC10",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R26",
+   "level": "info"
+  },
+  {
+   "id": "US-20/AC11",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R83, FLOW.17",
+   "level": "info"
+  },
+  {
+   "id": "US-20/AC12",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R83, FLOW.17",
+   "level": "info"
+  },
+  {
+   "id": "US-20/AC13",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: FLOW.17, WRF-R83",
+   "level": "info"
+  },
+  {
+   "id": "US-20/AC14",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R83, WRF-R52",
+   "level": "info"
+  },
+  {
+   "id": "US-20/AC15",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R83, WRF-R52",
+   "level": "info"
+  },
+  {
+   "id": "US-20/AC16",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R53, WRF-R73, WRF-R83",
+   "level": "info"
+  },
+  {
+   "id": "US-20/AC17",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R83",
+   "level": "info"
+  },
+  {
+   "id": "US-20/AC18",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R83, WRF-R31",
+   "level": "info"
+  },
+  {
+   "id": "US-20/AC19",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R83",
+   "level": "info"
+  },
+  {
+   "id": "US-20/AC19",
+   "check": "AC-W05",
+   "detail": "a limit or time without a value",
+   "evidence": "When the session sorts that tab by size",
+   "level": "pointer"
+  },
+  {
+   "id": "US-20/AC19",
+   "check": "AC-W05",
+   "detail": "a limit or time without a value",
+   "evidence": "Then the tab is sorted by size, and the tabs of the user are unchanged",
+   "level": "pointer"
+  },
+  {
+   "id": "US-20/AC20",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R83",
+   "level": "info"
+  },
+  {
+   "id": "US-20/AC21",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R83",
+   "level": "info"
+  },
+  {
+   "id": "US-20/AC22",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R83",
+   "level": "info"
+  },
+  {
+   "id": "US-20/AC23",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R31, WRF-R83",
+   "level": "info"
+  },
+  {
+   "id": "US-20/AC24",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R30, WRF-R83",
+   "level": "info"
+  },
+  {
+   "id": "US-20/AC25",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R83",
+   "level": "info"
+  },
+  {
+   "id": "US-21/AC1",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R84, FLOW.18",
+   "level": "info"
+  },
+  {
+   "id": "US-21/AC2",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R84",
+   "level": "info"
+  },
+  {
+   "id": "US-21/AC3",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R84, WRF-R73",
+   "level": "info"
+  },
+  {
+   "id": "US-21/AC4",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R84",
+   "level": "info"
+  },
+  {
+   "id": "US-21/AC5",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R84",
+   "level": "info"
+  },
+  {
+   "id": "US-21/AC6",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R84",
+   "level": "info"
+  },
+  {
+   "id": "US-21/AC7",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R84",
+   "level": "info"
+  },
+  {
+   "id": "US-21/AC8",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R84, FLOW.18",
+   "level": "info"
+  },
+  {
+   "id": "US-21/AC9",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R84, FLOW.18",
+   "level": "info"
+  },
+  {
+   "id": "US-21/AC10",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R84",
+   "level": "info"
+  },
+  {
+   "id": "US-21/AC11",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R84, WRF-R32",
+   "level": "info"
+  },
+  {
+   "id": "US-21/AC12",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R84",
+   "level": "info"
+  },
+  {
+   "id": "US-21/AC13",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R84",
+   "level": "info"
+  },
+  {
+   "id": "US-21/AC14",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R84, WRF-R27",
+   "level": "info"
+  },
+  {
+   "id": "US-21/AC15",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R84",
+   "level": "info"
+  },
+  {
+   "id": "US-21/AC16",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R84",
+   "level": "info"
+  },
+  {
+   "id": "US-21/AC17",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R84",
+   "level": "info"
+  },
+  {
+   "id": "US-21/AC18",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R84",
+   "level": "info"
+  },
+  {
+   "id": "US-21/AC19",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R84",
+   "level": "info"
+  },
+  {
+   "id": "US-21/AC20",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R84",
+   "level": "info"
+  },
+  {
+   "id": "US-21/AC21",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R84, WRF-R28",
+   "level": "info"
+  },
+  {
+   "id": "US-21/AC22",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R84, WRF-R51",
+   "level": "info"
+  },
+  {
+   "id": "US-21/AC23",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: A12, WRF-R84",
+   "level": "info"
+  },
+  {
+   "id": "US-22/AC1",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R44, WRF-R16",
+   "level": "info"
+  },
+  {
+   "id": "US-22/AC2",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R48, WRF-R25",
+   "level": "info"
+  },
+  {
+   "id": "US-22/AC3",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R49",
+   "level": "info"
+  },
+  {
+   "id": "US-22/AC4",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R47",
+   "level": "info"
+  },
+  {
+   "id": "US-22/AC5",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R53",
+   "level": "info"
+  },
+  {
+   "id": "US-22/AC6",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R58, NAT-11",
+   "level": "info"
+  },
+  {
+   "id": "US-22/AC7",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R56",
+   "level": "info"
+  },
+  {
+   "id": "US-22/AC8",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: D24",
+   "level": "info"
+  },
+  {
+   "id": "US-22/AC9",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R58, WRF-R53",
+   "level": "info"
+  },
+  {
+   "id": "US-22/AC10",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R48",
+   "level": "info"
+  },
+  {
+   "id": "US-22/AC11",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R36, WRF-R56",
+   "level": "info"
+  },
+  {
+   "id": "US-22/AC12",
+   "check": "AC-S10",
+   "detail": "1 lines of text outside the clauses (notes, tables, lists)",
+   "evidence": "Traces to: WRF-R55",
    "level": "info"
   }
  ]

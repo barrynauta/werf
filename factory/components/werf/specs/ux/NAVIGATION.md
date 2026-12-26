@@ -113,3 +113,46 @@ Every action has a line in the menu bar and in the one bar (`>`), so every actio
 - **With macOS:** compared by hand with the start values of macOS for Spotlight, input sources, Mission Control, screenshots, the Dock, lock screen, log out, emoji, look up, zoom and tiling of windows. No clash, with one exception: on a Mac keyboard F5 is Dictation and F6 is Do Not Disturb, unless Fn is held or the setting "Use F1, F2, etc. as standard function keys" is on (U1). In SC9 Werf refuses the keys that macOS keeps for itself.
 - **Kept free for later phases**, from the mock-up: Cmd-B (stack), Cmd-J (lower area), Option-1 to Option-3 (lenses).
 - On some keyboards, such as Belgian and German, `\`, `[` and `]` need Option. There the user picks another key in SC9.
+
+## 5. Build phase 2
+
+```mermaid
+flowchart LR
+  w[SC1 Window] -->|Cmd-J| low[SC11 Lower area] -->|Cmd-J| w
+  w -->|click on the boat| boat[SC10 Boat] --> w
+  boat -->|Launch, items from Claude| d10[D10] --> run[runs, or SC5]
+  boat -->|Launch| run
+  boat -->|Send to Claude| low
+  w -->|click on a session| low
+  w -->|session elsewhere, not connected| d11[D11 Connect Claude]
+  note[Notice: a session proposes] -->|Look| ghost[SC5 Ghost files]
+  ghost -->|Enter| run
+  ghost -->|Esc| w
+  low -->|What Changed| chg[SC13 What Claude changed] -->|Put Back| ghost
+  low -->|close a tab with a program| d9[D9] --> low
+  set[SC9 Settings] --> d11
+```
+
+**Areas.** The order of section 2 becomes: toolbar, places, sidebar, boat, Trash, left pane, right pane, left half and right half of the lower area, notices, status line.
+
+| In | Arrows | Enter or Space | Tab |
+|---|---|---|---|
+| Boat | Left and Right between the load and "Launch" | opens the panel or the menu | back to the active pane |
+| Session list | as the sidebar | as a click | back to the active pane |
+| Terminal, Claude tab | belong to the program | belong to the program | belongs to the program |
+| Claude tab that has stopped or ended | no use | Enter presses its button | next control |
+| Panel of SC13 | Up and Down through the items | Space on a button | next control |
+
+| Action | Key | Where | From |
+|---|---|---|---|
+| Put on the Boat | Cmd-B | pane | mock-up |
+| Lower area | Cmd-J | window | mock-up, US-16 |
+| New Claude Tab | Option-Cmd-J | window | this step |
+| New Tab, Close Tab | Cmd-T, Cmd-W | now also the lower area, when it has the keyboard | this step |
+| Next Tab, Previous Tab | Ctrl-Tab, Ctrl-Shift-Tab | the same | this step |
+
+**In a terminal** Werf keeps only its keys with Cmd, and Ctrl-Tab. Every other key goes to the program, also Esc, Tab, Enter, F5 and F6. Cmd-C, Cmd-V and Cmd-A are for the text there. Cmd-Z, Cmd-X, Cmd-D, Cmd-B and the keys with Backspace do nothing there, so no file changes by a key that was meant for the text (P7). Cmd-K opens the one bar. Opening a folder or a notice that appears never moves the keyboard into or out of a terminal. Ghost files that the user asked for, by a drop, "Look", "Launch" or "Put Back", always take it to the active pane, so Enter is never typed into a shell.
+
+**Without a key at the start:** Split the Lower Area, Close This Half, Stay in This Folder, New Terminal Tab, Open in the external terminal, What Claude Changed, Continue Claude (`cmd.continue`), New Claude Session in This Folder (`cmd.newSessionHere`), Launch and its actions, Empty the Boat. All are in the menu bar and in the one bar.
+
+**Checked for clashes:** Cmd-B, Cmd-J and Option-Cmd-J stand once in the tables, and macOS does not use them.

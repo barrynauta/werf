@@ -1,10 +1,10 @@
 {
  "summary": {
   "component": "werf",
-  "stories": 14,
+  "stories": 22,
   "stories_replaced": 0,
   "stories_without_ac": 0,
-  "acs_live": 263,
+  "acs_live": 416,
   "acs_struck": 0,
   "acs_label_derived": 0,
   "acs_incomplete": 0,
@@ -8170,6 +8170,4618 @@
    ],
    "refs": {
     "stories": [],
+    "paths": [],
+    "method_paths": [],
+    "bp_steps": [],
+    "api_method_paths": [],
+    "operations": []
+   }
+  },
+  {
+   "key": "US-15",
+   "title": "[macOS] Collect files on the boat and launch them",
+   "kind": "",
+   "replaced": false,
+   "status": "Draft",
+   "type": "Story",
+   "source": "step 3 of Werf, build phase 2",
+   "file": "components/werf/specs/stories/US-15.md",
+   "user_story": {
+    "as a": "user",
+    "i want": "to put items from several folders on the boat and then do one thing with all of them",
+    "so that": "I do not have to repeat the same step in every folder."
+   },
+   "acs": [
+    {
+     "label": "AC1",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC1 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the boat is empty, and 2 files are selected in a pane",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user drags them onto the boat",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the boat says that it holds 2 items, with their total size",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "both files are still in their folder",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R24, WRF-R76"
+     ],
+     "id": "US-15/AC1"
+    },
+    {
+     "label": "AC2",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC2 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "2 files in one folder are on the boat",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user adds 1 file from another folder with \"Put on the Boat\"",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the boat holds 3 items",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R24"
+     ],
+     "id": "US-15/AC2"
+    },
+    {
+     "label": "AC3",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC3 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "3 items are on the boat",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user quits Werf and opens it again",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the same 3 items are on the boat",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R25"
+     ],
+     "id": "US-15/AC3"
+    },
+    {
+     "label": "AC4",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC4 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "3 items from two folders are on the boat, and a third folder is open in the active pane",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user picks \"Move here\" under \"Launch\"",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the 3 items are in the third folder",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "the boat is empty",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R26, FLOW.07"
+     ],
+     "id": "US-15/AC4"
+    },
+    {
+     "label": "AC5",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC5 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "3 items are on the boat, and another folder is open in the active pane",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user picks \"Copy here\" under \"Launch\"",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the folder has a copy of the 3 items, and the originals are in their place",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "the 3 items are still on the boat",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R26"
+     ],
+     "id": "US-15/AC5"
+    },
+    {
+     "label": "AC6",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC6 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "3 items from two folders were moved with \"Move here\"",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user presses Cmd-Z",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the 3 items are back in their own folders",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R26, WRF-R32"
+     ],
+     "id": "US-15/AC6"
+    },
+    {
+     "label": "AC7",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC7 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "3 items are on the boat",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "one of them was deleted by another program",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user picks \"Move here\"",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the 2 others are moved",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "the third is shown as missing and is named in the result",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R24, FLOW.07"
+     ],
+     "id": "US-15/AC7"
+    },
+    {
+     "label": "AC8",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC8 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "2 items are on the boat, and one Claude tab is open, with an empty prompt",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user picks \"Send to Claude\"",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the 2 paths stand at the prompt as text",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "nothing is sent until the user presses Enter there",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R26, WRF-R53"
+     ],
+     "id": "US-15/AC8"
+    },
+    {
+     "label": "AC9",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC9 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "2 files are on the boat",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user picks \"AirDrop\"",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the AirDrop window of macOS opens with the 2 files",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R26, WRF-R53"
+     ],
+     "id": "US-15/AC9"
+    },
+    {
+     "label": "AC10",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC10 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the sidebar is hidden, and 1 file is selected",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user picks \"Put on the Boat\" in the one bar",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the file is on the boat, and a message says so",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R76"
+     ],
+     "id": "US-15/AC10"
+    },
+    {
+     "label": "AC11",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC11 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the boat holds one small file",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user adds a file that brings the total size into the next step",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the boat lies one step deeper",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R76"
+     ],
+     "id": "US-15/AC11"
+    },
+    {
+     "label": "AC12",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC12 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "an item is already on the boat",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user drops it there again",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the boat holds it once",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R24"
+     ],
+     "id": "US-15/AC12"
+    },
+    {
+     "label": "AC13",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC13 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "3 items are on the boat",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user takes 1 item off the boat",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the boat holds 2 items, and all 3 files are still in their folders",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R24"
+     ],
+     "id": "US-15/AC13"
+    },
+    {
+     "label": "AC14",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC14 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "an item on the boat has the same name as an item in the open folder",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user picks \"Move here\"",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "ghost files show the clash, and nothing changes before every clash has a choice",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R26, WRF-R31"
+     ],
+     "id": "US-15/AC14"
+    },
+    {
+     "label": "AC15",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC15 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "2 items on an external disk are on the boat",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user ejects the disk",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "both items stay on the boat, shown as missing",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R24, FLOW.07"
+     ],
+     "id": "US-15/AC15"
+    },
+    {
+     "label": "AC16",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC16 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "2 items are on the boat, and Claude asks a question in its tab",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user picks \"Send to Claude\"",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the 2 paths are copied, a message says so, and the question is still open",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R26, WRF-R89"
+     ],
+     "id": "US-15/AC16"
+    },
+    {
+     "label": "AC17",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC17 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "2 items are on the boat, and no Claude tab is open",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user picks \"Send to Claude\"",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "Werf offers to open a Claude tab in the folder in view, and starts none before the user's yes",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R26, WRF-R88"
+     ],
+     "id": "US-15/AC17"
+    },
+    {
+     "label": "AC18",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC18 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "2 items are on the boat, and two Claude tabs wait at an empty prompt",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user picks \"Send to Claude\"",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the paths stand at the prompt of the tab that was used last, and that tab is in front",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "a message names the session and the number of items, and nothing is sent",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R26"
+     ],
+     "id": "US-15/AC18"
+    },
+    {
+     "label": "AC19",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC19 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "3 items are on the boat",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "1 of them is in a folder where the user may not delete",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user picks \"Move here\"",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the 2 others are moved",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "the third is still on the boat and in its folder, and the result names it with the reason",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: FLOW.07, WRF-R26"
+     ],
+     "id": "US-15/AC19"
+    },
+    {
+     "label": "AC20",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC20 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "200 items are on the boat",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user picks \"Move here\"",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the 200 items are in the open folder",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R46"
+     ],
+     "id": "US-15/AC20"
+    }
+   ],
+   "refs": {
+    "stories": [
+     "US-17",
+     "US-18"
+    ],
+    "paths": [],
+    "method_paths": [],
+    "bp_steps": [],
+    "api_method_paths": [],
+    "operations": []
+   }
+  },
+  {
+   "key": "US-16",
+   "title": "[macOS] A terminal under the panes",
+   "kind": "",
+   "replaced": false,
+   "status": "Draft",
+   "type": "Story",
+   "source": "step 3 of Werf, build phase 2",
+   "file": "components/werf/specs/stories/US-16.md",
+   "user_story": {
+    "as a": "user",
+    "i want": "a terminal in the window that goes along with the folder I look at",
+    "so that": "I can type a command where my files are, without another app and without `cd`."
+   },
+   "acs": [
+    {
+     "label": "AC1",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC1 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "Werf runs for the first time",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user looks at the window",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "there is no lower area",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R03, WRF-R61"
+     ],
+     "id": "US-16/AC1"
+    },
+    {
+     "label": "AC2",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC2 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the lower area is hidden, and a folder is open in the active pane",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user presses Cmd-J",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the lower area opens with a terminal on the left, with the user's own shell in that folder",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R13, WRF-R63"
+     ],
+     "id": "US-16/AC2"
+    },
+    {
+     "label": "AC3",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC3 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a terminal waits at an empty prompt",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user opens another folder in the active pane",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "`pwd` in the terminal gives that folder",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R14, FLOW.05"
+     ],
+     "id": "US-16/AC3"
+    },
+    {
+     "label": "AC4",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC4 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a command runs in the terminal",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user opens another folder in the active pane",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "nothing is typed into the command",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "the terminal is in the new folder when the prompt is back",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R14, FLOW.05"
+     ],
+     "id": "US-16/AC4"
+    },
+    {
+     "label": "AC5",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC5 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the user has typed half a command and not pressed Enter",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user opens another folder in the active pane",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the typed text is unchanged, and the terminal stays in its folder",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R14"
+     ],
+     "id": "US-16/AC5"
+    },
+    {
+     "label": "AC6",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC6 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a terminal tab is set to stay in its folder",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user opens another folder in the active pane",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "`pwd` in that terminal gives the old folder",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R14"
+     ],
+     "id": "US-16/AC6"
+    },
+    {
+     "label": "AC7",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC7 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "one terminal tab is open",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user opens a second terminal tab",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "both tabs have a shell of their own, and a command in the first one goes on",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R03"
+     ],
+     "id": "US-16/AC7"
+    },
+    {
+     "label": "AC8",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC8 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the lower area has one half",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user splits it",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "there are two halves side by side, each with its own tabs",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R63"
+     ],
+     "id": "US-16/AC8"
+    },
+    {
+     "label": "AC9",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC9 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "two terminal tabs are open in two folders, and nothing runs in them",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user quits Werf and opens it again",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "there are two terminal tabs with a new shell in the same two folders",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R37"
+     ],
+     "id": "US-16/AC9"
+    },
+    {
+     "label": "AC10",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC10 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a program runs in a terminal tab",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user quits Werf",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "one question names the program and its tab, and Cancel leaves the program running",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R30, FLOW.05"
+     ],
+     "id": "US-16/AC10"
+    },
+    {
+     "label": "AC11",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC11 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a program runs in a terminal tab",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user closes the window",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the program goes on, and it is there when the window comes back",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R30"
+     ],
+     "id": "US-16/AC11"
+    },
+    {
+     "label": "AC12",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC12 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "Warp is chosen as the external terminal",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user picks \"Open in Warp\" on a folder",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "Warp comes to the front at that folder",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R16, FLOW.05"
+     ],
+     "id": "US-16/AC12"
+    },
+    {
+     "label": "AC13",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC13 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the chosen external terminal is not installed",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user picks \"Open in\" on a folder",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "Werf says so and offers a terminal that is installed",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R16, FLOW.05"
+     ],
+     "id": "US-16/AC13"
+    },
+    {
+     "label": "AC14",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC14 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the keyboard is in the terminal",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user presses Tab",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the shell gets the Tab, and the active pane does not change",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R05, WRF-R36"
+     ],
+     "id": "US-16/AC14"
+    },
+    {
+     "label": "AC15",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC15 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a program runs in a terminal tab",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user closes that tab",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "Werf names the program and asks before it ends it",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R30"
+     ],
+     "id": "US-16/AC15"
+    },
+    {
+     "label": "AC16",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC16 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a folder has a name that holds a command, such as `$(touch x)`",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user opens it in the active pane while the terminal waits",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the terminal is in that folder, and no command was run",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R14, WRF-R52"
+     ],
+     "id": "US-16/AC16"
+    },
+    {
+     "label": "AC17",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC17 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "Werf has Full Disk Access, and the setting that gives it to terminal programs is off",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user reads a file in the terminal that needs that access",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "macOS refuses it, as in a terminal without that access",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R52"
+     ],
+     "id": "US-16/AC17"
+    },
+    {
+     "label": "AC18",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC18 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the user's shell is not zsh",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user opens a terminal tab",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the shell works, and a quiet line says that it does not follow the folder",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R14"
+     ],
+     "id": "US-16/AC18"
+    },
+    {
+     "label": "AC19",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC19 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a program has written the numbers 1 to 200,000 in a terminal tab, one per line",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user scrolls to the top",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the first full line there is a number from 189,900 to 190,100",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R13"
+     ],
+     "id": "US-16/AC19"
+    },
+    {
+     "label": "AC20",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC20 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the lower area is shown, with a program that runs in its terminal",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user clicks the button for the lower area in the toolbar",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the area is hidden, the button shows that it is off",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "the program goes on",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R61, WRF-R92, FLOW.02"
+     ],
+     "id": "US-16/AC20"
+    },
+    {
+     "label": "AC21",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC21 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the user made the lower area higher and its left half wider",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user quits Werf and opens it again",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the lower area is there with the same height and halves",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R92, WRF-R37"
+     ],
+     "id": "US-16/AC21"
+    },
+    {
+     "label": "AC22",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC22 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the lower area has another height than at the first start",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user double clicks its top edge",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "it has the height of the first start",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R92"
+     ],
+     "id": "US-16/AC22"
+    },
+    {
+     "label": "AC23",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC23 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the keyboard is in the terminal",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user presses the key for the previous area",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the active pane or the area before the terminal has the keyboard, and the shell got nothing",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R36"
+     ],
+     "id": "US-16/AC23"
+    },
+    {
+     "label": "AC24",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC24 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a program runs in a terminal tab, and the quit question is shown",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user picks \"Quit Now\"",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the program and Werf have ended within 10 seconds",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R30"
+     ],
+     "id": "US-16/AC24"
+    },
+    {
+     "label": "AC25",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC25 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the setting that gives terminal programs Werf's Full Disk Access is off",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user switches it on with a real click and opens a new terminal tab",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "a program in that tab can read a file that needs that access",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R44, WRF-R52"
+     ],
+     "id": "US-16/AC25"
+    }
+   ],
+   "refs": {
+    "stories": [],
+    "paths": [],
+    "method_paths": [],
+    "bp_steps": [],
+    "api_method_paths": [],
+    "operations": []
+   }
+  },
+  {
+   "key": "US-17",
+   "title": "[macOS] Claude in a tab, where my files are",
+   "kind": "",
+   "replaced": false,
+   "status": "Draft",
+   "type": "Story",
+   "source": "step 3 of Werf, build phase 2",
+   "file": "components/werf/specs/stories/US-17.md",
+   "user_story": {
+    "as a": "user",
+    "i want": "to start Claude in the folder I look at and to give it files by dragging them",
+    "so that": "I can ask about my files without typing paths."
+   },
+   "acs": [
+    {
+     "label": "AC1",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC1 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a folder is open in the active pane",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user picks \"New Claude tab\"",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "a tab opens in the lower area with Claude Code in that folder",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R13, WRF-R15"
+     ],
+     "id": "US-17/AC1"
+    },
+    {
+     "label": "AC2",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC2 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "Claude Code is installed, and Werf had no Claude tab",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user opens Werf and its lower area",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "no Claude session starts",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R88"
+     ],
+     "id": "US-17/AC2"
+    },
+    {
+     "label": "AC3",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC3 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a Claude tab runs in folder A",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user opens folder B in the active pane",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the session stays in folder A",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "a quiet line in the tab offers to start a new session in B",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R15, FLOW.05"
+     ],
+     "id": "US-17/AC3"
+    },
+    {
+     "label": "AC4",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC4 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the quiet line offers a new session in folder B",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user picks \"New Session\"",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "a new Claude tab runs in B, and the tab in A goes on",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R15"
+     ],
+     "id": "US-17/AC4"
+    },
+    {
+     "label": "AC5",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC5 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a Claude tab waits at its prompt, and 2 files are selected",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user drags them onto the tab",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the 2 paths stand at the prompt, one per item",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "nothing is sent, and the files are still in their folder",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R89, WRF-R53"
+     ],
+     "id": "US-17/AC5"
+    },
+    {
+     "label": "AC6",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC6 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "Claude asks a question in the tab, such as for a permission",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user drags a file onto the tab",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the path is copied, a message says so, and the question is still open",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R89"
+     ],
+     "id": "US-17/AC6"
+    },
+    {
+     "label": "AC7",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC7 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a Claude tab was open when Werf was quit",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user opens Werf again",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the tab is there, stopped, with a button to continue",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R88, WRF-R37"
+     ],
+     "id": "US-17/AC7"
+    },
+    {
+     "label": "AC8",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC8 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a stopped Claude tab with a button to continue",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user presses the button",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the same conversation goes on in that tab",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R88"
+     ],
+     "id": "US-17/AC8"
+    },
+    {
+     "label": "AC9",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC9 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "Claude is working in a tab",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user quits Werf",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the quit question names that session and its folder",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R30, FLOW.05"
+     ],
+     "id": "US-17/AC9"
+    },
+    {
+     "label": "AC10",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC10 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "Claude Code is not installed",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user picks \"New Claude tab\"",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "Werf says that Claude Code is not found, and everything else works",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R49, FLOW.17"
+     ],
+     "id": "US-17/AC10"
+    },
+    {
+     "label": "AC11",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC11 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the user started a new conversation with `/clear` in a Claude tab, and then quit Werf",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user opens Werf and presses the button to continue",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the newest conversation goes on, not the one from before `/clear`",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R88"
+     ],
+     "id": "US-17/AC11"
+    },
+    {
+     "label": "AC12",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC12 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a file has a line end in its name",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user drags it onto a Claude tab",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "its path is copied and not placed at the prompt, and a message says so",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R89, WRF-R52"
+     ],
+     "id": "US-17/AC12"
+    },
+    {
+     "label": "AC13",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC13 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "Claude waits at its prompt with no question open, and nothing else runs",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user quits Werf",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "Werf ends without a question",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R30, WRF-R88"
+     ],
+     "id": "US-17/AC13"
+    },
+    {
+     "label": "AC14",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC14 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "Claude is working in a tab, with no question open",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user drags a file onto the tab",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the path stands at the prompt, and the work goes on",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R89"
+     ],
+     "id": "US-17/AC14"
+    },
+    {
+     "label": "AC15",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC15 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "Claude is working in a tab",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user closes the window",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the session goes on, and its tab is there when the window comes back",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R30"
+     ],
+     "id": "US-17/AC15"
+    },
+    {
+     "label": "AC16",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC16 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the state of the session in a tab is unknown",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user drags a file onto the tab",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the path is copied, and a message says so",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R89"
+     ],
+     "id": "US-17/AC16"
+    }
+   ],
+   "refs": {
+    "stories": [
+     "US-19"
+    ],
+    "paths": [
+     "/clear"
+    ],
+    "method_paths": [],
+    "bp_steps": [],
+    "api_method_paths": [],
+    "operations": []
+   }
+  },
+  {
+   "key": "US-18",
+   "title": "[macOS] See where my Claude sessions stand",
+   "kind": "",
+   "replaced": false,
+   "status": "Draft",
+   "type": "Story",
+   "source": "step 3 of Werf, build phase 2",
+   "file": "components/werf/specs/stories/US-18.md",
+   "user_story": {
+    "as a": "user",
+    "i want": "a list of all my Claude sessions with their folder and what they are doing",
+    "so that": "I see at a glance which one waits for me."
+   },
+   "acs": [
+    {
+     "label": "AC1",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC1 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "one Claude session runs in a Werf tab and one in Warp",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user looks at the sidebar",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "both are listed, each with its folder and state",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R85, WRF-R66"
+     ],
+     "id": "US-18/AC1"
+    },
+    {
+     "label": "AC2",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC2 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a session is working",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the session ends its turn",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the list shows within 5 seconds that it waits for the user",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R85"
+     ],
+     "id": "US-18/AC2"
+    },
+    {
+     "label": "AC3",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC3 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a session in Warp is working, and Claude Code has no connection with Werf",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the session asks for a permission",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the list shows within 5 seconds that it waits for the user and asks something",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R85, WRF-R89"
+     ],
+     "id": "US-18/AC3"
+    },
+    {
+     "label": "AC4",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC4 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a session of the list runs in Warp",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user clicks it",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "its folder opens in the active pane",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R85"
+     ],
+     "id": "US-18/AC4"
+    },
+    {
+     "label": "AC5",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC5 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a session of the list runs in a Werf tab, and another tab is in front",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user clicks it",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "its folder opens in the active pane, and its tab comes to the front",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R85"
+     ],
+     "id": "US-18/AC5"
+    },
+    {
+     "label": "AC6",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC6 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a session ended 1 hour ago",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user looks at the list",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "it is there as finished",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R85"
+     ],
+     "id": "US-18/AC6"
+    },
+    {
+     "label": "AC7",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC7 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the session files cannot be read",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user looks at the list",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "one line says that the sessions cannot be read, and the rest of Werf works",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R85, FLOW.17"
+     ],
+     "id": "US-18/AC7"
+    },
+    {
+     "label": "AC8",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC8 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a session runs in Warp",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user drags a file onto it in the sidebar",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the path is copied, and a message says so",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R89"
+     ],
+     "id": "US-18/AC8"
+    },
+    {
+     "label": "AC9",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC9 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a session waits at its prompt in a Werf tab that is not in front",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user drags a file onto it in the sidebar",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "its tab comes to the front with the path at the prompt",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R89"
+     ],
+     "id": "US-18/AC9"
+    },
+    {
+     "label": "AC10",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC10 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a session ended more than 24 hours ago",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user looks at the list",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "it is not there",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R85"
+     ],
+     "id": "US-18/AC10"
+    },
+    {
+     "label": "AC11",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC11 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a session file holds a state that Werf does not know",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user looks at the list",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "that session is shown as unknown, and the others are right",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R85"
+     ],
+     "id": "US-18/AC11"
+    },
+    {
+     "label": "AC12",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC12 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the section with the sessions is shown",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user hides it",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "it is gone from the sidebar, also after a restart, and \"Show Section\" brings it back",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R66, WRF-R85"
+     ],
+     "id": "US-18/AC12"
+    }
+   ],
+   "refs": {
+    "stories": [],
+    "paths": [],
+    "method_paths": [],
+    "bp_steps": [],
+    "api_method_paths": [],
+    "operations": []
+   }
+  },
+  {
+   "key": "US-19",
+   "title": "[macOS] Claude sees what I see, after my yes",
+   "kind": "",
+   "replaced": false,
+   "status": "Draft",
+   "type": "Story",
+   "source": "step 3 of Werf, build phase 2",
+   "file": "components/werf/specs/stories/US-19.md",
+   "user_story": {
+    "as a": "user",
+    "i want": "to let a Claude session look at my panes, and to decide which session may",
+    "so that": "\"compare these two\" works, and no session looks without my knowing."
+   },
+   "acs": [
+    {
+     "label": "AC1",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC1 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "one file is selected in each pane, and a session runs in a Werf tab",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the session asks what the user sees",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "it gets the folders and tabs of both panes, the active pane, the selection, the view and the stack",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "Werf shows which session has asked",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R82, FLOW.17"
+     ],
+     "id": "US-19/AC1"
+    },
+    {
+     "label": "AC2",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC2 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a text file is selected",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "a session that is allowed asks what the user sees",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the answer has its path, name, size, date and kind, and nothing of its contents",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R82, WRF-R53"
+     ],
+     "id": "US-19/AC2"
+    },
+    {
+     "label": "AC3",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC3 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a session in Warp that the user has not allowed",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the session asks what the user sees",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "a quiet notice names the session and its folder",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "the session is told that it is not allowed yet, and gets no name and no path",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R82, FLOW.17"
+     ],
+     "id": "US-19/AC3"
+    },
+    {
+     "label": "AC4",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC4 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the notice of a session in Warp is shown",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user picks \"Allow\"",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the next question of that session gets an answer",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R82"
+     ],
+     "id": "US-19/AC4"
+    },
+    {
+     "label": "AC5",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC5 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the notice of a session in Warp is shown",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user picks \"No\"",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the session gets nothing, and it is not asked about again while it runs",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R82"
+     ],
+     "id": "US-19/AC5"
+    },
+    {
+     "label": "AC6",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC6 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the user allowed a session in Warp, and that session has ended",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "a new session starts there and asks",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the notice is shown again",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R82"
+     ],
+     "id": "US-19/AC6"
+    },
+    {
+     "label": "AC7",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC7 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the user picked \"Always allow for this folder\" for folder A",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "a new session that started in A asks",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "it gets an answer without a notice",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R82"
+     ],
+     "id": "US-19/AC7"
+    },
+    {
+     "label": "AC8",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC8 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the connection for sessions outside Werf is not set up",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user picks \"Connect Claude\" in the settings",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "Werf shows the commands and the entries it will add to Claude Code, and adds nothing before the user's yes",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R82, FLOW.17"
+     ],
+     "id": "US-19/AC8"
+    },
+    {
+     "label": "AC9",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC9 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the connection is set up",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user takes it out in the settings",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the settings of Claude Code are as they were before, apart from what the user changed there",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R82"
+     ],
+     "id": "US-19/AC9"
+    },
+    {
+     "label": "AC10",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC10 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "two sessions are allowed",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user turns the connection off in the settings",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "both get the answer that the connection is off",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R82"
+     ],
+     "id": "US-19/AC10"
+    },
+    {
+     "label": "AC11",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC11 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "folder A is always allowed",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "a session that started in a subfolder of A asks",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the notice is shown",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R82"
+     ],
+     "id": "US-19/AC11"
+    },
+    {
+     "label": "AC12",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC12 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a program that is not Claude Code calls the helper of Werf",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the program asks what the user sees",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the notice calls it an unknown program with its process name, and it gets nothing before a yes",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R52"
+     ],
+     "id": "US-19/AC12"
+    },
+    {
+     "label": "AC13",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC13 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the notice of a session is shown, and the setting for screen sharing and access tools is off",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "another program sends a click on \"Allow\"",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the session is not allowed, and Werf says why",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R52, WRF-R82"
+     ],
+     "id": "US-19/AC13"
+    },
+    {
+     "label": "AC14",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC14 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "folder A is not always allowed",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "another program adds A to the permissions file of Werf",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "a session in A is not allowed, and one notice asks whether A may stay on the list, with \"Allow\" and \"Remove\"",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R52"
+     ],
+     "id": "US-19/AC14"
+    },
+    {
+     "label": "AC15",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC15 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the user allowed a session in Warp",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the session starts a new conversation with `/clear` and asks again",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "it gets an answer without a notice",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R82"
+     ],
+     "id": "US-19/AC15"
+    },
+    {
+     "label": "AC16",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC16 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "Werf shows what it will add to Claude Code",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user says yes",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "exactly the shown entries are added",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "a new session in Warp can ask Werf",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R82"
+     ],
+     "id": "US-19/AC16"
+    },
+    {
+     "label": "AC17",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC17 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the connection for sessions outside Werf is not set up, and the user has not been offered it before",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user clicks a session in the sidebar that runs in Warp",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "a quiet line offers to connect it, and does not come back after a no",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R82, FLOW.17"
+     ],
+     "id": "US-19/AC17"
+    },
+    {
+     "label": "AC18",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC18 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "folder A is always allowed",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user takes A off the list in the settings",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "a new session that starts in A gets the notice",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R82"
+     ],
+     "id": "US-19/AC18"
+    },
+    {
+     "label": "AC19",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC19 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a session in Warp is allowed and still runs",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user takes back its permission",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "its next question gets no name and no path",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R82"
+     ],
+     "id": "US-19/AC19"
+    },
+    {
+     "label": "AC20",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC20 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the setting for screen sharing and access tools is on, and the notice of a session is shown",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "an access tool presses \"Allow\"",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the session is allowed",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R83, WRF-R52"
+     ],
+     "id": "US-19/AC20"
+    }
+   ],
+   "refs": {
+    "stories": [],
+    "paths": [
+     "/clear"
+    ],
+    "method_paths": [],
+    "bp_steps": [],
+    "api_method_paths": [],
+    "operations": []
+   }
+  },
+  {
+   "key": "US-20",
+   "title": "[macOS] Claude proposes, I decide",
+   "kind": "",
+   "replaced": false,
+   "status": "Draft",
+   "type": "Story",
+   "source": "step 3 of Werf, build phase 2",
+   "file": "components/werf/specs/stories/US-20.md",
+   "user_story": {
+    "as a": "user",
+    "i want": "Claude to open a folder for me and to show me a plan as ghost files",
+    "so that": "it does the thinking and nothing happens to my files without my Enter."
+   },
+   "acs": [
+    {
+     "label": "AC1",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC1 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a session is allowed",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the session shows a plan that moves 5 files",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "a notice names the session and the 5 items",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "no file is changed",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R83, FLOW.17"
+     ],
+     "id": "US-20/AC1"
+    },
+    {
+     "label": "AC2",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC2 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the notice of a plan is shown, and a file is selected in the pane",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user presses Enter",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the name of that file opens for a change, and the plan still waits",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R83"
+     ],
+     "id": "US-20/AC2"
+    },
+    {
+     "label": "AC3",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC3 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the notice of a plan is shown",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user opens it",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the 5 files are shown as ghost files with their new folders",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R83, WRF-R73"
+     ],
+     "id": "US-20/AC3"
+    },
+    {
+     "label": "AC4",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC4 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the ghost files of a plan are shown",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user presses Enter",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the 5 files are in their new folders",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "the session gets the result per item",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R83, WRF-R73"
+     ],
+     "id": "US-20/AC4"
+    },
+    {
+     "label": "AC5",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC5 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a plan of a session has run",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user presses Cmd-Z",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the 5 files are back in their old folders",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R83, WRF-R32"
+     ],
+     "id": "US-20/AC5"
+    },
+    {
+     "label": "AC6",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC6 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the ghost files of a plan are shown",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user presses Esc",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "nothing is changed, and the session is told that the user cancelled it",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R83, FLOW.17"
+     ],
+     "id": "US-20/AC6"
+    },
+    {
+     "label": "AC7",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC7 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a session is allowed, and the left pane is active",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the session opens a folder",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "a tab with the word \"Claude\" is there in the right pane, behind the folder in view",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "the keyboard stays where it was",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R83"
+     ],
+     "id": "US-20/AC7"
+    },
+    {
+     "label": "AC8",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC8 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a session has a tab of its own",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the session selects 2 items in it",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "they are selected in that tab, and the selection of the user is unchanged",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R83"
+     ],
+     "id": "US-20/AC8"
+    },
+    {
+     "label": "AC9",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC9 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a session is allowed",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the session puts 2 items on the stack",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "both are on the boat with the mark \"Claude\"",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R83, WRF-R26"
+     ],
+     "id": "US-20/AC9"
+    },
+    {
+     "label": "AC10",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC10 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "1 item of the user and 1 item with the mark \"Claude\" are on the boat",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user picks \"Move here\"",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "Werf names the item of Claude first, and the user can leave it out",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R26"
+     ],
+     "id": "US-20/AC10"
+    },
+    {
+     "label": "AC11",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC11 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a session is allowed",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the session asks for something outside the seven tools, such as emptying the Trash",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "it is refused with the reason, and nothing is changed",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R83, FLOW.17"
+     ],
+     "id": "US-20/AC11"
+    },
+    {
+     "label": "AC12",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC12 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the notice of a plan with 5 files is shown, and another program changes 1 of them",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user opens the plan and presses Enter",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "4 files are moved, and the changed one is skipped and named to the user and the session",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R83, FLOW.17"
+     ],
+     "id": "US-20/AC12"
+    },
+    {
+     "label": "AC13",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC13 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "Werf is not running",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "a session asks Werf for something",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "it gets the answer that Werf is not running, and Werf does not start",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: FLOW.17, WRF-R83"
+     ],
+     "id": "US-20/AC13"
+    },
+    {
+     "label": "AC14",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC14 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the ghost files of a session's plan are shown, and the setting for screen sharing and access tools is off",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "another program sends an Enter",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the plan does not run, and Werf says why",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R83, WRF-R52"
+     ],
+     "id": "US-20/AC14"
+    },
+    {
+     "label": "AC15",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC15 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a session is allowed",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the session shows a plan that moves a file into the folder with Werf's own data",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the plan is refused, and no notice is shown",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R83, WRF-R52"
+     ],
+     "id": "US-20/AC15"
+    },
+    {
+     "label": "AC16",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC16 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a session shows a plan of 51 steps, and 1 of them copies a file to a folder that is a link to a cloud folder",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user opens the plan",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "every folder that items leave or go to is named, without scrolling",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "the cloud folder has the mark \"leaves the Mac\"",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R53, WRF-R73, WRF-R83"
+     ],
+     "id": "US-20/AC16"
+    },
+    {
+     "label": "AC17",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC17 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "10 plans wait, at most 3 of each session",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "another session shows a plan",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "it is refused with the reason, and the 10 plans still wait",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R83"
+     ],
+     "id": "US-20/AC17"
+    },
+    {
+     "label": "AC18",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC18 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a session shows a plan that moves a file to a name that is taken",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user opens the plan and presses Enter",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "nothing runs before the clash has a choice",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R83, WRF-R31"
+     ],
+     "id": "US-20/AC18"
+    },
+    {
+     "label": "AC19",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC19 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a session has a tab of its own that is not active",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the session sorts that tab by size",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the tab is sorted by size, and the tabs of the user are unchanged",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R83"
+     ],
+     "id": "US-20/AC19"
+    },
+    {
+     "label": "AC20",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC20 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a session is allowed",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the session selects an item in a tab of the user",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "it is refused with the reason, and the selection is unchanged",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R83"
+     ],
+     "id": "US-20/AC20"
+    },
+    {
+     "label": "AC21",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC21 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the user has clicked the tab of a session, so it is in the active pane",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the session selects an item there",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "it is refused with the reason, and the selection is unchanged",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R83"
+     ],
+     "id": "US-20/AC21"
+    },
+    {
+     "label": "AC22",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC22 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the ghost files of one plan are shown, and a second plan waits",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user opens the notice of the second plan",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the first plan stays open, and Werf says that it needs a decision first",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R83"
+     ],
+     "id": "US-20/AC22"
+    },
+    {
+     "label": "AC23",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC23 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a disk without a Trash",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "a session shows a plan that moves one file there to the Trash and replaces another",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user opens the plan and presses Enter",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "both files are unchanged, and the result names them with the reason",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R31, WRF-R83"
+     ],
+     "id": "US-20/AC23"
+    },
+    {
+     "label": "AC24",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC24 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a plan of a session waits",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user quits Werf",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the session is told that the plan is cancelled, and no file is changed",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R30, WRF-R83"
+     ],
+     "id": "US-20/AC24"
+    },
+    {
+     "label": "AC25",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC25 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "3 plans of one session wait",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "that session shows a fourth plan",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "it is refused with the reason",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R83"
+     ],
+     "id": "US-20/AC25"
+    }
+   ],
+   "refs": {
+    "stories": [],
+    "paths": [],
+    "method_paths": [],
+    "bp_steps": [],
+    "api_method_paths": [],
+    "operations": []
+   }
+  },
+  {
+   "key": "US-21",
+   "title": "[macOS] See what Claude changed, and put it back",
+   "kind": "",
+   "replaced": false,
+   "status": "Draft",
+   "type": "Story",
+   "source": "step 3 of Werf, build phase 2",
+   "file": "components/werf/specs/stories/US-21.md",
+   "user_story": {
+    "as a": "user",
+    "i want": "a list per session of what it changed in my files, with a way back",
+    "so that": "I can let Claude work and still correct it afterwards."
+   },
+   "acs": [
+    {
+     "label": "AC1",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC1 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a session changed 1 text file and made 1 with its own file editing, and moved 1 with a plan in Werf",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user opens the changes of that session",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the 3 items are listed, each with what happened to it",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R84, FLOW.18"
+     ],
+     "id": "US-21/AC1"
+    },
+    {
+     "label": "AC2",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC2 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a session changed 2 lines of a text file",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user picks that file in the changes view",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the old and the new lines are shown",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R84"
+     ],
+     "id": "US-21/AC2"
+    },
+    {
+     "label": "AC3",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC3 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a session changed a file",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user picks \"Put back\" for it",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "ghost files show what will change",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "after Enter the file has its old content",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R84, WRF-R73"
+     ],
+     "id": "US-21/AC3"
+    },
+    {
+     "label": "AC4",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC4 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a session changed 1 file and made 1 with its own file editing, and moved 1 with a plan in Werf",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user picks \"Put everything back\" and presses Enter",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the changed file has its old content, and the moved file is in its old folder",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "the new file and the version that was replaced are in the Trash",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R84"
+     ],
+     "id": "US-21/AC4"
+    },
+    {
+     "label": "AC5",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC5 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a session deleted a file in its folder with the command `rm`",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user puts it back",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the file is there again with its content",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R84"
+     ],
+     "id": "US-21/AC5"
+    },
+    {
+     "label": "AC6",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC6 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a session deleted a file with a command",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user opens the changes of that session",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the file has the words \"probably this session\"",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R84"
+     ],
+     "id": "US-21/AC6"
+    },
+    {
+     "label": "AC7",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC7 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a session starts in the home folder",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user looks at Werf",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "a quiet line says that files deleted by a command cannot be brought back there",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R84"
+     ],
+     "id": "US-21/AC7"
+    },
+    {
+     "label": "AC8",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC8 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a session changed a file, and after that the user changed it too",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user picks \"Put back\"",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "both versions are shown with two choices, \"Keep mine\" and \"Put the old one back\", and nothing changes before the user picks one",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R84, FLOW.18"
+     ],
+     "id": "US-21/AC8"
+    },
+    {
+     "label": "AC9",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC9 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a session changed a file of 150 MB",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user opens the changes of that session",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the file is listed, and it says that there is no earlier version and why",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R84, FLOW.18"
+     ],
+     "id": "US-21/AC9"
+    },
+    {
+     "label": "AC10",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC10 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "1 of 3 changes cannot be put back",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user picks \"Put everything back\"",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "Werf names that item before the user presses Enter",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R84"
+     ],
+     "id": "US-21/AC10"
+    },
+    {
+     "label": "AC11",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC11 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a change was put back",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user presses Cmd-Z",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the file is as the session had left it",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R84, WRF-R32"
+     ],
+     "id": "US-21/AC11"
+    },
+    {
+     "label": "AC12",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC12 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a session changed a file 8 days ago",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user opens Werf",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "that change and its earlier version are gone",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R84"
+     ],
+     "id": "US-21/AC12"
+    },
+    {
+     "label": "AC13",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC13 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the earlier versions take almost 1 GB",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "a session changes another file that brings them above it",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the oldest versions are removed first, and the total is at most 1 GB",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R84"
+     ],
+     "id": "US-21/AC13"
+    },
+    {
+     "label": "AC14",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC14 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a session changed a file, so there is an earlier version",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user removes the file with \"Delete now\"",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the earlier version is gone as well",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R84, WRF-R27"
+     ],
+     "id": "US-21/AC14"
+    },
+    {
+     "label": "AC15",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC15 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a plan of a session ran in Werf, and Werf was restarted after it",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user puts its changes back",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the items are in their old folders",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R84"
+     ],
+     "id": "US-21/AC15"
+    },
+    {
+     "label": "AC16",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC16 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the setting for the copy before a command is off",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "a session starts in a folder",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "a quiet line says that files deleted by a command cannot be brought back",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R84"
+     ],
+     "id": "US-21/AC16"
+    },
+    {
+     "label": "AC17",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC17 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a command runs while the user makes a file in the same folder",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user opens the changes of that session",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the file has the words \"probably this session\", so the user can leave it out",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R84"
+     ],
+     "id": "US-21/AC17"
+    },
+    {
+     "label": "AC18",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC18 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "Werf does not answer",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "a session changes a file",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the session goes on after at most 2 seconds",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R84"
+     ],
+     "id": "US-21/AC18"
+    },
+    {
+     "label": "AC19",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC19 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a session moved a file in its folder with the command `mv`",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user picks \"Put everything back\" and presses Enter",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the file is at its old place with its content, and what stood at the new place is in the Trash",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R84"
+     ],
+     "id": "US-21/AC19"
+    },
+    {
+     "label": "AC20",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC20 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a session changed 1 file and made 1 on a disk without a Trash",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user picks \"Put everything back\" and presses Enter",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "both files are unchanged, and Werf lists them with the reason",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R84"
+     ],
+     "id": "US-21/AC20"
+    },
+    {
+     "label": "AC21",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC21 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a session's plan put a file in the Trash after it had changed that file",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user empties the Trash in Werf",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the earlier version of that file is gone as well",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R84, WRF-R28"
+     ],
+     "id": "US-21/AC21"
+    },
+    {
+     "label": "AC22",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC22 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a session changed a file, and the Mac then sleeps for 8 days",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the Mac wakes with Werf still open",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "within 1 hour the change and its earlier version are gone",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R84, WRF-R51"
+     ],
+     "id": "US-21/AC22"
+    },
+    {
+     "label": "AC23",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC23 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a session in a folder of 20,000 items",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the session runs 20 commands one after another",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "Werf adds at most 1 second to 19 of them, and never more than 2 seconds",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: A12, WRF-R84"
+     ],
+     "id": "US-21/AC23"
+    }
+   ],
+   "refs": {
+    "stories": [],
+    "paths": [],
+    "method_paths": [],
+    "bp_steps": [],
+    "api_method_paths": [],
+    "operations": []
+   }
+  },
+  {
+   "key": "US-22",
+   "title": "[macOS] The new parts are as light, private and safe as the rest",
+   "kind": "",
+   "replaced": false,
+   "status": "Draft",
+   "type": "Story",
+   "source": "step 3 of Werf, build phase 2",
+   "file": "components/werf/specs/stories/US-22.md",
+   "user_story": {
+    "as a": "user",
+    "i want": "the boat, the terminal and Claude to follow my settings and to stay out of the way",
+    "so that": "Werf stays the quiet file manager it is."
+   },
+   "acs": [
+    {
+     "label": "AC1",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC1 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "Terminal is the external terminal",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user chooses iTerm in the settings",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "\"Open in\" names iTerm and opens it",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R44, WRF-R16"
+     ],
+     "id": "US-22/AC1"
+    },
+    {
+     "label": "AC2",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC2 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a copy of the data folder made while 3 items were on the boat",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "a person puts the copy back and opens Werf",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the 3 items are on the boat",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R48, WRF-R25"
+     ],
+     "id": "US-22/AC2"
+    },
+    {
+     "label": "AC3",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC3 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "Claude Code, Warp and iTerm are not installed",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user browses, copies, moves and undoes",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "all of it works, without a question or a wait",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R49"
+     ],
+     "id": "US-22/AC3"
+    },
+    {
+     "label": "AC4",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC4 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "two folders of 1,000 items, one terminal and one Claude tab are open, with no input and nothing running for 60 seconds",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "Werf is measured for 5 minutes",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the average of Werf itself is below 1% CPU and below 300 MB of memory",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R47"
+     ],
+     "id": "US-22/AC4"
+    },
+    {
+     "label": "AC5",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC5 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a terminal is open, no Claude session runs, and a connection monitor watches Werf",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "an hour passes",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the monitor counts 0 connections of Werf itself",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R53"
+     ],
+     "id": "US-22/AC5"
+    },
+    {
+     "label": "AC6",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC6 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a move failed because the target disk is full",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user opens the log of macOS for Werf",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the event is there with the code `diskFull`, without a name or a path",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R58, NAT-11"
+     ],
+     "id": "US-22/AC6"
+    },
+    {
+     "label": "AC7",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC7 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "VoiceOver is on",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user goes through the boat, the lower area, the session list and the changes view",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "every control has a name that says what it does",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R56"
+     ],
+     "id": "US-22/AC7"
+    },
+    {
+     "label": "AC8",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC8 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "Werf runs",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user looks at the Dock",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "it shows Werf's own icon, the boat with the blue folders",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: D24"
+     ],
+     "id": "US-22/AC8"
+    },
+    {
+     "label": "AC9",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC9 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a session was allowed, a plan of it with odd file names was run, and one of its changes was put back",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user picks \"Share log\"",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the log holds these three events and none of the names, paths or texts",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R58, WRF-R53"
+     ],
+     "id": "US-22/AC9"
+    },
+    {
+     "label": "AC10",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC10 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a stack file made by a newer version of Werf",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user opens Werf",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "Werf says so, reads it and does not write over it",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R48"
+     ],
+     "id": "US-22/AC10"
+    },
+    {
+     "label": "AC11",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC11 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "files are on the boat, and a session's plan waits",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user uses only the keyboard",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "\"Launch\", the notice of the plan, the session list and the changes view can all be reached and used",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R36, WRF-R56"
+     ],
+     "id": "US-22/AC11"
+    },
+    {
+     "label": "AC12",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC12 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a person who has not read a manual",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the person does each task of the stories US-15 to US-21 once",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "all of them succeed; a task that needs an explanation is a fault",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R55"
+     ],
+     "id": "US-22/AC12"
+    }
+   ],
+   "refs": {
+    "stories": [
+     "US-14",
+     "US-15",
+     "US-21"
+    ],
     "paths": [],
     "method_paths": [],
     "bp_steps": [],

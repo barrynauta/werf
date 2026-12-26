@@ -1,5 +1,6 @@
-# Build profile of werf, run 2 (the app). Confirmed by the owner on 23 Dec 2026 ("yes"). Run 2 extends run 1
-# (`./factory extend werf run1 run2`). The run 1 profile is in git and in the export of run 1.
+# Build profile of werf, run 3 (build phase 2: the boat, the terminal and Claude). Confirmed by the owner on
+# 25 Dec 2026 ("Yes, no stop needed"). Run 3 extends run 2c (`extend werf run2c run3`). The profiles of the
+# earlier runs are in git and in their exports.
 component: werf
 start: bash stack.sh up
 agents:
@@ -8,35 +9,40 @@ agents:
     review_45a: sonnet
     design_70c: sonnet
     report_70b: sonnet
-  max_budget_usd: 60      # per agent call
+  max_budget_usd: 120     # per agent call
 scope:
-  run: run 2 = the rest of phase 1 (ARCHITECTURE 8.1), the app, as an extension of run 1 (GOOD ENOUGH, 104 of 111)
-  build: Werf.app and its test build WerfTest.app (5.9) on top of the core of run 1; window, panes, tabs, list view, ghost files, one bar, places, sidebar, cloud drives, finding files with Spotlight, floating Quick Look, queue view, list of recent moves, right-click menu, drag and drop, settings, notifications, the real Trash; and the core changes of D22
-  frozen:                 # change only where a story in scope or D22 needs it; list each change in EXTEND-NOTES.md
+  run: run 3 = build phase 2 (ARCHITECTURE 8.1), as an extension of run 2c (GOOD ENOUGH, 254 of 255)
+  build: on top of the app of run 2c, in Werf.app and WerfTest.app; the boat (stack), the lower area with terminal and Claude tabs, the list of Claude sessions, WerfLink (MCP helper, hook reporter and starter of shells), permission and plans of sessions, the changes view with put back, the fifth settings tab, the new app icon (specs/ux/art/AppIcon.icns), and the open points NAT-11 (log of macOS, US-22 AC6) and NAT-20 (reference screenshots) of run 2c
+  frozen:                 # change only where a story in scope, D25 or 5.9 needs it; list each change in EXTEND-NOTES.md
     - werfcore-test (commands, options, output and exit codes of 5.8)
-    - the behaviour of WerfCore as the suite of run 1 tests it, except D22 (dates and tags at the undo of a merge, no `rights` in notKept)
-  not_built: everything of phases 2 to 5 (terminal, Claude, WerfLink, preview area, other views, tags, themes, zip, git, compare, plain words)
-  stories: [US-1, US-2, US-3, US-4, US-5, US-6, US-7, US-8, US-9, US-10, US-11, US-12, US-13, US-14]
+    - the behaviour of WerfCore, Werf.app and WerfTest.app as the suite of run 2c tests it
+    - the look, the texts and the keys of phase 1, except where SCREENS.md section 7 and NAVIGATION.md section 5 change them
+  not_built: everything of phases 3 to 5 (preview area, other views, tags, folding sections of D26, themes, zip, git, compare, plain words), and Werf Practice (D23)
+  stories: [US-1, US-2, US-3, US-4, US-5, US-6, US-7, US-8, US-9, US-10, US-11, US-12, US-13, US-14, US-15, US-16, US-17, US-18, US-19, US-20, US-21, US-22]
   left_out:
-    - {reason: "needs a person or a real service; checked by hand with the owner after the run", criteria: [US-3/AC22, US-10/AC1, US-10/AC5, US-10/AC6, US-14/AC4, US-14/AC5, US-14/AC7, US-14/AC9]}
+    - {reason: "needs a person or a real service; checked by hand with the owner after the run", criteria: [US-3/AC22, US-10/AC1, US-10/AC5, US-10/AC6, US-14/AC4, US-14/AC5, US-14/AC7, US-14/AC9, US-16/AC17, US-16/AC25, US-22/AC2, US-22/AC4, US-22/AC5, US-22/AC8, US-22/AC12]}
   notes:
     - US-14/AC8 has a scenario for the labels; "also shown by a shape or text" is looked at by the owner after the run
-    - The six criteria of run 1 without a test (US-7/AC14, US-7/AC15, US-8/AC7, US-8/AC11, US-8/AC13, US-11/AC8) are in scope again; the app gives US-8 its queue and its quit question
-    - The scenario "Recovery with nothing to do changes nothing" of run 1 is a mistake in the test; the test writer corrects it (`state/` may be added)
-    - The 18 choices in DEVIATIONS.md of run 1 are confirmed, except 12 and 16, which D22 changes
+    - The owner's own Claude Code is out of bounds. No agent, build, smoke script or test reads or changes ~/.claude, runs `claude plugin` or starts a real Claude session. The stand-in and the session files of 5.9 are used, with every path inside the test folder. "Connect Claude" in the test build runs its commands against the stand-in
+    - No program of the build is started against the owner's real files; Werf.app is started only in a clean virtual Mac
+    - The keyboard rules of NAVIGATION.md section 5 (which keys do nothing in a terminal, and when the keyboard goes to the pane) protect against lost files. Give each a scenario and a unit test
+    - US-16/AC17 and US-16/AC25 are checked by a person, because macOS needs a permission for them; the build still has a test that a shell starts without Werf's access when the setting is off
+    - The boat has six pictures (specs/ux/art/boat-*.png); draw nothing in their place
+    - Safety before looks - the check of 6.5, the checks of 6.4 and the rules without a Trash come first, each with a test that fails without it
 stack:
   language: Swift 6.4 (Swift 6 language mode, complete concurrency checking, NAT-03); AppKit for lists, SwiftUI for the rest (AD-02)
   toolchain: Xcode 27.3, Swift 6.4.4, on macOS 27.2 (Apple M5 Max), minimum macOS 27.0
   build_system: Swift Package Manager for the core, the test program and the app; `stack.sh up` assembles both app bundles, no Xcode project needed
   app: Werf.app, outside the App Sandbox with the hardened runtime (ADR-001)
   signing: the local certificate "Barry Local Code Signing" for both bundles
-  packages: none of AD-14 is needed in phase 1; ask before adding one
+  packages: SwiftTerm 1.21.0 (ADR-002, tried in phase 0) and the MCP Swift SDK (AD-14), pinned to exact versions in Package.resolved; no other. The other packages of AD-14 belong to later phases
 places:
   APP_CLI: build/werfcore-test    # relative to work/
   APP_BUNDLE: build/WerfTest.app  # the suite drives the test build
   RELEASE_BUNDLE: build/Werf.app  # what the owner uses; never started by the suite
+  LINK: WerfLink                  # the helper inside both bundles, at Contents/Helpers/WerfLink
 tests:
-  harness: Python 3, behave, black-box; the scenarios of run 1 run unchanged through werfcore-test, the app scenarios drive WerfTest.app through the macOS accessibility interface and 5.9
+  harness: Python 3, behave, black-box; the scenarios of runs 1 to 2c run unchanged, the new app scenarios drive WerfTest.app through the macOS accessibility interface and 5.9
   ui_driver: macos-ax
   ui_isolation:
     target: vm
@@ -51,14 +57,14 @@ tests:
   reset: every scenario has its own --test-folder or --root; disk images as in decision E1, always detached at the end
   driver: the test writer extends support/macax.py where it lacks something (drag, double and right click, click with a key, F5 and F6, search by identifier); a wider version from the Quadrant suite is put in support/ before the start
   timing: no scenario waits in real time for more than 5 s; the clock is `now` or --now. The load scenarios US-3/AC14, US-3/AC15, US-3/AC18 and US-12/AC11 are exempt and run apart
-  load: the times of section 7 for phase 1, from the `time` lines of 5.9, 20 runs each; measured in the VM as an indication, the owner's Mac decides
+  load: the times of section 7 for phases 1 and 2, from the `time` lines of 5.9, 20 runs each; measured in the VM as an indication, the owner's Mac decides
 finish_line:
   - the start command succeeds from a clean state and places the test program, WerfTest.app and Werf.app, both signed (`codesign --verify` passes)
-  - "smoke.sh: the smoke of run 1, plus: start WerfTest.app on a fresh --test-folder, see two panes, copy a file with F5, undo it, quit"
-  - "a check that Werf.app holds no name of 5.9 (test.json, do.jsonl, seen.jsonl, --test-folder)"
+  - "smoke.sh: the smoke of run 1, plus: start WerfTest.app on a fresh --test-folder, see two panes, copy a file with F5, undo it, put it on the boat, open the lower area and see `pwd` answer, quit"
+  - "a check that Werf.app holds no name of 5.9 (test.json, do.jsonl, seen.jsonl, --test-folder, realInput, signedAs, WERF_TEST_FOLDER)"
   - Werf.app opens on a Mac where it never ran, without a question or a file to make first
   - swift test green with code coverage on, the report kept; line coverage of WerfCore at least 80 % (WRF-R57)
-  - the whole suite of run 1 passes; a scenario of run 1 that fails is a regression, except the one named under scope.notes
+  - the whole suite of run 2c passes; an old scenario that fails is a regression
   - no program or test writes outside --root, --test-folder or its own temporary folder; the real Trash is never used
   - every change to a frozen part is listed in EXTEND-NOTES.md with the story that needs it
   - Trivy scan of work/ (Package.resolved); HIGH and CRITICAL fixed or listed with a reason in SECURITY-SCAN.md

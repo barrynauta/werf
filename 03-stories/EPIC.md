@@ -1,6 +1,6 @@
 # US-0: [Epic] A file manager that can take the place of Finder for a day
 
-Draft, 23 Dec 2026. Build phase 1 only.
+Build phase 1, 23 Dec 2026. Phase 2 is [below](#build-phase-2-25-dec-2026).
 
 **As a** user,
 **I want** to manage my files in two panes, with my places, my cloud drives and a way back from every mistake,
@@ -25,3 +25,20 @@ What that means:
 **Working fast:** US-12 Go anywhere and do anything from the keyboard, US-13 Make, open and rename items
 
 **Settings and quality:** US-14 My settings, my data and an app I can rely on
+
+# Build phase 2 (25 Dec 2026)
+
+**As a** user,
+**I want** a place to collect files, a terminal and Claude in the same window as my files,
+**so that** I do not switch between Finder, Warp and Claude Code for one piece of work.
+
+What that means:
+
+- Files from several folders go along in one step: US-15.
+- The terminal is where my files are: US-16.
+- Claude starts where I am, and a file is one drag away: US-17.
+- I see which session waits for me: US-18.
+- Claude sees what I see, only after my yes: US-19.
+- Claude proposes and I decide: US-20.
+- What Claude changed can be put back: US-21.
+- Werf stays light, private and quiet: US-22.
