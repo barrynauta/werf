@@ -51,3 +51,19 @@ Good enough: 254 of 255 criteria, no failed scenario, the same in a second round
 ## Runs 3 and 3b, result (26 Dec 2026)
 
 Run 3 is good enough: 400 of 401 criteria, no failed scenario, the same in a second round, for about 75 USD. Run 3b repairs two faults that the design review found (P1 and P2, D29). Run 3b is the build to use: `factory/components/werf/runs/run3b/build`. The 15 criteria for a person and the 42 reference pictures wait for the owner. See the [run journal](../factory/components/werf/RUN-JOURNAL.md).
+
+## Run 4, build phase 3: preview, views, tags, workspaces, themes (proposed 26 Dec 2026)
+
+| Item | State |
+|---|---|
+| Steps | 1 to 3 changed by D30; 4 drafted. The owner answered S12 to S16 and A17 and said "go as far as you can"; the price and the screens wait for his yes |
+| Scope | US-24 to US-34: 155 criteria, of which 152 are tested by the suite. By a person: US-33 AC1, AC2 and AC7, and once for real US-27 AC9 and AC10 and US-34 AC7 |
+| Base | run 3c |
+| Also | the whole suite of phases 1 and 2 runs again; P4 to P7 of the design review of run 3 |
+| Expected cost | 70 to 100 USD, stop at 100 |
+| Basis | phase 2 cost about 75 USD for 146 new criteria, 0.51 per criterion; 152 times 0.51 is 78. The rest is for one repair round |
+| Expected time | 10 to 14 hours on the owner's Mac |
+| Largest risks | icons and columns change the heart of the panes; themes touch every view, so many reference pictures change |
+| Needed from the owner | the yes on price and screens; the yes for the four reviewed files of the engine's guard, now for run 4; the Mac on and awake |
+
+Start after the yes: `werf.sh extend werf run3c run4`, then `werf.sh run werf run4 --from write`.
