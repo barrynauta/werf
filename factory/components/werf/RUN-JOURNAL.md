@@ -102,7 +102,7 @@ Waiting for the owner: his own check of the app, with the eight criteria for a p
 
 - What changed and what was chosen: top of `DEVIATIONS.md` and `BUILD-LOG.md` of the build. Five new texts, approved by the owner the same day and added to step 4.
 - Trial round on a copy with an ad hoc signature: 364 scenarios passed, 1 failed. The one is US-14 AC11, which asks for the owner's certificate. All 164 scenarios on the screen passed, in two test Macs at once, and the timing scenarios alone after them.
-- `codesign` cannot use the key in a session over SSH, so the owner ran `stack.sh up` once in Terminal at the Mac (25 Dec 2026, 13:23).
+- The owner signed the build with `stack.sh up` (25 Dec 2026, 13:23), because the signing key needs the owner's own login session.
 - Official round of 25 Dec 2026, 13:24 to 14:23, with the engine at the pinned cc0452a: **GOOD ENOUGH**. 367 scenarios passed, 0 failed, 13 not run (11 of them for a person), and the second round gave the same. 254 of 255 criteria; the last one, US-7 AC15, is a measure of the build itself.
 - First start of the signed app in a clean test Mac: no question from macOS, no freeze.
 - The agents of this round (design review and report) cost 0.66 USD. The design review found two rules not met, both already so in run 2b: the app writes no log to the log of macOS (NAT-11), and there are no approved reference screenshots (NAT-20).
