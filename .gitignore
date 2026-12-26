@@ -1,3 +1,8 @@
 trial/build/
 trial/terminal/.build/
 factory/components/werf/runs/*/build/build/
+# The raw lists of the scanners: almost only about packages that are not in this repository.
+factory/components/werf/runs/run3*/report/security/*/*grep.json
+factory/components/werf/runs/run3*/report/security/*/gitleaks.json
+# Part of the app: the file that tells Claude Code about WerfLink. Many people ignore this name everywhere.
+!factory/components/werf/runs/*/build/Sources/**/.mcp.json

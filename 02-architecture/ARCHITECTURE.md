@@ -924,6 +924,8 @@ Clones share their disk space with the original until one of them changes. Comma
 
 Recorded is every session whose hooks reach Werf while `claudeOn` is on, whether it is allowed to look or not: it learns nothing from it, and the user can put its changes back. While the switch is off, nothing is recorded.
 
+A list of changes that cannot be read, in whole or in part, is never taken for an empty one. The unreadable part is set aside and no version is removed while it is there. A later start that can read it brings its changes back; past the age of a version it goes, with the copies that only it names (D29). A list that cannot be written is written again at the next change and when Werf ends.
+
 At 1 GB the oldest versions go first. A final delete in Werf also removes the versions of that item and of everything below a deleted folder, found by path and by file id. This works for "Delete now" and "Empty" in Werf, not for Finder.
 
 The changes view shows the differences of a text file line by line. The core works them out for files up to 1 MB; a larger file is listed without them.
@@ -938,6 +940,7 @@ The changes view shows the differences of a text file line by line. The core wor
 | When a tab follows | only at the moment that the folder of the active pane changes, also by going to the other pane or tab. Opening Werf, opening a tab and restoring tabs move no tab. A pinned tab never follows |
 | Claude tab | `<shell> -l -i -c 'exec <claude> --session-id <uuid> --plugin-dir <plugin>'`, in the folder of the tab; "Continue" has `--resume <latest id>` in place of `--session-id`. Because of `exec` no shell is left when Claude ends: the tab then says so, and nothing can be typed or dropped into it. Werf notes the new id after `/clear`, so that "Continue" after a restart resumes the latest conversation |
 | Dropped paths | absolute, each in single quotes (a `'` as `'\''`), joined by one space, without a line end; the same form in a terminal, at Claude and when copied. Sent as a marked paste (bracketed paste). In a Claude tab only when the program has switched marked paste on and the state is `working` or `turn`; else, also when the state is `unknown`, copied. In a terminal tab only while no program runs in front of the shell; else copied. A name with control characters is always copied, never pasted |
+| Pasted text | loses every control character except tabs and line ends, so it cannot end the marked paste by itself and run what follows (D29) |
 | Used last | the Claude tab that last had the keyboard; a tab that never had it counts from when it was opened |
 | Memory | 10,000 lines per tab, a setting |
 

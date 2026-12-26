@@ -47,3 +47,7 @@ Good enough: 254 of 255 criteria, no failed scenario, the same in a second round
 | Expected time | 7 to 10 hours on the owner's Mac: run 2 took about 6.5 hours of work by agents and tests, its repair about 3 |
 | Largest risks | the seven tests of 9.2 without a result; an update of Claude Code that changes its session files or hooks. The other risks were tried in phase 0 and passed |
 | Needed from the owner | signing in Terminal at the Mac, and the checks above |
+
+## Runs 3 and 3b, result (26 Dec 2026)
+
+Run 3 is good enough: 400 of 401 criteria, no failed scenario, the same in a second round, for about 75 USD. Run 3b repairs two faults that the design review found (P1 and P2, D29). Run 3b is the build to use: `factory/components/werf/runs/run3b/build`. The 15 criteria for a person and the 42 reference pictures wait for the owner. See the [run journal](../factory/components/werf/RUN-JOURNAL.md).
