@@ -1,0 +1,508 @@
+# Traceability
+
+All 263 criteria of US-1 to US-14 and all 153 of US-15 to US-22. Code is in `Sources/`: a name without `.swift` is a file of the app (`Sources/Werf/Model` or `Sources/Werf/Views`).
+
+Tests of the core are in `Tests/WerfCoreTests` and `Tests/WerfSystemTests` (FileSystemContract, ToolTests, LinkTests, TerminalTests), and the model of the app in `Tests/WerfAppTests` (ChangeTests, WindowTests, SessionModelTests). Names with `us` are scenarios in `Tests/app`; they use the app as a person does. `docs/TESTING.md` says how to run them.
+
+A criterion that a person must check, or that has less than a full test, says so in the last column. That is on purpose: an empty note means that the test checks the result of the criterion.
+
+## Criteria
+
+| Criterion | Code | Tests of the core | Tests of the app | Note |
+|---|---|---|---|---|
+| US-1/AC1 | Panes, Drops, Places |  | us01_downloads_newest_first |  |
+| US-1/AC2 | Planner.swift, Panes, Drops, Places | PlannerTests: drop and paste rules (US-6/AC1); hidden pane, ghost files for F6 and not for a drop | us01_drops_and_clouds | The place is a folder path. |
+| US-1/AC3 | Planner.swift, Panes, Drops, Places | PlannerTests: drop and paste rules | us05_drop_place_and_favorite | As above, for a favorite. |
+| US-1/AC4 | Planner.swift, Panes, Drops, Places | PlannerTests: drop and paste rules | us01_other_disk_and_eleven | A drop on another disk copies. |
+| US-1/AC5 | Planner.swift, Panes, Drops, Places | PlannerTests: a clash with its choices and facts | us01_drops_and_clouds | `showGhosts` is true. |
+| US-1/AC6 | Planner.swift, Panes, Drops, Places | PlannerTests: ghost files from 11 items on, a setting | us01_other_disk_and_eleven | `showGhosts` is true. |
+| US-1/AC7 | OperationQueue.swift, Panes, Drops, Places | QueueTests, ToolTests: a session: undo | us01_drops_and_clouds |  |
+| US-1/AC8 | Panes, Drops, Places |  | us01_drops_and_clouds |  |
+| US-1/AC9 | Panes, Drops, Places |  | us01_drops_and_clouds |  |
+| US-1/AC10 | Panes, Drops, Places |  | us01_drops_and_clouds |  |
+| US-1/AC11 | Planner.swift, Panes, Drops, Places | PlannerTests: refusals that no choice can change | us01_drops_and_clouds | `refusedSource`, `alreadyThere` |
+| US-1/AC12 | Panes, Drops, Places |  | us01_into_itself_and_hidden_pane |  |
+| US-1/AC13 | Planner.swift, Panes, Drops, Places | PlannerTests: refusals that no choice can change | us01_into_itself_and_hidden_pane | `refusedSource`, `intoItself` |
+| US-2/AC1 | Bar, BarView, Search.swift, Spotlight.swift, Look |  | us02_find, us02_scope_kind_and_more |  |
+| US-2/AC2 | Bar, BarView, Search.swift, Spotlight.swift, Look |  | us02_scope_kind_and_more |  |
+| US-2/AC3 | Bar, BarView, Search.swift, Spotlight.swift, Look |  | us02_scope_kind_and_more; ViewDataTests: kind and date |  |
+| US-2/AC4 | Bar, BarView, Search.swift, Spotlight.swift, Look |  | us02_find, us02_scope_kind_and_more |  |
+| US-2/AC5 | Bar, BarView, Search.swift, Spotlight.swift, Look |  | us12_filters |  |
+| US-2/AC6 | Bar, BarView, Search.swift, Spotlight.swift, Look |  |  | Not measured with a monitor. No source of Werf names a network API, and the entitlements ask for none. |
+| US-2/AC7 | Bar, BarView, Search.swift, Spotlight.swift, Look |  | us02_silent_and_not_indexed |  |
+| US-2/AC8 | Bar, BarView, Search.swift, Spotlight.swift, Look |  | us02_silent_and_not_indexed |  |
+| US-2/AC9 | Bar, BarView, Search.swift, Spotlight.swift, Look |  | us02_plain_words, us02_scope_kind_and_more |  |
+| US-2/AC10 | Bar, BarView, Search.swift, Spotlight.swift, Look |  | us02_plain_words; ViewDataTests: a text never becomes a part of the query |  |
+| US-2/AC11 | Bar, BarView, Search.swift, Spotlight.swift, Look |  | us02_scope_kind_and_more |  |
+| US-2/AC12 | Bar, BarView, Search.swift, Spotlight.swift, Look |  | us02_plain_words |  |
+| US-2/AC13 | Bar, BarView, Search.swift, Spotlight.swift, Look |  | us02_online_result |  |
+| US-2/AC14 | Bar, BarView, Search.swift, Spotlight.swift, Look |  | us02_quick_look |  |
+| US-2/AC15 | Bar, BarView, Search.swift, Spotlight.swift, Look |  | us02_quick_look |  |
+| US-2/AC16 | Bar, BarView, Search.swift, Spotlight.swift, Look |  | us02_quick_look | The page is read as text. The page asks for a picture of a server; no test counts the connections. |
+| US-2/AC17 | Bar, BarView, Search.swift, Spotlight.swift, Look |  | us02_quick_look |  |
+| US-3/AC1 | Panes, Browsing.swift, PaneView, ListView, FolderReader.swift, FolderWatcher.swift |  | smoke, us04_layout; WindowTests: starts on home and Downloads |  |
+| US-3/AC2 | Panes, Browsing.swift, PaneView, ListView, FolderReader.swift, FolderWatcher.swift |  | us03_active_pane |  |
+| US-3/AC3 | Panes, Browsing.swift, PaneView, ListView, FolderReader.swift, FolderWatcher.swift |  | us03_active_pane |  |
+| US-3/AC4 | Panes, Browsing.swift, PaneView, ListView, FolderReader.swift, FolderWatcher.swift |  | us03_path_back_sort |  |
+| US-3/AC5 | Panes, Browsing.swift, PaneView, ListView, FolderReader.swift, FolderWatcher.swift |  | us03_path_back_sort; WindowTests: history and tabs |  |
+| US-3/AC6 | Panes, Browsing.swift, PaneView, ListView, FolderReader.swift, FolderWatcher.swift |  | us03_path_back_sort |  |
+| US-3/AC7 | Panes, Browsing.swift, PaneView, ListView, FolderReader.swift, FolderWatcher.swift | RereadTests: an order picked during a read | us03_path_back_sort |  |
+| US-3/AC8 | Panes, Browsing.swift, PaneView, ListView, FolderReader.swift, FolderWatcher.swift |  | us03_path_back_sort |  |
+| US-3/AC9 | Panes, Browsing.swift, PaneView, ListView, FolderReader.swift, FolderWatcher.swift |  | us03_path_back_sort |  |
+| US-3/AC10 | Panes, Browsing.swift, PaneView, ListView, FolderReader.swift, FolderWatcher.swift |  | us03_sizes_hidden_outside |  |
+| US-3/AC11 | Panes, Browsing.swift, PaneView, ListView, FolderReader.swift, FolderWatcher.swift |  | us03_sizes_hidden_outside |  |
+| US-3/AC12 | Panes, Browsing.swift, PaneView, ListView, FolderReader.swift, FolderWatcher.swift |  | us03_sizes_hidden_outside |  |
+| US-3/AC13 | Panes, Browsing.swift, PaneView, ListView, FolderReader.swift, FolderWatcher.swift |  | us03_sizes_hidden_outside; WindowTests: follows other programs |  |
+| US-3/AC14 | Panes, Browsing.swift, PaneView, ListView, FolderReader.swift, FolderWatcher.swift |  | reports/app-times.py start |  |
+| US-3/AC15 | Panes, Browsing.swift, PaneView, ListView, FolderReader.swift, FolderWatcher.swift |  | reports/app-times.py folders |  |
+| US-3/AC16 | Panes, Browsing.swift, PaneView, ListView, FolderReader.swift, FolderWatcher.swift |  | us03_protected, us03_protected_by_path; WindowTests: a protected folder in the bar |  |
+| US-3/AC17 | Panes, Browsing.swift, PaneView, ListView, FolderReader.swift, FolderWatcher.swift |  | us03_gone_folders |  |
+| US-3/AC18 | Panes, Browsing.swift, PaneView, ListView, FolderReader.swift, FolderWatcher.swift |  | reports/app-times.py folders |  |
+| US-3/AC19 | Panes, Browsing.swift, PaneView, ListView, FolderReader.swift, FolderWatcher.swift |  | us03_exfat_and_selection |  |
+| US-3/AC20 | Panes, Browsing.swift, PaneView, ListView, FolderReader.swift, FolderWatcher.swift |  | us03_online_size |  |
+| US-3/AC21 | Panes, Browsing.swift, PaneView, ListView, FolderReader.swift, FolderWatcher.swift |  | us03_gone_folders |  |
+| US-3/AC22 | Panes, Browsing.swift, PaneView, ListView, FolderReader.swift, FolderWatcher.swift |  |  | Left out by build.yaml: a person checks it. |
+| US-3/AC23 | Panes, Browsing.swift, PaneView, ListView, FolderReader.swift, FolderWatcher.swift |  | us03_path_back_sort; ViewDataTests: folders stand above the files in every order |  |
+| US-3/AC24 | Panes, Browsing.swift, PaneView, ListView, FolderReader.swift, FolderWatcher.swift |  | us03_exfat_and_selection |  |
+| US-4/AC1 | Panes, Preferences.swift, MainWindow, PaneView |  | us04_divider |  |
+| US-4/AC2 | Panes, Preferences.swift, MainWindow, PaneView |  | us04_divider |  |
+| US-4/AC3 | Panes, Preferences.swift, MainWindow, PaneView |  | us04_divider |  |
+| US-4/AC4 | Panes, Preferences.swift, MainWindow, PaneView |  | us04_divider |  |
+| US-4/AC5 | Panes, Preferences.swift, MainWindow, PaneView |  | us04_divider; ViewDataTests: columns give way |  |
+| US-4/AC6 | Panes, Preferences.swift, MainWindow, PaneView |  | us04_layout |  |
+| US-4/AC7 | Panes, Preferences.swift, MainWindow, PaneView |  | us04_divider |  |
+| US-4/AC8 | Panes, Preferences.swift, MainWindow, PaneView |  | us04_layout, us04_restart_with_gone_folder |  |
+| US-4/AC9 | Panes, Preferences.swift, MainWindow, PaneView |  | us04_layout |  |
+| US-4/AC10 | Panes, Preferences.swift, MainWindow, PaneView |  | us04_restart_with_gone_folder |  |
+| US-4/AC11 | Panes, Preferences.swift, MainWindow, PaneView |  | us04_narrow_window |  |
+| US-4/AC12 | Panes, Preferences.swift, MainWindow, PaneView |  | us04_divider |  |
+| US-4/AC13 | Panes, Preferences.swift, MainWindow, PaneView |  | us04_restart_with_gone_folder |  |
+| US-4/AC14 | Panes, Preferences.swift, MainWindow, PaneView |  | us04_tabs, us04_layout |  |
+| US-4/AC15 | Panes, Preferences.swift, MainWindow, PaneView |  | us04_tabs |  |
+| US-4/AC16 | Panes, Preferences.swift, MainWindow, PaneView |  | us04_tabs |  |
+| US-5/AC1 | Places, PlacesView, SidebarView, MacPlaces.swift, UserData.swift |  | us01_drops_and_clouds |  |
+| US-5/AC2 | Places, PlacesView, SidebarView, MacPlaces.swift, UserData.swift |  | us05_drop_place_and_favorite |  |
+| US-5/AC3 | Places, PlacesView, SidebarView, MacPlaces.swift, UserData.swift |  | us05_places |  |
+| US-5/AC4 | Places, PlacesView, SidebarView, MacPlaces.swift, UserData.swift |  | us05_places |  |
+| US-5/AC5 | Places, PlacesView, SidebarView, MacPlaces.swift, UserData.swift |  | us05_places; WindowTests: places and favorites stay |  |
+| US-5/AC6 | Places, PlacesView, SidebarView, MacPlaces.swift, UserData.swift |  | us05_eject | Devices. A shared location has no scenario; ToolTests: what macOS says about disks. |
+| US-5/AC7 | Places, PlacesView, SidebarView, MacPlaces.swift, UserData.swift |  | us05_finder_and_sections |  |
+| US-5/AC8 | Places, PlacesView, SidebarView, MacPlaces.swift, UserData.swift |  | us05_finder_and_sections |  |
+| US-5/AC9 | Places, PlacesView, SidebarView, MacPlaces.swift, UserData.swift |  | us05_finder_and_sections |  |
+| US-5/AC10 | Places, PlacesView, SidebarView, MacPlaces.swift, UserData.swift |  | us05_finder_and_sections |  |
+| US-5/AC11 | Places, PlacesView, SidebarView, MacPlaces.swift, UserData.swift |  | us05_finder_and_sections |  |
+| US-5/AC12 | Places, PlacesView, SidebarView, MacPlaces.swift, UserData.swift |  | us05_finder_and_sections |  |
+| US-5/AC13 | Places, PlacesView, SidebarView, MacPlaces.swift, UserData.swift |  | us05_recent_ten |  |
+| US-5/AC14 | Places, PlacesView, SidebarView, MacPlaces.swift, UserData.swift |  | us05_missing_and_broken |  |
+| US-5/AC15 | Places, PlacesView, SidebarView, MacPlaces.swift, UserData.swift |  | us05_drop_place_and_favorite, us05_eject |  |
+| US-5/AC16 | Places, PlacesView, SidebarView, MacPlaces.swift, UserData.swift |  | us05_finder_and_sections |  |
+| US-5/AC17 | Places, PlacesView, SidebarView, MacPlaces.swift, UserData.swift |  | us05_missing_and_broken |  |
+| US-5/AC18 | Places, PlacesView, SidebarView, MacPlaces.swift, UserData.swift |  | us05_eject |  |
+| US-5/AC19 | Places, PlacesView, SidebarView, MacPlaces.swift, UserData.swift |  | us05_eject |  |
+| US-5/AC20 | Places, PlacesView, SidebarView, MacPlaces.swift, UserData.swift |  | us05_eject |  |
+| US-6/AC1 | Planner.swift, Runner.swift, Changes, Drops, GhostPlan.swift, BottomView, ListView | PlannerTests: small copies and moves run without ghost files; RunTests: copy and move | us06_copy_move_undo, smoke |  |
+| US-6/AC2 | Planner.swift, Runner.swift, Changes, Drops, GhostPlan.swift, BottomView, ListView | the same two | us06_copy_move_undo, us06_merge_and_skip |  |
+| US-6/AC3 | Planner.swift, Changes, Drops, GhostPlan.swift, BottomView, ListView | PlannerTests: drop and paste rules | us06_drags |  |
+| US-6/AC4 | Planner.swift, Changes, Drops, GhostPlan.swift, BottomView, ListView | PlannerTests: drop and paste rules | us06_drags |  |
+| US-6/AC5 | Planner.swift, Changes, Drops, GhostPlan.swift, BottomView, ListView | PlannerTests: ghost files from 11 items on, a setting | us06_ghosts_of_eleven |  |
+| US-6/AC6 | Runner.swift, Changes, Drops, GhostPlan.swift, BottomView, ListView | RunTests: copy and move; ToolTests: exit codes | us06_ghosts_of_eleven |  |
+| US-6/AC7 | Planner.swift, Changes, Drops, GhostPlan.swift, BottomView, ListView | PlannerTests (a plan changes nothing) | us06_ghosts_of_eleven |  |
+| US-6/AC8 | Planner.swift, Changes, Drops, GhostPlan.swift, BottomView, ListView | PlannerTests: every clash needs a choice that is offered | us06_clash_choices |  |
+| US-6/AC9 | Runner.swift, Changes, Drops, GhostPlan.swift, BottomView, ListView | RunTests: replace, keep both, a folder as one item in the Trash; ToolTests: exit codes | us06_clash_choices |  |
+| US-6/AC10 | Runner.swift, Changes, Drops, GhostPlan.swift, BottomView, ListView | RunTests: replace, keep both | us06_clash_choices |  |
+| US-6/AC11 | Planner.swift, Changes, Drops, GhostPlan.swift, BottomView, ListView | PlannerTests: every clash needs a choice that is offered | us06_for_all_and_compare, us06_merge_and_skip |  |
+| US-6/AC12 | Runner.swift, Changes, Drops, GhostPlan.swift, BottomView, ListView | RunTests: merge | us06_merge_and_skip |  |
+| US-6/AC13 | Planner.swift, Changes, Drops, GhostPlan.swift, BottomView, ListView | PlannerTests: without a Trash a file can be replaced after a warning, a folder cannot | us06_disk_without_trash | warning `noTrash` |
+| US-6/AC14 | Planner.swift, Changes, Drops, GhostPlan.swift, BottomView, ListView | PlannerTests: hidden pane | us06_hidden_same_changed | `targetShown` false |
+| US-6/AC15 | Runner.swift, Changes, Drops, GhostPlan.swift, BottomView, ListView | RunTests: a merge by move leaves exactly what was skipped; FileSystemContract: merge | us06_merge_and_skip |  |
+| US-6/AC16 | Runner.swift, Changes, Drops, GhostPlan.swift, BottomView, ListView | RunTests: what changed after the plan is skipped and listed | us06_hidden_same_changed |  |
+| US-6/AC17 | Planner.swift, Changes, Drops, GhostPlan.swift, BottomView, ListView | PlannerTests: another capital is the same name; FileSystemContract: capitals | us06_disk_without_trash |  |
+| US-6/AC18 | Changes, Drops, GhostPlan.swift, BottomView, ListView |  | us06_drags |  |
+| US-6/AC19 | Planner.swift, Changes, Drops, GhostPlan.swift, BottomView, ListView | PlannerTests: a clash with its choices and facts | us06_for_all_and_compare; ChangeTests: compares a clash | `facts` in the clash |
+| US-6/AC20 | Planner.swift, Changes, Drops, GhostPlan.swift, BottomView, ListView | PlannerTests: refusals that no choice can change | us06_hidden_same_changed |  |
+| US-6/AC21 | Changes, Drops, GhostPlan.swift, BottomView, ListView |  | us06_no_network |  |
+| US-6/AC22 | Changes, Drops, GhostPlan.swift, BottomView, ListView |  | us06_hidden_same_changed |  |
+| US-6/AC23 | Planner.swift, Changes, Drops, GhostPlan.swift, BottomView, ListView | PlannerTests: drop and paste rules | us06_drags |  |
+| US-6/AC24 | Planner.swift, Changes, Drops, GhostPlan.swift, BottomView, ListView | PlannerTests: drop and paste rules | us06_drags | `key` option |
+| US-6/AC25 | Planner.swift, Changes, Drops, GhostPlan.swift, BottomView, ListView | PlannerTests: drop and paste rules | us06_drags | `key` command |
+| US-6/AC26 | Changes, Drops, GhostPlan.swift, BottomView, ListView |  | us06_disk_without_trash |  |
+| US-6/AC27 | Runner.swift, Changes, Drops, GhostPlan.swift, BottomView, ListView | RunTests: a folder as one item in the Trash | us06_folder_in_itself_name |  |
+| US-6/AC28 | Planner.swift, Changes, Drops, GhostPlan.swift, BottomView, ListView | PlannerTests: without a Trash | us06_disk_without_trash |  |
+| US-6/AC29 | Planner.swift, Changes, Drops, GhostPlan.swift, BottomView, ListView | PlannerTests: an item inside the one that it would replace | us06_folder_in_itself_name |  |
+| US-7/AC1 | Runner.swift | ToolTests: a copy of 100 MB that is killed after 50 MB |  |  |
+| US-7/AC2 | Recovery.swift | ToolTests: 100 MB; RecoveryTests: recovery names what was not finished |  |  |
+| US-7/AC3 | Runner.swift, Recovery.swift | FileSystemContract: a stop between any two calls and halfway through a file (copy, move, replace, merge, undo; memory, APFS, exFAT, without safe rename); ToolTests: a real KILL at every call; RecoveryTests: a stop at every step |  | The real KILL covers a move with a replace. For the other changes the stop is made inside the test process, after which nothing is cleaned up either. |
+| US-7/AC4 | Runner.swift | QueueTests: a cancel halfway, and its undo; after a cancel nothing new is started |  |  |
+| US-7/AC5 | Runner.swift | QueueTests: the disk gets full; FileSystemContract: a disk that gets full at 50% |  |  |
+| US-7/AC6 | Runner.swift | RunTests: no access; FileSystemContract: a folder in which the user may not write |  |  |
+| US-7/AC7 | Runner.swift | RunTests: a name that another program took in the meantime |  |  |
+| US-7/AC8 | Runner.swift | RunTests and FileSystemContract: a file saved while its folder moves |  |  |
+| US-7/AC9 | Runner.swift | RunTests: a merge by move leaves exactly what was skipped |  |  |
+| US-7/AC10 | Recovery.swift | RecoveryTests: another program took the name while the old item was away |  |  |
+| US-7/AC11 | Planner.swift, ItemPath.swift | ToolTests: exit codes, plans that were changed by hand |  |  |
+| US-7/AC12 | Runner.swift | RunTests: links are moved as links |  |  |
+| US-7/AC13 | Runner.swift | ToolTests: 2,000 files in one move |  |  |
+| US-7/AC14 | Runner.swift, StateFolder.swift (SystemClock) | QueueTests: working time leaves out sleep |  | A real sleep is for a person. |
+| US-7/AC15 | all | coverage and `Tests/tools/mutate.py`, see QUALITY.md |  | 98.3 % and 81 % (sample) |
+| US-7/AC16 | Runner.swift | RunTests: what changed after the plan is skipped and listed |  |  |
+| US-7/AC17 | Planner.swift | ToolTests: plans that were changed by hand; PlannerTests: a plan comes from outside |  |  |
+| US-7/AC18 | RealFileSystem.swift | FileSystemContract: what a copy keeps |  |  |
+| US-7/AC19 | Runner.swift | RunTests: what a disk cannot keep; FileSystemContract |  |  |
+| US-7/AC20 | Recovery.swift | ToolTests: a stop, a disk that is away at recover, and that comes back |  |  |
+| US-7/AC21 | Recovery.swift | RecoveryTests: a recovery that is stopped at every step; ToolTests: KILL |  |  |
+| US-7/AC22 | Runner.swift, RealFileSystem.swift | RunTests: what a disk cannot keep; FileSystemContract: a disk that cannot keep something |  |  |
+| US-7/AC23 | Runner.swift, RealFileSystem.swift | RunTests: what a disk cannot keep (US-7/AC22) |  | Rights are not named (D22). |
+| US-8/AC1 | Changes, Dialogs, BottomView, PanelViews, WerfApplication |  | us05_eject, us08_pause_and_go_on |  |
+| US-8/AC2 | Runner.swift, Changes, Dialogs, BottomView, PanelViews, WerfApplication | QueueTests: pause halfway; progress is told while a file is copied; ToolTests: every pause is told | us08_pause_and_go_on |  |
+| US-8/AC3 | RunControl.swift, Changes, Dialogs, BottomView, PanelViews, WerfApplication | QueueTests: a pause works inside a file | us08_pause_and_go_on |  |
+| US-8/AC4 | Changes, Dialogs, BottomView, PanelViews, WerfApplication |  | us08_notifications_and_window |  |
+| US-8/AC5 | Changes, Dialogs, BottomView, PanelViews, WerfApplication |  | smoke, us04_layout |  |
+| US-8/AC6 | Changes, Dialogs, BottomView, PanelViews, WerfApplication |  | us08_quit_question |  |
+| US-8/AC7 | OperationQueue.swift, Changes, Dialogs, BottomView, PanelViews, WerfApplication | QueueTests: finish and then quit | us08_quit_question |  |
+| US-8/AC8 | OperationQueue.swift, Changes, Dialogs, BottomView, PanelViews, WerfApplication | QueueTests: a cancel halfway | us08_quit_now_and_crash | `cancel`, then `quit` |
+| US-8/AC9 | Changes, Dialogs, BottomView, PanelViews, WerfApplication |  | us08_quit_question | The test sends `logOut`; a real log out is for a person. |
+| US-8/AC10 | Recovery.swift, Changes, Dialogs, BottomView, PanelViews, WerfApplication | RecoveryTests: recovery names what was not finished | us08_quit_now_and_crash |  |
+| US-8/AC11 | OperationQueue.swift, Changes, Dialogs, BottomView, PanelViews, WerfApplication | QueueTests: quick work passes a long copy; a folder and what is inside it overlap | us08_pause_and_go_on |  |
+| US-8/AC12 | Changes, Dialogs, BottomView, PanelViews, WerfApplication |  | us08_quit_question |  |
+| US-8/AC13 | OperationQueue.swift, Changes, Dialogs, BottomView, PanelViews, WerfApplication | QueueTests: finish and then quit takes no new work | us08_quit_question | `cancelled`, `quitting` |
+| US-8/AC14 | Runner.swift, Changes, Dialogs, BottomView, PanelViews, WerfApplication | ToolTests: a disk that is pulled out; QueueTests: the same in memory | us08_disk_pulled | `gone`, `driveGone` |
+| US-8/AC15 | Runner.swift, Changes, Dialogs, BottomView, PanelViews, WerfApplication | QueueTests: pause halfway, then go on | us08_pause_and_go_on |  |
+| US-8/AC16 | Runner.swift, Changes, Dialogs, BottomView, PanelViews, WerfApplication | QueueTests: a cancel halfway | us08_cancel_and_undo |  |
+| US-8/AC17 | Changes, Dialogs, BottomView, PanelViews, WerfApplication |  | us08_notifications_and_window |  |
+| US-8/AC18 | Changes, Dialogs, BottomView, PanelViews, WerfApplication |  | us08_notifications_and_window |  |
+| US-8/AC19 | Changes, Dialogs, BottomView, PanelViews, WerfApplication |  | us08_short_run_is_silent |  |
+| US-9/AC1 | OperationQueue.swift (UndoPlanner), Moves, Changes, PanelViews | UndoTests: 200 files, of which one changed | us06_copy_move_undo |  |
+| US-9/AC2 | OperationQueue.swift, Moves, Changes, PanelViews | UndoTests: copies go to the Trash | us06_copy_move_undo |  |
+| US-9/AC3 | OperationQueue.swift, Runner.swift, Moves, Changes, PanelViews | UndoTests: a replace comes back; ToolTests: a session, on two disks | us06_for_all_and_compare | In the app the undo of a copy with a replace. |
+| US-9/AC4 | OperationQueue.swift, Moves, Changes, PanelViews | UndoTests: the last action first | us09_undo_refusals |  |
+| US-9/AC5 | OperationQueue.swift, Moves, Changes, PanelViews | UndoTests: nothing changes when the only item cannot go back | us09_undo_refusals |  |
+| US-9/AC6 | OperationQueue.swift, Moves, Changes, PanelViews | QueueTests: undo without a run before it | us09_undo_refusals | Undo is in memory only (FD2). |
+| US-9/AC7 | Storage.swift (MovesBook), Moves, Changes, PanelViews | MovesTests: the list, its age and emptying it | us09_recent_moves, us09_moves_later |  |
+| US-9/AC8 | Storage.swift (MovesBook), Moves, Changes, PanelViews | MovesTests | us09_moves_later | The entry has the new place. |
+| US-9/AC9 | Planner.swift, Moves, Changes, PanelViews | MovesTests: put back shows first, then does it | us09_recent_moves |  |
+| US-9/AC10 | Planner.swift, Moves, Changes, PanelViews | MovesTests: what cannot go back stays, with the reason | us09_moves_later |  |
+| US-9/AC11 | Storage.swift (MovesBook), Moves, Changes, PanelViews | MovesTests: the list, its age; ToolTests: recent moves with a set clock | us09_moves_later |  |
+| US-9/AC12 | Runner.swift, Moves, Changes, PanelViews | UndoTests: without a Trash an undo deletes only what Werf copied | us09_no_trash |  |
+| US-9/AC13 | Recovery.swift, Storage.swift (MovesBook), Moves, Changes, PanelViews | RecoveryTests: recovery lists what was finished |  |  |
+| US-9/AC14 | Storage.swift (MovesBook), Moves, Changes, PanelViews | MovesTests: emptying it | us09_moves_later |  |
+| US-9/AC15 | Moves, Changes, PanelViews |  | us09_moves_later |  |
+| US-9/AC16 | OperationQueue.swift, Moves, Changes, PanelViews | QueueTests: a cancel halfway, and its undo | us08_cancel_and_undo |  |
+| US-9/AC17 | Planner.swift, Moves, Changes, PanelViews | MovesTests: put back; ToolTests: recent moves | us09_recent_moves |  |
+| US-9/AC18 | Planner.swift, Moves, Changes, PanelViews | MovesTests: what cannot go back stays | us09_undo_refusals |  |
+| US-9/AC19 | Planner.swift, Moves, Changes, PanelViews | MovesTests: what cannot go back stays | us09_no_trash |  |
+| US-9/AC20 | OperationQueue.swift, Moves, Changes, PanelViews | UndoTests: 200 files, of which one changed |  |  |
+| US-9/AC21 | Runner.swift, OperationQueue.swift, Moves, Changes, PanelViews | RunTests, FileSystemContract: a merge by move removes the empty folders, and undo makes them again |  | D22 |
+| US-9/AC22 | OperationQueue.swift, Storage.swift, Moves, Changes, PanelViews | MovesTests: the list | us09_undo_refusals | D22 |
+| US-10/AC1 | Drops, Dragging, TestDriver |  |  | Left out by build.yaml: a person checks it. |
+| US-10/AC2 | Drops, Dragging, TestDriver |  | us10_drag_out | With `dragOut` of 5.9. A drag to a real Finder window was not tried. |
+| US-10/AC3 | Planner.swift, Drops, Dragging, TestDriver | RunTests: copy and move; PlannerTests: drop rules | us10_drops | `from` finder |
+| US-10/AC4 | Planner.swift, Drops, Dragging, TestDriver | PlannerTests: drop rules | us10_drops | `from` other |
+| US-10/AC5 | Drops, Dragging, TestDriver |  | us10_drops | Left out by build.yaml: a person checks it with a mail application. Here a made-up application. |
+| US-10/AC6 | Drops, Dragging, TestDriver |  |  | Left out by build.yaml: a person checks it. |
+| US-10/AC7 | Drops, Dragging, TestDriver |  | us10_drops |  |
+| US-10/AC8 | Drops, Dragging, TestDriver |  | us10_drag_out |  |
+| US-10/AC9 | Drops, Dragging, TestDriver |  | us10_drag_out |  |
+| US-10/AC10 | Planner.swift, Drops, Dragging, TestDriver | PlannerTests: a clash with its choices | us10_drops |  |
+| US-10/AC11 | Drops, Dragging, TestDriver |  | us10_drops |  |
+| US-10/AC12 | RealFileSystem.swift, Drops, Dragging, TestDriver | ToolTests: the mark of a download stays |  | Here every copy keeps the mark. |
+| US-10/AC13 | Drops, Dragging, TestDriver |  | us10_drops |  |
+| US-10/AC14 | Planner.swift, Drops, Dragging, TestDriver | PlannerTests: paste copies | us12_finder_keys |  |
+| US-10/AC15 | Drops, Dragging, TestDriver |  | us12_finder_keys | The pasteboard holds file URLs. A paste in a real Finder window was not tried. |
+| US-11/AC1 | Runner.swift, Changes, Dialogs, SidebarView | RunTests: Trash and delete now | us11_trash |  |
+| US-11/AC2 | Planner.swift, Changes, Dialogs, SidebarView | PlannerTests: delete | us11_trash | `declined` without `confirm` |
+| US-11/AC3 | Planner.swift, Changes, Dialogs, SidebarView | PlannerTests: delete | us11_trash |  |
+| US-11/AC4 | Planner.swift, Changes, Dialogs, SidebarView | PlannerTests: delete | us06_disk_without_trash | `noTrash`, and the warning. |
+| US-11/AC5 | TrashKeeper.swift, Changes, Dialogs, SidebarView | RunTests: the Trash of all disks | us11_trash_folder |  |
+| US-11/AC6 | Main.swift, Changes, Dialogs, SidebarView | ToolTests: the question before the Trash is emptied | us11_trash |  |
+| US-11/AC7 | Main.swift, Changes, Dialogs, SidebarView | ToolTests: the question before the Trash is emptied | us11_trash_folder |  |
+| US-11/AC8 | TrashKeeper.swift, Changes, Dialogs, SidebarView | RunTests: emptied as it was counted; ToolTests: the question | us11_trash_folder |  |
+| US-11/AC9 | OperationQueue.swift, Changes, Dialogs, SidebarView | RunTests: the Trash of all disks | us11_trash |  |
+| US-11/AC10 | Runner.swift, Changes, Dialogs, SidebarView | RunTests: no access | us11_locked_and_link |  |
+| US-11/AC11 | Runner.swift, Changes, Dialogs, SidebarView | RunTests: Trash and delete now | us11_trash |  |
+| US-11/AC12 | Runner.swift, Changes, Dialogs, SidebarView | RunTests: Trash and delete now; FileSystemContract: delete | us11_locked_and_link |  |
+| US-11/AC13 | TrashKeeper.swift, Changes, Dialogs, SidebarView | RunTests: the Trash of all disks | us11_trash_folder | `trash list`. |
+| US-11/AC14 | Planner.swift, Changes, Dialogs, SidebarView | ToolTests: a file goes out of the Trash | us11_trash_folder |  |
+| US-12/AC1 | Keyboard, Actions, Bar, Commands.swift, Menus |  | us12_bar |  |
+| US-12/AC2 | Keyboard, Actions, Bar, Commands.swift, Menus |  | us12_bar |  |
+| US-12/AC3 | Keyboard, Actions, Bar, Commands.swift, Menus |  | us12_filters |  |
+| US-12/AC4 | Keyboard, Actions, Bar, Commands.swift, Menus |  | us12_bar |  |
+| US-12/AC5 | Keyboard, Actions, Bar, Commands.swift, Menus |  | us12_filters |  |
+| US-12/AC6 | Keyboard, Actions, Bar, Commands.swift, Menus |  | us12_bar |  |
+| US-12/AC7 | Keyboard, Actions, Bar, Commands.swift, Menus |  | us12_filters |  |
+| US-12/AC8 | Keyboard, Actions, Bar, Commands.swift, Menus |  | us12_bar, us04_divider | With other commands of the bar. |
+| US-12/AC9 | Keyboard, Actions, Bar, Commands.swift, Menus |  | us12_filters |  |
+| US-12/AC10 | Keyboard, Actions, Bar, Commands.swift, Menus |  | us12_all_menus | The menus and the key list are complete. Not every action was run with keys alone. |
+| US-12/AC11 | Keyboard, Actions, Bar, Commands.swift, Menus |  | reports/app-times.py bar |  |
+| US-12/AC12 | Keyboard, Actions, Bar, Commands.swift, Menus |  | us12_filters |  |
+| US-12/AC13 | Keyboard, Actions, Bar, Commands.swift, Menus |  | us12_filters |  |
+| US-12/AC14 | Keyboard, Actions, Bar, Commands.swift, Menus |  | us12_filters; ViewDataTests: the filter |  |
+| US-12/AC15 | Keyboard, Actions, Bar, Commands.swift, Menus |  | us12_finder_keys, us11_trash, us13_names |  |
+| US-12/AC16 | Keyboard, Actions, Bar, Commands.swift, Menus |  | us12_finder_keys, us04_tabs |  |
+| US-13/AC1 | Runner.swift, Changes, Actions, Menus, ListView | RunTests: make, rename, duplicate, and undo each | us12_bar, us13_names |  |
+| US-13/AC2 | Planner.swift, Changes, Actions, Menus, ListView | PlannerTests: names that Werf makes up; RunTests; RereadTests | us13_open_and_share |  |
+| US-13/AC3 | Changes, Actions, Menus, ListView |  | us13_open_and_share |  |
+| US-13/AC4 | Changes, Actions, Menus, ListView |  | us04_tabs, us03_path_back_sort |  |
+| US-13/AC5 | Changes, Actions, Menus, ListView |  | us13_names |  |
+| US-13/AC6 | Changes, Actions, Menus, ListView |  | us06_ghosts_of_eleven |  |
+| US-13/AC7 | Planner.swift, Changes, Actions, Menus, ListView | PlannerTests: rename | us13_names |  |
+| US-13/AC8 | Runner.swift, Changes, Actions, Menus, ListView | RunTests: make, rename, duplicate | us13_names |  |
+| US-13/AC9 | Changes, Actions, Menus, ListView |  | us13_open_and_share |  |
+| US-13/AC10 | Runner.swift, Changes, Actions, Menus, ListView | RunTests: no access | us13_typing_and_rights |  |
+| US-13/AC11 | Changes, Actions, Menus, ListView |  | us13_open_and_share |  |
+| US-13/AC12 | Planner.swift, Changes, Actions, Menus, ListView | PlannerTests: only a cut in Werf moves | us12_finder_keys |  |
+| US-13/AC13 | Changes, Actions, Menus, ListView |  | us13_cut_and_quit |  |
+| US-13/AC14 | ItemPath.swift, Changes, Actions, Menus, ListView | PlannerTests: rename | us13_open_and_share | `nameInvalid` |
+| US-13/AC15 | Changes, Actions, Menus, ListView |  | us13_names | Typing replaces the part before the ending. |
+| US-13/AC16 | Changes, Actions, Menus, ListView |  | us13_open_and_share |  |
+| US-13/AC17 | Changes, Actions, Menus, ListView |  | us13_typing_and_rights |  |
+| US-13/AC18 | Planner.swift, Changes, Actions, Menus, ListView | PlannerTests: paste copies | us12_finder_keys |  |
+| US-13/AC19 | Changes, Actions, Menus, ListView |  | us13_open_and_share |  |
+| US-13/AC20 | Changes, Actions, Menus, ListView |  | us13_open_and_share |  |
+| US-14/AC1 | Preferences.swift, UserDataFolder.swift, SettingsView, World |  | us14_values_and_restart |  |
+| US-14/AC2 | Preferences.swift, UserDataFolder.swift, SettingsView, World |  | us14_settings, us14_values_and_restart |  |
+| US-14/AC3 | Preferences.swift, UserDataFolder.swift, SettingsView, World |  | us14_values_and_restart |  |
+| US-14/AC4 | Preferences.swift, UserDataFolder.swift, SettingsView, World |  |  | Left out by build.yaml: a person checks it. |
+| US-14/AC5 | Preferences.swift, UserDataFolder.swift, SettingsView, World |  | reports/app-times.py idle | Left out by build.yaml: a person checks it. A short measurement is in QUALITY.md. |
+| US-14/AC6 | Preferences.swift, UserDataFolder.swift, SettingsView, World |  | us06_no_network | The other scenarios need no network; no test ran with the network off. |
+| US-14/AC7 | Preferences.swift, UserDataFolder.swift, SettingsView, World |  |  | Left out by build.yaml: a person checks it. |
+| US-14/AC8 | Preferences.swift, UserDataFolder.swift, SettingsView, World |  | us14_labels |  |
+| US-14/AC9 | Preferences.swift, UserDataFolder.swift, SettingsView, World |  |  | Left out by build.yaml: a person checks it. |
+| US-14/AC10 | Preferences.swift, UserDataFolder.swift, SettingsView, World |  | us14_log_and_time; ToolTests: a line of the log |  |
+| US-14/AC11 | Preferences.swift, UserDataFolder.swift, SettingsView, World |  | us14_release |  |
+| US-14/AC12 | Preferences.swift, UserDataFolder.swift, SettingsView, World |  | us14_log_and_time |  |
+| US-14/AC13 | Preferences.swift, UserDataFolder.swift, SettingsView, World |  | us14_files; ToolTests: a save is one step |  |
+| US-14/AC14 | Preferences.swift, UserDataFolder.swift, SettingsView, World |  | us14_files |  |
+| US-14/AC15 | Preferences.swift, UserDataFolder.swift, SettingsView, World |  | us14_files; ToolTests: only the user can read the files |  |
+
+## Criteria of run 3
+
+The column for the core also names tests of the system layer and of the model. Every session in these tests is the stand-in for Claude Code.
+
+| Criterion | Code | Tests of the core | Tests of the app | Note |
+|---|---|---|---|---|
+| US-15/AC1 | Boat.swift, Boat, BoatView, BoatPanel |  | us15_collect_move_undo |  |
+| US-15/AC2 | Boat.swift, Boat, BoatView, BoatPanel |  | us15_collect_move_undo |  |
+| US-15/AC3 | Boat.swift, Boat, BoatView, BoatPanel | SessionModelTests: the boat holds paths and stays after a restart | us15_collect_move_undo |  |
+| US-15/AC4 | Boat.swift, Boat, BoatView, BoatPanel |  | us15_collect_move_undo |  |
+| US-15/AC5 | Boat.swift, Boat, BoatView, BoatPanel |  | us15_collect_move_undo |  |
+| US-15/AC6 | Boat.swift, Boat, BoatView, BoatPanel |  | us15_collect_move_undo |  |
+| US-15/AC7 | Planner.swift, Boat |  | us15_missing_clash_and_no_rights |  |
+| US-15/AC8 | PathPlacing.swift, Boat, Lower |  | us15_send_to_claude |  |
+| US-15/AC9 | Boat.swift, Boat, BoatView, BoatPanel |  | us15_panel_and_airdrop | `test.json` answers for AirDrop: the paths that would go to it are checked. |
+| US-15/AC10 | Boat.swift, Boat, BoatView, BoatPanel |  | us15_panel_and_airdrop |  |
+| US-15/AC11 | Boat.swift, Boat, BoatView, BoatPanel |  | us15_deeper_and_disk |  |
+| US-15/AC12 | Boat.swift, Boat, BoatView, BoatPanel |  | us15_collect_move_undo |  |
+| US-15/AC13 | Boat.swift, Boat, BoatView, BoatPanel |  | us15_panel_and_airdrop |  |
+| US-15/AC14 | Boat.swift, Boat, BoatView, BoatPanel |  | us15_missing_clash_and_no_rights |  |
+| US-15/AC15 | Boat.swift, Boat, BoatView, BoatPanel |  | us15_deeper_and_disk |  |
+| US-15/AC16 | PathPlacing.swift, Boat, Lower |  | us15_send_to_claude |  |
+| US-15/AC17 | Boat, Lower |  | us15_send_to_claude |  |
+| US-15/AC18 | PathPlacing.swift, Boat, Lower |  | us15_send_to_claude |  |
+| US-15/AC19 | Boat.swift, Boat, BoatView, BoatPanel |  | us15_missing_clash_and_no_rights, us15_folder_that_keeps_its_item |  |
+| US-15/AC20 | Boat.swift, Boat, BoatView, BoatPanel |  | us15_two_hundred |  |
+| US-16/AC1 | LowerArea.swift, TerminalProcess.swift, Lower, LowerView, TerminalScreen |  | us16_opens_and_follows |  |
+| US-16/AC2 | LowerArea.swift, TerminalProcess.swift, Lower, LowerView, TerminalScreen |  | us16_opens_and_follows |  |
+| US-16/AC3 | TerminalProcess.swift, WerfLink/Shell, Lower | LinkTests: zsh with the user's own files follows over the channel, and runs nothing | us16_opens_and_follows |  |
+| US-16/AC4 | LowerArea.swift, TerminalProcess.swift, Lower, LowerView, TerminalScreen |  | us16_leaves_work_alone |  |
+| US-16/AC5 | LowerArea.swift, TerminalProcess.swift, Lower, LowerView, TerminalScreen | LinkTests: zsh with the user's own files follows over the channel, and runs nothing | us16_leaves_work_alone |  |
+| US-16/AC6 | LowerArea.swift, TerminalProcess.swift, Lower, LowerView, TerminalScreen |  | us16_leaves_work_alone |  |
+| US-16/AC7 | LowerArea.swift, TerminalProcess.swift, Lower, LowerView, TerminalScreen |  | us16_tabs_halves_restart |  |
+| US-16/AC8 | LowerArea.swift, TerminalProcess.swift, Lower, LowerView, TerminalScreen |  | us16_tabs_halves_restart |  |
+| US-16/AC9 | LowerArea.swift, TerminalProcess.swift, Lower, LowerView, TerminalScreen |  | us16_tabs_halves_restart |  |
+| US-16/AC10 | Dialogs, Lower |  | us16_quit |  |
+| US-16/AC11 | LowerArea.swift, TerminalProcess.swift, Lower, LowerView, TerminalScreen |  | us16_window_closed |  |
+| US-16/AC12 | Terminals in World.swift, Actions |  | us16_other_shell_and_app | The witness line names the program and the folder. Warp itself is not started. |
+| US-16/AC13 | Terminals in World.swift, Actions |  | us16_other_shell_and_app |  |
+| US-16/AC14 | Keyboard |  | us16_opens_and_follows |  |
+| US-16/AC15 | LowerArea.swift, TerminalProcess.swift, Lower, LowerView, TerminalScreen |  | us16_tabs_halves_restart |  |
+| US-16/AC16 | LowerArea.swift, TerminalProcess.swift, Lower, LowerView, TerminalScreen | LinkTests: zsh with the user's own files follows over the channel, and runs nothing | us16_opens_and_follows |  |
+| US-16/AC17 | WerfLink/Shell | LinkTests: a shell starts without Werf's access, and with it when the setting is on |  | Left out: a person checks it. A test shows which process macOS holds responsible. |
+| US-16/AC18 | LowerArea.swift, TerminalProcess.swift, Lower, LowerView, TerminalScreen |  | us16_other_shell_and_app |  |
+| US-16/AC19 | LowerArea.swift, TerminalProcess.swift, Lower, LowerView, TerminalScreen |  | us16_long_output |  |
+| US-16/AC20 | LowerArea.swift, TerminalProcess.swift, Lower, LowerView, TerminalScreen |  | us16_tabs_halves_restart |  |
+| US-16/AC21 | LowerArea.swift, TerminalProcess.swift, Lower, LowerView, TerminalScreen |  | us16_tabs_halves_restart |  |
+| US-16/AC22 | LowerArea.swift, TerminalProcess.swift, Lower, LowerView, TerminalScreen |  | us16_tabs_halves_restart |  |
+| US-16/AC23 | Keyboard |  | us16_long_output |  |
+| US-16/AC24 | Dialogs, Lower |  | us16_quit |  |
+| US-16/AC25 | WerfLink/Shell, Claude, SettingsView |  |  | Left out: a person checks it, as above. |
+| US-17/AC1 | LowerArea.swift, PathPlacing.swift, Lower, LowerView |  | us17_session_in_a_tab | With the stand-in for Claude Code. No real session was started. |
+| US-17/AC2 | LowerArea.swift, PathPlacing.swift, Lower, LowerView |  | us17_session_in_a_tab |  |
+| US-17/AC3 | LowerArea.swift, PathPlacing.swift, Lower, LowerView |  | us17_session_in_a_tab |  |
+| US-17/AC4 | LowerArea.swift, PathPlacing.swift, Lower, LowerView |  | us17_session_in_a_tab |  |
+| US-17/AC5 | LowerArea.swift, PathPlacing.swift, Lower, LowerView | LowerTests: absolute, in single quotes, one space between them | us17_session_in_a_tab |  |
+| US-17/AC6 | LowerArea.swift, PathPlacing.swift, Lower, LowerView | LowerTests: only where no question can be open | us17_session_in_a_tab |  |
+| US-17/AC7 | LowerArea.swift, PathPlacing.swift, Lower, LowerView |  | us17_stop_and_continue |  |
+| US-17/AC8 | LowerArea.swift, PathPlacing.swift, Lower, LowerView |  | us17_stop_and_continue |  |
+| US-17/AC9 | Dialogs, Lower |  | us17_stop_and_continue |  |
+| US-17/AC10 | Programs.swift, Lower |  | us17_not_installed |  |
+| US-17/AC11 | Sessions.swift, WerfLink/Hook, Lower | AccessTests: `/clear` gives a new conversation, and the start folder stays | us17_stop_and_continue |  |
+| US-17/AC12 | LowerArea.swift, PathPlacing.swift, Lower, LowerView | LowerTests: a name that could act as a key is never placed | us17_session_in_a_tab |  |
+| US-17/AC13 | Dialogs, Lower |  | us17_stop_and_continue |  |
+| US-17/AC14 | LowerArea.swift, PathPlacing.swift, Lower, LowerView | LowerTests: only where no question can be open | us17_session_in_a_tab |  |
+| US-17/AC15 | LowerArea.swift, PathPlacing.swift, Lower, LowerView |  | us16_window_closed |  |
+| US-17/AC16 | LowerArea.swift, PathPlacing.swift, Lower, LowerView | LowerTests: only where no question can be open | us17_session_in_a_tab |  |
+| US-18/AC1 | Sessions.swift, SessionFolder.swift, Processes.swift, Claude, SidebarView | AccessTests: who needs the user is first; an ended one goes after a day; LinkTests: session files of living processes; never the key files | us18_list |  |
+| US-18/AC2 | Sessions.swift, SessionFolder.swift, Processes.swift, Claude, SidebarView | AccessTests: who needs the user is first; an ended one goes after a day | us18_list |  |
+| US-18/AC3 | Sessions.swift, SessionFolder.swift, Processes.swift, Claude, SidebarView | AccessTests: a hook says that a question is open, and when it is not | us18_list |  |
+| US-18/AC4 | Sessions.swift, SessionFolder.swift, Processes.swift, Claude, SidebarView |  | us18_list |  |
+| US-18/AC5 | Sessions.swift, SessionFolder.swift, Processes.swift, Claude, SidebarView |  | us18_list |  |
+| US-18/AC6 | Sessions.swift, SessionFolder.swift, Processes.swift, Claude, SidebarView | AccessTests: who needs the user is first; an ended one goes after a day | us18_list, us18_old_and_unreadable |  |
+| US-18/AC7 | Sessions.swift, SessionFolder.swift, Processes.swift, Claude, SidebarView | LinkTests: session files of living processes; never the key files | us18_old_and_unreadable |  |
+| US-18/AC8 | Sessions.swift, SessionFolder.swift, Processes.swift, Claude, SidebarView |  | us18_list |  |
+| US-18/AC9 | Sessions.swift, SessionFolder.swift, Processes.swift, Claude, SidebarView |  | us18_list |  |
+| US-18/AC10 | Sessions.swift, SessionFolder.swift, Processes.swift, Claude, SidebarView | AccessTests: who needs the user is first; an ended one goes after a day | us18_old_and_unreadable |  |
+| US-18/AC11 | Sessions.swift, SessionFolder.swift, Processes.swift, Claude, SidebarView | AccessTests: each word of Claude Code, and any other word | us18_list |  |
+| US-18/AC12 | Sessions.swift, SessionFolder.swift, Processes.swift, Claude, SidebarView |  | us18_hide_the_section |  |
+| US-19/AC1 | Access.swift, Callers.swift, LinkSocket.swift, Claude, LinkDesk | AccessTests: a session in a tab may, another one is asked about once | us19_look |  |
+| US-19/AC2 | Access.swift, Callers.swift, LinkSocket.swift, Claude, LinkDesk |  | us19_look |  |
+| US-19/AC3 | Access.swift, Callers.swift, LinkSocket.swift, Claude, LinkDesk | AccessTests: a session in a tab may, another one is asked about once | us19_ask_allow_refuse |  |
+| US-19/AC4 | Access.swift, Callers.swift, LinkSocket.swift, Claude, LinkDesk |  | us19_ask_allow_refuse |  |
+| US-19/AC5 | Access.swift, Callers.swift, LinkSocket.swift, Claude, LinkDesk | AccessTests: a no stands until the process ends; SessionModelTests: a real press allows, and a no stands | us19_ask_allow_refuse |  |
+| US-19/AC6 | Access.swift, Callers.swift, LinkSocket.swift, Claude, LinkDesk |  | us19_ask_allow_refuse |  |
+| US-19/AC7 | Access.swift, Callers.swift, LinkSocket.swift, Claude, LinkDesk | AccessTests: only the folder itself is always allowed, and only for Claude Code | us19_ask_allow_refuse |  |
+| US-19/AC8 | Connect, SettingsView |  | us19_connect |  |
+| US-19/AC9 | Connect, SettingsView |  | us19_connect | Against the stand-in. |
+| US-19/AC10 | Access.swift, Callers.swift, LinkSocket.swift, Claude, LinkDesk | AccessTests: off is off, also for a session that is allowed | us19_ask_allow_refuse |  |
+| US-19/AC11 | Access.swift, Callers.swift, LinkSocket.swift, Claude, LinkDesk | AccessTests: only the folder itself is always allowed, and only for Claude Code | us19_ask_allow_refuse |  |
+| US-19/AC12 | Access.swift, Callers.swift, LinkSocket.swift, Claude, LinkDesk |  | us19_unknown_program |  |
+| US-19/AC13 | RealInput in Access.swift, World.swift (Presses), Claude | AccessTests: only a real press counts, or any while the setting is on; SessionModelTests: a sent press gives no access | us19_not_a_real_press |  |
+| US-19/AC14 | Access.swift, Claude | AccessTests: a folder that another program adds does not count | us19_not_a_real_press, us19_permissions_file |  |
+| US-19/AC15 | Access.swift, Callers.swift, LinkSocket.swift, Claude, LinkDesk | AccessTests: `/clear` gives a new conversation, and the start folder stays | us19_ask_allow_refuse |  |
+| US-19/AC16 | Connect, SettingsView |  | us19_connect | The commands run against the stand-in. |
+| US-19/AC17 | Claude, SidebarView |  | us19_connect |  |
+| US-19/AC18 | Access.swift, Callers.swift, LinkSocket.swift, Claude, LinkDesk |  | us19_ask_allow_refuse |  |
+| US-19/AC19 | Access.swift, Callers.swift, LinkSocket.swift, Claude, LinkDesk | AccessTests: a no stands until the process ends | us19_ask_allow_refuse |  |
+| US-19/AC20 | RealInput in Access.swift, World.swift (Presses), Claude |  | us19_not_a_real_press | An accessibility press while the setting is on. |
+| US-20/AC1 | SessionTools.swift, LinkDesk, Changes, WerfLink/Tools | SessionPlanTests: nothing changes before the user's yes; after it the plan runs, and one undo brings all back | us20_accept |  |
+| US-20/AC2 | Keyboard, BottomView |  | us20_accept |  |
+| US-20/AC3 | SessionTools.swift, LinkDesk, Changes, WerfLink/Tools |  | us20_accept |  |
+| US-20/AC4 | SessionTools.swift, LinkDesk, Changes, WerfLink/Tools | SessionPlanTests: nothing changes before the user's yes; after it the plan runs, and one undo brings all back | us20_accept |  |
+| US-20/AC5 | SessionTools.swift, LinkDesk, Changes, WerfLink/Tools | SessionPlanTests: nothing changes before the user's yes; after it the plan runs, and one undo brings all back | us20_accept |  |
+| US-20/AC6 | SessionTools.swift, LinkDesk, Changes, WerfLink/Tools |  | us20_cancel_change_clash |  |
+| US-20/AC7 | SessionTools.swift, LinkDesk, Changes, WerfLink/Tools |  | us20_tabs |  |
+| US-20/AC8 | SessionTools.swift, LinkDesk, Changes, WerfLink/Tools |  | us20_tabs |  |
+| US-20/AC9 | SessionTools.swift, LinkDesk, Changes, WerfLink/Tools |  | us20_tabs |  |
+| US-20/AC10 | SessionTools.swift, LinkDesk, Changes, WerfLink/Tools |  | us20_tabs |  |
+| US-20/AC11 | SessionTools.swift, LinkDesk, Changes, WerfLink/Tools | SessionPlanTests: seven tools, and no other word | us20_tabs |  |
+| US-20/AC12 | SessionTools.swift, LinkDesk, Changes, WerfLink/Tools | SessionPlanTests: an item that changed meanwhile is skipped | us20_cancel_change_clash |  |
+| US-20/AC13 | WerfLink/Tools | AccessTests: the helper says the same as texts.json when Werf does not run | us20_quit_and_not_running |  |
+| US-20/AC14 | RealInput in Access.swift, World.swift (Presses), Changes | AccessTests: only a real press counts, or any while the setting is on; SessionModelTests: a plan of a session waits for a real Enter | us20_not_a_real_enter |  |
+| US-20/AC15 | SessionTools.swift, LinkDesk, Changes, WerfLink/Tools | SessionPlanTests: Werf's own data and the files of Claude are out of bounds, from either side | us20_limits |  |
+| US-20/AC16 | GhostPlan.swift, BottomView, PaneView | SessionPlanTests: which folders are named, and with which mark | us20_folders_and_cloud |  |
+| US-20/AC17 | SessionTools.swift, LinkDesk, Changes, WerfLink/Tools | SessionModelTests: plans have a limit and end with their session | us20_limits |  |
+| US-20/AC18 | SessionTools.swift, LinkDesk, Changes, WerfLink/Tools | SessionPlanTests: a name that is taken is a clash without a merge; two steps to one name too | us20_cancel_change_clash |  |
+| US-20/AC19 | SessionTools.swift, LinkDesk, Changes, WerfLink/Tools |  | us20_tabs |  |
+| US-20/AC20 | SessionTools.swift, LinkDesk, Changes, WerfLink/Tools |  | us20_tabs |  |
+| US-20/AC21 | SessionTools.swift, LinkDesk, Changes, WerfLink/Tools |  | us20_tabs |  |
+| US-20/AC22 | SessionTools.swift, LinkDesk, Changes, WerfLink/Tools |  | us20_limits |  |
+| US-20/AC23 | Planner.swift, SessionTools.swift | SessionPlanTests: on a disk without a Trash nothing is put away and nothing is replaced | us20_no_trash |  |
+| US-20/AC24 | SessionTools.swift, LinkDesk, Changes, WerfLink/Tools |  | us20_quit_and_not_running | The helper gets the answer before Werf ends. |
+| US-20/AC25 | SessionTools.swift, LinkDesk, Changes, WerfLink/Tools | SessionModelTests: plans have a limit and end with their session | us20_limits |  |
+| US-21/AC1 | Changes.swift, Records.swift, VersionFolder.swift, Recorder, ClaudeChanges, ChangesPanel | ChangesTests: one line for each item, with the version from before the first time | us21_list_and_put_back |  |
+| US-21/AC2 | LineDiff.swift, ChangesPanel | LowerTests: the old and the new lines, with a little around them | us21_list_and_put_back |  |
+| US-21/AC3 | Changes.swift, Records.swift, VersionFolder.swift, Recorder, ClaudeChanges, ChangesPanel |  | us21_list_and_put_back |  |
+| US-21/AC4 | Changes.swift, Records.swift, VersionFolder.swift, Recorder, ClaudeChanges, ChangesPanel |  | us21_list_and_put_back |  |
+| US-21/AC5 | Changes.swift, Records.swift, VersionFolder.swift, Recorder, ClaudeChanges, ChangesPanel | ChangesTests: changed, made, gone and moved; LinkTests: a folder with its list; a link is not followed | us21_commands |  |
+| US-21/AC6 | Changes.swift, Records.swift, VersionFolder.swift, Recorder, ClaudeChanges, ChangesPanel | ChangesTests: one line for each item, with the version from before the first time | us21_commands |  |
+| US-21/AC7 | Changes.swift, Records.swift, VersionFolder.swift, Recorder, ClaudeChanges, ChangesPanel | ChangesTests: where nothing can be kept for commands | us21_quiet_lines |  |
+| US-21/AC8 | Changes.swift, ChangesPanel |  | us21_both_changed |  |
+| US-21/AC9 | Changes.swift, Records.swift, VersionFolder.swift, Recorder, ClaudeChanges, ChangesPanel | ChangesTests: a change without a version says why; LinkTests: a file, one that is too large, one that is not there, and a folder where a file was said | us21_large_and_cannot |  |
+| US-21/AC10 | Changes.swift, Records.swift, VersionFolder.swift, Recorder, ClaudeChanges, ChangesPanel |  | us21_large_and_cannot |  |
+| US-21/AC11 | Changes.swift, Records.swift, VersionFolder.swift, Recorder, ClaudeChanges, ChangesPanel | ChangesTests: a line that went back, and its undo | us21_list_and_put_back |  |
+| US-21/AC12 | Changes.swift, Records.swift, VersionFolder.swift, Recorder, ClaudeChanges, ChangesPanel | ChangesTests: after its days a change is gone, with its version | us21_age_and_space |  |
+| US-21/AC13 | Changes.swift, Records.swift, VersionFolder.swift, Recorder, ClaudeChanges, ChangesPanel | ChangesTests: above the space the oldest versions go first, and their lines stay | us21_age_and_space |  |
+| US-21/AC14 | Changes.swift, Records.swift, VersionFolder.swift, Recorder, ClaudeChanges, ChangesPanel | ChangesTests: what was deleted for good has no earlier version, wherever it was | us21_final_delete |  |
+| US-21/AC15 | Changes.swift, Records.swift, VersionFolder.swift, Recorder, ClaudeChanges, ChangesPanel | ChangesTests: the list comes back from its lines, without a broken one | us21_after_a_restart |  |
+| US-21/AC16 | Changes.swift, Records.swift, VersionFolder.swift, Recorder, ClaudeChanges, ChangesPanel | ChangesTests: where nothing can be kept for commands | us21_quiet_lines |  |
+| US-21/AC17 | Changes.swift, Records.swift, VersionFolder.swift, Recorder, ClaudeChanges, ChangesPanel | ChangesTests: changed, made, gone and moved | us21_file_made_beside_a_command |  |
+| US-21/AC18 | WerfLink/Hook, LinkDesk | AccessTests: a hook stays within its time; LinkTests: without Werf, or with a Werf that does not answer, it ends by itself with code 0 and no word | us21_werf_does_not_answer |  |
+| US-21/AC19 | Changes.swift, Records.swift, VersionFolder.swift, Recorder, ClaudeChanges, ChangesPanel | ChangesTests: changed, made, gone and moved | us21_commands |  |
+| US-21/AC20 | Changes.swift, Records.swift, VersionFolder.swift, Recorder, ClaudeChanges, ChangesPanel |  | us21_no_trash |  |
+| US-21/AC21 | Places, Recorder | ChangesTests: what was deleted for good has no earlier version, wherever it was | us21_final_delete |  |
+| US-21/AC22 | Changes.swift, Records.swift, VersionFolder.swift, Recorder, ClaudeChanges, ChangesPanel | ChangesTests: after its days a change is gone, with its version | us21_age_and_space | The clock of the test jumps; the Mac did not sleep. |
+| US-21/AC23 | FolderReader.swift, CopyMaker.swift, Recorder |  | us21_twenty_commands | Times in QUALITY.md. |
+| US-22/AC1 | Preferences.swift, Terminals in World.swift |  | us22_other_terminal | As above, for iTerm. |
+| US-22/AC2 |  |  |  | Left out: the restore by a person. |
+| US-22/AC3 | Programs.swift, Claude |  | us22_nothing_installed |  |
+| US-22/AC4 |  |  |  | Left out for a person. QUALITY.md has a shorter measurement. |
+| US-22/AC5 |  |  |  | Left out. No source of Werf names a network API; the socket is a file. |
+| US-22/AC6 | Records.swift, World.swift, Changes |  | us22_log_of_macos | With a disk that is said to be full. |
+| US-22/AC7 | all views |  | us22_names_for_voiceover | The names are tested. A person has not listened to VoiceOver. |
+| US-22/AC8 |  |  |  | Left out. The icon is in the bundle. |
+| US-22/AC9 | Records.swift, MainWindow |  | us22_log |  |
+| US-22/AC10 | UserData.swift, DataFiles.swift | DataTests: a file of a newer Werf is read and never changed | us22_stack_file_of_a_newer_werf |  |
+| US-22/AC11 | Keyboard |  | us22_keyboard_only |  |
+| US-22/AC12 |  |  |  | Left out: tasks by a person. |
+
+## Safety rules of run 3
+
+Each rule has a test that fails without it. `python3 Tests/tools/mutate.py safety` takes the rules out one by one: 19 of 19 were noticed.
+
+| Rule | Code | Tests |
+|---|---|---|
+| 6.4 Who asks: signature, parent process, own helper | Callers.swift | LinkTests; us19_unknown_program |
+| 6.4 Permission per session, a no until its end, always only for the folder itself | Access.swift | AccessTests, SessionModelTests; us19_ask_allow_refuse |
+| 6.5 Only a real press gives access or runs a plan | Access.swift, World.swift, Changes | AccessTests, SessionModelTests; us19_not_a_real_press, us20_not_a_real_enter |
+| 6.5 A file that gives more than the user chose does not count | Access.swift, Claude | AccessTests; us19_permissions_file |
+| 6.10 Werf's own data and Claude's files are out of bounds | SessionTools.swift | SessionPlanTests; us20_limits |
+| 6.2 Without a Trash nothing is put away or replaced | Planner.swift, SessionTools.swift | SessionPlanTests; us20_no_trash, us21_no_trash |
+| 6.7 Paths in quotes, never with a control character, never while another program runs | PathPlacing.swift | LowerTests; us17_session_in_a_tab |
+| 6.7 A shell starts without Werf's access | WerfLink/Shell | LinkTests |
+| NAVIGATION 5 Which keys a program gets | Commands.swift, Keyboard | LowerTests: keys while a program has the keyboard; us16_keys |
+
+## Decisions
+
+| Decision | Code | Own tests |
+|---|---|---|
+| FD1 | werfcore-test, docs/CLI.md | ToolTests: exit codes; ValueTests: requests, plans and choices as JSON |
+| FD2 | Session.swift | ToolTests: a session |
+| FD3 | RunControl.swift, `Rehearsal` | QueueTests: a point that does not exist runs nothing; RecoveryTests |
+| FD4 | World.swift, RealFileSystem.swift | FileSystemContract: the Trash; ToolTests: write sandbox |
+| FD5 | Planner.swift | PlannerTests: an item inside the one that it would replace; RunTests |
+| FD6 | Runner.swift, Recovery.swift | RecoveryTests; FileSystemContract on exFAT |
+| FD7 | Recovery.swift | RecoveryTests: a stop at every step of an undo; an undo of a replace that was stopped halfway |
+| FD8 | OperationQueue.swift | UndoTests |
+| FD9 | RealFileSystem.swift | ToolTests: 100 MB between two disks |
+| FD10 | RealFileSystem.swift | ToolTests: KILL with `--no-safe-rename` and `--no-trash` |
+| FD11 | Runner.swift, RealFileSystem.swift | RunTests: what a disk cannot keep |
+| FD12 | Main.swift, Runner.swift | QueueTests: outside a session a full disk ends the run; ToolTests: exit codes |
+| E1 | Tests/WerfSystemTests/Disks.swift | own images, at most 150 MB, detached at the end |
+| E2 | ToolTests | The 100 MB file is made once. The step tests use small files. |
+| E3 | Sources/WerfTest, TestWorld.swift, TestDriver.swift | `./check-release.sh` finds no name of 5.9 in Werf.app; Tests/app |
+| E4 | none | A person checks these criteria; see the notes above. |
+| Q1 | QUALITY.md | measured: 11 ms and at most 131 ms |
+| Q2 | reports/app-times.py | measured, see QUALITY.md |
+| FD13, D22 | Runner.swift, OperationQueue.swift, Storage.swift | RunTests, FileSystemContract, MovesTests; us09_undo_refusals |
+| FD14 | DEVIATIONS.md | the tests of run 1 |
+| D23 | not built | Werf Practice comes later |
+| D24 | Resources/AppIcon.icns, stack.sh | `./stack.sh up` places it; US-22/AC8 is for a person |
+| D25 | Boat, Lower, Claude, TestWorld.swift | us15_send_to_claude, us16_tabs_halves_restart, us18_list, us19_not_a_real_press |
+| D26 | not built | phase 3 |
+| D27 | BoatView, Link.swift, PathPlacing.swift, Access.swift, Recorder | us15_deeper_and_disk, `Tests/pictures/boat-step-*`, LowerTests, AccessTests, ChangesTests |
+| AD-08, NAT-18 | Sources/WerfLink, LinkSocket.swift, Resources/claude | LinkTests, us19_connect |
+| AD-16 | WerfLink/Shell | LinkTests |
+| NAT-11 | Records.swift, World.swift | us22_log_of_macos |
+| NAT-20 | Tests/app/pictures.py, Tests/pictures | 42 pictures; the owner has to approve the first set |
+
+## The repair round, run 2b
+
+| Fault | Code | Tests |
+|---|---|---|
+| O1, finish line | AskedFolders.swift, Lanes, AppModel, Panes, Places, MacPlaces.swift | AskedFoldersTests; RepairTests: nothing that macOS asks about, a folder that hangs; every model test fails when a user's folder is asked about on the main thread |
+| O2, NAT-16, OWT-A10 | Recovery.swift, Storage.swift, StateFolder.swift, Changes | RecoveryTests: O2; StateStoreContract; ToolTests: O2; RepairTests: a damaged journal |
+| O3, NAT-07 | UserData.swift | UserDataTests: O3 |
+| O4, NAT-12, AD-20 | Panes | RepairTests: a folder that changes all the time |
+| O5, NAT-12 | Changes, AppModel | RepairTests: recovery runs beside the window |
+
+## The repair, run 2c
+
+| Fault | Code | Tests |
+|---|---|---|
+| O6, US-7, US-9 | Runner.swift, OperationQueue.swift, StateFolder.swift, Changes | FullStartDiskTests; ContractTests: O6, on a disk that is really full |
+| O7, US-8, US-11 | TrashKeeper.swift, OperationQueue.swift, Places, Changes, Dialogs | QueueTests: O7; EmptyTrashTests |
+
+## Left out by build.yaml
+
+US-3/AC22, US-10/AC1, AC5, AC6, US-14/AC4, AC5, AC7, AC9. A person checks them after the run.
+
+In run 3 also: US-16/AC17, AC25, US-22/AC2, AC4, AC5, AC8, AC12.

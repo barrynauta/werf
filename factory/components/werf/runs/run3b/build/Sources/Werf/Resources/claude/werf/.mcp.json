@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "werf": { "command": "${CLAUDE_PLUGIN_ROOT}/bin/WerfLink", "args": ["mcp"] }
+  }
+}
