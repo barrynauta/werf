@@ -198,4 +198,4 @@ Every requirement that ARCHITECTURE.md 8.1 gives to phase 2 has at least one cri
 
 ## Werf Practice
 
-Draft of 26 Dec 2026, not approved. [US-23](US-23.md), "Try Werf without risk", has 25 criteria: 21 main and 4 corner. It covers WRF-R93 to WRF-R99. Open question: S11.
+Draft of 26 Dec 2026, not approved. [US-23](US-23.md), "Try Werf without risk", has 25 criteria: 21 main and 4 corner. It is built after phase 3, from that build. It covers WRF-R93 to WRF-R99. Open question: S11.

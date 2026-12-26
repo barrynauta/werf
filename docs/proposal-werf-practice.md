@@ -70,7 +70,7 @@ Everything Werf asks of the Mac goes through one place in the code (`World`), an
 
 New work: the practice world and its content, "Start again", the start screen, the second way of signing, and the tests above.
 
-**New estimate, 26 Dec 2026: 10 to 20 USD by hand from run 3b, 25 to 45 USD with the factory** (question S11). Both are guesses by comparison: the repair run 2b cost 14.4 USD, and phase 2 about 75 USD for 153 criteria. Werf Practice has 25.
+**New estimate, 26 Dec 2026: 10 to 20 USD by hand, 25 to 45 USD with the factory** (question S11). Made for the build of run 3b; Werf Practice now comes after phase 3, so check the price and US-23 again then. Both are guesses by comparison: the repair run 2b cost 14.4 USD, and phase 2 about 75 USD for 153 criteria. Werf Practice has 25.
 
 The estimate of 24 Dec was 15 to 30 USD, including one fix round. This is a guess by comparison: the app build of 23 Dec cost about 51 USD so far, for 263 criteria. This part would have about 20 criteria, but it starts with reading all the code.
 
