@@ -43,7 +43,7 @@ What that means:
 - What Claude changed can be put back: US-21.
 - Werf stays light, private and quiet: US-22.
 
-# Build phase 3 (26 Dec 2026, draft)
+# Build phase 3 (26 Dec 2026)
 
 **As a** user,
 **I want** to see what is in my files and to look at a folder in the way that fits it,

@@ -105,7 +105,7 @@ Grey buttons have 2.5 to 1. The rule does not count for controls that cannot be 
 
 ## Themes (build phase 3)
 
-Draft of 26 Dec 2026. Harbour stays as above. Every token has a value in every theme; the shapes, sizes and icons are the same in all. System takes its accent from macOS: the value here counts when macOS has the accent blue. When another accent gives less than 4.5 to 1 with its text, Werf uses black or white text on it, whichever is stronger, and makes the accent darker or lighter in steps of 5% until it is at least 4.5 to 1 on the window.
+Approved with the screens on 26 Dec 2026. Harbour stays as above. Every token has a value in every theme; the shapes, sizes and icons are the same in all. System takes its accent from macOS: the value here counts when macOS has the accent blue. When another accent gives less than 4.5 to 1 with its text, Werf uses black or white text on it, whichever is stronger, and makes the accent darker or lighter in steps of 5% until it is at least 4.5 to 1 on the window.
 
 | Token | System, light | System, dark | Night Shift | Drydock |
 |---|---|---|---|---|

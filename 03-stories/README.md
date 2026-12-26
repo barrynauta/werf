@@ -1,6 +1,6 @@
 # Werf: user stories (step 3)
 
-Status: **phase 1**, the file manager of the build order (ARCHITECTURE.md 8.1), is approved by Barry (product owner), 23 Dec 2026, with D18, D20, D21 and D22. **Phase 2** is approved by Barry on 25 Dec 2026, see [the last section](#build-phase-2). The stories of phases 3 to 5 follow later.
+Status: **phase 1**, the file manager of the build order (ARCHITECTURE.md 8.1), is approved by Barry (product owner), 23 Dec 2026, with D18, D20, D21 and D22. **Phase 2** is approved by Barry on 25 Dec 2026, see [its section](#build-phase-2). **Phase 3** is approved by Barry on 26 Dec 2026, see [the last section](#build-phase-3). The stories of phases 4 and 5 follow later.
 
 **Who wrote what.** AI drafted these stories from the approved steps 1 and 2; the product owner decides.
 - **main** criteria say what the approved texts already say: a requirement, a flow or one of its failure exits.
@@ -198,7 +198,7 @@ Every requirement that ARCHITECTURE.md 8.1 gives to phase 2 has at least one cri
 
 ## Build phase 3
 
-**Draft** by AI of 26 Dec 2026 from the approved steps 1 and 2, not approved yet: daily comfort (ARCHITECTURE.md 8.1). The rules for main and corner criteria are those of phase 1. One build (S12). US-23 is used by the draft for Werf Practice.
+Approved by Barry (product owner), 26 Dec 2026, with D30: daily comfort (ARCHITECTURE.md 8.1). The rules for main and corner criteria are those of phase 1. One build (S12). US-23 is used by the draft for Werf Practice.
 
 | Story | Group | Title | Priority | Main | Corner |
 |---|---|---|---|---|---|

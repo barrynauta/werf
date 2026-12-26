@@ -825,7 +825,7 @@ In D9 and D11 Enter and Esc press Cancel (P3). In D1 without a copy, Enter press
 
 ## 8. Build phase 3: preview, views, tags, workspaces, themes
 
-Status: draft by AI of 26 Dec 2026 for US-24 to US-34, chosen for Barry while he is away (his words: "go as far as you can"). Look: the same mock-up, which already shows icons, the preview, the themes and the comfortable rows. Sketches: [window-phase-3.svg](wireframes/window-phase-3.svg) and [themes.svg](wireframes/themes.svg).
+Status: approved by Barry (designer), 26 Dec 2026, on the sketches ("I like the sketches"); the details were chosen by AI, see 8.7. For US-24 to US-34. Look: the same mock-up, which already shows icons, the preview, the themes and the comfortable rows. Sketches: [window-phase-3.svg](wireframes/window-phase-3.svg) and [themes.svg](wireframes/themes.svg).
 
 ### 8.1 What changes in the earlier screens
 

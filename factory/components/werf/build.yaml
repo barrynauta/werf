@@ -1,5 +1,5 @@
-# Build profile of werf, run 4 (build phase 3: preview, views, tags, workspaces, themes). PROPOSED on 26 Dec 2026,
-# waits for the yes of the owner on the price, the screens and the reviewed files. Run 4 extends run 3c
+# Build profile of werf, run 4 (build phase 3: preview, views, tags, workspaces, themes). Confirmed by the owner on
+# 26 Dec 2026 ("please go ahead, no need for input"). Run 4 extends run 3c
 # (`extend werf run3c run4`). The profiles of the earlier runs are in git and in their exports.
 component: werf
 start: bash stack.sh up
