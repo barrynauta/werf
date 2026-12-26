@@ -1,0 +1,15 @@
+{
+ "own_lines": 53982,
+ "own_files": 173,
+ "test_lines": 10467,
+ "test_files": 48,
+ "per_language": {
+  ".swift": 53804,
+  ".sh": 178
+ },
+ "criteria": 401,
+ "criteria_basis": "criteria with a scenario (report/verification.json)",
+ "lines_per_criterion": 134.6,
+ "target": null,
+ "ok": true
+}
