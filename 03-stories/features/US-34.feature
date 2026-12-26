@@ -102,8 +102,14 @@ Feature: US-34 [macOS] Workspaces
     When the user picks "Open All"
     Then Werf asks once if it may open 12 items, and opens nothing before a yes
 
-  @AC_US-34_AC17 @corner @WRF-R38 @WRF-R36
+  @AC_US-34_AC17 @corner @WRF-R38 @WRF-R52
   Scenario: US-34 AC17 (corner)
+    Given another program added a script to the pinned items of Boat shed, and also an address that starts with file://
+    When the user picks "Open All"
+    Then Werf names the script with its whole path and asks first; nothing opens before a yes, and the address is never opened
+
+  @AC_US-34_AC18 @corner @WRF-R38 @WRF-R36
+  Scenario: US-34 AC18 (corner)
     Given the sidebar has the keyboard, on a workspace
     When the user presses the right arrow, the down arrow and Enter
     Then the workspace unfolds, its first item is chosen, and it is shown in the pane

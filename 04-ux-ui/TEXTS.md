@@ -1,6 +1,6 @@
 # Werf: texts (step 4, build phases 1 to 3)
 
-The same 825 texts as [texts.json](texts.json), with the place where each one is shown. English only. The build takes them from the JSON file, so change both.
+The same 832 texts as [texts.json](texts.json), with the place where each one is shown. English only. The build takes them from the JSON file, so change both.
 
 - `{...}` is filled in by Werf. `{what}` is a name in quotes for one item, else "3 items".
 - A key that ends in `.one` is the form for one, in `.many` for several. A key that ends in `.aria` is read by VoiceOver and not shown.
@@ -917,6 +917,8 @@ The same 825 texts as [texts.json](texts.json), with the place where each one is
 | `look.tab` | Preview | tab in the lower area |
 | `look.edge.aria` | Edge of the preview area | preview area |
 | `look.film.aria` | Pictures in this folder | filmstrip |
+| `look.play.aria` | Play | button on a film or sound |
+| `look.pause.aria` | Pause | the same button while it plays |
 | `look.nothing` | Select a file to see it here. | preview |
 | `look.severalShown` | {n} selected, this is {name} | under the preview |
 | `look.folder` | {n} items | folder in the preview |
@@ -1013,6 +1015,8 @@ The same 825 texts as [texts.json](texts.json), with the place where each one is
 |---|---|---|
 | `side.fold.aria` | {section}, folded | title of a section |
 | `side.unfold.aria` | {section}, open | title of a section |
+| `side.waiting` | {n} waiting | folded title of Claude sessions |
+| `side.waiting.one` | 1 waiting | folded title of Claude sessions |
 | `side.workspaces` | Workspaces | sidebar |
 | `side.newWorkspace.aria` | Save as Workspace | plus on the title |
 | `ws.name` | Name of the workspace | D12 |
@@ -1031,6 +1035,9 @@ The same 825 texts as [texts.json](texts.json), with the place where each one is
 | `ws.openMany` | Open {n} items? | D14 |
 | `ws.openMany.body` | {name} has {n} pinned items. Each opens in its own app. | D14 |
 | `ws.openAll` | Open All | D14 |
+| `ws.notYours` | You did not add this to {name} | D15 |
+| `ws.notYours.body` | Another program did. Open it only if you know it. | D15 |
+| `ws.openThese` | Open | D15 |
 | `ws.updated` | {name} now opens {left} and {right}. | message |
 | `ws.updatedOne` | {name} now opens {left}. | message |
 | `ws.removed` | {name} is removed. Your files are where they were. | message |

@@ -86,8 +86,8 @@ Feature: US-27 [macOS] Cloud files without surprises
   @AC_US-27_AC14 @corner @WRF-R20 @WRF-R50
   Scenario: US-27 AC14 (corner)
     Given a file that has changes which are not in the cloud yet
-    When the user picks "Remove Download"
-    Then it is refused with the reason, and the file is unchanged
+    When the user opens the right-click menu
+    Then "Remove Download" is grey and says that the file is not completely in the cloud yet, and the file is unchanged
 
   @AC_US-27_AC15 @corner @WRF-R20
   Scenario: US-27 AC15 (corner)

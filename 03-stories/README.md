@@ -212,8 +212,8 @@ Every requirement that ARCHITECTURE.md 8.1 gives to phase 2 has at least one cri
 | [US-31](US-31.md) | Arrange your files | Finder tags | P2 | 8 | 3 |
 | [US-32](US-32.md) | Arrange your files | Themes | P2 | 9 | 1 |
 | [US-33](US-33.md) | Quality | The new parts are as light, private and safe as the rest | P2 | 7 | 2 |
-| [US-34](US-34.md) | Arrange your files | Workspaces | P2 | 11 | 6 |
-| 11 stories | | | | 115 | 39 |
+| [US-34](US-34.md) | Arrange your files | Workspaces | P2 | 11 | 7 |
+| 11 stories | | | | 115 | 40 |
 
 | Requirement or flow | Criteria of phase 3 |
 |---|---|
@@ -234,8 +234,8 @@ Every requirement that ARCHITECTURE.md 8.1 gives to phase 2 has at least one cri
 | WRF-R29 | US-33 (AC8) |
 | WRF-R31 | US-24 (AC17, AC18) |
 | WRF-R32 | US-31 (AC5) |
-| WRF-R36 | US-26 (AC7); US-28 (AC4); US-29 (AC8, AC10); US-30 (AC8); US-33 (AC4); US-34 (AC17) |
-| WRF-R38 | US-34 (AC1, AC2, AC3, AC4, AC5, AC6, AC7, AC8, AC9, AC10, AC11, AC13, AC14, AC15, AC16, AC17) |
+| WRF-R36 | US-26 (AC7); US-28 (AC4); US-29 (AC8, AC10); US-30 (AC8); US-33 (AC4); US-34 (AC18) |
+| WRF-R38 | US-34 (AC1, AC2, AC3, AC4, AC5, AC6, AC7, AC8, AC9, AC10, AC11, AC13, AC14, AC15, AC16, AC17, AC18) |
 | WRF-R42 | US-31 (AC1, AC2, AC3, AC4, AC5, AC10, AC11) |
 | WRF-R44 | US-27 (AC8); US-33 (AC5) |
 | WRF-R45 | US-24 (AC14) |
@@ -244,7 +244,7 @@ Every requirement that ARCHITECTURE.md 8.1 gives to phase 2 has at least one cri
 | WRF-R48 | US-28 (AC3); US-32 (AC7); US-33 (AC9); US-34 (AC3) |
 | WRF-R49 | US-27 (AC16) |
 | WRF-R50 | US-27 (AC14) |
-| WRF-R52 | US-24 (AC25); US-25 (AC11, AC13) |
+| WRF-R52 | US-24 (AC25); US-25 (AC11, AC13); US-34 (AC17) |
 | WRF-R53 | US-24 (AC15); US-25 (AC4); US-33 (AC2); US-34 (AC6, AC15) |
 | WRF-R55 | US-33 (AC7) |
 | WRF-R56 | US-32 (AC5); US-33 (AC3) |

@@ -832,13 +832,13 @@ Status: draft by AI of 26 Dec 2026 for US-24 to US-34, chosen for Barry while he
 | Screen | Change |
 |---|---|
 | SC1 Toolbar | after Back and Forward: the three views `tool.view.aria` as one control, then `tool.arrange.aria`; with icons in the active pane also the slider `tool.iconSize.aria`. They work on the active pane. At the right end, after "Second pane": `tool.preview.aria`. In a window below 1,000 points the slider goes first, then Arrange; both stay in the menu View |
-| SC2 Pane | three views (8.3); the column `col.tags`, off at the start; tag dots behind the name, at most three; the mark `item.kept.aria`. Right-click: `cmd.getInfo` after Quick Look, `cmd.tags`, and on a cloud file `cmd.keepOffline` or `cmd.stopKeeping`, and `cmd.removeDownload` |
-| SC3 Sidebar | every title folds its section with a click; an arrow shows it, and turns. New sections `side.workspaces`, first in the row, and `side.tags`, last and off at the start. An empty Workspaces shows only its title with a plus, `side.newWorkspace.aria` |
-| SC4 One bar | workspaces are among the results, with their name. A click on a tag opens it with the files of that tag |
-| SC8 Quick Look | shows Markdown as a page and code in colours; still downloads nothing |
+| SC2 Pane | three views (8.3); the column `col.tags`, off at the start; tag dots behind the name, at most three; the mark `item.kept.aria`. Right-click: `cmd.getInfo` after Quick Look and also on empty space, `cmd.tags`, and on a cloud file `cmd.keepOffline` or `cmd.stopKeeping`, and `cmd.removeDownload` |
+| SC3 Sidebar | every title folds its section with a click; an arrow shows it, and turns. Folded, Claude sessions says how many wait for the user: `side.waiting`. New sections `side.workspaces`, first in the row, and `side.tags`, last and off at the start. An empty Workspaces shows only its title with a plus, `side.newWorkspace.aria` |
+| SC4 One bar | under typed text, workspaces whose name holds it stand as lines (`bar.line:<n>`) above `one.findFor`; Enter on one opens it. A click on a tag opens the bar with the results: the field holds the name of the tag, the switch stands on the whole Mac, and each row shows `one.hitName` |
+| SC8 Quick Look | shows Markdown as a page and code in colours; still downloads nothing. An SVG picture, a web page and a mail are drawn by Werf in its own panel, never by the window of macOS |
 | SC9 Settings | a sixth tab, see 8.6; three rows in "Lists" |
-| SC11 Lower area | two more kinds of tab, Preview and Info. The first time it opens: the terminal left, Preview and Info right. Who used it before keeps the area as it was, with both in the plus menu |
-| D5 Compare | the contents of both files next to each other, above their facts |
+| SC11 Lower area | two more kinds of tab, Preview and Info. The first time it opens: the terminal left, Preview and Info right. Who used it before keeps what he had, with both in the plus menu |
+| D5 Compare | the contents of both files next to each other, above their facts; `compare.noContents` goes |
 
 ### 8.2 SC14 Preview
 
@@ -847,11 +847,11 @@ Status: draft by AI of 26 Dec 2026 for US-24 to US-34, chosen for Barry while he
 
 | Element | Text key | Notes |
 |---|---|---|
-| Contents | none | as large as fits, never larger than the real size of a picture. A film or sound has a play button and does not start by itself |
+| Contents | none | as large as fits, never larger than the real size of a picture. A film or sound has a button (`look.play.aria`, `look.pause.aria`) and does not start by itself |
 | Name, size, date | none | under the contents, small; with several selected `look.severalShown` |
 | Filmstrip | `look.film.aria` | in a folder with mostly pictures (WRF-R59), one row, 56 points high, the selected one outlined. A click selects that file in the pane |
 | Switch above a page | `look.plain` | only for Markdown |
-| Edge | `look.edge.aria` | drag; double click gives 320. Between 220 and half the window; the panes keep 280 each |
+| Edge | `look.edge.aria` | drag; double click gives 320. Between 220 and half the window; the panes keep 280 each. When the window is too narrow for all of them, the area is not drawn; its button stays on, and it comes back when there is room. In the state of 5.9 `area` is then false |
 
 | State | What the user sees | Text keys |
 |---|---|---|
@@ -872,7 +872,7 @@ Status: draft by AI of 26 Dec 2026 for US-24 to US-34, chosen for Barry while he
 | List | as before |
 | Columns | 200 points each, the edge between two can be dragged. The path above follows the selection. The last two are always in view, the others by scrolling. No preview column: the preview area does that |
 
-Ghost files, items that leave, a drop, a rename in place and the dimmed pane look the same in every view. **Groups** (`arrange.*`): a title in small letters with the number behind it, sticky at the top while its items scroll by. Folders are the first group. In columns the button is grey: `arrange.notColumns`.
+Ghost files, items that leave, a drop, a rename in place and the dimmed pane look the same in every view. **Groups** (`arrange.*`): a title in small letters with the number behind it, sticky at the top while its items scroll by. Folders are the first group. The title by kind is the text of the column Kind. Kinds and tags stand in alphabetical order, sizes from large to small, dates from new to old, "No tag" last. In columns the button is grey: `arrange.notColumns`.
 
 ### 8.4 SC15 Info
 
@@ -882,7 +882,7 @@ The tab `info.tab`. Large at the top the size, then the rows `info.created` to `
 
 **Tags menu** (`cmd.tags`): the tags of Finder with their colour and a tick, a dash when only some of the selected items have it (`tags.partly.aria`), and below them the field `tags.new`. A click sets or takes away, and the menu stays open. Colours are never the only sign: the name stands behind each dot in the menu, and pointing at a dot on a row says it.
 
-**Workspaces** in the sidebar: a row per workspace with an arrow. A click on the name opens it in both panes; a click on the arrow unfolds its pinned items. A pinned item has its own icon, its name, and its note small under it. Pointing shows the whole path or address.
+**Workspaces** in the sidebar: a row per workspace with an arrow. A click on the name opens it in both panes; a click on the arrow unfolds its pinned items. A pinned item has its own icon, its name, and its note small under it. Pointing shows the whole path or address. A new workspace starts folded. When it has one folder, the second pane stays as it is.
 
 | Action | Next |
 |---|---|
@@ -891,7 +891,7 @@ The tab `info.tab`. Large at the top the size, then the rows `info.created` to `
 | Drop items on a workspace, `cmd.pinSelected` | `ws.pinned`, `ws.already` |
 | Click on a pinned item | a folder opens in the active pane; a file or app is shown there, selected; a web page opens in the browser |
 | Double click on a pinned file or app | opens it |
-| `cmd.openAll` | opens every item that is there; above 10 first D14 |
+| `cmd.openAll` | opens every item that is there, a pinned folder in a new tab of the active pane; above 10 first D14; an item that did not come from the user first D15 |
 | `cmd.addUrl`, `cmd.editNote` | D13 |
 | `cmd.useFolders`; `cmd.renameWorkspace`; `cmd.removeWorkspace`; `cmd.unpin` | `ws.updated` or `ws.updatedOne`; D12; `ws.removed`; the item is off the list |
 | Drag a workspace or an item up or down | new order |
@@ -907,11 +907,12 @@ The tab `info.tab`. Large at the top the size, then the rows `info.created` to `
 
 | Dialog | Shown when | Texts | Buttons |
 |---|---|---|---|
-| D12 Name | a workspace is saved or renamed | `ws.name`, with the name of the left folder filled in; `ws.nameTaken` | `ws.save`, `common.cancel` |
+| D12 Name | a workspace is saved or renamed | `ws.name`, with the name of the left folder filled in and selected, so typing replaces it; `ws.nameTaken` | `ws.save`, `common.cancel` |
 | D13 Web page or note | `cmd.addUrl`, `cmd.editNote` | `ws.url`, `ws.note`, `ws.urlWrong` | `ws.add` or `ws.save`, `common.cancel` |
 | D14 Open many | `cmd.openAll` with more than 10 items | `ws.openMany`, `ws.openMany.body` | `ws.openAll`, `common.cancel` |
+| D15 Not added by you | a pinned item that did not come from the user is opened, alone or with `cmd.openAll` | `ws.notYours`, `ws.notYours.body`, a list with whole paths and addresses | `ws.openThese`, `common.cancel`; after a yes these items count as the user's own |
 
-In D12 and D13 Enter saves and Esc cancels. In D14 Enter presses Cancel (P3).
+In D12 and D13 Enter saves and Esc cancels. In D14 and D15 Enter presses Cancel (P3).
 
 ### 8.7 Chosen by AI, can be changed
 
@@ -932,7 +933,7 @@ In D12 and D13 Enter saves and Esc cancels. In D14 Enter presses Cancel (P3).
 | US-24 | AC1 to AC5, AC9 to AC16, AC19 to AC25: SC14. AC6, AC7, AC24: SC11 with SC14. AC8, AC9, AC10: filmstrip. AC17, AC18: D5 |
 | US-25 | SC14, and SC8 for the floating Quick Look |
 | US-26 | SC15; Get Info in SC2 |
-| US-27 | SC14, states "only online"; SC2 right-click; D7 for a part that failed; 8.6 for the limits |
+| US-27 | SC14, states "only online"; SC2 right-click; D7 for a part that failed, also when only one did; 8.6 for the limits |
 | US-28 | SC3 titles; 8.6 rows |
 | US-29, US-30 | SC1 toolbar, 8.3 |
 | US-31 | 8.5 tags; SC4 for a click on a tag; SC3 section |

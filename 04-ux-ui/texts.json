@@ -823,5 +823,12 @@
   "set.preview": "Preview",
   "set.previewLimit": "Download for a preview without asking, up to, in MB",
   "set.previewWait": "After staying on a file for, in seconds",
-  "set.previewFolder": "Ask to go on after, in MB per folder"
+  "set.previewFolder": "Ask to go on after, in MB per folder",
+  "look.play.aria": "Play",
+  "look.pause.aria": "Pause",
+  "side.waiting": "{n} waiting",
+  "side.waiting.one": "1 waiting",
+  "ws.notYours": "You did not add this to {name}",
+  "ws.notYours.body": "Another program did. Open it only if you know it.",
+  "ws.openThese": "Open"
 }

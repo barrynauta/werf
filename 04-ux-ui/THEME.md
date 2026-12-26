@@ -18,7 +18,7 @@ One table of design tokens (NAT-19). The build uses the names and no literal val
 | `color.control` | #253446 | pills, places, ghost line |
 | `color.hover` | white at 7% | row or button under the pointer |
 | `color.sidebar.text` | #FFFFFF | names in the sidebar |
-| `color.sidebar.textDim` | #D3E4F3 | section titles, sizes; on the chosen row and on the line under the pointer use white |
+| `color.sidebar.textDim` | #D3E4F3 | section titles, sizes; on the chosen row and on the line under the pointer use `color.sidebar.text` |
 | `color.sidebar.top`, `.middle`, `.bottom` | #0C2F55, #1F6EA8 (at 60%), #58B0DC | the water, top to bottom |
 | `color.sidebar.wave` | #BFE6FF at 35% | wave lines |
 | `color.sidebar.veil` | #0B2B4A at **70%** | layer over the water. The mock-up has 55% |
@@ -125,6 +125,9 @@ Draft of 26 Dec 2026. Harbour stays as above. Every token has a value in every t
 | `color.sidebar.bottom` | #B5CADF | #3E434B | #6B3A18 | #B99A73 |
 | `color.sidebar.veil` | #F1F4F8 at 88% | #25282D at 90% | #0E0C0B at 70% | #F6EAD7 at 80% |
 | `color.sidebar.chosen` | white at 55% | white at 14% | white at 14% | white at 55% |
+| `color.sidebar.hover` | black at 5% | white at 8% | white at 8% | black at 5% |
+| `strength.leaving` | 80% | 75% | 75% | 80% |
+| `strength.ghost`, from | 80% | 75% | 75% | 80% |
 | `strength.inactive` | 85% | 75% | 75% | 85% |
 | `color.sidebar.wave` | none | none | #FF9D4D at 25% | #FFFDF9 at 45% |
 | `color.message.back`, `.text` | #1B1C1F, #FFFFFF | #F1F1F3, #1F2023 | #EFECE8, #131315 | #23201B, #FFFDF9 |
@@ -138,10 +141,24 @@ Lowest contrast, calculated in the same way as above:
 | inactive pane: text; textDim | 9.0; 5.3 | 5.7; 4.9 | 6.6; 4.8 | 8.3; 5.3 |
 | sidebar: text, textDim, chosen row | 14.7; 7.6; 16.0 | 12.9; 8.6; 8.2 | 15.0; 9.3; 9.8 | 11.5; 7.4; 13.8 |
 
-In an inactive pane, details under the pointer use `color.text`, as in Harbour.
+In an inactive pane, on ghost files and on items that leave, details under the pointer use `color.text`, as in Harbour.
 
 **Own picture.** The veil over it is thicker, so that even a white and a black spot side by side give 4.5 to 1: 80% in Harbour and System, 75% in Night Shift and Drydock. Werf makes the picture at most 2,000 points wide and keeps its own copy.
 
-**Terminal.** Background `color.window`, text `color.text`, cursor `color.accent`. In the light themes the 16 colours of the terminal are the dark ones of macOS Terminal "Basic", so that yellow and white stay readable; every one of them has at least 4.5 to 1 on the window, except the colour that a program uses as a background.
+**Terminal.** Background `color.window`, text `color.text`, cursor `color.accent`. The 16 colours have one set for dark and one for light. "Black" is the window side of the text and may be hard to read on it, as in every terminal; the others have at least 4.5 to 1.
 
-**Page and code in the preview.** `color.text` on `color.window`; the colours for keywords, texts and comments are per light or dark, each at least 4.5 to 1.
+| Colour | Dark: Harbour, System dark, Night Shift | Light: System light, Drydock |
+|---|---|---|
+| `color.terminal.black`, bright | #4A5666, #8796A6 | #1B1C1F, #4F525A |
+| `color.terminal.red`, bright | #FF8A80, #FFA79F | #B3261E, #C0281F |
+| `color.terminal.green`, bright | #7FD99A, #A3E8B7 | #1B6E34, #1F7038 |
+| `color.terminal.yellow`, bright | #FFD866, #FFE48F | #7A5300, #825900 |
+| `color.terminal.blue`, bright | #8AB8FF, #B0CFFF | #1D4FB8, #2459C9 |
+| `color.terminal.magenta`, bright | #E0A3F5, #ECC2FA | #8A2A9E, #9A34AE |
+| `color.terminal.cyan`, bright | #7ADCE6, #A6EBF2 | #0B6470, #0F6A77 |
+| `color.terminal.white`, bright | #E6EBF0, #FFFFFF | #5A5D64, #3A3D44 |
+| `color.code.keyword` | #E0A3F5 | #8A2A9E |
+| `color.code.text` | #7FD99A | #1B6E34 |
+| `color.code.comment` | #A9B3BE | #5A5D64 |
+
+**Page and code in the preview.** `color.text` on `color.window`, with the three colours above.

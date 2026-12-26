@@ -93,7 +93,7 @@ Feature: US-24 [macOS] See a file next to my files
   @AC_US-24_AC15 @main @WRF-R53
   Scenario: US-24 AC15 (main)
     Given a web page file, a mail file, an SVG picture and a Word file that each point to a picture on a test server
-    When the user selects them one after the other
+    When the user selects them one after the other, and presses the space bar on each
     Then the web page and the mail are shown as text, and the SVG and the Word file as a picture of their contents or with the text that there is no preview
     And the test server counts 0 connections
 

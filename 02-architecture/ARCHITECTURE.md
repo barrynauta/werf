@@ -502,7 +502,7 @@ Entries of phase 3, each also with `changed`:
 { "id": "keptOffline:/Users/x/Library/CloudStorage/D/a.pdf", "kind": "keptOffline", "path": "/Users/x/Library/CloudStorage/D/a.pdf" }
 ```
 
-The first is in `workspaces.json`; `right` is null when only one pane was in view. The second is in `folders.json`, next to what phase 1 keeps there; `view` is `list`, `icons` or `columns`, `group` is `none`, `kind`, `date`, `size` or `tag`. The third is in `folders.json` too. `window.json` also keeps the preview area (on or off, width), the folded sections and folded workspaces, and the tabs `preview` and `info` of the lower area. New settings: `previewLimitMB` (10), `previewWaitSeconds` (1), `previewFolderMB` (100), `iconSize` (96, 48 to 256), `rowHeight` (`compact` or `comfortable`), `theme` (`harbour`, `system`, `night`, `drydock`), `ownPicture` (on or off; the picture itself is in `pictures/`, at most 2,000 points wide). New kinds in the log: `preview`, `cloud`, `tags`.
+The first is in `workspaces.json`; `right` is null when only one pane was in view. The second is in `folders.json`, next to what phase 1 keeps there; `view` is `list`, `icons` or `columns`, `group` is `none`, `kind`, `date`, `size` or `tag`. The third is in `folders.json` too, and does not count for the 5,000. `window.json` also keeps the preview area (on or off, width), the folded sections, the unfolded workspaces, and the tabs `preview` and `info` of the lower area. New settings: `previewLimitMB` (10), `previewWaitSeconds` (1), `previewFolderMB` (100), `iconSize` (96, 48 to 256), `rowHeight` (`compact` or `comfortable`), `theme` (`harbour`, `system`, `night`, `drydock`), `ownPicture` (on or off; the picture itself is in `pictures/`, at most 2,000 points wide). New kinds in the log: `preview`, `cloud`.
 
 Reading rules (NAT-16): the previous version is accepted; unknown fields and entries are kept and written back; a newer version is read only, and Werf says so. A broken file is set aside as `<name>.broken-<date>` and the last good copy in memory is used, else the defaults. For `permissions.json` the default is "no" (OWT-A10). Entries merge by id. An entry that is missing from a valid file that changed outside is removed, unless Werf changed it after its last save. When both sides changed one entry, Werf keeps its own, saves the other file as `<name>.conflict-<date>` and says so. Conflict copies made by a sync app are noticed by their name pattern and named in the same notice.
 
@@ -542,7 +542,7 @@ Each answer is one MCP text content that holds JSON:
 | `look` | `{"activePane":"left","panes":{"left":{"shown":true,"tabs":[{"id":"<uuid>","folder":"/x","owner":"user","front":true,"view":"list","sort":{"column":"name","ascending":true}}]},"right":{...}},"selected":[item],"selectedTotal":1,"stack":[item with "addedBy"]}` |
 | `open_folder` | `{"tab":"<uuid>"}` |
 | `select_items` | `{"selected":2}` |
-| `set_view` | `{"done":true}`. Its input is `{"tab":"<uuid>","view":"list","sort":{"column":"size","ascending":false}}`; `view` and `sort` may each be left out; in phase 2 `list` is the only view; columns are those of 5.9 |
+| `set_view` | `{"done":true}`. Its input is `{"tab":"<uuid>","view":"list","sort":{"column":"size","ascending":false}}`; `view` and `sort` may each be left out; in phase 2 `list` is the only view, from phase 3 also `icons` and `columns`; columns are those of 5.9 |
 | `add_to_stack` | `{"added":2}` |
 | `show_plan`, `plan_result` | `{"state":"accepted","plan":"<uuid>","steps":[{"n":1,"state":"done","reason":null}]}`; `state` is `waiting`, `cancelled` or `accepted`; a step is `pending`, `running`, `done`, `skipped`, `failed` or `cancelled`, with a code of 4.10 as `reason`. `show_plan` answers `accepted` at the user's yes, when steps may still run |
 
@@ -627,7 +627,7 @@ Each is one type behind one protocol, so that a format change breaks one place (
 | git | `git status --porcelain=v2 -z`, without optional locks, with the file monitor and hooks switched off by option; only when the column or lens is on; 10 s. Never in a cloud drive, because there it downloaded online only files (tested, 9.2). Elsewhere WerfLink starts it with the download of online only files switched off, a macOS setting per process | status is empty with a reason |
 | Finding files | Spotlight through macOS, limited to the open folder or to the whole Mac; at most 200 results, the rest counted; 10 s. Typed text goes in as data, never as a piece of query language (D7). Whether a disk is indexed is asked per disk (`mdutil -s`); a folder that the user keeps out of Spotlight looks the same as "nothing found" | says so |
 | Cloud state | S3; whether a file is completely in the cloud comes from macOS too (`isUbiquitousItemUploaded`, 9.2) | shown as an ordinary file |
-| Keep offline, remove download | the calls of macOS for a file in a cloud drive, the same for every drive. Remove download is grey until the file is completely in the cloud. Macs have no public way to pin a file for good: Werf downloads it, remembers it (5.3), and downloads it again when it sees that the drive took it away while its folder is in view | the action says why it failed; the file is unchanged |
+| Keep offline, remove download | the calls of macOS for a file in a cloud drive, the same for every drive. Remove download is grey until the file is completely in the cloud. Macs have no public way to pin a file for good: Werf downloads it, remembers it (5.3), and downloads it again when it sees that the drive took it away while its folder is in view. "Remove Download" also ends the keeping; "Stop Keeping Offline" ends only the keeping, and the file stays on this Mac | the action says why it failed; the file is unchanged |
 | Finder tags | the tag names of macOS on the file (`tagNames`); the colours and the list for the section Tags from Finder's own list, and the tags seen in open folders. Files with a tag come from Spotlight | the seven colours of macOS |
 
 Before git runs, Werf checks that Apple's command line tools are installed, so that no install window appears. All programs are started with a list of arguments, never through a shell text.
@@ -715,13 +715,13 @@ The suite drives a second app, `WerfTest.app`, made from the same source with th
 
 | Field | Means | Left out |
 |---|---|---|
-| `now` | the clock (UTC, ISO 8601), standing still until the test changes it. It drives dates, ages, the working time and the limits of 10 and 30 seconds. Drawing, joining of file events and the time that a message stays are always real | the clock of the Mac |
+| `now` | the clock (UTC, ISO 8601), standing still until the test changes it. It drives dates, ages, the working time and the limits of 10 and 30 seconds. Drawing, joining of file events, the time that a message stays, the wait before a download for a preview and the second on a folded title are always real | the clock of the Mac |
 | `timeZone` | such as `Europe/Brussels` | the zone of the Mac |
 | `network` | `online` or `offline`; `offline` makes every download fail at once | `online` |
 | `finder` | `{"readable": true, "favorites": [paths], "recent": [paths]}`, in place of Finder's own lists | readable, both lists empty |
 | `cloud` | `[{"name", "folder", "available": true, "onlineOnly": [{"path", "bytes"}], "downloadSpeed": null}]`. A file in `onlineOnly` is reported as online only with that size, whatever is on disk. A copy to another disk and `dragOut` download it; `downloadSpeed` is in bytes per second, `0` holds it, `null` is at once. When it is done the file counts as on the Mac | none |
 | `disks` | `[{"name", "path", "kind", "indexed": true, "trash": true, "safeRename": true, "cannotKeep": [], "usedBy": null}]`. `path` is the mount point of a disk image that is really mounted, and macOS says which disk an item is on; the other fields go before what macOS reports. `kind` is `external` (section Devices), `shared` or `network` (both in section Shared; `network` gives no file events). `usedBy` names a program that keeps the disk from ejecting. Taking a disk out of the list is the same as ejecting it from outside. A disk that is not in the list is not shown | the start disk only |
-| `search` | `{"mode": "fixed", "files": [{"path", "text"}]}`, `{"mode": "silent"}` (no answer) or `{"mode": "real"}` (Spotlight). `fixed` looks for the typed words in the text and the name of these files; name, kind and date come from the disk, and "the whole Mac" is all of these files | `fixed`, no files |
+| `search` | `{"mode": "fixed", "files": [{"path", "text"}]}`, `{"mode": "silent"}` (no answer) or `{"mode": "real"}` (Spotlight). `fixed` looks for the typed words in the text and the name of these files; name, kind and date come from the disk, and "the whole Mac" is all of these files. A search for a tag gives those of `files` that have the tag on disk; `words` is then the name of the tag | `fixed`, no files |
 | `protected` | folders that answer as macOS does without Full Disk Access | none |
 | `speed` | bytes per second of a copy between two disks; `0` holds it. A clone and a rename have no speed | full speed |
 | `fullAfter` | `{"disk": name, "bytes": n}`: the disk is full after n more bytes, counted from the moment the field appears. Taking the field out gives room again | none |
@@ -748,7 +748,8 @@ For phase 3 (A17), also in `test.json`:
 | `cloud[].offers` | `["keep", "remove"]`: the actions this drive has | both |
 | `cloud[].fails` | `[{"path", "action": "download" or "remove"}]`: the action on that file ends with an error of macOS | none |
 | `appearance` | `{"dark": true, "accent": "#0A63D8"}`: what macOS says about light, dark and the accent colour | the state of the Mac |
-| `finderTags` | `[{"name": "Red", "color": 6}]`, in place of the list of Finder | the seven colours of macOS |
+| `finderTags` | `[{"name": "Red", "color": 6}]`, in place of the list of Finder. `color` is Finder's number: 0 none, 1 grey, 2 green, 3 purple, 4 blue, 5 yellow, 6 red, 7 orange | the seven colours of macOS |
+| `metadata` | `{"<path>": {"kMDItemAcquisitionModel": "..."}}`, in place of what Spotlight knows of a file. With `indexed: false` on its disk there is nothing | Spotlight |
 
 In the stand-in a removed download empties nothing on disk: the file counts as online only, and `seen.jsonl` says it. Tags are always written to the real file, and a test reads them there.
 
@@ -791,7 +792,7 @@ While `now` is set, the working time of a run is the sum of the steps that `now`
 | `{"seen":"download","path":"...","result":"started"}` | then `done` or `failed` |
 | `{"seen":"search","words":"...","query":"..."}` | a search; `query` is the exact question for Spotlight, also in `fixed` and `silent` |
 | `{"seen":"connection","to":"..."}` | any network connection that Werf's own code starts |
-| `{"seen":"time","what":"folderShown","ms":12}` | measured inside the app from the key or click to the drawn result; `what` is `previewShown`, `viewShown`, `grouped`, `ready` (from the start of the process), `folderShown`, `selected`, `barShown`, `filterShown` or `ghostsShown` |
+| `{"seen":"time","what":"folderShown","ms":12}` | measured inside the app from the key or click to the drawn result; `what` is `scrollGap` (the longest time between two drawn frames of one scroll, written when it ends), `previewShown`, `viewShown`, `grouped`, `ready` (from the start of the process), `folderShown`, `selected`, `barShown`, `filterShown` or `ghostsShown` |
 | `{"seen":"airDrop","paths":["..."]}` * | the AirDrop window would open |
 | `{"seen":"openedIn","app":"Warp","path":"..."}` * | a folder is opened in an external terminal |
 | `{"seen":"answer","session":"...","key":"ans.off"}` | a session gets an answer; `session` is the session id of the calling process, `key` the text key, or null when it succeeds |
@@ -835,9 +836,17 @@ From phase 3 the state also has:
   "folded": ["devices"], "rowHeight": 26 }
 ```
 
-`shows` is `picture`, `page`, `code`, `text`, `quickLook`, `facts`, `folder`, `none` or `cannot`. `compare` holds the two paths while two files stand next to each other. `contrast` is the lowest value of all text drawn, measured on the pixels behind it. Each entry of `panes.*` also has `view`, `group`, `groups` (titles with the names under them), `iconSize`, and for columns `columnsOpen` (the folders, from the left).
+The object `preview` is about the area on the right; while it is hidden or not drawn, its `path` is null. `quickLook` is a second object with the same fields for the floating window, null when it is closed. With `page`, `code` or `text` each of them also has:
 
-`step` is 0 to 5, one per picture of the boat (step 4, 7.2). `kind` is `terminal` or `claude`. `folder` is where the shell or Claude is now. `program` is the file name of the program in front of the shell, else `null`. `state` is a session state of 3.1, and also `ended` for a Claude tab whose Claude has ended; for a terminal it is `null`. `screen` is what is in view, also after scrolling. Each entry of `panes.*.tabs` also has `id`, `owner`, `sort` and `selected`.
+```json
+{ "text": "all text that is drawn", "blocks": ["heading", "bold", "list", "table", "taskList", "code"],
+  "colours": { "keyword": "#...", "text": "#...", "comment": "#..." },
+  "pictures": [ { "name": "a.png", "drawn": true } ], "plain": false, "cut": false }
+```
+
+`blocks` names each kind of block that is drawn as such, once. `colours` is null without colours. The names in `theme.tokens` are those of THEME.md without `color.`. `shows` is `picture`, `page`, `code`, `text`, `quickLook`, `facts`, `folder`, `none` or `cannot`. `compare` holds the two paths while two files stand next to each other. `contrast` is the lowest value of all text drawn, measured on the pixels behind it, without grey controls, the contents of a terminal and the contents of a preview. Each entry of `panes.*` also has `view`, `group`, `groups` (titles with the names under them), `iconSize`, and for columns `columnsOpen` (the folders, from the left).
+
+`step` is 0 to 5, one per picture of the boat (step 4, 7.2). `kind` is `terminal`, `claude`, and from phase 3 `preview` or `info`; these two have null for `folder`, `program`, `pid` and `state`, and `preview` also has the fields `path` and `shows` of the object below. `folder` is where the shell or Claude is now. `program` is the file name of the program in front of the shell, else `null`. `state` is a session state of 3.1, and also `ended` for a Claude tab whose Claude has ended; for a terminal it is `null`. `screen` is what is in view, also after scrolling. Each entry of `panes.*.tabs` also has `id`, `owner`, `sort` and `selected`.
 
 **Names for the accessibility interface.** Every control has a visible or VoiceOver text from `texts.json` as its label, and an identifier. A test may rely on both.
 
@@ -880,6 +889,7 @@ Phase 3:
 | `preview`, `preview.edge`, `preview.content`, `preview.film:<name>` | the preview area, its edge, what it shows, a thumbnail of the filmstrip. In the lower area with `lower:<half>:` in front |
 | `preview:<text key>` | a button in the preview, such as `preview:look.download` |
 | `info`, `info.value:<field>`, `info.copy:<field>`, `info.meta` | the Info tab: a value, its copy button, "All metadata". Fields: `size`, `created`, `changed`, `added`, `opened`, `kind`, `path`, `tags`, `rights`, and the names of Spotlight |
+| `tagMarks`, `tags`, `kept` | parts inside a row, also inside `left:item:<name>` and an item of a column: the dots, the column Tags, the mark "stays on this Mac" |
 | `left:view:<view>`, `left:arrange`, `left:iconSize` | the view control, the Arrange button and the slider for that pane; they stand in the toolbar and work on the active pane, so only the active pane has them |
 | `left:item:<name>`, `left:column:<n>:item:<name>`, `left:group:<n>` | an item in the icons, one in column n, the title of a group. The list keeps `left:row:<name>` |
 | `tags:<name>`, `tags.new` | a tag in the menu and the field for a new one |
@@ -1038,6 +1048,7 @@ Security events are logged with a code: call refused, permission given or taken 
 | A folder link leads out of the folder | links are not followed in listing for Claude, compare, sizes and folder copies; for a source or target the real place is checked and shown (6.1, rule 6) |
 | A zip holds a path or a link that points out of it | refused, for the preview and for copying out |
 | A session puts a private file on the stack between the user's own items | it is named before every stack action, and the user can leave it out (WRF-R26) |
+| A session or another program puts an address or a program in `workspaces.json` | an address that does not start with http:// or https:// is never opened and shows as missing. Werf keeps a fingerprint (SHA-256) of the target of every pinned item that the user added in Werf, in `access.json`. An item without one opens only after D15, which shows its whole path or address; "Open All" then asks for each such item in one list, however few items there are |
 | A repository's settings make git run a program | file monitor and hooks off; see section 9 |
 
 ### 6.11 Closing and quitting (A13, D8)
