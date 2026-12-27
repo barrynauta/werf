@@ -1,6 +1,6 @@
 # Werf: user stories (step 3)
 
-Status: **phase 1**, the file manager of the build order (ARCHITECTURE.md 8.1), is approved by Barry (product owner), 23 Dec 2026, with D18, D20, D21 and D22. **Phase 2** is approved by Barry on 25 Dec 2026, see [its section](#build-phase-2). **Phase 3** is approved by Barry on 26 Dec 2026, see [the last section](#build-phase-3). The stories of phases 4 and 5 follow later.
+Status: **phase 1**, the file manager of the build order (ARCHITECTURE.md 8.1), is approved by Barry (product owner), 23 Dec 2026, with D18, D20, D21 and D22. **Phase 2** is approved by Barry on 25 Dec 2026, see [its section](#build-phase-2). **Phase 3** is approved by Barry on 26 Dec 2026, see [its section](#build-phase-3). **Phase 4** is a draft, see [the last section](#build-phase-4). The stories of phase 5 follow later.
 
 **Who wrote what.** AI drafted these stories from the approved steps 1 and 2; the product owner decides.
 - **main** criteria say what the approved texts already say: a requirement, a flow or one of its failure exits.
@@ -271,3 +271,57 @@ Approved by Barry (product owner), 26 Dec 2026, with D30: daily comfort (ARCHITE
 | WRF-R92 | US-24 (AC12) |
 
 Validation round: [03-r3](../validation/03-r3/VERIFIED.md).
+
+## Build phase 4
+
+Draft, not approved: extras (ARCHITECTURE.md 8.1). The rules for main and corner criteria are those of phase 1.
+
+| Story | Group | Title | Priority | Main | Corner |
+|---|---|---|---|---|---|
+| [US-35](US-35.md) | Compare and keep the same | See how two folders differ | P1 | 11 | 9 |
+| [US-36](US-36.md) | Compare and keep the same | Make one folder like the other | P1 | 10 | 10 |
+| [US-37](US-37.md) | Zip files | Look into a zip file | P1 | 11 | 11 |
+| [US-38](US-38.md) | Zip files | Make a zip file | P2 | 7 | 7 |
+| [US-39](US-39.md) | See more in the list | See what git says about my files | P2 | 7 | 6 |
+| [US-40](US-40.md) | See more in the list | Lenses | P2 | 7 | 6 |
+| [US-41](US-41.md) | See more in the list | See what changed while I was away | P2 | 9 | 6 |
+| [US-42](US-42.md) | Character | The duck | P3 | 5 | 3 |
+| [US-43](US-43.md) | Quality | The extras are as light, private and safe as the rest | P2 | 7 | 2 |
+| 9 stories | | | | 74 | 60 |
+
+| Requirement or flow | Criteria of phase 4 |
+|---|---|
+| FLOW.11 | US-35 (AC14); US-36 (AC4, AC10, AC12, AC16) |
+| FLOW.12 | US-37 (AC10, AC11) |
+| FLOW.16 | US-38 (AC2, AC6, AC10) |
+| WRF-R09 | US-40 (AC1, AC9) |
+| WRF-R11 | US-37 (AC4, AC21) |
+| WRF-R19 | US-35 (AC15); US-36 (AC17); US-37 (AC17); US-39 (AC8); US-40 (AC6) |
+| WRF-R26 | US-38 (AC4, AC9, AC14) |
+| WRF-R30 | US-36 (AC10); US-38 (AC6, AC13) |
+| WRF-R31 | US-36 (AC11, AC13, AC15) |
+| WRF-R32 | US-36 (AC8); US-37 (AC6); US-38 (AC5) |
+| WRF-R36 | US-35 (AC11); US-38 (AC7); US-40 (AC5); US-43 (AC4) |
+| WRF-R39 | US-35 (AC3, AC12, AC13, AC15); US-36 (AC1, AC2, AC3, AC5, AC6, AC7, AC9, AC11, AC12, AC13, AC14, AC15, AC17, AC18, AC19, AC20) |
+| WRF-R41 | US-37 (AC1, AC2, AC3, AC4, AC5, AC6, AC7, AC8, AC9, AC12, AC13, AC14, AC15, AC16, AC17, AC18, AC19, AC20, AC21, AC22) |
+| WRF-R43 | US-39 (AC1, AC2, AC3, AC4, AC5, AC6, AC8, AC9, AC10, AC11, AC12, AC13); US-40 (AC3) |
+| WRF-R44 | US-43 (AC5) |
+| WRF-R46 | US-37 (AC15) |
+| WRF-R47 | US-43 (AC1) |
+| WRF-R48 | US-41 (AC8, AC14); US-43 (AC8) |
+| WRF-R49 | US-39 (AC6, AC9) |
+| WRF-R51 | US-40 (AC10); US-41 (AC2, AC12) |
+| WRF-R52 | US-37 (AC12, AC13, AC22); US-39 (AC10); US-43 (AC9) |
+| WRF-R53 | US-41 (AC14); US-43 (AC2) |
+| WRF-R55 | US-43 (AC7) |
+| WRF-R56 | US-39 (AC7); US-40 (AC7, AC13); US-41 (AC9); US-42 (AC6, AC7); US-43 (AC3) |
+| WRF-R58 | US-43 (AC6, AC9) |
+| WRF-R60 | US-39 (AC1) |
+| WRF-R67 | US-38 (AC1, AC2, AC3, AC8, AC11, AC12, AC13) |
+| WRF-R72 | US-40 (AC1, AC2, AC3, AC4, AC5, AC6, AC8, AC9, AC10, AC11, AC12, AC13) |
+| WRF-R73 | US-35 (AC9, AC10); US-36 (AC2, AC3, AC6, AC18) |
+| WRF-R74 | US-35 (AC1, AC2, AC3, AC4, AC5, AC6, AC7, AC8, AC9, AC10, AC11, AC16, AC17, AC18, AC19, AC20) |
+| WRF-R75 | US-41 (AC1, AC2, AC3, AC4, AC5, AC6, AC7, AC8, AC10, AC11, AC13, AC15) |
+| WRF-R77 | US-42 (AC1, AC2, AC3, AC4, AC5, AC8) |
+| WRF-R85 | US-41 (AC5, AC10) |
+| WRF-R92 | US-35 (AC18) |
