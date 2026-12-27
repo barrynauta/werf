@@ -15,7 +15,7 @@ Feature: US-42 [macOS] The duck
   Scenario: US-42 AC2 (main)
     Given a copy that takes longer than 10 seconds
     When 10 seconds have passed
-    Then the duck swims next to the progress, and it is gone when the copy has ended
+    Then the duck stands next to the progress, and it is gone when the copy has ended
 
   @AC_US-42_AC3 @main @WRF-R77
   Scenario: US-42 AC3 (main)

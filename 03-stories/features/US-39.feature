@@ -61,9 +61,9 @@ Feature: US-39 [macOS] See what git says about my files
 
   @AC_US-39_AC10 @corner @WRF-R43 @WRF-R52
   Scenario: US-39 AC10 (corner)
-    Given a repository whose own settings name a program for the file monitor and for hooks
+    Given a repository whose own settings name a program for the file monitor, for a hook and for a filter
     When the user opens it with the column on
-    Then neither program is started
+    Then none of the three programs is started
 
   @AC_US-39_AC11 @corner @WRF-R43
   Scenario: US-39 AC11 (corner)
@@ -82,3 +82,21 @@ Feature: US-39 [macOS] See what git says about my files
     Given the column and the lens are off
     When the user opens repositories
     Then git is never started
+
+  @AC_US-39_AC14 @main @WRF-R43
+  Scenario: US-39 AC14 (main)
+    Given a repository with one file each that is in conflict, changed, renamed, added and new
+    When the user looks at the column
+    Then they say Conflict, Changed, Renamed, Added and New
+
+  @AC_US-39_AC15 @corner @WRF-R43
+  Scenario: US-39 AC15 (corner)
+    Given a subfolder with a new file and a changed file, and another one from which a file was deleted
+    When the user looks at the two subfolders
+    Then both say Changed
+
+  @AC_US-39_AC16 @corner @WRF-R60
+  Scenario: US-39 AC16 (corner)
+    Given the column Git is on in one folder and off in another
+    When the user quits Werf, opens it again and goes to both
+    Then each is as it was

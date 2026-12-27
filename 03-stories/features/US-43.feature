@@ -31,9 +31,9 @@ Feature: US-43 [macOS] The extras are as light, private and safe as the rest
 
   @AC_US-43_AC5 @main @WRF-R44
   Scenario: US-43 AC5 (main)
-    Given the settings are open
-    When the user looks for the button Compare, the marks for changes, opening a zip in Werf and the duck
-    Then each can be switched off there, and it is off at once
+    Given two folders that look alike with a changed file, and a zip
+    When the user switches off the button Compare, the marks for changes and "Open a zip in Werf" in the settings
+    Then at once there is no button on the divider and no mark, and a double click on the zip gives it to the app of macOS
 
   @AC_US-43_AC6 @main @WRF-R58
   Scenario: US-43 AC6 (main)
@@ -55,6 +55,12 @@ Feature: US-43 [macOS] The extras are as light, private and safe as the rest
 
   @AC_US-43_AC9 @corner @WRF-R58 @WRF-R52
   Scenario: US-43 AC9 (corner)
-    Given a session asks for a wider access than the user gave
+    Given a program sends a press on a setting that gives more access
     When Werf refuses it
     Then the log has a line about the refusal, without a name or a path
+
+  @AC_US-43_AC10 @main @WRF-R67
+  Scenario: US-43 AC10 (main)
+    Given a zip that Werf made
+    When a person double clicks it in Finder
+    Then it unpacks without an error

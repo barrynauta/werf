@@ -15,19 +15,19 @@ Feature: US-38 [macOS] Make a zip file
   Scenario: US-38 AC2 (main)
     Given three items are selected, one of them a folder
     When the user picks "Zip"
-    Then one zip with all three stands in the same folder, with its name ready to be changed
+    Then Archive.zip with all three stands in the same folder, with its name ready to be changed
 
   @AC_US-38_AC3 @main @WRF-R67
   Scenario: US-38 AC3 (main)
-    Given a zip that Werf made
-    When the user opens it with Finder
-    Then it unpacks without an error, with the same contents, names and dates
+    Given a zip that Werf made of a folder with files, a program and a name with an accent
+    When it is unpacked with the program ditto of macOS
+    Then the contents, names, dates and the right to run the program are the same
 
   @AC_US-38_AC4 @main @WRF-R26
   Scenario: US-38 AC4 (main)
     Given files from two folders are on the boat
     When the user picks "Launch" and then "Zip"
-    Then one zip with all of them stands in the folder of the active pane, and the boat keeps its load until the zip is complete
+    Then Archive.zip with all of them stands in the folder of the active pane, and the boat keeps its load
 
   @AC_US-38_AC5 @main @WRF-R32
   Scenario: US-38 AC5 (main)
@@ -44,20 +44,20 @@ Feature: US-38 [macOS] Make a zip file
   @AC_US-38_AC7 @main @WRF-R36
   Scenario: US-38 AC7 (main)
     Given items are selected in a pane
-    When the user types zip in the one bar and presses Enter
+    When the user types >zip in the one bar and presses Enter
     Then the zip is made
 
   @AC_US-38_AC8 @corner @WRF-R67
   Scenario: US-38 AC8 (corner)
     Given Plan.zip is there already
     When the user zips Plan.pdf
-    Then the new one gets a free name, and the first is unchanged
+    Then the new one is Plan 2.zip, and the first is unchanged
 
   @AC_US-38_AC9 @corner @WRF-R26
   Scenario: US-38 AC9 (corner)
-    Given the boat holds two files with the same name from two folders
+    Given the boat holds two files named notes.txt from two folders
     When the user zips the load
-    Then both are in the zip under different names
+    Then notes.txt and notes 2.txt are in the zip, each with its own contents
 
   @AC_US-38_AC10 @corner @FLOW.16
   Scenario: US-38 AC10 (corner)
@@ -79,12 +79,24 @@ Feature: US-38 [macOS] Make a zip file
 
   @AC_US-38_AC13 @corner @WRF-R67 @WRF-R30
   Scenario: US-38 AC13 (corner)
-    Given a file changes while the zip is made
+    Given one of the files changes while the zip is made
     When the zip step reaches the end
-    Then Werf says that the file changed, and no zip with half a file gets its name
+    Then no zip is made, no partial file is left, and Werf names the file that changed
 
   @AC_US-38_AC14 @corner @WRF-R26
   Scenario: US-38 AC14 (corner)
     Given the boat holds items that Claude put there
     When the user picks "Launch" and then "Zip"
     Then Werf names those items first, and the user can leave them out
+
+  @AC_US-38_AC15 @corner @WRF-R26
+  Scenario: US-38 AC15 (corner)
+    Given one item on the boat is no longer there
+    When the user zips the load
+    Then no zip is made before the user has seen which item is missing and picks to go on without it
+
+  @AC_US-38_AC16 @corner @WRF-R67 @WRF-R19
+  Scenario: US-38 AC16 (corner)
+    Given one of the selected files is only online
+    When the user picks "Zip"
+    Then Werf says how much must be downloaded and asks first; after a no nothing is downloaded and no zip is made

@@ -124,3 +124,39 @@ Feature: US-35 [macOS] See how two folders differ
     Given a pane has a filter, or shows icons or columns
     When the user picks "Compare the Two Folders"
     Then both panes show the list without a filter, and Werf goes back to the earlier view when the marks are taken away
+
+  @AC_US-35_AC21 @main @WRF-R74 @WRF-R31 @WRF-R32
+  Scenario: US-35 AC21 (main)
+    Given the ghost file of a differing file is in view, with Replace chosen, and the file on the right is older
+    When the user presses Enter
+    Then the file is replaced, the old one is in the Trash, and Cmd-Z brings it back
+
+  @AC_US-35_AC22 @corner @WRF-R74 @WRF-R31
+  Scenario: US-35 AC22 (corner)
+    Given the ghost file of a differing file is in view, and the file on the right is newer
+    When the user presses Enter without a choice
+    Then nothing changes, for the clash waits for a choice
+
+  @AC_US-35_AC23 @corner @WRF-R74
+  Scenario: US-35 AC23 (corner)
+    Given the left folder has 4 items and the right one has 8, and 2 names are in both
+    When the user opens both
+    Then the divider shows nothing
+
+  @AC_US-35_AC24 @corner @WRF-R39
+  Scenario: US-35 AC24 (corner)
+    Given the left folder has a.txt and the right one, on a disk that does not tell capitals apart, has A.txt with the same size and date
+    When the user compares the folders
+    Then neither has a mark
+
+  @AC_US-35_AC25 @corner @WRF-R74
+  Scenario: US-35 AC25 (corner)
+    Given the two folders have hidden files that differ, and hidden files are not shown
+    When the user compares the folders
+    Then they have no mark, and the line of the comparison says how many hidden items were left out
+
+  @AC_US-35_AC26 @corner @WRF-R74 @WRF-R61
+  Scenario: US-35 AC26 (corner)
+    Given the second pane is hidden
+    When the user picks "Compare the Two Folders"
+    Then the second pane comes back with its folder, and the marks are shown

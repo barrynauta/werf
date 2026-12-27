@@ -8,7 +8,7 @@ Feature: US-37 [macOS] Look into a zip file
   @AC_US-37_AC1 @main @WRF-R41
   Scenario: US-37 AC1 (main)
     Given a folder with Photos.zip in it
-    When the user double clicks it, or presses Enter where that opens an item
+    When the user double clicks it, or selects it and presses Cmd-Down
     Then the pane shows what is in the zip, with names, sizes and dates, and the path shows Photos.zip as its last part
 
   @AC_US-37_AC2 @main @WRF-R41
@@ -41,21 +41,21 @@ Feature: US-37 [macOS] Look into a zip file
     When the user presses Cmd-Z
     Then the copies are gone, and the zip has not changed
 
-  @AC_US-37_AC7 @main @WRF-R41
+  @AC_US-37_AC7 @main @WRF-R41 @WRF-R67
   Scenario: US-37 AC7 (main)
     Given the pane shows the inside of a zip
     When the user opens the right-click menu on an item
-    Then Rename, New Folder, Paste, Cut, Move to Trash, Delete Now, Tags and Zip are off or not there, and Copy, Quick Look and Open in the other pane's folder as a copy are there
+    Then Quick Look, Copy, Copy Path and Get Info can be picked, and every other entry that WRF-R67 names is grey
 
   @AC_US-37_AC8 @main @WRF-R41
   Scenario: US-37 AC8 (main)
     Given the pane shows the inside of a zip
-    When the user drags a file from the other pane onto it, or presses a key that deletes
-    Then nothing happens to the zip or the file, and Werf says that a zip is read only
+    When the user drops a file from the other pane on it, copies or moves one to it, pastes, makes a folder, renames, or presses a key that deletes
+    Then each time Werf says that a zip is read only, and the zip and the file have not changed
 
   @AC_US-37_AC9 @main @WRF-R41
   Scenario: US-37 AC9 (main)
-    Given Photos.zip is selected
+    Given Photos.zip is selected, and there is no folder Photos
     When the user picks "Unzip"
     Then a folder Photos with everything that is in the zip stands next to it, and Cmd-Z takes the folder away
 
@@ -67,9 +67,9 @@ Feature: US-37 [macOS] Look into a zip file
 
   @AC_US-37_AC11 @main @FLOW.12
   Scenario: US-37 AC11 (main)
-    Given a zip whose files are protected with a password
-    When the user opens it and copies a file out
-    Then the names are shown, Werf says that the zip is protected and that it cannot open the files, and nothing is written
+    Given a zip in which one of the files, or all of them, is protected with a password
+    When the user opens it or picks "Unzip"
+    Then Werf says that the zip is protected, never that it is empty, the pane stays where it was, and nothing is written
 
   @AC_US-37_AC12 @corner @WRF-R41 @WRF-R52
   Scenario: US-37 AC12 (corner)
@@ -79,15 +79,15 @@ Feature: US-37 [macOS] Look into a zip file
 
   @AC_US-37_AC13 @corner @WRF-R41 @WRF-R52
   Scenario: US-37 AC13 (corner)
-    Given a zip of 1 MB that says it holds 10 MB and unpacks to far more
-    When the user copies its item out
-    Then Werf stops when the item is larger than the zip says, says so, and leaves no partial file
+    Given a zip that says that its item is 10 MB, while it unpacks to 50 MB
+    When the user copies the item out, and then unzips it
+    Then both times Werf stops above 10 MB and says so, and no partial file is left
 
   @AC_US-37_AC14 @corner @WRF-R41
   Scenario: US-37 AC14 (corner)
-    Given an item in the zip is larger than the free space of the target
-    When the user copies it out
-    Then it is refused with the reason before anything is written
+    Given the items in the zip are larger than the free space of the target
+    When the user copies them out, and then unzips it
+    Then both times it is refused with the reason before anything is written
 
   @AC_US-37_AC15 @corner @WRF-R41 @WRF-R46
   Scenario: US-37 AC15 (corner)
@@ -109,15 +109,15 @@ Feature: US-37 [macOS] Look into a zip file
 
   @AC_US-37_AC18 @corner @WRF-R41
   Scenario: US-37 AC18 (corner)
-    Given a zip with two items of the same name in one folder
+    Given a zip with two items named same.txt in one folder
     When the user opens it and copies both out
-    Then both are shown, and both arrive under different names
+    Then both are shown, and same.txt and same 2.txt arrive, each with its own contents
 
   @AC_US-37_AC19 @corner @WRF-R41
   Scenario: US-37 AC19 (corner)
-    Given names in the zip with accents, made on another system without a mark for the kind of text
-    When the user opens the zip
-    Then every item is there with a name that can be read, and it can be copied out
+    Given a zip from an old Windows program, with the name café.txt in the code page 437
+    When the user opens the zip and copies the file out
+    Then it is shown and arrives as café.txt
 
   @AC_US-37_AC20 @corner @WRF-R41
   Scenario: US-37 AC20 (corner)
@@ -133,6 +133,60 @@ Feature: US-37 [macOS] Look into a zip file
 
   @AC_US-37_AC22 @corner @WRF-R41 @WRF-R52
   Scenario: US-37 AC22 (corner)
-    Given a zip from the internet, with the mark that macOS gives a download, holds an app
-    When the user copies the app out
-    Then the app has the same mark, so macOS checks it before it starts
+    Given a zip with the mark that macOS gives a download holds a program
+    When the user copies the program out, and then unzips it
+    Then both times it has the same mark, so macOS checks it before it starts, and it may still be run
+
+  @AC_US-37_AC23 @main @WRF-R41 @WRF-R32
+  Scenario: US-37 AC23 (main)
+    Given an item in a zip is selected
+    When the user drags it to the other pane with Cmd held, and then presses the key for Move
+    Then the drag makes a copy, the move is refused with the reason, and the zip has not changed
+
+  @AC_US-37_AC24 @main @WRF-R41 @WRF-R51
+  Scenario: US-37 AC24 (main)
+    Given a file changed at 11:17 on this Mac was put in a zip
+    When the user looks at it in the zip and copies it out
+    Then both show 11:17
+
+  @AC_US-37_AC25 @corner @WRF-R41 @WRF-R30
+  Scenario: US-37 AC25 (corner)
+    Given a folder Photos is there already
+    When the user unzips Photos.zip
+    Then everything is in a new folder Photos 2, and the first one has not changed
+
+  @AC_US-37_AC26 @corner @WRF-R41 @WRF-R30
+  Scenario: US-37 AC26 (corner)
+    Given a zip of 2 GB is being unpacked
+    When the user cancels it
+    Then the new folder is gone and no partial file is left
+
+  @AC_US-37_AC27 @corner @WRF-R41 @WRF-R14
+  Scenario: US-37 AC27 (corner)
+    Given a terminal tab follows the pane
+    When the user opens a zip in the pane
+    Then the terminal stays in the folder that holds the zip
+
+  @AC_US-37_AC28 @corner @WRF-R41 @WRF-R37
+  Scenario: US-37 AC28 (corner)
+    Given a pane shows the inside of a zip
+    When the user quits Werf and opens it again
+    Then the pane shows the folder that holds the zip, with the zip selected
+
+  @AC_US-37_AC29 @corner @WRF-R41 @WRF-R24 @WRF-R91
+  Scenario: US-37 AC29 (corner)
+    Given an item in a zip is selected
+    When the user puts it on the boat, sends it to Claude, or drags it to another app
+    Then nothing is put or sent, and Werf says to copy it out first
+
+  @AC_US-37_AC30 @corner @WRF-R41
+  Scenario: US-37 AC30 (corner)
+    Given a file in a zip
+    When the user double clicks it
+    Then it is shown in Quick Look, and no other app starts
+
+  @AC_US-37_AC31 @corner @WRF-R41
+  Scenario: US-37 AC31 (corner)
+    Given a zip made by Finder, with its own extra items for tags and icons
+    When the user opens it and unzips it
+    Then neither the list nor the new folder has an item __MACOSX or one that starts with ._

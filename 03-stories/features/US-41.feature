@@ -67,9 +67,9 @@ Feature: US-41 [macOS] See what changed while I was away
 
   @AC_US-41_AC11 @corner @WRF-R75
   Scenario: US-41 AC11 (corner)
-    Given the user changes a file with Werf itself
-    When the user leaves and opens the folder again
-    Then that file is not marked
+    Given the user copies a file with Werf into a folder that is not in view
+    When the user opens that folder
+    Then the file is not marked
 
   @AC_US-41_AC12 @corner @WRF-R51
   Scenario: US-41 AC12 (corner)
@@ -85,9 +85,9 @@ Feature: US-41 [macOS] See what changed while I was away
 
   @AC_US-41_AC14 @corner @WRF-R48 @WRF-R53
   Scenario: US-41 AC14 (corner)
-    Given the last visits of 10,000 folders are kept
+    Given Werf remembers 5,000 folders
     When the user opens one more
-    Then the oldest one is dropped, and no contents of any folder are kept
+    Then the one that was not open for the longest time is forgotten, and no list of the contents of any folder is kept
 
   @AC_US-41_AC15 @corner @WRF-R75
   Scenario: US-41 AC15 (corner)

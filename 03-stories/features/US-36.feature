@@ -8,7 +8,7 @@ Feature: US-36 [macOS] Make one folder like the other
   @AC_US-36_AC1 @main @WRF-R39
   Scenario: US-36 AC1 (main)
     Given the two folders are open
-    When the user picks "Make the Same"
+    When the user picks "Make the Same" below "Compare the Two Folders" in the menu, or in the one bar
     Then Werf asks for the direction, and names both folders with an arrow between them
 
   @AC_US-36_AC2 @main @WRF-R39 @WRF-R73
@@ -17,11 +17,11 @@ Feature: US-36 [macOS] Make one folder like the other
     When the user picks the direction from left to right
     Then the ghost files show one new and one replaced item on the right, with both numbers, and nothing has changed yet
 
-  @AC_US-36_AC3 @main @WRF-R39 @WRF-R73
+  @AC_US-36_AC3 @main @WRF-R39 @WRF-R73 @WRF-R31
   Scenario: US-36 AC3 (main)
-    Given the plan of a sync is in view
+    Given the plan of a sync is in view, and the changed file is older on the right
     When the user presses Enter
-    Then the right folder has the new and the changed file, with the dates of the left one
+    Then the right folder has the new and the changed file, with the dates of the left one, and the replaced one is in the Trash
 
   @AC_US-36_AC4 @main @FLOW.11
   Scenario: US-36 AC4 (main)
@@ -85,7 +85,7 @@ Feature: US-36 [macOS] Make one folder like the other
 
   @AC_US-36_AC14 @corner @WRF-R39
   Scenario: US-36 AC14 (corner)
-    Given one folder lies inside the other
+    Given one folder lies inside the other, by its path or through a link
     When the user picks "Make the Same"
     Then it is refused with the reason, and nothing changes
 
@@ -124,3 +124,33 @@ Feature: US-36 [macOS] Make one folder like the other
     Given hidden files differ between the two folders, and hidden files are not shown
     When the user picks "Make the Same" and a direction
     Then the plan counts them and says how many are hidden
+
+  @AC_US-36_AC21 @main @WRF-R39
+  Scenario: US-36 AC21 (main)
+    Given "Move extra items to the Trash" was on in the last sync
+    When the user starts another one
+    Then the switch is off
+
+  @AC_US-36_AC22 @corner @WRF-R39 @FLOW.11
+  Scenario: US-36 AC22 (corner)
+    Given the plan is in view with extra items for the Trash, and the disk of the left folder is taken out
+    When the user presses Enter
+    Then nothing is moved to the Trash and nothing is copied, and Werf says that the folder is gone
+
+  @AC_US-36_AC23 @corner @WRF-R39
+  Scenario: US-36 AC23 (corner)
+    Given the plan is in view with an extra item for the Trash, and another program puts an item with that name in the left folder
+    When the user presses Enter
+    Then the item stays on the right and is listed as skipped
+
+  @AC_US-36_AC24 @corner @WRF-R39
+  Scenario: US-36 AC24 (corner)
+    Given the left folder has a.txt, and the right one, on a disk that does not tell capitals apart, has A.txt with other contents
+    When the user makes the right one the same, with "Move extra items to the Trash" on
+    Then the plan shows one replace and no extra item, and after Enter the contents of the left file are there
+
+  @AC_US-36_AC25 @corner @WRF-R39 @WRF-R52
+  Scenario: US-36 AC25 (corner)
+    Given the right folder has a link Drafts to a folder elsewhere, and the left one has a real folder Drafts
+    When the user makes the right one the same, with "Move extra items to the Trash" on
+    Then the link is a clash that waits for a choice, and nothing behind the link is changed

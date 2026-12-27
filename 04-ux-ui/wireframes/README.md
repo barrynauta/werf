@@ -36,3 +36,9 @@ Made in the same way. Icons and pictures are only signs for the real ones.
 |---|---|
 | [window-phase-3.svg](window-phase-3.svg) | SC1, SC3, 8.3 and SC14: workspaces and folded sections, icons in groups, columns in the other pane, the preview with the filmstrip |
 | [themes.svg](themes.svg) | the four themes |
+
+## Build phase 4
+
+| File | Shows |
+|---|---|
+| [extras-phase-4.svg](extras-phase-4.svg) | the marks of Compare, the plan of "Make the Same", a zip, the column Git with the lens Size, the marks for changes and the duck |

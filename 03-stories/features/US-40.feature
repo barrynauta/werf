@@ -82,3 +82,9 @@ Feature: US-40 [macOS] Lenses
     Given the lens Age is on in each of the four themes
     When the text of the most faded row is measured
     Then its contrast is at least 4.5 to 1
+
+  @AC_US-40_AC14 @corner @WRF-R72 @WRF-R59
+  Scenario: US-40 AC14 (corner)
+    Given the active pane shows icons or columns
+    When the user holds a lens
+    Then nothing changes in the pane, and the line at the bottom says that lenses work in the list
