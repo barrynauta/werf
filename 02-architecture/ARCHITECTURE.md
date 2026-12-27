@@ -521,7 +521,7 @@ State folder, on this Mac only, not a part of a restore: `~/Library/Application 
 
 At every start, before the window can be used, Werf removes from `versions/` every copy that `changes.jsonl` does not name and everything past its age, and empties `preview/`. While it runs, it checks the ages once an hour.
 
-Phase 4 (draft). New settings in `settings.json`: `compareButton`, `changeMarks`, `zipInWerf`, all true at the start. The column `git` is kept per folder in `folders.json` as every column. The marks of WRF-R75 use `lastVisit` there; what Werf itself changed is kept beside it as `own`, a list of at most 200 names with their dates, emptied at the next visit. A pane inside a zip is saved in `window.json` as the folder that holds the zip, with the zip selected. New kinds in the log: `sync`, `compare`, `zipOpen` and `git`; new codes: `zipDamaged`, `zipProtected`, `zipUnsafe` and, for `security`, `accessRefused`.
+Phase 4. New settings in `settings.json`: `compareButton`, `changeMarks`, `zipInWerf`, all true at the start. The column `git` is kept per folder in `folders.json` as every column. The marks of WRF-R75 use `lastVisit` there; what Werf itself changed is kept beside it as `own`, a list of at most 200 names with their dates, emptied at the next visit. A pane inside a zip is saved in `window.json` as the folder that holds the zip, with the zip selected. New kinds in the log: `sync`, `compare`, `zipOpen` and `git`; new codes: `zipDamaged`, `zipProtected`, `zipUnsafe` and, for `security`, `accessRefused`.
 
 ### 5.4 Tools for Claude (I4)
 
@@ -696,7 +696,7 @@ Fingerprints are in the plan as `fingerprint` and `targetFingerprint`. `showGhos
 
 **Exit codes.** 0: done, also when items were skipped and are listed. 1: refused, cancelled, or at least one item failed. 2: wrong use. 137: stopped by `--stop-after`. Outside `session` a run that pauses on a full disk is cancelled and ends with 1; inside `session` it stays paused and waits. `session` ends with 0 when every line was understood.
 
-**Phase 4 (draft).** `compare <left> <right>` prints one line per name that is not equal, and one with the counts: `{"type":"difference","name":"a.txt","what":"onlyLeft"}`; `what` is `onlyLeft`, `onlyRight`, `differs` (with `newer`: `left`, `right` or `same`) or `unread`. New values of `action`: `sync` with `from`, `to` and `extras` (false when left out); `zip` with `items` and `to`; `extract` with `zip`, `items` (names in the zip, or null for "Unzip") and `to`. They give a plan, and `run` runs it. In a plan of a sync a step also has `why`: `new`, `changed`, `newerThere` or `extra`. New names of calls: `zipWrite` and `extract`, with `bytes`, so `--stop-after` and `pauseAt` work inside them.
+**Phase 4.** `compare <left> <right>` prints one line per name that is not equal, and one with the counts: `{"type":"difference","name":"a.txt","what":"onlyLeft"}`; `what` is `onlyLeft`, `onlyRight`, `differs` (with `newer`: `left`, `right` or `same`) or `unread`. New values of `action`: `sync` with `from`, `to` and `extras` (false when left out); `zip` with `items` and `to`; `extract` with `zip`, `items` (names in the zip, or null for "Unzip") and `to`. They give a plan, and `run` runs it. In a plan of a sync a step also has `why`: `new`, `changed`, `newerThere` or `extra`. New names of calls: `zipWrite` and `extract`, with `bytes`, so `--stop-after` and `pauseAt` work inside them.
 
 ### 5.9 Test build of the app (I9)
 
@@ -905,7 +905,7 @@ A button with a fixed text has its text key as identifier, as above, in the half
 
 Rows that are scrolled out of view may be missing from the accessibility interface. A test then scrolls, or asks the state for the number of rows.
 
-Phase 4 (draft). In `test.json`:
+Phase 4. In `test.json`:
 
 | Field | Means | Left out |
 |---|---|---|
@@ -1050,7 +1050,7 @@ The changes view shows the differences of a text file line by line. The core wor
 
 Quick Look gives previews and thumbnails. Before any call Werf checks the cloud state; for an online only file it asks for the file's icon, not a thumbnail. Markdown is drawn as text by Werf itself: pictures from the web are not loaded and HTML is shown as text, so a preview sends nothing (WRF-R53). An SVG picture is drawn by Werf with `NSImage`, never by Quick Look, which loaded a picture and a style from the web for one (tested on 26 Dec 2026, 9.2); that holds for its thumbnail too. A web page file and a mail file are shown as text by Werf: Quick Look loaded parts of a web page from the web, and for a mail it is not certain (tested, 9.2). Code is coloured up to 1 MB; larger files are shown plain. Zip entries are unpacked to `preview/` (5.3) for the preview, up to 100 MB; a path that points out of the zip is refused.
 
-**Zip files, phase 4 (draft).** One type of Werf stands before ZIPFoundation 0.9.21, with these rules (tested, 9.2):
+**Zip files, phase 4.** One type of Werf stands before ZIPFoundation 0.9.21, with these rules (tested, 9.2):
 
 - The package skips protected items and ends its list there without an error. So Werf first reads the number of items and the flags in the directory of the zip itself. One protected item makes the whole zip `zipProtected`; another number than the list gives makes it `zipDamaged`.
 - The package takes the dates of a zip as UTC. A zip holds the time on the clock of the Mac that made it, so Werf reads them in the zone of this Mac, and writes them so.
@@ -1058,7 +1058,7 @@ Quick Look gives previews and thumbnails. Before any call Werf checks the cloud 
 - `__MACOSX` and `._name` are left out. The right to run a program is kept.
 - Making a zip writes to a temporary name and checks the fingerprint of every source at the end; then it gets its name (6.2). "Unzip" does the same with a folder, which appears when it is complete. Undo removes only what is unchanged.
 
-**Making folders the same, phase 4 (draft).** The planner reads both trees first, without following links, and matches names by the rule of the receiving disk (capitals, and one Unicode form). At Enter it checks that the source folder is still the same one on the same disk; if not, nothing runs. An extra item goes to the Trash only if just before that the source folder can be read and still has no item with that name. A folder that could not be read is left alone on both sides. Extra items go last, after all copies have succeeded or were listed.
+**Making folders the same, phase 4.** The planner reads both trees first, without following links, and matches names by the rule of the receiving disk (capitals, and one Unicode form). At Enter it checks that the source folder is still the same one on the same disk; if not, nothing runs. An extra item goes to the Trash only if just before that the source folder can be read and still has no item with that name. A folder that could not be read is left alone on both sides. Extra items go last, after all copies have succeeded or were listed.
 
 ### 6.9 Clock, secrets, log, entitlements
 

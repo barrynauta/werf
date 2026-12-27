@@ -943,7 +943,7 @@ In D12 and D13 Enter saves and Esc cancels. In D14 and D15 Enter presses Cancel 
 
 ## 9. Build phase 4: compare, zip, git, lenses, marks and the duck
 
-Status: draft. For US-35 to US-43. Look: the mock-up, which already has Compare, the lenses and the marks. Sketch: [extras-phase-4.svg](wireframes/extras-phase-4.svg).
+Status: approved by Barry (designer), 27 Dec 2026, on the sketches; the details were chosen by AI, see 9.7. For US-35 to US-43. Look: the mock-up, which already has Compare, the lenses and the marks. Sketch: [extras-phase-4.svg](wireframes/extras-phase-4.svg).
 
 ### 9.1 What changes in the earlier screens
 

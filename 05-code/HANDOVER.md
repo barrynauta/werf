@@ -75,3 +75,18 @@ Start: `werf-p3.sh extend werf run3c run4`, then `werf-p3.sh run werf run4 --fro
 ## Runs 4 and 4b, result (26 Dec 2026)
 
 Run 4 is good enough: 552 of 553 criteria, no failed scenario, about 135 USD in API prices. Run 4b adds the owner's two changes to the builder's choices (D31). One freeze in the first test round has no known cause and did not come back. Run 4b is the build to use: `factory/components/werf/runs/run4b/build`. See the [run journal](../factory/components/werf/RUN-JOURNAL.md).
+
+## Run 5, build phase 4: compare, zip, git, lenses, marks and the duck (approved 27 Dec 2026)
+
+| Item | State |
+|---|---|
+| Steps | 1 to 4 changed by D32; the owner answered S17 to S22 and approved the sketches |
+| Scope | US-35 to US-43: 161 criteria, of which 157 are tested by the suite. By a person: US-43 AC1, AC2, AC7 and AC10 |
+| Base | run 4b |
+| Also | the whole suite of phases 1 to 3 runs again |
+| Expected cost | about 135 USD in API prices, as run 4. The owner runs it on his Claude subscription and set no stop |
+| Expected time | 12 to 16 hours on the owner's Mac |
+| Largest risks | "Make the Same" and unpacking can lose files; git must never run a program that a repository names |
+| Needed from the owner | given: stories, screens, start. Still: the exception for the four reviewed files, now for run 5; the Mac on and awake |
+
+Start: `werf-p4.sh extend werf run4b run5`, then `werf-p4.sh run werf run5 --from write`.

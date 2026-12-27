@@ -1,6 +1,6 @@
 # Werf: user stories (step 3)
 
-Status: **phase 1**, the file manager of the build order (ARCHITECTURE.md 8.1), is approved by Barry (product owner), 23 Dec 2026, with D18, D20, D21 and D22. **Phase 2** is approved by Barry on 25 Dec 2026, see [its section](#build-phase-2). **Phase 3** is approved by Barry on 26 Dec 2026, see [its section](#build-phase-3). **Phase 4** is a draft, see [the last section](#build-phase-4). The stories of phase 5 follow later.
+Status: **phase 1**, the file manager of the build order (ARCHITECTURE.md 8.1), is approved by Barry (product owner), 23 Dec 2026, with D18, D20, D21 and D22. **Phase 2** is approved by Barry on 25 Dec 2026, see [its section](#build-phase-2). **Phase 3** is approved by Barry on 26 Dec 2026, see [its section](#build-phase-3). **Phase 4** is approved by Barry on 27 Dec 2026, see [the last section](#build-phase-4). The stories of phase 5 follow later.
 
 **Who wrote what.** AI drafted these stories from the approved steps 1 and 2; the product owner decides.
 - **main** criteria say what the approved texts already say: a requirement, a flow or one of its failure exits.
@@ -274,7 +274,7 @@ Validation round: [03-r3](../validation/03-r3/VERIFIED.md).
 
 ## Build phase 4
 
-Draft, not approved: extras (ARCHITECTURE.md 8.1). The rules for main and corner criteria are those of phase 1.
+Approved by Barry (product owner), 27 Dec 2026, with D32: extras (ARCHITECTURE.md 8.1). The rules for main and corner criteria are those of phase 1.
 
 | Story | Group | Title | Priority | Main | Corner |
 |---|---|---|---|---|---|
