@@ -44,15 +44,16 @@ It has grown into the [requirements](01-requirements/REQUIREMENTS.md).
 
 ## Status
 
-26 Dec 2026: the first version of the app is built and in use by the owner. The second part, with the boat, the terminal and Claude, is built and tested, and waits for the owner's own check. There is no download yet.
+26 Dec 2026: the first two parts of the app are built and in use by the owner. The third part, with the preview, more views, tags, workspaces and themes, is built and tested, and waits for the owner's own check. There is no download yet.
 
 - The requirements, the architecture, the stories and the screens of the first version are approved, see [README-steps.md](README-steps.md).
 - The file manager is built: two panes, tabs, the sidebar, search, and copying, moving, renaming, the Trash, undo and recovery after a crash.
-- The second part is built as well: a boat to collect files on, a terminal below the panes, and Claude Code sessions next to your files. A session can propose a plan that you see as ghost files before anything moves, and what a session changed can be put back. It was tested with a stand-in for Claude Code, not yet with a real session.
-- Together they pass 400 of the 401 criteria that can be tested by a machine, with no failed test; the last one is measured by the build itself. Fifteen more are for a person to check. See the [run journal](factory/components/werf/RUN-JOURNAL.md).
-- The code is in [`factory/components/werf/runs/run3b/build`](factory/components/werf/runs/run3b/build). Building it still needs the owner's own signing certificate. That changes with [Werf Practice](docs/proposal-werf-practice.md), a version to try without risk for your files.
+- The second part is built as well: a boat to collect files on, a terminal below the panes, and Claude Code sessions next to your files. A session can propose a plan that you see as ghost files before anything moves, and what a session changed can be put back. The tests use a stand-in for Claude Code; the owner uses it with real sessions.
+- The third part adds a preview area with a filmstrip, Markdown and code in colour, an Info tab, icons and columns, groups, Finder tags, cloud files that you can keep or remove, workspaces, and four themes.
+- Together they pass 552 of the 553 criteria that can be tested by a machine, with no failed test; the last one is measured by the build itself. Eighteen more are for a person to check. See the [run journal](factory/components/werf/RUN-JOURNAL.md).
+- The code is in [`factory/components/werf/runs/run4b/build`](factory/components/werf/runs/run4b/build). Building it still needs the owner's own signing certificate. That changes with [Werf Practice](docs/proposal-werf-practice.md), a version to try without risk for your files.
 - Two weak spots of the first build are repaired: the undo of a copy or move no longer gets lost when the start disk is full, and Werf no longer quits without a question while it empties the Trash.
-- Next come a preview area and more ways to view a folder.
+- Next: zip files, or Werf Practice; the owner decides.
 
 Still open: what the ForkLift trial shows to be missing.
 
@@ -62,8 +63,8 @@ The clickable mock-up, as it was on 23 Dec 2026. All folders and files in it are
 
 <img src="docs/mockup.png" alt="Mock-up of Werf: a sidebar with favorites, recent folders, cloud drives and Claude sessions, a wooden boat to drop files on, and two panes side by side with a project folder and its backup" width="900">
 
-## Later: workspaces
+## Workspaces
 
 <img src="docs/workspaces.png" alt="Workspaces icon: a wooden desk with a lamp, a plant, a desk pad and a letter tray, on a sandy base" width="160" align="right">
 
-An idea for a version after the first, not in the current plan. A workspace in the first version is a saved pair of folders (WRF-R38). Later it could hold everything one job needs: pinned files, websites and apps, opened together with one shortcut, and later a terminal and a Claude tab as well. Apps such as [DockStacks](https://dockstacks.app) do a part of this on their own. In Werf it would sit next to the files. What goes in is decided after trying it on two real projects first.
+Built in the third part: a workspace keeps a pair of folders with pinned files, apps and web pages. Later it could also hold a terminal and a Claude tab. Apps such as [DockStacks](https://dockstacks.app) do a part of this on their own. In Werf it would sit next to the files.

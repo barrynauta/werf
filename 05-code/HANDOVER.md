@@ -71,3 +71,7 @@ Good enough, with the same numbers as run 3b. Programs in a tab now get the name
 | Needed from the owner | given: price, screens, and the exception for the four reviewed files for run 4, same paths and content. Still: the Mac on and awake |
 
 Start: `werf-p3.sh extend werf run3c run4`, then `werf-p3.sh run werf run4 --from write`.
+
+## Runs 4 and 4b, result (26 Dec 2026)
+
+Run 4 is good enough: 552 of 553 criteria, no failed scenario, about 135 USD in API prices. Run 4b adds the owner's two changes to the builder's choices (D31). One freeze in the first test round has no known cause and did not come back. Run 4b is the build to use: `factory/components/werf/runs/run4b/build`. See the [run journal](../factory/components/werf/RUN-JOURNAL.md).

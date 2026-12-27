@@ -1,0 +1,3 @@
+{"timestamp":"2026-12-26T20:46:51.328Z","level":"info","message":"Log started, command: python3 -I -"}
+{"timestamp":"2026-12-26T20:46:51.328Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -I -"}
+{"timestamp":"2026-12-26T20:46:51.342Z","level":"verbose","message":"python3 -I - exited with status 0"}

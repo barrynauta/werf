@@ -856,7 +856,7 @@ Status: approved by Barry (designer), 26 Dec 2026, on the sketches ("I like the 
 | State | What the user sees | Text keys |
 |---|---|---|
 | Nothing, a folder | a line; icon, name and number of items | `look.nothing`, `look.folder` |
-| No preview, damaged | icon, name, size, date, and a line | `look.none`, `look.cannot` |
+| No preview, damaged | icon, name, size, date, and a line. A file with an ending that nobody knows is first tried as text (D31) | `look.none`, `look.cannot` |
 | Web page, mail | the text, with a line | `look.asText` |
 | Code above 1 MB | plain text, with a line | `look.tooLargeForColour` |
 | Only online, small | the icon; after a second it loads | `look.isOnline`, `look.downloading` |

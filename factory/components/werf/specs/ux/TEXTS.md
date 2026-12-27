@@ -1,6 +1,6 @@
 # Werf: texts (step 4, build phases 1 to 3)
 
-The same 832 texts as [texts.json](texts.json), with the place where each one is shown. English only. The build takes them from the JSON file, so change both.
+The same 834 texts as [texts.json](texts.json), with the place where each one is shown. English only. The build takes them from the JSON file, so change both.
 
 - `{...}` is filled in by Werf. `{what}` is a name in quotes for one item, else "3 items".
 - A key that ends in `.one` is the form for one, in `.many` for several. A key that ends in `.aria` is read by VoiceOver and not shown.
@@ -1025,7 +1025,9 @@ The same 832 texts as [texts.json](texts.json), with the place where each one is
 | `ws.saved` | {name} is saved: {left} and {right}. | message |
 | `ws.savedOne` | {name} is saved: {left}. | message |
 | `ws.pinned` | {what} is pinned in {name}. The original stays where it is. | message |
+| `ws.pinned.many` | {what} are pinned in {name}. The originals stay where they are. | message, more than one item |
 | `ws.already` | {what} is already in {name}. | message |
+| `ws.already.many` | {what} are already in {name}. | message, more than one item |
 | `ws.missing` | missing | behind a pinned item |
 | `ws.folderGone` | {folder} is gone. This is the nearest folder that is still there. | message |
 | `ws.url` | Address | D13 |

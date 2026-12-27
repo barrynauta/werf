@@ -190,3 +190,23 @@ Run 3c is the build to use, and the base of run 4 (phase 3). The checks for the 
 - It is a copy of Werf's own reviewed plugin file (same SHA-256, 92b2896c). The test helper `Tests/app/werf.py` copies the parts of the app there and removes them when it ends. Process 38147 was cut off before that.
 - The operator moved that folder out of the run and changed nothing in the guard. No other new configuration file was there.
 - The engine had logged the code writer as ended without an error, but had not yet put it in `RUN.json`. The operator copied that record from `RUNLOG.jsonl`, as in run 3, so the step is not done twice.
+
+## 26 Dec 2026: run 4, build phase 3
+
+- 09:32 to 21:53. **GOOD ENOUGH**, by the factory alone: 791 of 815 scenarios passed, 0 failed, 24 not run (18 of them for a person); 552 of 553 criteria. About 135 USD in API prices, expected was 70 to 100. The code writer took 51 of it.
+- The first round had 27 failures. Six came from four real faults, all repaired in the one fix round: a state file without a version, grey menu lines that gave no reason to VoiceOver, columns that could not be scrolled back, and a wrong reason for a locked file.
+- **Not explained:** the other 21 passed later without a change. 20 of them came in one row, from US-21 AC20 ("Put everything back" on a disk without a Trash): Werf stopped answering, and new copies did not start for more than three minutes.
+- The operator repeated US-21, US-22 and US-24 eight times in a fresh test Mac, with a probe that would record where Werf hangs: 432 scenarios, 0 failed, the freeze did not come back. Nothing special is in the log of the host for that hour. It counts as seen once, cause unknown, and not as solved.
+- Open from the design review: the reader of a terminal looks five times a second, Spotlight has no upper limit and `mdutil` no time limit, a refused widening of access is not logged, fixed sizes in views (NAT-19), and rules in the app (NAT-04).
+
+## 26 Dec 2026: run 4b, the owner's answer on the choices
+
+- A copy of run 4 (`baseline werf run4 run4b`, patch round 1 of 2). Claude Code changed the code itself; no agent of the factory wrote.
+- D31: a file with an ending that nobody knows is tried as text, and more than one pinned item has its own text. Both tests failed before the change.
+- The reference picture `workspace-new.png` was blank. The test asked for the wrong window; the dialog was right. The picture is made again.
+- 370 unit tests, 163 of 163 own app scenarios without a screen, 64 of 64 reference pictures.
+- Round 1, 22:24 to 23:58, in a fresh test Mac: 791 of 815 scenarios passed, 0 failed, 24 not run (18 of them for a person). **GOOD ENOUGH** by the measuring programs: 552 of 553 criteria, as in run 4.
+- Round 2, 22:51 to 00:25 (27 Dec), in a second test Mac: the same, no scenario with another result. The freeze of run 4 did not come back in either round. Suite and programs had the same checksums at the start and the end.
+- As run 3c, this round ran without the engine: no new design review and no scan by Semgrep and Sonar, and `acceptance.md` wrongly says "factory alone (no hand fix recorded)".
+
+Run 4b is the build to use. Waiting for the owner: the criteria for a person (phase 2 and US-33 AC1, AC2, AC7), once for real US-27 AC9 and AC10 and US-34 AC7, and the approval of the 64 reference pictures, which does not hold up a build.
