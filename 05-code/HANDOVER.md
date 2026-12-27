@@ -87,6 +87,6 @@ Run 4 is good enough: 552 of 553 criteria, no failed scenario, about 135 USD in 
 | Expected cost | about 135 USD in API prices, as run 4. The owner runs it on his Claude subscription and set no stop |
 | Expected time | 12 to 16 hours on the owner's Mac |
 | Largest risks | "Make the Same" and unpacking can lose files; git must never run a program that a repository names |
-| Needed from the owner | given: stories, screens, start. Still: the exception for the four reviewed files, now for run 5; the Mac on and awake |
+| Needed from the owner | given: stories, screens, start, and the exception for the four reviewed files for run 5, same paths and content. Still: the Mac on and awake |
 
 Start: `werf-p4.sh extend werf run4b run5`, then `werf-p4.sh run werf run5 --from write`.

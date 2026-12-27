@@ -217,3 +217,4 @@ Run 4b is the build to use. Waiting for the owner: the criteria for a person (ph
 - 161 new criteria in 9 stories, 157 for the suite. One round with a second reader: 30 points, all worked in (`validation/03-r4`).
 - The input scan gives the same four hits in the engine's own texts as for run 4 (E5). Gate passed.
 - The factory runs from its own worktree (`_tools/werf-p4.sh`).
+- The exception of the engine's guard now also names run 5: the same four paths and the same checksums as in runs 3 and 4, checked on 27 Dec before the change. Barry said yes to it.
