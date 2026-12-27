@@ -180,3 +180,24 @@ flowchart LR
 **In the preview** Cmd-C copies the selected text and Cmd-A selects the text there. Keys that change files do nothing there (P7).
 
 **Checked for clashes:** Cmd-I, Shift-Cmd-P and Cmd-1 to Cmd-3 stand once in the tables, and macOS does not use them.
+
+## 7. Build phase 4
+
+| Action | Key | Where | From |
+|---|---|---|---|
+| Lens Size, Age, Git | Option-1, Option-2, Option-3, held | pane | mock-up, US-40 |
+
+The three keys count by their place on the keyboard, so they work with every layout. While a text is typed, or in a terminal, they type their character (P7).
+
+**Without a key at the start:** Compare the Two Folders, Make the Same, Zip, Unzip, and a lens that stays on. All are in the menu bar and in the one bar. Cmd-Down opens a zip in Werf, and Cmd-Up leaves it, as for a folder.
+
+**Areas.** While the marks of Compare are in view, they are an area between the left and the right pane.
+
+| In | Arrows | Enter or Space | Tab |
+|---|---|---|---|
+| Marks of Compare | Up and Down from mark to mark; the row scrolls into view | as a click on the mark | back to the active pane |
+| Ghost line of "Make the Same" | through the rows or clashes | Enter as in SC5; Space on the switch | next control |
+
+**Esc** closes, one at a time: ghost files, a lens that stays on, the marks of Compare.
+
+**Checked for clashes:** Option-1 to Option-3 were kept free in section 4, and macOS does not use them.

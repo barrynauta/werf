@@ -210,3 +210,10 @@ Run 3c is the build to use, and the base of run 4 (phase 3). The checks for the 
 - As run 3c, this round ran without the engine: no new design review and no scan by Semgrep and Sonar, and `acceptance.md` wrongly says "factory alone (no hand fix recorded)".
 
 Run 4b is the build to use. Waiting for the owner: the criteria for a person (phase 2 and US-33 AC1, AC2, AC7), once for real US-27 AC9 and AC10 and US-34 AC7, and the approval of the 64 reference pictures, which does not hold up a build.
+
+## 27 Dec 2026: run 5 prepared, build phase 4
+
+- Barry approved the stories, the screens, S17 to S22 and the start: "yes, approved, start the build". Earlier the same day: "dont worry about the price".
+- 161 new criteria in 9 stories, 157 for the suite. One round with a second reader: 30 points, all worked in (`validation/03-r4`).
+- The input scan gives the same four hits in the engine's own texts as for run 4 (E5). Gate passed.
+- The factory runs from its own worktree (`_tools/werf-p4.sh`).

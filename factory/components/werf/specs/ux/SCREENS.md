@@ -940,3 +940,91 @@ In D12 and D13 Enter saves and Esc cancels. In D14 and D15 Enter presses Cancel 
 | US-32 | 8.6, THEME.md |
 | US-33 | all of them; no screen of its own |
 | US-34 | 8.5 workspaces, D12 to D14, SC4 |
+
+## 9. Build phase 4: compare, zip, git, lenses, marks and the duck
+
+Status: approved by Barry (designer), 27 Dec 2026, on the sketches; the details were chosen by AI, see 9.7. For US-35 to US-43. Look: the mock-up, which already has Compare, the lenses and the marks. Sketch: [extras-phase-4.svg](wireframes/extras-phase-4.svg).
+
+### 9.1 What changes in the earlier screens
+
+| Screen | Change |
+|---|---|
+| SC1 Divider | the button `cmp.button` halfway, only when the folders look alike; with the marks in view the divider is 28 points wide |
+| SC1 Status line | at the right the three buttons `lens.size`, `lens.age`, `lens.git`; while a lens is on, its `.help` text stands at the left. With the column or the lens Git: `git.branch` and `git.deleted`, or why there is nothing |
+| SC2 Pane | the column `col.git`, off at the start; marks 9.4; inside a zip 9.3; the duck 9.5. Right-click: `cmd.zip` after Copy Path, `cmd.unzip` on a zip |
+| SC5 Ghost files | a plan of "Make the Same", 9.2 |
+| SC6 Copies and Moves | `queue.zip`, `queue.unzip`; the duck |
+| SC9 Settings | in "Lists": `set.compareButton`, `set.changeMarks`, `set.zipInWerf`, all on |
+| SC10 Boat | `boat.zip` in the menu of "Launch"; D10 with `boat.check.zip` |
+| SC14 Preview | shows an item in a zip up to 100 MB, else `zip.tooLarge` |
+
+### 9.2 Compare and "Make the Same"
+
+- **Marks** stand on the divider at the height of their row: an arrow that points to the side that misses the item, and a sign "not equal" for an item that differs. Pointing at one, or reaching it with the keyboard, draws a line to both rows and shows `cmp.only` or `cmp.differs`.
+- **Both panes** show the list without a filter while the marks are in view, and go back to their own view afterwards. Each pane scrolls by itself; a mark whose row is out of view is not drawn.
+- **The status line** shows `cmp.result`, `cmp.names` and, when needed, `cmp.hidden`.
+
+| State or action | What the user sees |
+|---|---|
+| Click on an arrow | the item is copied across at once; a message with undo |
+| Click on "not equal" | SC5, from the active pane to the other one. Replace is chosen beforehand, unless the file there is newer: then `ghost.newer` and the clash waits |
+| `cmd.makeSame` | D16, the two directions as large buttons; the one from the active pane is chosen |
+| "Show What Changes" | SC5 on the receiving side: `sync.line`, then `sync.extraStay` or `sync.extraGo`, `sync.newer`, `sync.hidden`, `ghost.download`. An item in a subfolder stands under a title with the path of that subfolder |
+| The switch `sync.extra` | off each time. Switching it on strikes the extra items through, with `ghost.row.goes`, and counts them |
+| An item that is newer there | `ghost.row.newer`; a click on it gives Replace, Skip and Keep Both. It does not hold up Enter |
+| Any other clash | waits for a choice, as in SC5 |
+| Enter | the source is read again first; `sync.done`, or D7 with what was left |
+
+### 9.3 Inside a zip
+
+The pane looks as for a folder. The last parts of the path are the zip with the sign of a zip, and the folders in it; a small lock behind the zip means read only (`zip.inside.aria`). The columns Tags and Git are empty. What cannot be done in a zip is grey, and a key or a drop for it gives `zip.readOnly`. Views, sorting, filter, Quick Look and the preview work as everywhere.
+
+### 9.4 Git, lenses and marks
+
+| Part | Look |
+|---|---|
+| Column Git | a word, 70 points wide. Conflict in the colour of a warning, the others in the text colour; New and Added a little lighter |
+| Lens Size | a bar behind the name, as wide as its share of the largest item, in the accent colour at 30% |
+| Lens Age | the row fades from 100% today to the lowest strength that still gives a contrast of 4.5, at a year; the age stands in the column Changed |
+| Lens Git | the word behind the name, also when the column is off |
+| Changed since the last visit | a dot of 6 points before the name in the accent colour, 10 seconds, the last 2 fading |
+| Changing now | the same dot, growing and shrinking once a second; with Claude also `mark.claude` |
+
+A colour is never the only sign. With "Reduce motion" nothing moves or fades: a mark is there or it is not.
+
+### 9.5 The duck
+
+Two pictures of the owner: [duck-empty-folder.png](art/duck-empty-folder.png), 160 points wide above `pane.empty`, and [duck-long-copy.png](art/duck-long-copy.png), 40 points high in SC6 and in the status line from the tenth second. In a pane lower than 260 points only the text is drawn. VoiceOver skips both.
+
+### 9.6 Dialogs
+
+| Dialog | Shown when | Texts | Buttons |
+|---|---|---|---|
+| D16 Direction | `cmd.makeSame` | `sync.title`, `sync.body`, `sync.toRight`, `sync.toLeft` | `sync.show`, `common.cancel` |
+| D17 Before a zip | an item is missing, or must be downloaded; also before a zip that is only online opens | `zip.missing.title` with the names, or `zip.download.title` with `zip.download.body` | `zip.missing.go` or `zip.download.go`, `common.cancel` |
+
+In D16 Enter shows the plan, which changes nothing yet. In D17 Enter presses Cancel (P3).
+
+### 9.7 Chosen by AI, can be changed
+
+| # | Choice |
+|---|---|
+| 30 | "Make the Same" chooses the active pane as the right one beforehand |
+| 31 | An item that is newer on the other side does not hold up Enter: it stays |
+| 32 | Several items give Archive.zip, as in Finder |
+| 33 | A click on a zip in the boat or the sidebar does not open it; only a pane does |
+| 34 | No duck behind a filter without results |
+
+### 9.8 Criteria mapped to screens
+
+| Story | Screen |
+|---|---|
+| US-35 | 9.2; SC5 for AC9, AC10, AC21 and AC22 |
+| US-36 | D16, SC5, D7 |
+| US-37 | 9.3; SC14 and SC8 for the preview; SC6 and D7 for unpacking; D17 for AC17 |
+| US-38 | SC2 right-click, SC4, SC10, SC6, D10, D17 |
+| US-39 | 9.4, SC1 status line |
+| US-40 | 9.4, SC1 status line |
+| US-41 | 9.4 |
+| US-42 | 9.5 |
+| US-43 | SC9; no screen of its own |

@@ -1,10 +1,10 @@
 {
  "summary": {
   "component": "werf",
-  "stories": 33,
+  "stories": 42,
   "stories_replaced": 0,
   "stories_without_ac": 0,
-  "acs_live": 571,
+  "acs_live": 732,
   "acs_struck": 0,
   "acs_label_derived": 0,
   "acs_incomplete": 0,
@@ -17433,6 +17433,4750 @@
    ],
    "refs": {
     "stories": [],
+    "paths": [],
+    "method_paths": [],
+    "bp_steps": [],
+    "api_method_paths": [],
+    "operations": []
+   }
+  },
+  {
+   "key": "US-35",
+   "title": "[macOS] See how two folders differ",
+   "kind": "",
+   "replaced": false,
+   "status": "Draft",
+   "type": "Story",
+   "source": "step 3 of Werf, build phase 4",
+   "file": "components/werf/specs/stories/US-35.md",
+   "user_story": {
+    "as a": "user",
+    "i want": "to see at a glance what one folder has and the other has not",
+    "so that": "I do not compare two lists by eye."
+   },
+   "acs": [
+    {
+     "label": "AC1",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC1 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the left folder has 6 items and the right one has 8, and 3 names are in both",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user opens both",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "a button \"Compare\" stands on the divider, and no marks",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R74"
+     ],
+     "id": "US-35/AC1"
+    },
+    {
+     "label": "AC2",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC2 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the left folder has 6 items and the right one has 8, and 2 names are in both",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user opens both",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the divider shows nothing",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R74"
+     ],
+     "id": "US-35/AC2"
+    },
+    {
+     "label": "AC3",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC3 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the left folder has a file that the right one has not, and a file that has another size on the right",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user clicks Compare",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the first has the mark \"only here\" and the second the mark \"different\", and equal files have no mark",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R74, WRF-R39"
+     ],
+     "id": "US-35/AC3"
+    },
+    {
+     "label": "AC4",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC4 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the marks are in view",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user clicks Compare again",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the marks are gone",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R74"
+     ],
+     "id": "US-35/AC4"
+    },
+    {
+     "label": "AC5",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC5 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the marks are in view",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user opens another folder in one pane",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the marks are gone",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R74"
+     ],
+     "id": "US-35/AC5"
+    },
+    {
+     "label": "AC6",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC6 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "two folders that share no name",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user picks \"Compare the Two Folders\" in the menu or in the one bar",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "every item has the mark \"only here\", on its own side",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R74"
+     ],
+     "id": "US-35/AC6"
+    },
+    {
+     "label": "AC7",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC7 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the marks are in view",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user points at a mark",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "a line joins the two items, and a text says what differs and what a click does",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R74"
+     ],
+     "id": "US-35/AC7"
+    },
+    {
+     "label": "AC8",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC8 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a file has the mark \"only here\" on the left",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user clicks the mark",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the file is copied to the right folder, and Cmd-Z takes the copy away",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R74"
+     ],
+     "id": "US-35/AC8"
+    },
+    {
+     "label": "AC9",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC9 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a file differs, and the left pane is active",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user clicks its mark",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "a ghost file in the right pane shows the replace, and nothing has changed before Enter",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R74, WRF-R73"
+     ],
+     "id": "US-35/AC9"
+    },
+    {
+     "label": "AC10",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC10 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a file differs, the left pane is active, and the file on the right is newer",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user clicks its mark",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the ghost file warns that a newer file would be replaced",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R74, WRF-R73"
+     ],
+     "id": "US-35/AC10"
+    },
+    {
+     "label": "AC11",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC11 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the marks are in view",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user uses only the keyboard",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "each mark can be reached, says what it is and what Enter does, and Enter does it",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R74, WRF-R36"
+     ],
+     "id": "US-35/AC11"
+    },
+    {
+     "label": "AC12",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC12 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "two files with the same name and size whose dates are 2 seconds apart, and two whose dates are 3 seconds apart",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user compares the folders",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "only the second pair has the mark \"different\"",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R39"
+     ],
+     "id": "US-35/AC12"
+    },
+    {
+     "label": "AC13",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC13 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "both sides have a folder Drafts, with other files in it",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user compares the folders",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "Drafts has no mark, and the line of the comparison says that folders are compared by name only",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R39"
+     ],
+     "id": "US-35/AC13"
+    },
+    {
+     "label": "AC14",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC14 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the size and date of one file cannot be read",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user compares the folders",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "that file is named as not compared, and the others have their marks",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: FLOW.11"
+     ],
+     "id": "US-35/AC14"
+    },
+    {
+     "label": "AC15",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC15 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "one of the folders is in a cloud drive with files that are only online",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user compares the folders",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the files are compared by size and date, and nothing is downloaded",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R39, WRF-R19"
+     ],
+     "id": "US-35/AC15"
+    },
+    {
+     "label": "AC16",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC16 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the marks are in view",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "another program adds a file to one of the two folders",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the file has its mark within 2 seconds",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R74"
+     ],
+     "id": "US-35/AC16"
+    },
+    {
+     "label": "AC17",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC17 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "both panes show the same folder",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user picks \"Compare the Two Folders\"",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "Werf says that both panes show the same folder, and no marks appear",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R74"
+     ],
+     "id": "US-35/AC17"
+    },
+    {
+     "label": "AC18",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC18 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the marks are in view",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user drags the divider, starting on a mark",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the panes change their width, and nothing is copied",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R74, WRF-R92"
+     ],
+     "id": "US-35/AC18"
+    },
+    {
+     "label": "AC19",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC19 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "two folders of 10,000 items each, with half of the names the same",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user clicks Compare",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the marks in view are there within 1 second, and scrolling both panes keeps each mark at its row",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R74"
+     ],
+     "id": "US-35/AC19"
+    },
+    {
+     "label": "AC20",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC20 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a pane has a filter, or shows icons or columns",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user picks \"Compare the Two Folders\"",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "both panes show the list without a filter, and Werf goes back to the earlier view when the marks are taken away",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R74"
+     ],
+     "id": "US-35/AC20"
+    },
+    {
+     "label": "AC21",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC21 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the ghost file of a differing file is in view, with Replace chosen, and the file on the right is older",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user presses Enter",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the file is replaced, the old one is in the Trash, and Cmd-Z brings it back",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R74, WRF-R31, WRF-R32"
+     ],
+     "id": "US-35/AC21"
+    },
+    {
+     "label": "AC22",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC22 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the ghost file of a differing file is in view, and the file on the right is newer",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user presses Enter without a choice",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "nothing changes, for the clash waits for a choice",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R74, WRF-R31"
+     ],
+     "id": "US-35/AC22"
+    },
+    {
+     "label": "AC23",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC23 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the left folder has 4 items and the right one has 8, and 2 names are in both",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user opens both",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the divider shows nothing",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R74"
+     ],
+     "id": "US-35/AC23"
+    },
+    {
+     "label": "AC24",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC24 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the left folder has a.txt and the right one, on a disk that does not tell capitals apart, has A.txt with the same size and date",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user compares the folders",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "neither has a mark",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R39"
+     ],
+     "id": "US-35/AC24"
+    },
+    {
+     "label": "AC25",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC25 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the two folders have hidden files that differ, and hidden files are not shown",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user compares the folders",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "they have no mark, and the line of the comparison says how many hidden items were left out",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R74"
+     ],
+     "id": "US-35/AC25"
+    },
+    {
+     "label": "AC26",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC26 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the second pane is hidden",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user picks \"Compare the Two Folders\"",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the second pane comes back with its folder, and the marks are shown",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R74, WRF-R61"
+     ],
+     "id": "US-35/AC26"
+    }
+   ],
+   "refs": {
+    "stories": [
+     "US-36"
+    ],
+    "paths": [],
+    "method_paths": [],
+    "bp_steps": [],
+    "api_method_paths": [],
+    "operations": []
+   }
+  },
+  {
+   "key": "US-36",
+   "title": "[macOS] Make one folder like the other",
+   "kind": "",
+   "replaced": false,
+   "status": "Draft",
+   "type": "Story",
+   "source": "step 3 of Werf, build phase 4",
+   "file": "components/werf/specs/stories/US-36.md",
+   "user_story": {
+    "as a": "user",
+    "i want": "to bring a second copy of a folder up to date in one direction",
+    "so that": "my copy on a disk or a cloud drive is right again, without losing anything."
+   },
+   "acs": [
+    {
+     "label": "AC1",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC1 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the two folders are open",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user picks \"Make the Same\" below \"Compare the Two Folders\" in the menu, or in the one bar",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "Werf asks for the direction, and names both folders with an arrow between them",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R39"
+     ],
+     "id": "US-36/AC1"
+    },
+    {
+     "label": "AC2",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC2 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the left folder has a new file and a changed file",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user picks the direction from left to right",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the ghost files show one new and one replaced item on the right, with both numbers, and nothing has changed yet",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R39, WRF-R73"
+     ],
+     "id": "US-36/AC2"
+    },
+    {
+     "label": "AC3",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC3 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the plan of a sync is in view, and the changed file is older on the right",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user presses Enter",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the right folder has the new and the changed file, with the dates of the left one, and the replaced one is in the Trash",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R39, WRF-R73, WRF-R31"
+     ],
+     "id": "US-36/AC3"
+    },
+    {
+     "label": "AC4",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC4 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the plan of a sync is in view",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user presses Esc",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "nothing has changed on either side",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: FLOW.11"
+     ],
+     "id": "US-36/AC4"
+    },
+    {
+     "label": "AC5",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC5 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the right folder has an item that the left one has not",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user makes the right one the same, without more choices",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the item stays, and the plan says that 1 extra item stays",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R39"
+     ],
+     "id": "US-36/AC5"
+    },
+    {
+     "label": "AC6",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC6 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the right folder has an item that the left one has not",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user switches on \"Move extra items to the Trash\" and presses Enter",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the plan showed the item with the number that goes to the Trash before Enter, and after it the item is in the Trash",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R39, WRF-R73"
+     ],
+     "id": "US-36/AC6"
+    },
+    {
+     "label": "AC7",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC7 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a file in a subfolder of a subfolder has changed on the left",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user makes the right folder the same",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "only that file is replaced, and the plan names it with its subfolder",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R39"
+     ],
+     "id": "US-36/AC7"
+    },
+    {
+     "label": "AC8",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC8 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a sync has copied, replaced and moved items to the Trash",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user presses Cmd-Z",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the right folder is as it was before the sync",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R32"
+     ],
+     "id": "US-36/AC8"
+    },
+    {
+     "label": "AC9",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC9 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the two folders are the same, also inside their subfolders",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user picks \"Make the Same\" and a direction",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "Werf says that there is nothing to do",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R39"
+     ],
+     "id": "US-36/AC9"
+    },
+    {
+     "label": "AC10",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC10 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a sync of 100 files is running",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user cancels it after 40",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the 40 files stay, no partial file is left, and Cmd-Z takes the 40 back",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: FLOW.11, WRF-R30"
+     ],
+     "id": "US-36/AC10"
+    },
+    {
+     "label": "AC11",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC11 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a file is newer on the right than on the left",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user makes the right folder the same from the left",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the plan marks the file as newer and leaves it out until the user picks Replace for it",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R39, WRF-R31"
+     ],
+     "id": "US-36/AC11"
+    },
+    {
+     "label": "AC12",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC12 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the right folder is on a volume without a Trash and has an extra item",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user switches on \"Move extra items to the Trash\" and presses Enter",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "nothing is deleted, and Werf lists the item as left",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R39, FLOW.11"
+     ],
+     "id": "US-36/AC12"
+    },
+    {
+     "label": "AC13",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC13 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the right folder is on a volume without a Trash, and a file on it has changed",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user makes it the same",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the plan warns that a replace cannot be undone there, before Enter",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R39, WRF-R31"
+     ],
+     "id": "US-36/AC13"
+    },
+    {
+     "label": "AC14",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC14 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "one folder lies inside the other, by its path or through a link",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user picks \"Make the Same\"",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "it is refused with the reason, and nothing changes",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R39"
+     ],
+     "id": "US-36/AC14"
+    },
+    {
+     "label": "AC15",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC15 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the left folder has a file Notes where the right one has a folder Notes",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user makes the right one the same",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the plan marks it as a clash that waits for a choice, and Enter does nothing before it",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R39, WRF-R31"
+     ],
+     "id": "US-36/AC15"
+    },
+    {
+     "label": "AC16",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC16 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a subfolder on the left cannot be read",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user makes the right folder the same, with \"Move extra items to the Trash\" on",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the plan names that subfolder as not compared, and nothing in the same subfolder on the right is changed or moved to the Trash",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: FLOW.11"
+     ],
+     "id": "US-36/AC16"
+    },
+    {
+     "label": "AC17",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC17 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the left folder has a file of 50 MB that is only online and not on the right",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user picks the direction from left to right",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the plan says how much must be downloaded, and nothing is downloaded before Enter",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R39, WRF-R19"
+     ],
+     "id": "US-36/AC17"
+    },
+    {
+     "label": "AC18",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC18 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the plan is in view, and another program changes one of its files",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user presses Enter",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "that file is skipped and listed, and the others are done",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R39, WRF-R73"
+     ],
+     "id": "US-36/AC18"
+    },
+    {
+     "label": "AC19",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC19 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the left folder has a link that points to a folder outside it",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user makes the right folder the same",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the link is copied as a link, and nothing behind it is read or copied",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R39"
+     ],
+     "id": "US-36/AC19"
+    },
+    {
+     "label": "AC20",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC20 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "hidden files differ between the two folders, and hidden files are not shown",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user picks \"Make the Same\" and a direction",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the plan counts them and says how many are hidden",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R39"
+     ],
+     "id": "US-36/AC20"
+    },
+    {
+     "label": "AC21",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC21 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "\"Move extra items to the Trash\" was on in the last sync",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user starts another one",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the switch is off",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R39"
+     ],
+     "id": "US-36/AC21"
+    },
+    {
+     "label": "AC22",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC22 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the plan is in view with extra items for the Trash, and the disk of the left folder is taken out",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user presses Enter",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "nothing is moved to the Trash and nothing is copied, and Werf says that the folder is gone",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R39, FLOW.11"
+     ],
+     "id": "US-36/AC22"
+    },
+    {
+     "label": "AC23",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC23 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the plan is in view with an extra item for the Trash, and another program puts an item with that name in the left folder",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user presses Enter",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the item stays on the right and is listed as skipped",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R39"
+     ],
+     "id": "US-36/AC23"
+    },
+    {
+     "label": "AC24",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC24 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the left folder has a.txt, and the right one, on a disk that does not tell capitals apart, has A.txt with other contents",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user makes the right one the same, with \"Move extra items to the Trash\" on",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the plan shows one replace and no extra item, and after Enter the contents of the left file are there",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R39"
+     ],
+     "id": "US-36/AC24"
+    },
+    {
+     "label": "AC25",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC25 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the right folder has a link Drafts to a folder elsewhere, and the left one has a real folder Drafts",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user makes the right one the same, with \"Move extra items to the Trash\" on",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the link is a clash that waits for a choice, and nothing behind the link is changed",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R39, WRF-R52"
+     ],
+     "id": "US-36/AC25"
+    }
+   ],
+   "refs": {
+    "stories": [
+     "US-35"
+    ],
+    "paths": [],
+    "method_paths": [],
+    "bp_steps": [],
+    "api_method_paths": [],
+    "operations": []
+   }
+  },
+  {
+   "key": "US-37",
+   "title": "[macOS] Look into a zip file",
+   "kind": "",
+   "replaced": false,
+   "status": "Draft",
+   "type": "Story",
+   "source": "step 3 of Werf, build phase 4",
+   "file": "components/werf/specs/stories/US-37.md",
+   "user_story": {
+    "as a": "user",
+    "i want": "to open a zip as if it were a folder",
+    "so that": "I take out the one file that I need without unpacking everything."
+   },
+   "acs": [
+    {
+     "label": "AC1",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC1 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a folder with Photos.zip in it",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user double clicks it, or selects it and presses Cmd-Down",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the pane shows what is in the zip, with names, sizes and dates, and the path shows Photos.zip as its last part",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R41"
+     ],
+     "id": "US-37/AC1"
+    },
+    {
+     "label": "AC2",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC2 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the zip has a folder Summer",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user opens Summer and then goes back",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the pane shows Summer, and then the top of the zip again",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R41"
+     ],
+     "id": "US-37/AC2"
+    },
+    {
+     "label": "AC3",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC3 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the pane shows the top of the zip",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user goes one folder up",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the pane shows the folder that holds Photos.zip, with the zip selected",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R41"
+     ],
+     "id": "US-37/AC3"
+    },
+    {
+     "label": "AC4",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC4 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a photo in the zip is selected",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user looks at the preview area, or presses the space bar",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the photo is shown, and the zip has not changed",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R41, WRF-R11"
+     ],
+     "id": "US-37/AC4"
+    },
+    {
+     "label": "AC5",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC5 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a file and a folder in the zip are selected",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user copies them to the other pane",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "both are there with their contents and dates, and the zip has not changed",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R41"
+     ],
+     "id": "US-37/AC5"
+    },
+    {
+     "label": "AC6",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC6 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "two items were copied out of a zip",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user presses Cmd-Z",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the copies are gone, and the zip has not changed",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R41, WRF-R32"
+     ],
+     "id": "US-37/AC6"
+    },
+    {
+     "label": "AC7",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC7 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the pane shows the inside of a zip",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user opens the right-click menu on an item",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "Quick Look, Copy, Copy Path and Get Info can be picked, and every other entry that WRF-R67 names is grey",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R41, WRF-R67"
+     ],
+     "id": "US-37/AC7"
+    },
+    {
+     "label": "AC8",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC8 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the pane shows the inside of a zip",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user drops a file from the other pane on it, copies or moves one to it, pastes, makes a folder, renames, or presses a key that deletes",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "each time Werf says that a zip is read only, and the zip and the file have not changed",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R41"
+     ],
+     "id": "US-37/AC8"
+    },
+    {
+     "label": "AC9",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC9 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "Photos.zip is selected, and there is no folder Photos",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user picks \"Unzip\"",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "a folder Photos with everything that is in the zip stands next to it, and Cmd-Z takes the folder away",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R41"
+     ],
+     "id": "US-37/AC9"
+    },
+    {
+     "label": "AC10",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC10 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a zip that is damaged",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user opens it",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "Werf says that the zip is damaged, and the pane stays where it was",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: FLOW.12"
+     ],
+     "id": "US-37/AC10"
+    },
+    {
+     "label": "AC11",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC11 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a zip in which one of the files, or all of them, is protected with a password",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user opens it or picks \"Unzip\"",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "Werf says that the zip is protected, never that it is empty, the pane stays where it was, and nothing is written",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: FLOW.12"
+     ],
+     "id": "US-37/AC11"
+    },
+    {
+     "label": "AC12",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC12 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a zip made to attack, with an item named ../../evil.txt, one with a whole path, and a link that points outside",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user unzips it",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "these three are refused and named, the others are unpacked, and nothing is written outside the new folder",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R41, WRF-R52"
+     ],
+     "id": "US-37/AC12"
+    },
+    {
+     "label": "AC13",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC13 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a zip that says that its item is 10 MB, while it unpacks to 50 MB",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user copies the item out, and then unzips it",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "both times Werf stops above 10 MB and says so, and no partial file is left",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R41, WRF-R52"
+     ],
+     "id": "US-37/AC13"
+    },
+    {
+     "label": "AC14",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC14 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the items in the zip are larger than the free space of the target",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user copies them out, and then unzips it",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "both times it is refused with the reason before anything is written",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R41"
+     ],
+     "id": "US-37/AC14"
+    },
+    {
+     "label": "AC15",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC15 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a zip with 20,000 items",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user opens it",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the first items are in view within 1 second, and Werf keeps working while the rest is read",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R41, WRF-R46"
+     ],
+     "id": "US-37/AC15"
+    },
+    {
+     "label": "AC16",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC16 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the target has an item with the same name",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user copies an item out of the zip",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the ghost files show the clash and wait for a choice, as for any copy",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R41"
+     ],
+     "id": "US-37/AC16"
+    },
+    {
+     "label": "AC17",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC17 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a zip of 50 MB that is only online",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user opens it",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "Werf asks before it downloads the zip, and after a no the pane stays where it was",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R41, WRF-R19"
+     ],
+     "id": "US-37/AC17"
+    },
+    {
+     "label": "AC18",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC18 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a zip with two items named same.txt in one folder",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user opens it and copies both out",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "both are shown, and same.txt and same 2.txt arrive, each with its own contents",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R41"
+     ],
+     "id": "US-37/AC18"
+    },
+    {
+     "label": "AC19",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC19 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a zip from an old Windows program, with the name café.txt in the code page 437",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user opens the zip and copies the file out",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "it is shown and arrives as café.txt",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R41"
+     ],
+     "id": "US-37/AC19"
+    },
+    {
+     "label": "AC20",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC20 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the pane shows the inside of a zip",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "another program moves the zip away",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the pane goes to the folder that held it and says so",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R41"
+     ],
+     "id": "US-37/AC20"
+    },
+    {
+     "label": "AC21",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC21 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a photo from a zip was shown in the preview",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user quits Werf",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the folder for unpacked previews is empty",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R41, WRF-R11"
+     ],
+     "id": "US-37/AC21"
+    },
+    {
+     "label": "AC22",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC22 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a zip with the mark that macOS gives a download holds a program",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user copies the program out, and then unzips it",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "both times it has the same mark, so macOS checks it before it starts, and it may still be run",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R41, WRF-R52"
+     ],
+     "id": "US-37/AC22"
+    },
+    {
+     "label": "AC23",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC23 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "an item in a zip is selected",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user drags it to the other pane with Cmd held, and then presses the key for Move",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the drag makes a copy, the move is refused with the reason, and the zip has not changed",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R41, WRF-R32"
+     ],
+     "id": "US-37/AC23"
+    },
+    {
+     "label": "AC24",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC24 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a file changed at 11:17 on this Mac was put in a zip",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user looks at it in the zip and copies it out",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "both show 11:17",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R41, WRF-R51"
+     ],
+     "id": "US-37/AC24"
+    },
+    {
+     "label": "AC25",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC25 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a folder Photos is there already",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user unzips Photos.zip",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "everything is in a new folder Photos 2, and the first one has not changed",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R41, WRF-R30"
+     ],
+     "id": "US-37/AC25"
+    },
+    {
+     "label": "AC26",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC26 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a zip of 2 GB is being unpacked",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user cancels it",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the new folder is gone and no partial file is left",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R41, WRF-R30"
+     ],
+     "id": "US-37/AC26"
+    },
+    {
+     "label": "AC27",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC27 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a terminal tab follows the pane",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user opens a zip in the pane",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the terminal stays in the folder that holds the zip",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R41, WRF-R14"
+     ],
+     "id": "US-37/AC27"
+    },
+    {
+     "label": "AC28",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC28 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a pane shows the inside of a zip",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user quits Werf and opens it again",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the pane shows the folder that holds the zip, with the zip selected",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R41, WRF-R37"
+     ],
+     "id": "US-37/AC28"
+    },
+    {
+     "label": "AC29",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC29 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "an item in a zip is selected",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user puts it on the boat, sends it to Claude, or drags it to another app",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "nothing is put or sent, and Werf says to copy it out first",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R41, WRF-R24, WRF-R91"
+     ],
+     "id": "US-37/AC29"
+    },
+    {
+     "label": "AC30",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC30 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a file in a zip",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user double clicks it",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "it is shown in Quick Look, and no other app starts",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R41"
+     ],
+     "id": "US-37/AC30"
+    },
+    {
+     "label": "AC31",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC31 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a zip made by Finder, with its own extra items for tags and icons",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user opens it and unzips it",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "neither the list nor the new folder has an item __MACOSX or one that starts with ._",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R41"
+     ],
+     "id": "US-37/AC31"
+    }
+   ],
+   "refs": {
+    "stories": [],
+    "paths": [
+     "/evil"
+    ],
+    "method_paths": [],
+    "bp_steps": [],
+    "api_method_paths": [],
+    "operations": []
+   }
+  },
+  {
+   "key": "US-38",
+   "title": "[macOS] Make a zip file",
+   "kind": "",
+   "replaced": false,
+   "status": "Draft",
+   "type": "Story",
+   "source": "step 3 of Werf, build phase 4",
+   "file": "components/werf/specs/stories/US-38.md",
+   "user_story": {
+    "as a": "user",
+    "i want": "to put files together in one zip",
+    "so that": "I can send them as one file."
+   },
+   "acs": [
+    {
+     "label": "AC1",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC1 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the file Plan.pdf is selected",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user picks \"Zip\" in the right-click menu",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "Plan.zip stands in the same folder and holds the file, and Plan.pdf is still there",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R67"
+     ],
+     "id": "US-38/AC1"
+    },
+    {
+     "label": "AC2",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC2 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "three items are selected, one of them a folder",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user picks \"Zip\"",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "Archive.zip with all three stands in the same folder, with its name ready to be changed",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R67, FLOW.16"
+     ],
+     "id": "US-38/AC2"
+    },
+    {
+     "label": "AC3",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC3 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a zip that Werf made of a folder with files, a program and a name with an accent",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "it is unpacked with the program ditto of macOS",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the contents, names, dates and the right to run the program are the same",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R67"
+     ],
+     "id": "US-38/AC3"
+    },
+    {
+     "label": "AC4",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC4 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "files from two folders are on the boat",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user picks \"Launch\" and then \"Zip\"",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "Archive.zip with all of them stands in the folder of the active pane, and the boat keeps its load",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R26"
+     ],
+     "id": "US-38/AC4"
+    },
+    {
+     "label": "AC5",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC5 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a zip was made",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user presses Cmd-Z",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the zip is gone and the files are still there",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R32"
+     ],
+     "id": "US-38/AC5"
+    },
+    {
+     "label": "AC6",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC6 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a zip of 2 GB is being made",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user cancels it",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "no zip and no partial file is left",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R30, FLOW.16"
+     ],
+     "id": "US-38/AC6"
+    },
+    {
+     "label": "AC7",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC7 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "items are selected in a pane",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user types >zip in the one bar and presses Enter",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the zip is made",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R36"
+     ],
+     "id": "US-38/AC7"
+    },
+    {
+     "label": "AC8",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC8 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "Plan.zip is there already",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user zips Plan.pdf",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the new one is Plan 2.zip, and the first is unchanged",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R67"
+     ],
+     "id": "US-38/AC8"
+    },
+    {
+     "label": "AC9",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC9 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the boat holds two files named notes.txt from two folders",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user zips the load",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "notes.txt and notes 2.txt are in the zip, each with its own contents",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R26"
+     ],
+     "id": "US-38/AC9"
+    },
+    {
+     "label": "AC10",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC10 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the disk gets full while a zip is made",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user waits for the end",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "Werf says why it stopped, and no partial file is left",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: FLOW.16"
+     ],
+     "id": "US-38/AC10"
+    },
+    {
+     "label": "AC11",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC11 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "one of the selected files cannot be read",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user picks \"Zip\"",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "no zip is made, and Werf names the file",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R67"
+     ],
+     "id": "US-38/AC11"
+    },
+    {
+     "label": "AC12",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC12 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a selected folder holds a link to a folder outside it",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user picks \"Zip\"",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the link is in the zip as a link, and nothing behind it is",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R67"
+     ],
+     "id": "US-38/AC12"
+    },
+    {
+     "label": "AC13",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC13 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "one of the files changes while the zip is made",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the zip step reaches the end",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "no zip is made, no partial file is left, and Werf names the file that changed",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R67, WRF-R30"
+     ],
+     "id": "US-38/AC13"
+    },
+    {
+     "label": "AC14",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC14 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the boat holds items that Claude put there",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user picks \"Launch\" and then \"Zip\"",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "Werf names those items first, and the user can leave them out",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R26"
+     ],
+     "id": "US-38/AC14"
+    },
+    {
+     "label": "AC15",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC15 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "one item on the boat is no longer there",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user zips the load",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "no zip is made before the user has seen which item is missing and picks to go on without it",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R26"
+     ],
+     "id": "US-38/AC15"
+    },
+    {
+     "label": "AC16",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC16 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "one of the selected files is only online",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user picks \"Zip\"",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "Werf says how much must be downloaded and asks first; after a no nothing is downloaded and no zip is made",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R67, WRF-R19"
+     ],
+     "id": "US-38/AC16"
+    }
+   ],
+   "refs": {
+    "stories": [],
+    "paths": [],
+    "method_paths": [],
+    "bp_steps": [],
+    "api_method_paths": [],
+    "operations": []
+   }
+  },
+  {
+   "key": "US-39",
+   "title": "[macOS] See what git says about my files",
+   "kind": "",
+   "replaced": false,
+   "status": "Draft",
+   "type": "Story",
+   "source": "step 3 of Werf, build phase 4",
+   "file": "components/werf/specs/stories/US-39.md",
+   "user_story": {
+    "as a": "user",
+    "i want": "to see in the list which files changed in a repository",
+    "so that": "I do not open a terminal for git status."
+   },
+   "acs": [
+    {
+     "label": "AC1",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC1 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a folder in a repository, with the column Git off",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user switches the column on",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "a changed file says Changed, a new one says New, and a file without changes says nothing",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R43, WRF-R60"
+     ],
+     "id": "US-39/AC1"
+    },
+    {
+     "label": "AC2",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC2 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the column Git is on",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "another program changes a file in the folder",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "its word is right within 3 seconds",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R43"
+     ],
+     "id": "US-39/AC2"
+    },
+    {
+     "label": "AC3",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC3 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the column Git is on, and a file in a subfolder has changed",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user looks at the subfolder in the list",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "it says Changed",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R43"
+     ],
+     "id": "US-39/AC3"
+    },
+    {
+     "label": "AC4",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC4 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the column Git is on in a repository",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user looks at the line at the bottom",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "it names the branch, and how many files were deleted, if any",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R43"
+     ],
+     "id": "US-39/AC4"
+    },
+    {
+     "label": "AC5",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC5 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the column Git is on",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user opens a folder that is in no repository",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the column is empty, and the line at the bottom says that there is no repository here",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R43"
+     ],
+     "id": "US-39/AC5"
+    },
+    {
+     "label": "AC6",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC6 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "git is not installed",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user switches the column on",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "Werf says so once, no install window of macOS appears, and everything else works",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R43, WRF-R49"
+     ],
+     "id": "US-39/AC6"
+    },
+    {
+     "label": "AC7",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC7 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the column Git is on",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user looks at it without seeing colours, or listens with VoiceOver",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the word says it, never only a colour",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R56"
+     ],
+     "id": "US-39/AC7"
+    },
+    {
+     "label": "AC8",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC8 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a repository in a cloud drive",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user switches the column on",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the column stays empty, Werf says that it does not ask git in a cloud drive, and nothing is downloaded",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R43, WRF-R19"
+     ],
+     "id": "US-39/AC8"
+    },
+    {
+     "label": "AC9",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC9 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "git gives no answer within 10 seconds",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user waits",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "Werf stops it and says so, and the list worked all the time",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R43, WRF-R49"
+     ],
+     "id": "US-39/AC9"
+    },
+    {
+     "label": "AC10",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC10 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a repository whose own settings name a program for the file monitor, for a hook and for a filter",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user opens it with the column on",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "none of the three programs is started",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R43, WRF-R52"
+     ],
+     "id": "US-39/AC10"
+    },
+    {
+     "label": "AC11",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC11 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the column Git is on",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "Werf has asked git for the status",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "nothing in the folder .git has changed, and a git command in a terminal at the same moment does not fail on a lock",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R43"
+     ],
+     "id": "US-39/AC11"
+    },
+    {
+     "label": "AC12",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC12 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a file name with a space, an accent and a line break in it",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the file changes",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the word stands at that file",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R43"
+     ],
+     "id": "US-39/AC12"
+    },
+    {
+     "label": "AC13",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC13 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the column and the lens are off",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user opens repositories",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "git is never started",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R43"
+     ],
+     "id": "US-39/AC13"
+    },
+    {
+     "label": "AC14",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC14 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a repository with one file each that is in conflict, changed, renamed, added and new",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user looks at the column",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "they say Conflict, Changed, Renamed, Added and New",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R43"
+     ],
+     "id": "US-39/AC14"
+    },
+    {
+     "label": "AC15",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC15 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a subfolder with a new file and a changed file, and another one from which a file was deleted",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user looks at the two subfolders",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "both say Changed",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R43"
+     ],
+     "id": "US-39/AC15"
+    },
+    {
+     "label": "AC16",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC16 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the column Git is on in one folder and off in another",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user quits Werf, opens it again and goes to both",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "each is as it was",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R60"
+     ],
+     "id": "US-39/AC16"
+    }
+   ],
+   "refs": {
+    "stories": [],
+    "paths": [],
+    "method_paths": [],
+    "bp_steps": [],
+    "api_method_paths": [],
+    "operations": []
+   }
+  },
+  {
+   "key": "US-40",
+   "title": "[macOS] Lenses",
+   "kind": "",
+   "replaced": false,
+   "status": "Draft",
+   "type": "Story",
+   "source": "step 3 of Werf, build phase 4",
+   "file": "components/werf/specs/stories/US-40.md",
+   "user_story": {
+    "as a": "user",
+    "i want": "to hold a key and see one thing about all files at once",
+    "so that": "the list is quiet the rest of the time."
+   },
+   "acs": [
+    {
+     "label": "AC1",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC1 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a folder with files and folders of other sizes",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user holds Option-1 or the button Size",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "each row has a bar, the longest for the largest item, and the others in proportion",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R72, WRF-R09"
+     ],
+     "id": "US-40/AC1"
+    },
+    {
+     "label": "AC2",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC2 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a file of today and one of three years ago",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user holds Option-2 or the button Age",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the old one is faded, the new one is not, and each row says its age in words",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R72"
+     ],
+     "id": "US-40/AC2"
+    },
+    {
+     "label": "AC3",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC3 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a folder in a repository",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user holds Option-3 or the button Git",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "each row with a change shows its word and colour, as in US-39",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R72, WRF-R43"
+     ],
+     "id": "US-40/AC3"
+    },
+    {
+     "label": "AC4",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC4 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a lens is on",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user lets go of the key or the button",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the list is as before, with the same selection and at the same place",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R72"
+     ],
+     "id": "US-40/AC4"
+    },
+    {
+     "label": "AC5",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC5 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the user cannot hold a key",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user picks a lens in the menu View or in the one bar",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the lens stays on until it is picked again or Esc is pressed",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R72, WRF-R36"
+     ],
+     "id": "US-40/AC5"
+    },
+    {
+     "label": "AC6",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC6 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a folder in a cloud drive with files that are only online",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user holds each lens",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "nothing is downloaded",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R72, WRF-R19"
+     ],
+     "id": "US-40/AC6"
+    },
+    {
+     "label": "AC7",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC7 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a lens is on",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user listens with VoiceOver",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "each row says its size, its age or its git word",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R56"
+     ],
+     "id": "US-40/AC7"
+    },
+    {
+     "label": "AC8",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC8 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a lens is on by a key",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user goes to another app while holding it",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the lens is off",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R72"
+     ],
+     "id": "US-40/AC8"
+    },
+    {
+     "label": "AC9",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC9 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the sizes of some folders are still being counted",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user holds the lens Size",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "those rows show the mark for counting, and their bars come when the size is known",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R72, WRF-R09"
+     ],
+     "id": "US-40/AC9"
+    },
+    {
+     "label": "AC10",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC10 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a file with a date in the future",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user holds the lens Age",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "it is not faded, and the row says that its date is in the future",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R72, WRF-R51"
+     ],
+     "id": "US-40/AC10"
+    },
+    {
+     "label": "AC11",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC11 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a text is being typed, in the one bar, a name or a terminal",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user presses Option-1",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the character of the keyboard is typed, and no lens comes on",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R72"
+     ],
+     "id": "US-40/AC11"
+    },
+    {
+     "label": "AC12",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC12 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a folder in no repository",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user holds the lens Git",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the line at the bottom says that there is no repository here",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R72"
+     ],
+     "id": "US-40/AC12"
+    },
+    {
+     "label": "AC13",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC13 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the lens Age is on in each of the four themes",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the text of the most faded row is measured",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "its contrast is at least 4.5 to 1",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R72, WRF-R56"
+     ],
+     "id": "US-40/AC13"
+    },
+    {
+     "label": "AC14",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC14 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the active pane shows icons or columns",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user holds a lens",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "nothing changes in the pane, and the line at the bottom says that lenses work in the list",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R72, WRF-R59"
+     ],
+     "id": "US-40/AC14"
+    }
+   ],
+   "refs": {
+    "stories": [
+     "US-39"
+    ],
+    "paths": [],
+    "method_paths": [],
+    "bp_steps": [],
+    "api_method_paths": [],
+    "operations": []
+   }
+  },
+  {
+   "key": "US-41",
+   "title": "[macOS] See what changed while I was away",
+   "kind": "",
+   "replaced": false,
+   "status": "Draft",
+   "type": "Story",
+   "source": "step 3 of Werf, build phase 4",
+   "file": "components/werf/specs/stories/US-41.md",
+   "user_story": {
+    "as a": "user",
+    "i want": "to see which items changed since I last looked, and what is changing now",
+    "so that": "I notice what happened without searching."
+   },
+   "acs": [
+    {
+     "label": "AC1",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC1 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the user left a folder with 10 items, and another program then added one and changed one",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user opens the folder again",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the two items are lightly marked, and the others are not",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R75"
+     ],
+     "id": "US-41/AC1"
+    },
+    {
+     "label": "AC2",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC2 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "marked items are in view",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "10 seconds pass",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the marks have faded away",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R75, WRF-R51"
+     ],
+     "id": "US-41/AC2"
+    },
+    {
+     "label": "AC3",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC3 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "6 of the 10 items changed since the last visit",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user opens the folder",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "no item is marked, and a line says that 6 items changed",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R75"
+     ],
+     "id": "US-41/AC3"
+    },
+    {
+     "label": "AC4",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC4 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the folder is open, and another program is writing a file in it",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user looks at the file",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "it has a moving mark, which stops 2 seconds after the last change",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R75"
+     ],
+     "id": "US-41/AC4"
+    },
+    {
+     "label": "AC5",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC5 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a Claude session runs in the folder, and a file in a subfolder of it is being written",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user looks at that subfolder",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the moving mark has the text \"Claude is writing\"",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R75, WRF-R85"
+     ],
+     "id": "US-41/AC5"
+    },
+    {
+     "label": "AC6",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC6 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "no Claude session runs in the folder",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "another program writes a file in it",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the moving mark has no text about Claude",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R75"
+     ],
+     "id": "US-41/AC6"
+    },
+    {
+     "label": "AC7",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC7 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a folder that was never opened in Werf",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user opens it",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "nothing is marked",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R75"
+     ],
+     "id": "US-41/AC7"
+    },
+    {
+     "label": "AC8",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC8 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the user quit Werf, and a file changed",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user starts Werf and opens the folder",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the file is marked",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R75, WRF-R48"
+     ],
+     "id": "US-41/AC8"
+    },
+    {
+     "label": "AC9",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC9 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the setting \"Reduce motion\" of macOS is on",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "a file is being written",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the mark stands still, and VoiceOver can say that the file is changing",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R56"
+     ],
+     "id": "US-41/AC9"
+    },
+    {
+     "label": "AC10",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC10 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the folder of the Claude session is the home folder",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "another program writes a file in it",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the text \"Claude is writing\" is not shown",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R75, WRF-R85"
+     ],
+     "id": "US-41/AC10"
+    },
+    {
+     "label": "AC11",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC11 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the user copies a file with Werf into a folder that is not in view",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user opens that folder",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the file is not marked",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R75"
+     ],
+     "id": "US-41/AC11"
+    },
+    {
+     "label": "AC12",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC12 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the Mac slept, and the time zone changed, between two visits",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user opens the folder",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "only the items that really changed are marked",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R51"
+     ],
+     "id": "US-41/AC12"
+    },
+    {
+     "label": "AC13",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC13 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "another program changes 1,000 files in the open folder within 10 seconds",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user scrolls through the list",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the list keeps scrolling without a stop above 100 milliseconds",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R75"
+     ],
+     "id": "US-41/AC13"
+    },
+    {
+     "label": "AC14",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC14 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "Werf remembers 5,000 folders",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user opens one more",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the one that was not open for the longest time is forgotten, and no list of the contents of any folder is kept",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R48, WRF-R53"
+     ],
+     "id": "US-41/AC14"
+    },
+    {
+     "label": "AC15",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC15 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the same folder is open in both panes",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "a file in it changes",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "both panes show the same mark",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R75"
+     ],
+     "id": "US-41/AC15"
+    }
+   ],
+   "refs": {
+    "stories": [],
+    "paths": [],
+    "method_paths": [],
+    "bp_steps": [],
+    "api_method_paths": [],
+    "operations": []
+   }
+  },
+  {
+   "key": "US-42",
+   "title": "[macOS] The duck",
+   "kind": "",
+   "replaced": false,
+   "status": "Draft",
+   "type": "Story",
+   "source": "step 3 of Werf, build phase 4",
+   "file": "components/werf/specs/stories/US-42.md",
+   "user_story": {
+    "as a": "user",
+    "i want": "to meet the duck where there is nothing else to see",
+    "so that": "Werf has a character that never stands in my way."
+   },
+   "acs": [
+    {
+     "label": "AC1",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC1 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "an empty folder",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user opens it",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the duck is there with a line that says that the folder is empty",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R77"
+     ],
+     "id": "US-42/AC1"
+    },
+    {
+     "label": "AC2",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC2 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a copy that takes longer than 10 seconds",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "10 seconds have passed",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the duck stands next to the progress, and it is gone when the copy has ended",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R77"
+     ],
+     "id": "US-42/AC2"
+    },
+    {
+     "label": "AC3",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC3 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a copy that takes 5 seconds",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user looks at the progress",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "there is no duck",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R77"
+     ],
+     "id": "US-42/AC3"
+    },
+    {
+     "label": "AC4",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC4 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the duck in an empty folder",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user drops a file on it, right-clicks on it, or pastes",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the same happens as on empty space without a duck",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R77"
+     ],
+     "id": "US-42/AC4"
+    },
+    {
+     "label": "AC5",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC5 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a folder where a filter leaves nothing, or that holds only hidden files",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user looks at the pane",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the text says so, and there is no duck",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R77"
+     ],
+     "id": "US-42/AC5"
+    },
+    {
+     "label": "AC6",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC6 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the setting \"Reduce motion\" of macOS is on",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "a long copy runs",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the duck stands still",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R56"
+     ],
+     "id": "US-42/AC6"
+    },
+    {
+     "label": "AC7",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC7 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "VoiceOver is on",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user goes through an empty folder",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "it says that the folder is empty, and does not name the duck",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R56"
+     ],
+     "id": "US-42/AC7"
+    },
+    {
+     "label": "AC8",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC8 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "an empty folder in each of the four themes, and in a pane of 280 points",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user looks at it",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the duck is whole, and the text can be read",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R77"
+     ],
+     "id": "US-42/AC8"
+    }
+   ],
+   "refs": {
+    "stories": [],
+    "paths": [],
+    "method_paths": [],
+    "bp_steps": [],
+    "api_method_paths": [],
+    "operations": []
+   }
+  },
+  {
+   "key": "US-43",
+   "title": "[macOS] The extras are as light, private and safe as the rest",
+   "kind": "",
+   "replaced": false,
+   "status": "Draft",
+   "type": "Story",
+   "source": "step 3 of Werf, build phase 4",
+   "file": "components/werf/specs/stories/US-43.md",
+   "user_story": {
+    "as a": "user",
+    "i want": "to have the extras without a price when I do not use them",
+    "so that": "Werf stays the quiet file manager it is."
+   },
+   "acs": [
+    {
+     "label": "AC1",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC1 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "two folders of 1,000 items are open in a repository, with the column Git on, the marks of Compare in view and nothing changing for 60 seconds",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "Werf is measured for 5 minutes",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the average is below 1% CPU and below 300 MB of memory",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R47"
+     ],
+     "id": "US-43/AC1"
+    },
+    {
+     "label": "AC2",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC2 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a connection monitor watches Werf and the programs it starts",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user compares, syncs, zips and uses the lenses for an hour in local folders",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the monitor counts 0 connections",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R53"
+     ],
+     "id": "US-43/AC2"
+    },
+    {
+     "label": "AC3",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC3 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "VoiceOver is on",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user goes through Compare, a sync, a zip, the lenses, the column Git and the marks",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "every control has a name that says what it does",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R56"
+     ],
+     "id": "US-43/AC3"
+    },
+    {
+     "label": "AC4",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC4 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "two folders are open",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user uses only the keyboard",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "comparing, making the same, opening and making a zip, the column Git and each lens can all be done",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R36"
+     ],
+     "id": "US-43/AC4"
+    },
+    {
+     "label": "AC5",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC5 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "two folders that look alike with a changed file, and a zip",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user switches off the button Compare, the marks for changes and \"Open a zip in Werf\" in the settings",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "at once there is no button on the divider and no mark, and a double click on the zip gives it to the app of macOS",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R44"
+     ],
+     "id": "US-43/AC5"
+    },
+    {
+     "label": "AC6",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC6 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "opening a zip with an odd name failed",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user picks \"Share log\"",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the event is in the log, without the name or the path",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R58"
+     ],
+     "id": "US-43/AC6"
+    },
+    {
+     "label": "AC7",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC7 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a person who has not read a manual",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the person does each task of the stories US-35 to US-42 once",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "all of them succeed; a task that needs an explanation is a fault",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R55"
+     ],
+     "id": "US-43/AC7"
+    },
+    {
+     "label": "AC8",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC8 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "settings and folder memory made by run 4b",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user opens the new version",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "all places, favorites, tabs, workspaces and views are as they were",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R48"
+     ],
+     "id": "US-43/AC8"
+    },
+    {
+     "label": "AC9",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC9 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a program sends a press on a setting that gives more access",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "Werf refuses it",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the log has a line about the refusal, without a name or a path",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R58, WRF-R52"
+     ],
+     "id": "US-43/AC9"
+    },
+    {
+     "label": "AC10",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC10 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a zip that Werf made",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "a person double clicks it in Finder",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "it unpacks without an error",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R67"
+     ],
+     "id": "US-43/AC10"
+    }
+   ],
+   "refs": {
+    "stories": [
+     "US-35",
+     "US-42"
+    ],
     "paths": [],
     "method_paths": [],
     "bp_steps": [],
