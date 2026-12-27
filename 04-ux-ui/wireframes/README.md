@@ -27,3 +27,12 @@ In the colours of Harbour and with the texts of [texts.json](../texts.json), so 
 | [settings-claude.svg](settings-claude.svg) | SC9, the fifth tab |
 | [quit-programs.svg](quit-programs.svg) | D1 with programs and sessions |
 | [connect-claude.svg](connect-claude.svg) | D11. The command lines are an example |
+
+## Build phase 3
+
+Made in the same way. Icons and pictures are only signs for the real ones.
+
+| File | Shows |
+|---|---|
+| [window-phase-3.svg](window-phase-3.svg) | SC1, SC3, 8.3 and SC14: workspaces and folded sections, icons in groups, columns in the other pane, the preview with the filmstrip |
+| [themes.svg](themes.svg) | the four themes |

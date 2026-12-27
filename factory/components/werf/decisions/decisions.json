@@ -342,5 +342,25 @@
   ],
   "level": "nfr",
   "bp_effect": "none"
+ },
+ {
+  "id": "E5",
+  "topic": "Hits of the input scan in the engine's own text",
+  "closes": [
+   "I-001",
+   "I-002",
+   "I-003",
+   "I-004"
+  ],
+  "decision": "False positives, read by Claude Code on 26 Dec 2026. I-001 to I-003 are the examples in the manual of the scan itself (`10-input-scan.md`), I-004 is the format help in a story template of the engine. No file of Werf has a hit.",
+  "options": [],
+  "basis": "engine cc0452a, pipeline/10-input-scan.md lines 3 to 27; skills/spec-lifecycle/templates/03-story.md line 62",
+  "status": "follows the specs",
+  "owner_question": "",
+  "affects": [
+   "tests"
+  ],
+  "level": "design",
+  "bp_effect": "none"
  }
 ]

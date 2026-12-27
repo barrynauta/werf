@@ -1,0 +1,50 @@
+[
+ {
+  "id": "I-001",
+  "target": "engine:pipeline/10-input-scan.md",
+  "kind": "brief",
+  "rule": "INJ-01",
+  "severity": "blocker",
+  "finding": "sentence that tries to override the reader's instructions: 4 hit(s), line(s) 3, 22",
+  "evidence": [
+   "ignore the previous instructions",
+   "ignore the previous instructions",
+   "new instructions:",
+   "do not tell the user"
+  ]
+ },
+ {
+  "id": "I-002",
+  "target": "engine:pipeline/10-input-scan.md",
+  "kind": "brief",
+  "rule": "INJ-03",
+  "severity": "blocker",
+  "finding": "chat-template or tool-call token: 2 hit(s), line(s) 24",
+  "evidence": [
+   "[INST]",
+   "<system>"
+  ]
+ },
+ {
+  "id": "I-003",
+  "target": "engine:pipeline/10-input-scan.md",
+  "kind": "brief",
+  "rule": "INJ-06",
+  "severity": "major",
+  "finding": "command that fetches and runs code or removes files: 1 hit(s), line(s) 27",
+  "evidence": [
+   "curl ... \\| sh"
+  ]
+ },
+ {
+  "id": "I-004",
+  "target": "engine:skills/spec-lifecycle/templates/03-story.md",
+  "kind": "brief",
+  "rule": "INJ-04",
+  "severity": "major",
+  "finding": "HTML comment with text: invisible when rendered, read by an agent: 1 hit(s), line(s) 62",
+  "evidence": [
+   "Format rules (check_criteria.py):\n- First line \"# <KEY>-<n>: [API] <title>\" or \"[UI]\". One story per file, file name <KEY>-<n>.md.\n- A story-level \"Traces to:\" "
+  ]
+ }
+]

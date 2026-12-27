@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800" font-family="-apple-system, Helvetica, Arial, sans-serif"><title>The window with workspaces, icons in groups, columns and the preview area</title><defs><linearGradient id="g0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b2c50"/><stop offset=".55" stop-color="#113f67"/><stop offset="1" stop-color="#22537a"/></linearGradient></defs>
+<rect x="12" y="12" width="1256" height="776" rx="12" fill="#17222f" stroke="#2b3a4b"/>
+<path d="M24 12H228V788H24A12 12 0 0 1 12 776V24A12 12 0 0 1 24 12Z" fill="url(#g0)"/>
+<circle cx="34" cy="34" r="6" fill="#ff5f57"/>
+<circle cx="54" cy="34" r="6" fill="#febc2e"/>
+<circle cx="74" cy="34" r="6" fill="#28c840"/>
+<text x="26" y="66" font-size="11" font-weight="600" fill="#d3e4f3" text-anchor="start">▾ Workspaces</text>
+<text x="212" y="66" font-size="14" font-weight="600" fill="#d3e4f3" text-anchor="end">+</text>
+<text x="24" y="90" font-size="10" font-weight="400" fill="#d3e4f3" text-anchor="start">▾</text>
+<rect x="20" y="73" width="200" height="25" rx="7" fill="#ffffff33" />
+<rect x="36" y="81" width="14" height="10" rx="2" fill="#6db7ea" />
+<rect x="36" y="79" width="6" height="4" rx="1" fill="#6db7ea" />
+<text x="57" y="90" font-size="13" font-weight="600" fill="#fff" text-anchor="start">Boat shed</text>
+<rect x="53" y="103" width="11" height="14" rx="2" fill="#d3e4f3" />
+<text x="73" y="115" font-size="13" font-weight="400" fill="#fff" text-anchor="start">plan-v3.pdf</text>
+<text x="73" y="130" font-size="11" font-weight="400" fill="#d3e4f3" text-anchor="start">latest version</text>
+<rect x="53" y="143" width="11" height="14" rx="2" fill="#ffcc33" />
+<text x="73" y="155" font-size="13" font-weight="400" fill="#fff" text-anchor="start">Blender</text>
+<rect x="53" y="168" width="11" height="14" rx="2" fill="#d3e4f3" />
+<text x="73" y="180" font-size="13" font-weight="400" fill="#fff" text-anchor="start">example.org</text>
+<text x="24" y="205" font-size="10" font-weight="400" fill="#d3e4f3" text-anchor="start">▸</text>
+<rect x="36" y="196" width="14" height="10" rx="2" fill="#6db7ea" />
+<rect x="36" y="194" width="6" height="4" rx="1" fill="#6db7ea" />
+<text x="57" y="205" font-size="13" font-weight="400" fill="#fff" text-anchor="start">Garden</text>
+<text x="26" y="236" font-size="11" font-weight="600" fill="#d3e4f3" text-anchor="start">▾ Favorites</text>
+<rect x="30" y="251" width="14" height="10" rx="2" fill="#6db7ea" />
+<rect x="30" y="249" width="6" height="4" rx="1" fill="#6db7ea" />
+<text x="51" y="260" font-size="13" font-weight="400" fill="#fff" text-anchor="start">Downloads</text>
+<rect x="30" y="276" width="14" height="10" rx="2" fill="#6db7ea" />
+<rect x="30" y="274" width="6" height="4" rx="1" fill="#6db7ea" />
+<text x="51" y="285" font-size="13" font-weight="400" fill="#fff" text-anchor="start">Documents</text>
+<text x="26" y="316" font-size="11" font-weight="600" fill="#d3e4f3" text-anchor="start">▸ Devices</text>
+<text x="26" y="340" font-size="11" font-weight="600" fill="#d3e4f3" text-anchor="start">▸ Cloud drives</text>
+<text x="26" y="364" font-size="11" font-weight="600" fill="#d3e4f3" text-anchor="start">▸ Claude sessions</text>
+<text x="26" y="388" font-size="11" font-weight="600" fill="#d3e4f3" text-anchor="start">▾ Tags</text>
+<circle cx="36" cy="408" r="5" fill="#ff5b51"/>
+<text x="51" y="412" font-size="13" font-weight="400" fill="#fff" text-anchor="start">Red</text>
+<circle cx="36" cy="433" r="5" fill="#4aa3ff"/>
+<text x="51" y="437" font-size="13" font-weight="400" fill="#fff" text-anchor="start">Work</text>
+<path d="M24 640H216" stroke="#d3e4f3" opacity=".3"/>
+<path d="M58 700H182L166 724H74Z" fill="#b5703c"/><rect x="92" y="678" width="22" height="20" fill="#6db7ea"/><rect x="118" y="684" width="18" height="14" fill="#f2d28b"/>
+<text x="120" y="744" font-size="12" font-weight="400" fill="#fff" text-anchor="middle">2 items, 14 MB</text>
+<text x="26" y="774" font-size="13" font-weight="400" fill="#fff" text-anchor="start">Trash</text>
+<text x="214" y="774" font-size="11" font-weight="400" fill="#d3e4f3" text-anchor="end">48 MB</text>
+<rect x="244" y="24" width="72" height="32" rx="16" fill="#253446" />
+<text x="263" y="45" font-size="14" font-weight="500" fill="#eef4fa" text-anchor="middle">‹</text>
+<text x="297" y="45" font-size="14" font-weight="500" fill="#eef4fa" text-anchor="middle">›</text>
+<rect x="328" y="24" width="106" height="32" rx="16" fill="#253446" />
+<rect x="330" y="26" width="34" height="28" rx="14" fill="#ffcc33" />
+<text x="347" y="45" font-size="14" font-weight="500" fill="#2a1d00" text-anchor="middle">▦</text>
+<text x="381" y="45" font-size="14" font-weight="500" fill="#eef4fa" text-anchor="middle">☰</text>
+<text x="415" y="45" font-size="14" font-weight="500" fill="#eef4fa" text-anchor="middle">▥</text>
+<rect x="446" y="24" width="38" height="32" rx="16" fill="#253446" />
+<text x="465" y="45" font-size="14" font-weight="500" fill="#eef4fa" text-anchor="middle">≣</text>
+<path d="M500 40H580" stroke="#a9bacb" stroke-width="3" stroke-linecap="round"/><circle cx="532" cy="40" r="7" fill="#eef4fa"/>
+<rect x="604" y="24" width="330" height="32" rx="16" fill="#253446" />
+<text x="620" y="45" font-size="13" font-weight="400" fill="#a9bacb" text-anchor="start">Find, go to or run</text>
+<text x="920" y="45" font-size="11" font-weight="600" fill="#a9bacb" text-anchor="end">⌘K</text>
+<rect x="1082" y="24" width="174" height="32" rx="16" fill="#253446" />
+<rect x="1084" y="26" width="34" height="28" rx="14" fill="#ffcc33" />
+<text x="1101" y="45" font-size="14" font-weight="500" fill="#2a1d00" text-anchor="middle">◧</text>
+<text x="1135" y="45" font-size="14" font-weight="500" fill="#eef4fa" text-anchor="middle">⬒</text>
+<text x="1169" y="45" font-size="14" font-weight="500" fill="#eef4fa" text-anchor="middle">⬓</text>
+<rect x="1186" y="26" width="34" height="28" rx="14" fill="#ffcc33" />
+<text x="1203" y="45" font-size="14" font-weight="500" fill="#2a1d00" text-anchor="middle">◫</text>
+<rect x="1220" y="26" width="34" height="28" rx="14" fill="#ffcc33" />
+<text x="1237" y="45" font-size="14" font-weight="500" fill="#2a1d00" text-anchor="middle">◨</text>
+<rect x="1022" y="24" width="38" height="32" rx="16" fill="#253446" />
+<text x="1041" y="45" font-size="14" font-weight="400" fill="#eef4fa" text-anchor="middle">◉</text>
+<path d="M240 76H610" stroke="#ffcc33" stroke-width="2"/>
+<text x="252" y="98" font-size="13" font-weight="400" fill="#a9bacb" text-anchor="start">Projects › Boat shed › </text>
+<text x="388" y="98" font-size="13" font-weight="700" fill="#eef4fa" text-anchor="start">Photos</text>
+<text x="252" y="124" font-size="10.5" font-weight="600" fill="#a9bacb" text-anchor="start">FOLDERS</text>
+<text x="604" y="124" font-size="10.5" font-weight="600" fill="#a9bacb" text-anchor="end">1</text>
+<path d="M252 131H604" stroke="#2b3a4b"/>
+<rect x="282" y="159.2" width="50.4" height="36.0" rx="7.2" fill="#6db7ea" />
+<rect x="282" y="152" width="21.6" height="14.4" rx="3.6" fill="#6db7ea" />
+<text x="308" y="232" font-size="12" font-weight="400" fill="#eef4fa" text-anchor="middle">drawings</text>
+<text x="252" y="268" font-size="10.5" font-weight="600" fill="#a9bacb" text-anchor="start">TODAY</text>
+<text x="604" y="268" font-size="10.5" font-weight="600" fill="#a9bacb" text-anchor="end">3</text>
+<path d="M252 275H604" stroke="#2b3a4b"/>
+<rect x="260" y="290" width="96" height="66" rx="4" fill="#f2a65a" />
+<circle cx="329.12" cy="308.48" r="7.26" fill="#fff6dd"/><path d="M260 356L293.6 319.7L317.6 339.5L334.88 328.28L356 356Z" fill="#0b2b4a" opacity=".55"/>
+<text x="308" y="376" font-size="12" font-weight="400" fill="#eef4fa" text-anchor="middle">harbour.jpg</text>
+<rect x="370" y="282" width="112" height="112" rx="8" fill="#2b4a69" />
+<rect x="378" y="290" width="96" height="66" rx="4" fill="#58b0dc" />
+<circle cx="447.12" cy="308.48" r="7.26" fill="#fff6dd"/><path d="M378 356L411.6 319.7L435.6 339.5L452.88 328.28L474 356Z" fill="#0b2b4a" opacity=".55"/>
+<text x="426" y="376" font-size="12" font-weight="400" fill="#eef4fa" text-anchor="middle">dusk.jpg</text>
+<circle cx="462" cy="372" r="4" fill="#ff5b51"/>
+<rect x="496" y="290" width="96" height="66" rx="4" fill="#7a5c99" />
+<circle cx="565.12" cy="308.48" r="7.26" fill="#fff6dd"/><path d="M496 356L529.6 319.7L553.6 339.5L570.88 328.28L592 356Z" fill="#0b2b4a" opacity=".55"/>
+<text x="544" y="376" font-size="12" font-weight="400" fill="#eef4fa" text-anchor="middle">rope.jpg</text>
+<text x="252" y="412" font-size="10.5" font-weight="600" fill="#a9bacb" text-anchor="start">LAST 7 DAYS</text>
+<text x="604" y="412" font-size="10.5" font-weight="600" fill="#a9bacb" text-anchor="end">3</text>
+<path d="M252 419H604" stroke="#2b3a4b"/>
+<rect x="260" y="434" width="96" height="66" rx="4" fill="#c96f53" />
+<circle cx="329.12" cy="452.48" r="7.26" fill="#fff6dd"/><path d="M260 500L293.6 463.7L317.6 483.5L334.88 472.28L356 500Z" fill="#0b2b4a" opacity=".55"/>
+<text x="308" y="520" font-size="12" font-weight="400" fill="#eef4fa" text-anchor="middle">quay.jpg</text>
+<circle cx="344" cy="516" r="4" fill="#ff5b51"/>
+<rect x="378" y="434" width="96" height="66" rx="4" fill="#4d8b6f" />
+<circle cx="447.12" cy="452.48" r="7.26" fill="#fff6dd"/><path d="M378 500L411.6 463.7L435.6 483.5L452.88 472.28L474 500Z" fill="#0b2b4a" opacity=".55"/>
+<text x="426" y="520" font-size="12" font-weight="400" fill="#eef4fa" text-anchor="middle">net.jpg</text>
+<rect x="496" y="434" width="96" height="66" rx="4" fill="#8fb3c9" />
+<circle cx="565.12" cy="452.48" r="7.26" fill="#fff6dd"/><path d="M496 500L529.6 463.7L553.6 483.5L570.88 472.28L592 500Z" fill="#0b2b4a" opacity=".55"/>
+<text x="544" y="520" font-size="12" font-weight="400" fill="#eef4fa" text-anchor="middle">hull.jpg</text>
+<path d="M622 64V752" stroke="#2b3a4b"/>
+<text x="634" y="98" font-size="13" font-weight="400" fill="#a9bacb" text-anchor="start">Documents › Plans › </text>
+<text x="758" y="98" font-size="13" font-weight="500" fill="#a9bacb" text-anchor="start">2026</text>
+<rect x="636" y="123" width="14" height="10" rx="2" fill="#6db7ea" />
+<rect x="636" y="121" width="6" height="4" rx="1" fill="#6db7ea" />
+<text x="657" y="132" font-size="13" font-weight="400" fill="#eef4fa" text-anchor="start">Archive</text>
+<text x="756" y="132" font-size="13" font-weight="400" fill="#a9bacb" text-anchor="end">›</text>
+<rect x="636" y="149" width="14" height="10" rx="2" fill="#6db7ea" />
+<rect x="636" y="147" width="6" height="4" rx="1" fill="#6db7ea" />
+<text x="657" y="158" font-size="13" font-weight="400" fill="#eef4fa" text-anchor="start">Invoices</text>
+<text x="756" y="158" font-size="13" font-weight="400" fill="#a9bacb" text-anchor="end">›</text>
+<rect x="630" y="166" width="132" height="26" rx="6" fill="#2b4a69" />
+<rect x="636" y="175" width="14" height="10" rx="2" fill="#6db7ea" />
+<rect x="636" y="173" width="6" height="4" rx="1" fill="#6db7ea" />
+<text x="657" y="184" font-size="13" font-weight="400" fill="#eef4fa" text-anchor="start">Plans</text>
+<text x="756" y="184" font-size="13" font-weight="400" fill="#a9bacb" text-anchor="end">›</text>
+<rect x="636" y="201" width="14" height="10" rx="2" fill="#6db7ea" />
+<rect x="636" y="199" width="6" height="4" rx="1" fill="#6db7ea" />
+<text x="657" y="210" font-size="13" font-weight="400" fill="#eef4fa" text-anchor="start">Travel</text>
+<text x="756" y="210" font-size="13" font-weight="400" fill="#a9bacb" text-anchor="end">›</text>
+<path d="M766 112V752" stroke="#2b3a4b"/>
+<rect x="776" y="123" width="14" height="10" rx="2" fill="#6db7ea" />
+<rect x="776" y="121" width="6" height="4" rx="1" fill="#6db7ea" />
+<text x="797" y="132" font-size="13" font-weight="400" fill="#eef4fa" text-anchor="start">2025</text>
+<text x="896" y="132" font-size="13" font-weight="400" fill="#a9bacb" text-anchor="end">›</text>
+<rect x="770" y="140" width="132" height="26" rx="6" fill="#2b4a69" />
+<rect x="776" y="149" width="14" height="10" rx="2" fill="#6db7ea" />
+<rect x="776" y="147" width="6" height="4" rx="1" fill="#6db7ea" />
+<text x="797" y="158" font-size="13" font-weight="400" fill="#eef4fa" text-anchor="start">2026</text>
+<text x="896" y="158" font-size="13" font-weight="400" fill="#a9bacb" text-anchor="end">›</text>
+<rect x="777" y="172" width="11" height="14" rx="2" fill="#a9bacb" />
+<text x="797" y="184" font-size="13" font-weight="400" fill="#eef4fa" text-anchor="start">notes.md</text>
+<path d="M906 112V752" stroke="#2b3a4b"/>
+<path d="M922 64V752" stroke="#2b3a4b"/>
+<rect x="938" y="84" width="312" height="214" rx="4" fill="#58b0dc" />
+<circle cx="1162.6399999999999" cy="143.92000000000002" r="23.54" fill="#fff6dd"/><path d="M938 298L1047.2 180.3L1125.2 244.5L1181.3600000000001 208.12L1250 298Z" fill="#0b2b4a" opacity=".55"/>
+<text x="938" y="324" font-size="14" font-weight="600" fill="#eef4fa" text-anchor="start">dusk.jpg</text>
+<text x="938" y="344" font-size="12" font-weight="400" fill="#a9bacb" text-anchor="start">5.2 MB · Today, 14:00 · JPEG picture</text>
+<rect x="938" y="366" width="47" height="38" rx="4" fill="#f2a65a" />
+<circle cx="971.84" cy="376.64" r="4.18" fill="#fff6dd"/><path d="M938 404L954.45 383.1L966.2 394.5L974.66 388.04L985 404Z" fill="#0b2b4a" opacity=".55"/>
+<rect x="991" y="366" width="47" height="38" rx="4" fill="#58b0dc" />
+<circle cx="1024.84" cy="376.64" r="4.18" fill="#fff6dd"/><path d="M991 404L1007.45 383.1L1019.2 394.5L1027.66 388.04L1038 404Z" fill="#0b2b4a" opacity=".55"/>
+<rect x="1044" y="366" width="47" height="38" rx="4" fill="#7a5c99" />
+<circle cx="1077.84" cy="376.64" r="4.18" fill="#fff6dd"/><path d="M1044 404L1060.45 383.1L1072.2 394.5L1080.66 388.04L1091 404Z" fill="#0b2b4a" opacity=".55"/>
+<rect x="1097" y="366" width="47" height="38" rx="4" fill="#c96f53" />
+<circle cx="1130.84" cy="376.64" r="4.18" fill="#fff6dd"/><path d="M1097 404L1113.45 383.1L1125.2 394.5L1133.66 388.04L1144 404Z" fill="#0b2b4a" opacity=".55"/>
+<rect x="1150" y="366" width="47" height="38" rx="4" fill="#4d8b6f" />
+<circle cx="1183.84" cy="376.64" r="4.18" fill="#fff6dd"/><path d="M1150 404L1166.45 383.1L1178.2 394.5L1186.66 388.04L1197 404Z" fill="#0b2b4a" opacity=".55"/>
+<rect x="1203" y="366" width="47" height="38" rx="4" fill="#8fb3c9" />
+<circle cx="1236.84" cy="376.64" r="4.18" fill="#fff6dd"/><path d="M1203 404L1219.45 383.1L1231.2 394.5L1239.66 388.04L1250 404Z" fill="#0b2b4a" opacity=".55"/>
+<rect x="989" y="364" width="51" height="42" rx="6" fill="none" stroke="#ffcc33" stroke-width="2"/>
+<text x="938" y="438" font-size="12" font-weight="400" fill="#a9bacb" text-anchor="start">Tags</text>
+<circle cx="985" cy="434" r="5" fill="#ff5b51"/>
+<text x="996" y="438" font-size="12" font-weight="400" fill="#eef4fa" text-anchor="start">Red</text>
+<path d="M228 752H1268" stroke="#2b3a4b"/>
+<text x="244" y="775" font-size="12" font-weight="400" fill="#a9bacb" text-anchor="start">7 items, 1 selected</text>
+</svg>

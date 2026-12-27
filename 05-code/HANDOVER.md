@@ -55,3 +55,23 @@ Run 3 is good enough: 400 of 401 criteria, no failed scenario, the same in a sec
 ## Run 3c, result (26 Dec 2026)
 
 Good enough, with the same numbers as run 3b. Programs in a tab now get the name of their folder; before, start hooks could hang in a folder that macOS protects. Run 3c is the build to use: `factory/components/werf/runs/run3c/build`.
+
+## Run 4, build phase 3: preview, views, tags, workspaces, themes (approved 26 Dec 2026)
+
+| Item | State |
+|---|---|
+| Steps | 1 to 3 changed by D30; the owner answered S12 to S16 and A17. Screens approved on the sketches, 26 Dec 2026 |
+| Scope | US-24 to US-34: 155 criteria, of which 152 are tested by the suite. By a person: US-33 AC1, AC2 and AC7, and once for real US-27 AC9 and AC10 and US-34 AC7 |
+| Base | run 3c |
+| Also | the whole suite of phases 1 and 2 runs again; P4 to P7 of the design review of run 3 |
+| Expected cost | 70 to 100 USD in API prices. The owner runs it on his Claude subscription and set no stop: "please go ahead, no need for input" |
+| Basis | phase 2 cost about 75 USD for 146 new criteria, 0.51 per criterion; 152 times 0.51 is 78. The rest is for one repair round |
+| Expected time | 10 to 14 hours on the owner's Mac |
+| Largest risks | icons and columns change the heart of the panes; themes touch every view, so many reference pictures change |
+| Needed from the owner | given: price, screens, and the exception for the four reviewed files for run 4, same paths and content. Still: the Mac on and awake |
+
+Start: `werf-p3.sh extend werf run3c run4`, then `werf-p3.sh run werf run4 --from write`.
+
+## Runs 4 and 4b, result (26 Dec 2026)
+
+Run 4 is good enough: 552 of 553 criteria, no failed scenario, about 135 USD in API prices. Run 4b adds the owner's two changes to the builder's choices (D31). One freeze in the first test round has no known cause and did not come back. Run 4b is the build to use: `factory/components/werf/runs/run4b/build`. See the [run journal](../factory/components/werf/RUN-JOURNAL.md).

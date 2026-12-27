@@ -1,0 +1,56 @@
+{
+ "status": "done",
+ "key": "werf-werf-run4",
+ "at": "2026-12-26T21:46:07",
+ "measures": {
+  "bugs": "1",
+  "reliability_rating": "4.0",
+  "code_smells": "0",
+  "duplicated_lines_density": "0.0",
+  "security_rating": "2.0",
+  "ncloc": "4918",
+  "vulnerabilities": "2",
+  "security_hotspots": "0",
+  "sqale_rating": "1.0"
+ },
+ "quality_gate": "OK",
+ "issues_total": 3,
+ "issues_by_type": {
+  "VULNERABILITY": {
+   "MINOR": 2
+  },
+  "BUG": {
+   "CRITICAL": 1
+  }
+ },
+ "hotspots": 0,
+ "issues": [
+  {
+   "rule": "docker:S6471",
+   "type": "VULNERABILITY",
+   "severity": "MINOR",
+   "file": ".build/checkouts/swift-cmark/tools/Dockerfile",
+   "line": 1,
+   "message": "The \"debian\" image runs with \"root\" as the default user. Make sure it is safe here."
+  },
+  {
+   "rule": "docker:S6471",
+   "type": "VULNERABILITY",
+   "severity": "MINOR",
+   "file": ".build/scratch/.build/checkouts/swift-cmark/tools/Dockerfile",
+   "line": 1,
+   "message": "The \"debian\" image runs with \"root\" as the default user. Make sure it is safe here."
+  },
+  {
+   "rule": "python:S5779",
+   "type": "BUG",
+   "severity": "CRITICAL",
+   "file": "Tests/app/smoke.py",
+   "line": 10,
+   "message": "Don't use assert inside a try-except that catches AssertionError."
+  }
+ ],
+ "server": "local container",
+ "java_binaries": [],
+ "seconds": 34
+}

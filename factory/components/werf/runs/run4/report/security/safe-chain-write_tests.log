@@ -1,0 +1,12 @@
+{"timestamp":"2026-12-26T08:34:06.016Z","level":"info","message":"Log started, command: python3 -"}
+{"timestamp":"2026-12-26T08:34:06.016Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -"}
+{"timestamp":"2026-12-26T08:34:06.036Z","level":"verbose","message":"python3 - exited with status 0"}
+{"timestamp":"2026-12-26T08:34:23.977Z","level":"info","message":"Log started, command: python3 -"}
+{"timestamp":"2026-12-26T08:34:23.977Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -"}
+{"timestamp":"2026-12-26T08:34:23.990Z","level":"verbose","message":"python3 - exited with status 0"}
+{"timestamp":"2026-12-26T08:34:28.311Z","level":"info","message":"Log started, command: python3 -m venv .venv"}
+{"timestamp":"2026-12-26T08:34:28.311Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -m venv .venv"}
+{"timestamp":"2026-12-26T08:34:29.435Z","level":"verbose","message":"python3 -m venv .venv exited with status 0"}
+{"timestamp":"2026-12-26T08:35:08.569Z","level":"info","message":"Log started, command: python3 -"}
+{"timestamp":"2026-12-26T08:35:08.569Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -"}
+{"timestamp":"2026-12-26T08:35:08.583Z","level":"verbose","message":"python3 - exited with status 0"}

@@ -1,6 +1,6 @@
 # Werf: user stories (step 3)
 
-Status: **phase 1**, the file manager of the build order (ARCHITECTURE.md 8.1), is approved by Barry (product owner), 23 Dec 2026, with D18, D20, D21 and D22. **Phase 2** is approved by Barry on 25 Dec 2026, see [the last section](#build-phase-2). The stories of phases 3 to 5 follow later.
+Status: **phase 1**, the file manager of the build order (ARCHITECTURE.md 8.1), is approved by Barry (product owner), 23 Dec 2026, with D18, D20, D21 and D22. **Phase 2** is approved by Barry on 25 Dec 2026, see [its section](#build-phase-2). **Phase 3** is approved by Barry on 26 Dec 2026, see [the last section](#build-phase-3). The stories of phases 4 and 5 follow later.
 
 **Who wrote what.** AI drafted these stories from the approved steps 1 and 2; the product owner decides.
 - **main** criteria say what the approved texts already say: a requirement, a flow or one of its failure exits.
@@ -195,3 +195,79 @@ Drafted by AI on 25 Dec 2026 from the approved steps 1 and 2, approved the same 
 | WRF-R92 | US-16 (AC20, AC21, AC22) |
 
 Every requirement that ARCHITECTURE.md 8.1 gives to phase 2 has at least one criterion. Validation round: [03-r2](../validation/03-r2/VERIFIED.md).
+
+## Build phase 3
+
+Approved by Barry (product owner), 26 Dec 2026, with D30: daily comfort (ARCHITECTURE.md 8.1). The rules for main and corner criteria are those of phase 1. One build (S12). US-23 is used by the draft for Werf Practice.
+
+| Story | Group | Title | Priority | Main | Corner |
+|---|---|---|---|---|---|
+| [US-24](US-24.md) | See your files | See a file next to my files | P1 | 17 | 8 |
+| [US-25](US-25.md) | See your files | Read Markdown and code | P1 | 8 | 6 |
+| [US-26](US-26.md) | See your files | Everything about a file in one panel | P1 | 11 | 2 |
+| [US-27](US-27.md) | See your files | Cloud files without surprises | P1 | 13 | 3 |
+| [US-28](US-28.md) | See your files | A sidebar and rows that suit me | P2 | 4 | 4 |
+| [US-29](US-29.md) | Arrange your files | Icons, list or columns | P1 | 18 | 3 |
+| [US-30](US-30.md) | Arrange your files | Group what is in a folder | P2 | 9 | 1 |
+| [US-31](US-31.md) | Arrange your files | Finder tags | P2 | 8 | 3 |
+| [US-32](US-32.md) | Arrange your files | Themes | P2 | 9 | 1 |
+| [US-33](US-33.md) | Quality | The new parts are as light, private and safe as the rest | P2 | 7 | 2 |
+| [US-34](US-34.md) | Arrange your files | Workspaces | P2 | 11 | 7 |
+| 11 stories | | | | 115 | 40 |
+
+| Requirement or flow | Criteria of phase 3 |
+|---|---|
+| FLOW.02 | US-24 (AC12) |
+| FLOW.04 | US-24 (AC3, AC11, AC19, AC20); US-27 (AC3, AC4, AC5) |
+| FLOW.06 | US-27 (AC12, AC13, AC16) |
+| FLOW.10 | US-34 (AC1, AC2, AC12) |
+| FLOW.14 | US-32 (AC10) |
+| FLOW.16 | US-31 (AC11) |
+| WRF-R05 | US-29 (AC11, AC14) |
+| WRF-R06 | US-28 (AC6); US-34 (AC4) |
+| WRF-R09 | US-26 (AC5) |
+| WRF-R11 | US-24 (AC3, AC5, AC7, AC16, AC22, AC23); US-25 (AC9, AC10) |
+| WRF-R12 | US-25 (AC1, AC2, AC3, AC5, AC6, AC7, AC8, AC9, AC11, AC12, AC13, AC14) |
+| WRF-R14 | US-29 (AC11) |
+| WRF-R19 | US-24 (AC17); US-25 (AC10, AC12); US-26 (AC11); US-27 (AC1, AC2, AC3, AC4, AC5, AC6, AC7, AC8); US-29 (AC13) |
+| WRF-R20 | US-27 (AC9, AC10, AC11, AC13, AC14, AC15) |
+| WRF-R29 | US-33 (AC8) |
+| WRF-R31 | US-24 (AC17, AC18) |
+| WRF-R32 | US-31 (AC5) |
+| WRF-R36 | US-26 (AC7); US-28 (AC4); US-29 (AC8, AC10); US-30 (AC8); US-33 (AC4); US-34 (AC18) |
+| WRF-R38 | US-34 (AC1, AC2, AC3, AC4, AC5, AC6, AC7, AC8, AC9, AC10, AC11, AC13, AC14, AC15, AC16, AC17, AC18) |
+| WRF-R42 | US-31 (AC1, AC2, AC3, AC4, AC5, AC10, AC11) |
+| WRF-R44 | US-27 (AC8); US-33 (AC5) |
+| WRF-R45 | US-24 (AC14) |
+| WRF-R46 | US-29 (AC17, AC19); US-30 (AC10) |
+| WRF-R47 | US-33 (AC1) |
+| WRF-R48 | US-28 (AC3); US-32 (AC7); US-33 (AC9); US-34 (AC3) |
+| WRF-R49 | US-27 (AC16) |
+| WRF-R50 | US-27 (AC14) |
+| WRF-R52 | US-24 (AC25); US-25 (AC11, AC13); US-34 (AC17) |
+| WRF-R53 | US-24 (AC15); US-25 (AC4); US-33 (AC2); US-34 (AC6, AC15) |
+| WRF-R55 | US-33 (AC7) |
+| WRF-R56 | US-32 (AC5); US-33 (AC3) |
+| WRF-R58 | US-33 (AC6) |
+| WRF-R59 | US-24 (AC8, AC10); US-29 (AC1, AC2, AC3, AC4, AC5, AC6, AC8, AC9, AC10, AC11, AC12, AC14, AC15, AC16, AC20, AC21); US-30 (AC6) |
+| WRF-R60 | US-31 (AC6) |
+| WRF-R61 | US-24 (AC1, AC2, AC7, AC13, AC24); US-29 (AC20) |
+| WRF-R63 | US-24 (AC6, AC24) |
+| WRF-R64 | US-29 (AC7) |
+| WRF-R65 | US-24 (AC4, AC8, AC9, AC10, AC21) |
+| WRF-R66 | US-28 (AC1, AC2, AC3, AC4, AC6, AC7, AC8); US-31 (AC7, AC8) |
+| WRF-R67 | US-26 (AC6, AC7, AC8, AC9); US-31 (AC2) |
+| WRF-R68 | US-30 (AC1, AC2, AC3, AC4, AC5, AC6, AC7, AC8, AC9, AC10); US-31 (AC9) |
+| WRF-R69 | US-26 (AC1, AC2, AC3, AC4, AC5, AC6, AC8, AC10, AC11, AC12, AC13) |
+| WRF-R71 | US-34 (AC9) |
+| WRF-R73 | US-29 (AC15) |
+| WRF-R79 | US-32 (AC1, AC2, AC3, AC4, AC5, AC6, AC7, AC8, AC9, AC10) |
+| WRF-R80 | US-28 (AC5) |
+| WRF-R81 | US-29 (AC12); US-30 (AC4) |
+| WRF-R83 | US-29 (AC18) |
+| WRF-R85 | US-28 (AC7) |
+| WRF-R86 | US-31 (AC8) |
+| WRF-R91 | US-29 (AC16) |
+| WRF-R92 | US-24 (AC12) |
+
+Validation round: [03-r3](../validation/03-r3/VERIFIED.md).

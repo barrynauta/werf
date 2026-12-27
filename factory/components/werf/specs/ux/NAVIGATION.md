@@ -156,3 +156,27 @@ flowchart LR
 **Without a key at the start:** Split the Lower Area, Close This Half, Stay in This Folder, New Terminal Tab, Open in the external terminal, What Claude Changed, Continue Claude (`cmd.continue`), New Claude Session in This Folder (`cmd.newSessionHere`), Launch and its actions, Empty the Boat. All are in the menu bar and in the one bar.
 
 **Checked for clashes:** Cmd-B, Cmd-J and Option-Cmd-J stand once in the tables, and macOS does not use them.
+
+## 6. Build phase 3
+
+| Action | Key | Where | From |
+|---|---|---|---|
+| Get Info | Cmd-I | pane | Finder, US-26 |
+| Preview Area | Shift-Cmd-P | window | Finder |
+| As Icons, as List, as Columns | Cmd-1, Cmd-2, Cmd-3 | pane | Finder |
+
+**Without a key at the start:** Arrange By, Tags, Keep Offline, Remove Download, everything of a workspace. All are in the menu bar and in the one bar. A command of a workspace works on the workspace or the pinned item in hand in the sidebar; else it is grey.
+
+**Areas.** After the right pane comes the preview area, then the lower area.
+
+| In | Arrows | Enter or Space | Tab |
+|---|---|---|---|
+| Icons | all four through the grid, also from group to group | as in the list | the other pane, as in the list |
+| Columns | Up and Down in a column, Left and Right between columns | as in the list | the other pane, as in the list |
+| Preview area | Left and Right through the filmstrip; Up and Down scroll | Space plays or stops a film | next control in it, then the panes |
+| Info tab | Up and Down through the values | Enter copies the value, or opens "All metadata" | next control |
+| Title of a sidebar section, a workspace | Left folds, Right unfolds | folds or unfolds; on a workspace Enter opens it | back to the active pane |
+
+**In the preview** Cmd-C copies the selected text and Cmd-A selects the text there. Keys that change files do nothing there (P7).
+
+**Checked for clashes:** Cmd-I, Shift-Cmd-P and Cmd-1 to Cmd-3 stand once in the tables, and macOS does not use them.
