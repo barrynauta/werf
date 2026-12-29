@@ -261,6 +261,8 @@ Run 5c is the build to use. Open: the low points LOW2 to LOW5 and F8, the brief 
 - A copy of run 5c, changed by hand. `runs/run5d/run5d.patch` is the whole difference; apply it to `runs/run5c/build`. It holds the build log.
 - 498 unit tests passed. Of 205 stage scenarios 199 passed in the first round and 6 failed on waiting times, while run 6 was building on the same Mac; the 6 passed when repeated. No round in a test Mac.
 
-**To do in run 6:** it started from run 5c, before this repair, so its build does not have it. Apply the patch to the build of run 6 before it is installed, or the rows come back.
+- In the same run: the preview area opens and closes with the selection (D35, US-24/AC26). 206 scenarios, all passed at the end; four older ones were changed with the criteria.
+
+**To do in run 6:** it started from run 5c, before both changes, so its build has neither. Apply the patch to the build of run 6 before it is installed. Its black-box suite still expects the old preview: an open area for a folder, for a file without a preview and for nothing.
 
 Run 5d is the build to use.

@@ -1,8 +1,8 @@
 diff --git a/BUILD-LOG.md b/BUILD-LOG.md
-index 6a8d774..cede113 100644
+index 6a8d774..a9ba62a 100644
 --- a/BUILD-LOG.md
 +++ b/BUILD-LOG.md
-@@ -1,5 +1,23 @@
+@@ -1,5 +1,31 @@
  # Build log
  
 +## Run 5d, sessions of programs left out of the list, by hand (29 December 2026)
@@ -21,11 +21,34 @@ index 6a8d774..cede113 100644
 +| 205 app scenarios on the stage, six parts at once while run 6 was building | 199 passed, 6 failed on waiting times |
 +| The same 6 again, two at a time | all passed |
 +
++### The preview comes and goes (D35, US-24/AC26)
++
++- The area is there only while the selected file has something to show. What was read decides; for a file that is only online the name decides. `PreviewModel.showsSomething` holds it, and `MainWindow.layout` draws the area when it is on, there is a place, and there is something.
++- It changes 0.1 seconds after the selection, and after a click not before the time of a double click is over. That wait was not tested with a real mouse: the stage has none.
++- A file that is only online and has no preview, such as a .dmg, no longer comes in by itself to find that out.
++- `us24_comes_and_goes` failed before the change. Four older scenarios expected an open area for nothing, a folder or an unknown file, and were changed with the criteria: `us24_area_and_button`, `us24_kinds`, `us24_edge_and_tab` and `us33_keyboard_only`. The black-box suite of run 5c has the old expectations too and was not changed.
++- 206 scenarios on the stage: 203 passed; the other three were older ones of the four above, and pass since their change. 498 unit tests passed.
++
 +Not done: the black-box screen suite in a test Mac, and the engine's design review and scans.
 +
  ## Run 5c, the security repair by hand (29 December 2026)
  
  A copy of run 5b. Claude Code changed the code itself, after the security review of 29 Dec 2026 (`docs/security-review-2026-12-29.md` in the Werf repository) and the stories US-44 and US-45. No agent of the factory wrote code or tests.
+diff --git a/Sources/Werf/Model/AppModel.swift b/Sources/Werf/Model/AppModel.swift
+index 27f5a56..5ef85f3 100644
+--- a/Sources/Werf/Model/AppModel.swift
++++ b/Sources/Werf/Model/AppModel.swift
+@@ -140,7 +140,9 @@ final class AppModel {
+     // The preview, the cloud files, the tags and the workspaces.
+     @ObservationIgnored private(set) lazy var preview = PreviewModel(self, .pane)
+     let info = InfoModel()
+-    /// Whether the preview area has a place in the window now.
++    /// Whether the window is wide enough for the preview area.
++    var previewHasPlace = true
++    /// Whether the preview area is in the window now: it is on, there is a place, and there is something to show.
+     var previewIsDrawn = false
+     /// The active pane before a walk through the areas came past the other one.
+     @ObservationIgnored var walkedFrom: Side?
 diff --git a/Sources/Werf/Model/Places.swift b/Sources/Werf/Model/Places.swift
 index 46ecaf7..3423767 100644
 --- a/Sources/Werf/Model/Places.swift
@@ -39,6 +62,137 @@ index 46ecaf7..3423767 100644
          case .recent:
              if !documentsAreReadable { return Message("side.documentsUnreadable") }
              return recentFolders.isEmpty && recentDocuments.isEmpty ? Message("side.recentEmpty") : nil
+diff --git a/Sources/Werf/Model/Preview.swift b/Sources/Werf/Model/Preview.swift
+index 4818821..ff93483 100644
+--- a/Sources/Werf/Model/Preview.swift
++++ b/Sources/Werf/Model/Preview.swift
+@@ -62,6 +62,8 @@ final class PreviewModel {
+     private(set) var film: [FolderEntry] = []
+     private(set) var player: AVPlayer?
+     private(set) var isPlaying = false
++    /// Whether the selected file has something to show; the area at the right is there only then (D35).
++    private(set) var showsSomething = false
+ 
+     /// What is asked for now; it is shown once it is read.
+     @ObservationIgnored private(set) var wanted: Subject?
+@@ -69,6 +71,7 @@ final class PreviewModel {
+     @ObservationIgnored private var waiting: Task<Void, Never>?
+     @ObservationIgnored private var settling: Task<Void, Never>?
+     @ObservationIgnored private var fading: Task<Void, Never>?
++    @ObservationIgnored private var opening: Task<Void, Never>?
+     @ObservationIgnored private var watching: NSKeyValueObservation?
+     @ObservationIgnored private var ending: (any NSObjectProtocol)?
+     /// Scrolls the text, for the keys Up and Down.
+@@ -127,6 +130,26 @@ final class PreviewModel {
+         if colours != nil { colours = nil }
+         if !film.isEmpty { film = [] }
+         if isPlain { isPlain = false }
++        makeRoom(false)
++    }
++
++    /// Opens or closes the area at the right. Not at once: with a held arrow key it would flap, and between the
++    /// two clicks of a double click the items would move away under the pointer.
++    private func makeRoom(_ isNeeded: Bool) {
++        guard role == .pane else { return }
++        opening?.cancel()
++        guard isNeeded != showsSomething else { return }
++        opening = Task { [weak self] in
++            repeat {
++                do { try await Task.sleep(for: .milliseconds(100)) } catch { return }
++            } while Self.isClicking
++            self?.showsSomething = isNeeded
++        }
++    }
++
++    private static var isClicking: Bool {
++        NSEvent.pressedMouseButtons != 0
++            || CGEventSource.secondsSinceLastEventType(.combinedSessionState, eventType: .leftMouseDown) < NSEvent.doubleClickInterval
+     }
+ 
+     func read() {
+@@ -170,11 +193,17 @@ final class PreviewModel {
+         if case .gone = content {
+             shown = nil
+             download = nil
++            makeRoom(false)
+             return
+         }
+         if shown?.subject.path != subject.path || player != nil { stopFilm() }
+         shown = Shown(subject: wanted ?? subject, content: content, number: number, file: file)
+         switch content {
++        case .none, .folder: makeRoom(false)
++        case .online, .tooLarge: makeRoom(PreviewReader.mayShow(subject.path.name))
++        default: makeRoom(true)
++        }
++        switch content {
+         case .online: decide(subject)
+         case .film(let url): prepare(url)
+         case .code(let text, let language, isTooLarge: false):
+@@ -265,6 +294,8 @@ final class PreviewModel {
+         if case .failed = download, shown?.number == number, failed == subject.path { return }
+         failed = nil
+         guard !app.world.isOffline else { return download = .noNetwork }
++        // Never by itself for a file that has no preview, such as a disk image.
++        guard PreviewReader.mayShow(subject.path.name) else { return download = .offered }
+         let limits = app.preferences.previewLimits
+         switch app.previewDownloads.answer(size: subject.entry.size ?? 0, in: subject.path.parent, limits) {
+         case .click: download = .offered
+@@ -319,8 +350,8 @@ final class PreviewModel {
+ extension AppModel {
+     // MARK: Following the selection
+ 
+-    /// Whether the user sees a preview: the area, or the tab in front of a half.
+-    var showsAPreview: Bool { previewIsDrawn || lowerShows(.preview) }
++    /// Whether the user sees a preview, or would when there is one: the area, or the tab in front of a half.
++    var showsAPreview: Bool { window.showsPreview && previewHasPlace || lowerShows(.preview) }
+ 
+     func lowerShows(_ kind: LowerTab.Kind) -> Bool { lower.area.isShown && lower.halves.contains { $0.tab?.kind == kind } }
+ 
+diff --git a/Sources/Werf/Model/PreviewReader.swift b/Sources/Werf/Model/PreviewReader.swift
+index f1ea30a..98907b9 100644
+--- a/Sources/Werf/Model/PreviewReader.swift
++++ b/Sources/Werf/Model/PreviewReader.swift
+@@ -110,6 +110,13 @@ nonisolated struct PreviewReader: Sendable {
+         try? path.url.resourceValues(forKeys: [.contentTypeKey]).contentType
+     }
+ 
++    /// Whether a file with this name can have a preview, without a look inside. A name that says nothing may be text.
++    static func mayShow(_ name: String) -> Bool {
++        guard PreviewWay(name: name) == .byKind, let type = UTType(filenameExtension: PreviewWay.ending(name)), !type.isDynamic else { return true }
++        let kinds: [UTType] = [.image, .audiovisualContent, .audio, .text]
++        return kinds.contains(where: type.conforms(to:)) || isDrawnByMacOS(type) || loadsFromTheWeb(type)
++    }
++
+     static func loadsFromTheWeb(_ type: UTType) -> Bool {
+         let kinds: [UTType] = [.html, .webArchive, .emailMessage, .internetLocation, .internetShortcut, .playlist, .m3uPlaylist]
+         return kinds.contains { type.conforms(to: $0) } || type.identifier == "com.apple.mail.emlx"
+diff --git a/Sources/Werf/Views/MainWindow.swift b/Sources/Werf/Views/MainWindow.swift
+index 3b270ee..fc7d5e6 100644
+--- a/Sources/Werf/Views/MainWindow.swift
++++ b/Sources/Werf/Views/MainWindow.swift
+@@ -358,7 +358,7 @@ final class RootView: NSView {
+         divider.isHidden = !app.window.showsSecondPane
+         preview.isHidden = !app.previewIsDrawn
+         previewEdge.isHidden = !app.previewIsDrawn
+-        _ = app.window.showsPreview
++        _ = (app.window.showsPreview, app.preview.showsSomething)
+         toast.isHidden = app.toast == nil
+         panel.isHidden = app.panel == nil
+         needsLayout = true
+@@ -393,9 +393,12 @@ final class RootView: NSView {
+         placeLights()
+         let state = app.window
+         // In a window that is too narrow for all, the preview waits until there is room.
+-        let looking = state.showsPreview
++        let place = state.showsPreview
+             ? state.layout.previewWidth(
+                 total: bounds.width, divider: dividerWidth, showsSidebar: state.showsSidebar, showsBoth: state.showsSecondPane) : nil
++        if state.showsPreview, app.previewHasPlace != (place != nil) { app.previewHasPlace = place != nil }
++        // It comes and goes with the selection (D35).
++        let looking = app.preview.showsSomething ? place : nil
+         if app.previewIsDrawn != (looking != nil) {
+             app.previewIsDrawn = looking != nil
+             if looking == nil, app.area == .preview { app.area = Area(app.active) }
 diff --git a/Sources/WerfCore/Sessions.swift b/Sources/WerfCore/Sessions.swift
 index 4480222..1f7eff5 100644
 --- a/Sources/WerfCore/Sessions.swift
@@ -155,6 +309,121 @@ index f9b881e..3330ed0 100644
      @Test("US-18/AC3: a hook says that a question is open, and when it is not")
      func questions() {
          var book = SessionBook()
+diff --git a/Tests/app/preview.py b/Tests/app/preview.py
+index e775e24..7fc67f0 100644
+--- a/Tests/app/preview.py
++++ b/Tests/app/preview.py
+@@ -52,11 +52,14 @@ def us24_area_and_button():
+     with Werf({"a.txt": "one", "b.txt": "two", "Downloads/c.txt": "three"}) as w:
+         equal(look(w)["area"], False)
+         w.expect("toolbar:tool.preview", "off")
+-        w.do('press "toolbar:tool.preview"', "wait preview", 'expect preview:look.nothing "Select a file"')  # AC1, AC23
++        w.do('press "toolbar:tool.preview"')
+         w.expect("toolbar:tool.preview", "on")
+-        equal((look(w)["width"], look(w)["path"], look(w)["shows"]), (320, None, "none"))
++        time.sleep(0.5)
++        equal((look(w)["area"], look(w)["path"], look(w)["shows"]), (False, None, "none"))  # AC23
+         w.select("a.txt")
+         shows(w, "a.txt", "text")
++        until(lambda: look(w)["area"], "the area does not open")  # AC1
++        equal(look(w)["width"], 320)
+         w.key("down")  # AC4
+         equal(shows(w, "b.txt", "text")["text"], "two")
+         w.key("up")
+@@ -69,9 +72,11 @@ def us24_area_and_button():
+         until(lambda: look(w).get("text") == "new words", "the old text stays", 2)
+         w.path("b.txt").unlink()  # AC20
+         shows(w, None, seconds=3)
+-        w.do("wait preview:look.nothing")
++        until(lambda: not look(w)["area"], "the area stays")
+         w.quit()  # AC13
+         w.start()
++        w.expect("toolbar:tool.preview", "on")
++        w.select("a.txt")
+         until(lambda: look(w)["area"], "the area is not there")
+         w.key("shift+cmd+p")  # AC2
+         until(lambda: not look(w)["area"], "still there")
+@@ -81,6 +86,35 @@ def us24_area_and_button():
+         equal(look(w)["area"], False)
+ 
+ 
++def us24_comes_and_goes():
++    """AC26: the area is there for a file with a preview, and away for one without."""
++    with Werf({"a.txt": "one", "disk.dmg": "\0\1", "pack.zip": "\0\1", "F/1": ""}, start=False) as w:
++        png(w.path("p.png"))
++        w.start()
++        w.select("p.png")
++        time.sleep(0.5)
++        equal(look(w)["area"], False)  # the button is off
++        w.key("shift+cmd+p")
++        until(lambda: look(w)["area"], "not there for a picture")
++        narrow = w.pane("left")["width"]
++        for name in ("disk.dmg", "pack.zip", "F"):
++            w.select(name)
++            until(lambda: not look(w)["area"], f"it stays for {name}")
++            until(lambda: w.pane("left")["width"] > narrow, "the panes do not take the room")
++            w.expect("toolbar:tool.preview", "on")
++            w.select("a.txt")
++            until(lambda: look(w)["area"], f"not back after {name}")
++        w.select("p.png")  # from one preview to the next it never goes
++        for _ in range(8):
++            equal(look(w)["area"], True)
++            time.sleep(0.05)
++        w.key("shift+cmd+p")
++        until(lambda: not look(w)["area"], "still there")
++        w.select("a.txt")
++        time.sleep(0.5)
++        equal(look(w)["area"], False)
++
++
+ def us24_photos_and_strip():
+     with Werf({f"Mix/t{n}.txt": "" for n in range(4)}, start=False) as w:
+         for n in range(6):
+@@ -119,9 +153,10 @@ def us24_kinds():
+         sound(w.path("s.wav"))
+         w.start()
+         w.key("shift+cmd+p")
++        w.select("words.qqq")
++        until(lambda: look(w)["area"], "no area")
+         w.select("x.qqq")
+-        shows(w, "x.qqq", "none")  # AC11
+-        w.do("wait preview:look.none", 'expect preview.name "x.qqq"', 'expect preview.facts "2 bytes"')
++        until(lambda: not look(w)["area"], "the area is there for nothing")  # AC26
+         w.select("words.qqq")  # an ending that nobody knows, but text
+         shows(w, "words.qqq", "text")
+         for name in ("bad.jpg", "d.pdf"):  # AC25
+@@ -129,8 +164,7 @@ def us24_kinds():
+             shows(w, name, "cannot")
+             w.do("wait preview:look.cannot")
+         w.select("F")  # AC23
+-        shows(w, "F", "folder")
+-        w.expect("preview:look.folder", "2 items")
++        until(lambda: not look(w)["area"], "the area is there for a folder")
+         w.select("s.wav")  # AC16
+         shows(w, "s.wav", "quickLook")
+         time.sleep(0.6)
+@@ -139,9 +173,10 @@ def us24_kinds():
+         until(lambda: look(w)["playing"], "it does not play")
+         w.do("press preview:look.play")
+         until(lambda: not look(w)["playing"], "it does not stop")
+-        w.select("F", "x.qqq")  # AC22
+-        shows(w, "x.qqq")
+-        w.expect("preview.name", "2 selected", "x.qqq")
++        w.select("F", "words.qqq")  # AC22
++        shows(w, "words.qqq")
++        w.do("wait preview")
++        w.expect("preview.name", "2 selected", "words.qqq")
+ 
+ 
+ def us24_edge_and_tab():
+@@ -164,6 +199,7 @@ def us24_edge_and_tab():
+         assert min(w.pane(s)["width"] for s in ("left", "right")) >= 280, w.state()["panes"]
+         w.quit()
+         w.start()
++        w.select("a.txt")
+         until(lambda: look(w)["width"] == wide, "another width")
+         w.do('double "preview.edge"')
+         until(lambda: look(w)["width"] == 320, "not the first width")
 diff --git a/Tests/app/sessions.py b/Tests/app/sessions.py
 index e12da8a..a6d736f 100644
 --- a/Tests/app/sessions.py
@@ -183,3 +452,16 @@ index e12da8a..a6d736f 100644
  def us18_old_and_unreadable():
      with Claude({}, {"now": "2026-12-25T12:00:00Z"}) as w:
          s = w.outside("Documents", name="boat-shed")
+diff --git a/Tests/app/views.py b/Tests/app/views.py
+index af6d768..9ce4e9f 100644
+--- a/Tests/app/views.py
++++ b/Tests/app/views.py
+@@ -608,6 +608,8 @@ def us33_keyboard_only():
+         w.key("cmd+a", "down", "cmd+i")
+         until(lambda: w.state()["lower"]["shown"] and info(w)["path"], "no Info")
+         w.key("shift+cmd+p")
++        while not w.pane("left")["selected"][0].endswith(".md"):  # the area comes with the first file
++            w.key("down")
+         until(lambda: w.state()["preview"]["area"], "no preview area")
+         w.key("cmd+1", "cmd+3", "cmd+2", "shift+cmd+p", "cmd+j")
+         until(lambda: not w.state()["preview"]["area"] and view(w) == "list", "not back")

@@ -843,6 +843,7 @@ Status: approved by Barry (designer), 26 Dec 2026, on the sketches ("I like the 
 ### 8.2 SC14 Preview
 
 - **Purpose:** see the selected file without opening it.
+- **Comes and goes (D35):** the button switches the preview on or off, and Werf remembers it. While it is on, the area opens for a file that has something to show, also one that is damaged, and closes for a folder, for a file without a preview, such as a .dmg or a .zip, and when nothing is selected. After a click it waits for the time of a double click, so that nothing moves between two clicks. The tab in the lower area always stays.
 - **Reached from:** the toolbar, Shift-Cmd-P; the tab `look.tab` in the lower area. Both follow the selection of the active pane.
 
 | Element | Text key | Notes |
@@ -855,8 +856,8 @@ Status: approved by Barry (designer), 26 Dec 2026, on the sketches ("I like the 
 
 | State | What the user sees | Text keys |
 |---|---|---|
-| Nothing, a folder | a line; icon, name and number of items | `look.nothing`, `look.folder` |
-| No preview, damaged | icon, name, size, date, and a line. A file with an ending that nobody knows is first tried as text (D31) | `look.none`, `look.cannot` |
+| Nothing, a folder (only in the tab) | a line; icon, name and number of items | `look.nothing`, `look.folder` |
+| No preview (only in the tab), damaged | icon, name, size, date, and a line. A file with an ending that nobody knows is first tried as text (D31) | `look.none`, `look.cannot` |
 | Web page, mail | the text, with a line | `look.asText` |
 | Code above 1 MB | plain text, with a line | `look.tooLargeForColour` |
 | Only online, small | the icon; after a second it loads | `look.isOnline`, `look.downloading` |
