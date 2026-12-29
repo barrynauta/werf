@@ -334,7 +334,7 @@ Approved by Barry (product owner), 27 Dec 2026, with D32: extras (ARCHITECTURE.m
 
 ## Security repair
 
-Approved by Barry (product owner), 29 Dec 2026. From the [security review of 29 Dec 2026](../docs/security-review-2026-12-29.md) of run 5b. The rules for main and corner criteria are those of phase 1. S24 and S25 answered; S23 (how it is built) is open.
+Approved by Barry (product owner), 29 Dec 2026. From the [security review of 29 Dec 2026](../docs/security-review-2026-12-29.md) of run 5b. The rules for main and corner criteria are those of phase 1. S23 to S25 answered: built by hand from run 5b, zip limit 50,000, the secret list comes with phase 5.
 
 | Story | Group | Title | Priority | Main | Corner |
 |---|---|---|---|---|---|
