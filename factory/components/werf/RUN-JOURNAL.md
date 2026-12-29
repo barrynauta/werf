@@ -218,3 +218,27 @@ Run 4b is the build to use. Waiting for the owner: the criteria for a person (ph
 - The input scan gives the same four hits in the engine's own texts as for run 4 (E5). Gate passed.
 - The factory runs from its own worktree (`_tools/werf-p4.sh`).
 - The exception of the engine's guard now also names run 5: the same four paths and the same checksums as in runs 3 and 4, checked on 27 Dec before the change. Barry said yes to it.
+
+## 27 and 28 Dec 2026: run 5, build phase 4
+
+- 27 Dec 11:35 to 28 Dec 23:27, with two stops. **GOOD ENOUGH**, by the measuring programs: 1070 of 1102 scenarios passed, 1 failed, 31 not run (27 of them for a person); 705 of 710 criteria. About 130 USD in API prices, expected was 135.
+- **First stop, 27 Dec 14:44.** A cleanup line in the tests changed the rights of an item that the test had already removed, and the test program crashed on it. Repaired by the operator with the owner's yes, and the suite sealed again.
+- **Second stop, 28 Dec 02:15.** The screen tests need about 2 hours and 5 minutes and the engine stopped them at 2 hours. The limit is now 3 hours, with the owner's yes. This is a second change in the pinned engine (`ui_vm.py`), next to the guard's exception for run 5.
+- The fix round repaired 6 of 7 faults. The seventh is a mistake in the test: `corner_run5.feature:469` expects "a 2.txt", the agreed name is "a copy.txt". With the right name all steps of that scenario pass, tried in a copy. The suite is sealed, so it stays as it is until the owner says yes. US-38 causes the confusion: it says "a number, as with Keep Both".
+- The other four criteria without a full pass: US-41 AC9 and US-42 AC6 (movement, now by a person), US-37 AC5 (the same scenario as US-37 AC16), and US-7 AC15 (measured by the build itself).
+- Not proven by the suite: unknown fields of a data file are kept. The build drops them in `changes.jsonl`.
+- The factory counts a scenario with the status "error" as skipped, so `verification.md` says "failed 0, skipped 32". It is 1 and 31.
+
+## 28 and 29 Dec 2026: run 5b, git could start a program
+
+- A copy of run 5 (`baseline werf run5 run5b`, patch round 1 of 2). Claude Code changed the code itself; no agent of the factory wrote.
+- **The fault.** The design review of run 5 suspected it and a trial confirmed it: with the Git column on, only opening a crafted folder could start a program that its repository names. It came in with the Git column of this phase; run 4b does not have it.
+- **The repair.** Werf's calls to git no longer fetch missing parts of a repository and allow no way to connect. The new test tries three ways; all three failed before the repair and pass now. A repository that was only partly downloaded can now show "Git could not read this repository."
+- 474 unit tests and all own app scenarios without a screen pass. The reference pictures are those of run 5.
+- Two rounds side by side, each in its own fresh test Mac, 28 Dec 23:46 to 29 Dec 01:57: the same result as run 5 for every scenario, in both. Suite and programs had the same checksums in both copies at the start and the end. **GOOD ENOUGH**.
+- As runs 3c and 4b, this round ran without the engine: no new design review and no scan by Semgrep and Sonar, and `acceptance.md` wrongly says "factory alone (no hand fix recorded)".
+- `tests/support/fixtures/git-bin/git` is a copy of the git of Xcode, for the test Mac. It is not in this repository, because its licence was not checked. To run those tests, put a copy of your own there.
+
+**Open from the design review of run 5, not repaired:** a change that another program makes in the data folder at the same moment can be lost; refused or widened access is not always logged; each terminal looks five times a second; some limits on size are missing; rules in the app (NAT-04); fixed sizes in views (NAT-19).
+
+Run 5b is the build to use. Waiting for the owner: the 33 choices of the builder in `DEVIATIONS.md`, the 24 criteria for a person, the wrong name in one test, and a look at the reference pictures.

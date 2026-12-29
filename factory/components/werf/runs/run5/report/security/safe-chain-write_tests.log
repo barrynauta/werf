@@ -1,0 +1,38 @@
+{"timestamp":"2026-12-27T10:35:55.648Z","level":"info","message":"Log started, command: python3 -"}
+{"timestamp":"2026-12-27T10:35:55.648Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -"}
+{"timestamp":"2026-12-27T10:35:55.664Z","level":"verbose","message":"python3 - exited with status 0"}
+{"timestamp":"2026-12-27T10:36:03.420Z","level":"info","message":"Log started, command: python3 -c \nimport json;d=json.load(open('../input/rules.json'));print(json.dumps(d)[:1500])"}
+{"timestamp":"2026-12-27T10:36:03.420Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -c \nimport json;d=json.load(open('../input/rules.json'));print(json.dumps(d)[:1500])"}
+{"timestamp":"2026-12-27T10:36:03.435Z","level":"verbose","message":"python3 -c \nimport json;d=json.load(open('../input/rules.json'));print(json.dumps(d)[:1500]) exited with status 0"}
+{"timestamp":"2026-12-27T10:36:52.884Z","level":"info","message":"Log started, command: python3 -V"}
+{"timestamp":"2026-12-27T10:36:52.884Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -V"}
+{"timestamp":"2026-12-27T10:37:00.440Z","level":"info","message":"Log started, command: python3 -I /tmp/werf5_copy.py"}
+{"timestamp":"2026-12-27T10:37:00.440Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -I /tmp/werf5_copy.py"}
+{"timestamp":"2026-12-27T10:37:00.457Z","level":"verbose","message":"python3 -I /tmp/werf5_copy.py exited with status 0"}
+{"timestamp":"2026-12-27T10:39:44.121Z","level":"info","message":"Log started, command: python3 -I -"}
+{"timestamp":"2026-12-27T10:39:44.121Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -I -"}
+{"timestamp":"2026-12-27T10:39:44.132Z","level":"verbose","message":"python3 -I - exited with status 0"}
+{"timestamp":"2026-12-27T10:39:44.350Z","level":"info","message":"Log started, command: python3 -m venv .venv"}
+{"timestamp":"2026-12-27T10:39:44.351Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -m venv .venv"}
+{"timestamp":"2026-12-27T10:39:45.434Z","level":"verbose","message":"python3 -m venv .venv exited with status 0"}
+{"timestamp":"2026-12-27T10:40:31.183Z","level":"info","message":"Log started, command: python3 -I -"}
+{"timestamp":"2026-12-27T10:40:31.184Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -I -"}
+{"timestamp":"2026-12-27T10:40:31.197Z","level":"verbose","message":"python3 -I - exited with status 0"}
+{"timestamp":"2026-12-27T10:40:31.299Z","level":"info","message":"Log started, command: python3 -I -"}
+{"timestamp":"2026-12-27T10:40:31.299Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -I -"}
+{"timestamp":"2026-12-27T10:40:31.313Z","level":"verbose","message":"python3 -I - exited with status 0"}
+{"timestamp":"2026-12-27T10:40:33.984Z","level":"info","message":"Log started, command: python3 -c print()"}
+{"timestamp":"2026-12-27T10:40:33.985Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -c print()"}
+{"timestamp":"2026-12-27T10:40:33.997Z","level":"verbose","message":"python3 -c print() exited with status 0"}
+{"timestamp":"2026-12-27T10:40:58.690Z","level":"info","message":"Log started, command: python3 -I -c \nimport json\nd=json.load(open('/tmp/werf5_fake.json'))\nfor f in d:\n  for e in f['elements']:\n    for s in e['steps']:\n      r=s.get('result') or {}\n      if r.get('status') in ('failed','error'):\n        m=r.get('error_message'); m='\\n'.join(m) if isinstance(m,list) else m\n        print(e['name'][:60],'|',s['name'][:60],'|',(m or '')[:90].replace('\\n',' '))\n"}
+{"timestamp":"2026-12-27T10:40:58.690Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -I -c \nimport json\nd=json.load(open('/tmp/werf5_fake.json'))\nfor f in d:\n  for e in f['elements']:\n    for s in e['steps']:\n      r=s.get('result') or {}\n      if r.get('status') in ('failed','error'):\n        m=r.get('error_message'); m='\\n'.join(m) if isinstance(m,list) else m\n        print(e['name'][:60],'|',s['name'][:60],'|',(m or '')[:90].replace('\\n',' '))\n"}
+{"timestamp":"2026-12-27T10:40:58.706Z","level":"verbose","message":"python3 -I -c \nimport json\nd=json.load(open('/tmp/werf5_fake.json'))\nfor f in d:\n  for e in f['elements']:\n    for s in e['steps']:\n      r=s.get('result') or {}\n      if r.get('status') in ('failed','error'):\n        m=r.get('error_message'); m='\\n'.join(m) if isinstance(m,list) else m\n        print(e['name'][:60],'|',s['name'][:60],'|',(m or '')[:90].replace('\\n',' '))\n exited with status 0"}
+{"timestamp":"2026-12-27T10:41:01.248Z","level":"info","message":"Log started, command: python3 -I -c \nimport json\nd=json.load(open('/tmp/werf5_fake.json'))\nfor f in d:\n  print(len(f['elements']))\n  for e in f['elements']:\n    st=[(s.get('result') or {}).get('status') for s in e['steps']]\n    if all(x=='passed' for x in st): print('PASSED',e['name'])\n"}
+{"timestamp":"2026-12-27T10:41:01.248Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -I -c \nimport json\nd=json.load(open('/tmp/werf5_fake.json'))\nfor f in d:\n  print(len(f['elements']))\n  for e in f['elements']:\n    st=[(s.get('result') or {}).get('status') for s in e['steps']]\n    if all(x=='passed' for x in st): print('PASSED',e['name'])\n"}
+{"timestamp":"2026-12-27T10:41:01.264Z","level":"verbose","message":"python3 -I -c \nimport json\nd=json.load(open('/tmp/werf5_fake.json'))\nfor f in d:\n  print(len(f['elements']))\n  for e in f['elements']:\n    st=[(s.get('result') or {}).get('status') for s in e['steps']]\n    if all(x=='passed' for x in st): print('PASSED',e['name'])\n exited with status 0"}
+{"timestamp":"2026-12-27T10:41:30.587Z","level":"info","message":"Log started, command: python3 -I -"}
+{"timestamp":"2026-12-27T10:41:30.587Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -I -"}
+{"timestamp":"2026-12-27T10:41:30.600Z","level":"verbose","message":"python3 -I - exited with status 0"}
+{"timestamp":"2026-12-27T10:41:37.282Z","level":"info","message":"Log started, command: python3 -I -c \nimport json\nfor f in json.load(open('/tmp/werf5_fake.json')):\n  for e in f['elements']:\n    if all((s.get('result') or {}).get('status')=='passed' for s in e['steps']): print('PASSED',e['name'])\n"}
+{"timestamp":"2026-12-27T10:41:37.282Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -I -c \nimport json\nfor f in json.load(open('/tmp/werf5_fake.json')):\n  for e in f['elements']:\n    if all((s.get('result') or {}).get('status')=='passed' for s in e['steps']): print('PASSED',e['name'])\n"}
+{"timestamp":"2026-12-27T10:41:37.297Z","level":"verbose","message":"python3 -I -c \nimport json\nfor f in json.load(open('/tmp/werf5_fake.json')):\n  for e in f['elements']:\n    if all((s.get('result') or {}).get('status')=='passed' for s in e['steps']): print('PASSED',e['name'])\n exited with status 0"}

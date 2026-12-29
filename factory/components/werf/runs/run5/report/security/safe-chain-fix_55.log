@@ -1,0 +1,219 @@
+{"timestamp":"2026-12-28T17:18:14.891Z","level":"info","message":"Log started, command: python3 /tmp/wfix/r.py"}
+{"timestamp":"2026-12-28T17:18:14.891Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 /tmp/wfix/r.py"}
+{"timestamp":"2026-12-28T17:18:15.024Z","level":"verbose","message":"python3 /tmp/wfix/r.py exited with status 1"}
+{"timestamp":"2026-12-28T17:18:19.320Z","level":"info","message":"Log started, command: python3 r.py"}
+{"timestamp":"2026-12-28T17:18:19.320Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 r.py"}
+{"timestamp":"2026-12-28T17:18:19.398Z","level":"verbose","message":"python3 r.py exited with status 1"}
+{"timestamp":"2026-12-28T17:18:33.054Z","level":"info","message":"Log started, command: python3 -"}
+{"timestamp":"2026-12-28T17:18:33.055Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -"}
+{"timestamp":"2026-12-28T17:18:33.068Z","level":"verbose","message":"python3 - exited with status 0"}
+{"timestamp":"2026-12-28T17:18:33.169Z","level":"info","message":"Log started, command: python3 r.py"}
+{"timestamp":"2026-12-28T17:18:33.169Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 r.py"}
+{"timestamp":"2026-12-28T17:18:33.351Z","level":"verbose","message":"python3 r.py exited with status 0"}
+{"timestamp":"2026-12-28T17:19:23.982Z","level":"info","message":"Log started, command: python3 /tmp/wfix/d.py"}
+{"timestamp":"2026-12-28T17:19:23.982Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 /tmp/wfix/d.py"}
+{"timestamp":"2026-12-28T17:19:24.038Z","level":"verbose","message":"python3 /tmp/wfix/d.py exited with status 0"}
+{"timestamp":"2026-12-28T17:19:24.145Z","level":"info","message":"Log started, command: python3 -"}
+{"timestamp":"2026-12-28T17:19:24.145Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -"}
+{"timestamp":"2026-12-28T17:19:24.337Z","level":"verbose","message":"python3 - exited with status 0"}
+{"timestamp":"2026-12-28T17:19:43.066Z","level":"info","message":"Log started, command: python3 -B /tmp/wfix/prof.py"}
+{"timestamp":"2026-12-28T17:19:43.067Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -B /tmp/wfix/prof.py"}
+{"timestamp":"2026-12-28T17:19:48.282Z","level":"verbose","message":"python3 -B /tmp/wfix/prof.py exited with status 0"}
+{"timestamp":"2026-12-28T17:19:48.387Z","level":"info","message":"Log started, command: python3 -B /tmp/wfix/prof.py s"}
+{"timestamp":"2026-12-28T17:19:48.387Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -B /tmp/wfix/prof.py s"}
+{"timestamp":"2026-12-28T17:19:58.516Z","level":"verbose","message":"python3 -B /tmp/wfix/prof.py s exited with status 0"}
+{"timestamp":"2026-12-28T17:19:58.618Z","level":"info","message":"Log started, command: python3 -"}
+{"timestamp":"2026-12-28T17:19:58.619Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -"}
+{"timestamp":"2026-12-28T17:19:58.638Z","level":"verbose","message":"python3 - exited with status 0"}
+{"timestamp":"2026-12-28T17:21:11.940Z","level":"info","message":"Log started, command: python3 -"}
+{"timestamp":"2026-12-28T17:21:11.940Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -"}
+{"timestamp":"2026-12-28T17:21:11.962Z","level":"verbose","message":"python3 - exited with status 0"}
+{"timestamp":"2026-12-28T17:21:35.852Z","level":"info","message":"Log started, command: python3 -"}
+{"timestamp":"2026-12-28T17:21:35.853Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -"}
+{"timestamp":"2026-12-28T17:21:35.865Z","level":"verbose","message":"python3 - exited with status 0"}
+{"timestamp":"2026-12-28T17:21:59.403Z","level":"info","message":"Log started, command: python3 -"}
+{"timestamp":"2026-12-28T17:21:59.403Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -"}
+{"timestamp":"2026-12-28T17:21:59.416Z","level":"verbose","message":"python3 - exited with status 0"}
+{"timestamp":"2026-12-28T17:22:37.540Z","level":"info","message":"Log started, command: python3 -"}
+{"timestamp":"2026-12-28T17:22:37.541Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -"}
+{"timestamp":"2026-12-28T17:22:37.552Z","level":"verbose","message":"python3 - exited with status 0"}
+{"timestamp":"2026-12-28T17:23:12.504Z","level":"info","message":"Log started, command: python3 -"}
+{"timestamp":"2026-12-28T17:23:12.504Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -"}
+{"timestamp":"2026-12-28T17:23:12.517Z","level":"verbose","message":"python3 - exited with status 0"}
+{"timestamp":"2026-12-28T17:23:33.604Z","level":"info","message":"Log started, command: python3 r.py"}
+{"timestamp":"2026-12-28T17:23:33.605Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 r.py"}
+{"timestamp":"2026-12-28T17:23:33.839Z","level":"verbose","message":"python3 r.py exited with status 0"}
+{"timestamp":"2026-12-28T17:23:41.062Z","level":"info","message":"Log started, command: python3 -"}
+{"timestamp":"2026-12-28T17:23:41.062Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -"}
+{"timestamp":"2026-12-28T17:23:41.078Z","level":"verbose","message":"python3 - exited with status 1"}
+{"timestamp":"2026-12-28T17:24:37.929Z","level":"info","message":"Log started, command: python3 -B /tmp/wfix/prof.py"}
+{"timestamp":"2026-12-28T17:24:37.929Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -B /tmp/wfix/prof.py"}
+{"timestamp":"2026-12-28T17:24:41.930Z","level":"verbose","message":"python3 -B /tmp/wfix/prof.py exited with status 0"}
+{"timestamp":"2026-12-28T17:24:48.698Z","level":"info","message":"Log started, command: python3 -B Tests/app/run.py us35 us36 us37 us38 us39 us40"}
+{"timestamp":"2026-12-28T17:24:48.699Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -B Tests/app/run.py us35 us36 us37 us38 us39 us40"}
+{"timestamp":"2026-12-28T17:24:48.710Z","level":"info","message":"Log started, command: python3 -B Tests/app/run.py us35 us36 us37 us38 us39 us40"}
+{"timestamp":"2026-12-28T17:24:48.711Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -B Tests/app/run.py us35 us36 us37 us38 us39 us40"}
+{"timestamp":"2026-12-28T17:24:48.711Z","level":"info","message":"Log started, command: python3 -B Tests/app/run.py us35 us36 us37 us38 us39 us40"}
+{"timestamp":"2026-12-28T17:24:48.711Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -B Tests/app/run.py us35 us36 us37 us38 us39 us40"}
+{"timestamp":"2026-12-28T17:24:48.716Z","level":"info","message":"Log started, command: python3 -B Tests/app/run.py us35 us36 us37 us38 us39 us40"}
+{"timestamp":"2026-12-28T17:24:48.716Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -B Tests/app/run.py us35 us36 us37 us38 us39 us40"}
+{"timestamp":"2026-12-28T17:24:48.716Z","level":"info","message":"Log started, command: python3 -B Tests/app/run.py us35 us36 us37 us38 us39 us40"}
+{"timestamp":"2026-12-28T17:24:48.716Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -B Tests/app/run.py us35 us36 us37 us38 us39 us40"}
+{"timestamp":"2026-12-28T17:24:48.718Z","level":"info","message":"Log started, command: python3 -B Tests/app/run.py us35 us36 us37 us38 us39 us40"}
+{"timestamp":"2026-12-28T17:24:48.718Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -B Tests/app/run.py us35 us36 us37 us38 us39 us40"}
+{"timestamp":"2026-12-28T17:24:48.717Z","level":"info","message":"Log started, command: python3 -B Tests/app/run.py us35 us36 us37 us38 us39 us40"}
+{"timestamp":"2026-12-28T17:24:48.717Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -B Tests/app/run.py us35 us36 us37 us38 us39 us40"}
+{"timestamp":"2026-12-28T17:24:48.720Z","level":"info","message":"Log started, command: python3 -B Tests/app/run.py us35 us36 us37 us38 us39 us40"}
+{"timestamp":"2026-12-28T17:24:48.720Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -B Tests/app/run.py us35 us36 us37 us38 us39 us40"}
+{"timestamp":"2026-12-28T17:25:00.588Z","level":"verbose","message":"python3 -B Tests/app/run.py us35 us36 us37 us38 us39 us40 exited with status 0"}
+{"timestamp":"2026-12-28T17:25:01.082Z","level":"verbose","message":"python3 -B Tests/app/run.py us35 us36 us37 us38 us39 us40 exited with status 0"}
+{"timestamp":"2026-12-28T17:25:01.462Z","level":"verbose","message":"python3 -B Tests/app/run.py us35 us36 us37 us38 us39 us40 exited with status 0"}
+{"timestamp":"2026-12-28T17:25:01.829Z","level":"verbose","message":"python3 -B Tests/app/run.py us35 us36 us37 us38 us39 us40 exited with status 0"}
+{"timestamp":"2026-12-28T17:25:02.515Z","level":"verbose","message":"python3 -B Tests/app/run.py us35 us36 us37 us38 us39 us40 exited with status 0"}
+{"timestamp":"2026-12-28T17:25:05.348Z","level":"verbose","message":"python3 -B Tests/app/run.py us35 us36 us37 us38 us39 us40 exited with status 0"}
+{"timestamp":"2026-12-28T17:25:07.958Z","level":"verbose","message":"python3 -B Tests/app/run.py us35 us36 us37 us38 us39 us40 exited with status 0"}
+{"timestamp":"2026-12-28T17:25:14.538Z","level":"verbose","message":"python3 -B Tests/app/run.py us35 us36 us37 us38 us39 us40 exited with status 0"}
+{"timestamp":"2026-12-28T17:25:20.433Z","level":"info","message":"Log started, command: python3 -"}
+{"timestamp":"2026-12-28T17:25:20.434Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -"}
+{"timestamp":"2026-12-28T17:25:20.447Z","level":"verbose","message":"python3 - exited with status 0"}
+{"timestamp":"2026-12-28T17:25:20.545Z","level":"info","message":"Log started, command: python3 -B /tmp/wfix/prof.py s"}
+{"timestamp":"2026-12-28T17:25:20.545Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -B /tmp/wfix/prof.py s"}
+{"timestamp":"2026-12-28T17:25:30.406Z","level":"verbose","message":"python3 -B /tmp/wfix/prof.py s exited with status 0"}
+{"timestamp":"2026-12-28T17:25:30.512Z","level":"info","message":"Log started, command: python3 /tmp/wfix/show.py"}
+{"timestamp":"2026-12-28T17:25:30.512Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 /tmp/wfix/show.py"}
+{"timestamp":"2026-12-28T17:25:30.530Z","level":"verbose","message":"python3 /tmp/wfix/show.py exited with status 0"}
+{"timestamp":"2026-12-28T17:25:41.132Z","level":"info","message":"Log started, command: python3 -"}
+{"timestamp":"2026-12-28T17:25:41.132Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -"}
+{"timestamp":"2026-12-28T17:25:41.145Z","level":"verbose","message":"python3 - exited with status 0"}
+{"timestamp":"2026-12-28T17:26:34.679Z","level":"info","message":"Log started, command: python3 -B /tmp/wfix/prof.py"}
+{"timestamp":"2026-12-28T17:26:34.679Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -B /tmp/wfix/prof.py"}
+{"timestamp":"2026-12-28T17:26:38.710Z","level":"verbose","message":"python3 -B /tmp/wfix/prof.py exited with status 0"}
+{"timestamp":"2026-12-28T17:26:54.151Z","level":"info","message":"Log started, command: python3 -"}
+{"timestamp":"2026-12-28T17:26:54.151Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -"}
+{"timestamp":"2026-12-28T17:26:54.164Z","level":"verbose","message":"python3 - exited with status 0"}
+{"timestamp":"2026-12-28T17:27:27.459Z","level":"info","message":"Log started, command: python3 -B /tmp/wfix/wall.py"}
+{"timestamp":"2026-12-28T17:27:27.460Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -B /tmp/wfix/wall.py"}
+{"timestamp":"2026-12-28T17:27:34.533Z","level":"verbose","message":"python3 -B /tmp/wfix/wall.py exited with status 1"}
+{"timestamp":"2026-12-28T17:27:39.500Z","level":"info","message":"Log started, command: python3 -B Tests/app/run.py us39 us37_many us35"}
+{"timestamp":"2026-12-28T17:27:39.500Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -B Tests/app/run.py us39 us37_many us35"}
+{"timestamp":"2026-12-28T17:27:39.500Z","level":"info","message":"Log started, command: python3 -B Tests/app/run.py us39 us37_many us35"}
+{"timestamp":"2026-12-28T17:27:39.500Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -B Tests/app/run.py us39 us37_many us35"}
+{"timestamp":"2026-12-28T17:27:39.500Z","level":"info","message":"Log started, command: python3 -B Tests/app/run.py us39 us37_many us35"}
+{"timestamp":"2026-12-28T17:27:39.500Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -B Tests/app/run.py us39 us37_many us35"}
+{"timestamp":"2026-12-28T17:27:39.500Z","level":"info","message":"Log started, command: python3 -B Tests/app/run.py us39 us37_many us35"}
+{"timestamp":"2026-12-28T17:27:39.500Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -B Tests/app/run.py us39 us37_many us35"}
+{"timestamp":"2026-12-28T17:27:47.001Z","level":"verbose","message":"python3 -B Tests/app/run.py us39 us37_many us35 exited with status 0"}
+{"timestamp":"2026-12-28T17:27:50.198Z","level":"verbose","message":"python3 -B Tests/app/run.py us39 us37_many us35 exited with status 0"}
+{"timestamp":"2026-12-28T17:27:53.492Z","level":"verbose","message":"python3 -B Tests/app/run.py us39 us37_many us35 exited with status 0"}
+{"timestamp":"2026-12-28T17:27:56.655Z","level":"verbose","message":"python3 -B Tests/app/run.py us39 us37_many us35 exited with status 0"}
+{"timestamp":"2026-12-28T17:28:01.509Z","level":"info","message":"Log started, command: python3 -B /tmp/wfix/wall.py"}
+{"timestamp":"2026-12-28T17:28:01.509Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -B /tmp/wfix/wall.py"}
+{"timestamp":"2026-12-28T17:28:08.319Z","level":"verbose","message":"python3 -B /tmp/wfix/wall.py exited with status 1"}
+{"timestamp":"2026-12-28T17:30:01.226Z","level":"info","message":"Log started, command: python3 -B reports/coverage.py see BUILD-LOG"}
+{"timestamp":"2026-12-28T17:30:01.226Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -B reports/coverage.py see BUILD-LOG"}
+{"timestamp":"2026-12-28T17:30:02.313Z","level":"verbose","message":"python3 -B reports/coverage.py see BUILD-LOG exited with status 0"}
+{"timestamp":"2026-12-28T17:30:22.581Z","level":"info","message":"Log started, command: python3 -B Tests/app/run.py"}
+{"timestamp":"2026-12-28T17:30:22.581Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -B Tests/app/run.py"}
+{"timestamp":"2026-12-28T17:30:22.581Z","level":"info","message":"Log started, command: python3 -B Tests/app/run.py"}
+{"timestamp":"2026-12-28T17:30:22.581Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -B Tests/app/run.py"}
+{"timestamp":"2026-12-28T17:30:22.582Z","level":"info","message":"Log started, command: python3 -B Tests/app/run.py"}
+{"timestamp":"2026-12-28T17:30:22.582Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -B Tests/app/run.py"}
+{"timestamp":"2026-12-28T17:30:22.581Z","level":"info","message":"Log started, command: python3 -B Tests/app/run.py"}
+{"timestamp":"2026-12-28T17:30:22.582Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -B Tests/app/run.py"}
+{"timestamp":"2026-12-28T17:30:22.585Z","level":"info","message":"Log started, command: python3 -B Tests/app/run.py"}
+{"timestamp":"2026-12-28T17:30:22.586Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -B Tests/app/run.py"}
+{"timestamp":"2026-12-28T17:30:22.588Z","level":"info","message":"Log started, command: python3 -B Tests/app/run.py"}
+{"timestamp":"2026-12-28T17:30:22.588Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -B Tests/app/run.py"}
+{"timestamp":"2026-12-28T17:30:22.594Z","level":"info","message":"Log started, command: python3 -B Tests/app/run.py"}
+{"timestamp":"2026-12-28T17:30:22.594Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -B Tests/app/run.py"}
+{"timestamp":"2026-12-28T17:30:22.596Z","level":"info","message":"Log started, command: python3 -B Tests/app/run.py"}
+{"timestamp":"2026-12-28T17:30:22.596Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -B Tests/app/run.py"}
+{"timestamp":"2026-12-28T17:31:17.353Z","level":"verbose","message":"python3 -B Tests/app/run.py exited with status 0"}
+{"timestamp":"2026-12-28T17:31:28.988Z","level":"verbose","message":"python3 -B Tests/app/run.py exited with status 0"}
+{"timestamp":"2026-12-28T17:31:29.656Z","level":"verbose","message":"python3 -B Tests/app/run.py exited with status 0"}
+{"timestamp":"2026-12-28T17:31:32.591Z","level":"verbose","message":"python3 -B Tests/app/run.py exited with status 0"}
+{"timestamp":"2026-12-28T17:31:33.352Z","level":"verbose","message":"python3 -B Tests/app/run.py exited with status 0"}
+{"timestamp":"2026-12-28T17:31:36.988Z","level":"verbose","message":"python3 -B Tests/app/run.py exited with status 0"}
+{"timestamp":"2026-12-28T17:31:46.004Z","level":"verbose","message":"python3 -B Tests/app/run.py exited with status 0"}
+{"timestamp":"2026-12-28T17:31:48.323Z","level":"verbose","message":"python3 -B Tests/app/run.py exited with status 0"}
+{"timestamp":"2026-12-28T17:31:48.445Z","level":"info","message":"Log started, command: python3 -B Tests/app/pictures.py"}
+{"timestamp":"2026-12-28T17:31:48.445Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -B Tests/app/pictures.py"}
+{"timestamp":"2026-12-28T17:32:46.169Z","level":"verbose","message":"python3 -B Tests/app/pictures.py exited with status 0"}
+{"timestamp":"2026-12-28T17:32:46.278Z","level":"info","message":"Log started, command: python3 -B Tests/tools/mutate.py safety"}
+{"timestamp":"2026-12-28T17:32:46.278Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -B Tests/tools/mutate.py safety"}
+{"timestamp":"2026-12-28T17:32:46.308Z","level":"verbose","message":"python3 -B Tests/tools/mutate.py safety exited with status 1"}
+{"timestamp":"2026-12-28T17:32:51.571Z","level":"info","message":"Log started, command: python3 -B /tmp/wfix/dbg.py"}
+{"timestamp":"2026-12-28T17:32:51.571Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -B /tmp/wfix/dbg.py"}
+{"timestamp":"2026-12-28T17:32:54.345Z","level":"verbose","message":"python3 -B /tmp/wfix/dbg.py exited with status 0"}
+{"timestamp":"2026-12-28T17:32:59.765Z","level":"info","message":"Log started, command: python3 -B /tmp/wfix/wall.py"}
+{"timestamp":"2026-12-28T17:32:59.765Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -B /tmp/wfix/wall.py"}
+{"timestamp":"2026-12-28T17:33:08.144Z","level":"verbose","message":"python3 -B /tmp/wfix/wall.py exited with status 0"}
+{"timestamp":"2026-12-28T17:33:08.256Z","level":"info","message":"Log started, command: python3 -B Tests/app/measure.py zipped"}
+{"timestamp":"2026-12-28T17:33:08.256Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -B Tests/app/measure.py zipped"}
+{"timestamp":"2026-12-28T17:33:16.834Z","level":"verbose","message":"python3 -B Tests/app/measure.py zipped exited with status 0"}
+{"timestamp":"2026-12-28T17:33:16.939Z","level":"info","message":"Log started, command: python3 -"}
+{"timestamp":"2026-12-28T17:33:16.939Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -"}
+{"timestamp":"2026-12-28T17:33:16.954Z","level":"verbose","message":"python3 - exited with status 0"}
+{"timestamp":"2026-12-28T17:33:17.056Z","level":"info","message":"Log started, command: python3 -B Tests/tools/mutate.py safety"}
+{"timestamp":"2026-12-28T17:33:17.056Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -B Tests/tools/mutate.py safety"}
+{"timestamp":"2026-12-28T17:36:04.240Z","level":"verbose","message":"python3 -B Tests/tools/mutate.py safety exited with status 0"}
+{"timestamp":"2026-12-28T17:40:12.197Z","level":"info","message":"Log started, command: python3 -B reports/coverage.py 473 tests in 70 suites, all passed"}
+{"timestamp":"2026-12-28T17:40:12.198Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -B reports/coverage.py 473 tests in 70 suites, all passed"}
+{"timestamp":"2026-12-28T17:40:13.137Z","level":"verbose","message":"python3 -B reports/coverage.py 473 tests in 70 suites, all passed exited with status 0"}
+{"timestamp":"2026-12-28T17:40:13.262Z","level":"info","message":"Log started, command: python3 /tmp/wfix/docs.py"}
+{"timestamp":"2026-12-28T17:40:13.262Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 /tmp/wfix/docs.py"}
+{"timestamp":"2026-12-28T17:40:13.278Z","level":"verbose","message":"python3 /tmp/wfix/docs.py exited with status 0"}
+{"timestamp":"2026-12-28T17:45:53.941Z","level":"info","message":"Log started, command: python3 -B Tests/app/run.py us38_what_goes"}
+{"timestamp":"2026-12-28T17:45:53.941Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -B Tests/app/run.py us38_what_goes"}
+{"timestamp":"2026-12-28T17:45:58.734Z","level":"verbose","message":"python3 -B Tests/app/run.py us38_what_goes exited with status 0"}
+{"timestamp":"2026-12-28T17:45:58.857Z","level":"info","message":"Log started, command: python3 -B Tests/app/run.py us38_what_goes"}
+{"timestamp":"2026-12-28T17:45:58.858Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -B Tests/app/run.py us38_what_goes"}
+{"timestamp":"2026-12-28T17:46:03.585Z","level":"verbose","message":"python3 -B Tests/app/run.py us38_what_goes exited with status 0"}
+{"timestamp":"2026-12-28T17:46:03.720Z","level":"info","message":"Log started, command: python3 -B Tests/app/run.py us38_what_goes"}
+{"timestamp":"2026-12-28T17:46:03.720Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -B Tests/app/run.py us38_what_goes"}
+{"timestamp":"2026-12-28T17:46:08.508Z","level":"verbose","message":"python3 -B Tests/app/run.py us38_what_goes exited with status 0"}
+{"timestamp":"2026-12-28T17:46:08.640Z","level":"info","message":"Log started, command: python3 -B Tests/app/run.py us38_what_goes"}
+{"timestamp":"2026-12-28T17:46:08.640Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -B Tests/app/run.py us38_what_goes"}
+{"timestamp":"2026-12-28T17:46:13.332Z","level":"verbose","message":"python3 -B Tests/app/run.py us38_what_goes exited with status 0"}
+{"timestamp":"2026-12-28T17:46:13.479Z","level":"info","message":"Log started, command: python3 -B Tests/app/run.py us38_what_goes"}
+{"timestamp":"2026-12-28T17:46:13.479Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -B Tests/app/run.py us38_what_goes"}
+{"timestamp":"2026-12-28T17:46:18.132Z","level":"verbose","message":"python3 -B Tests/app/run.py us38_what_goes exited with status 0"}
+{"timestamp":"2026-12-28T17:46:18.258Z","level":"info","message":"Log started, command: python3 -B Tests/app/run.py us38_what_goes"}
+{"timestamp":"2026-12-28T17:46:18.258Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -B Tests/app/run.py us38_what_goes"}
+{"timestamp":"2026-12-28T17:46:22.918Z","level":"verbose","message":"python3 -B Tests/app/run.py us38_what_goes exited with status 0"}
+{"timestamp":"2026-12-28T17:46:23.041Z","level":"info","message":"Log started, command: python3 -B Tests/app/run.py us38_what_goes"}
+{"timestamp":"2026-12-28T17:46:23.041Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -B Tests/app/run.py us38_what_goes"}
+{"timestamp":"2026-12-28T17:46:27.745Z","level":"verbose","message":"python3 -B Tests/app/run.py us38_what_goes exited with status 0"}
+{"timestamp":"2026-12-28T17:46:27.855Z","level":"info","message":"Log started, command: python3 -B Tests/app/run.py us38_what_goes"}
+{"timestamp":"2026-12-28T17:46:27.855Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -B Tests/app/run.py us38_what_goes"}
+{"timestamp":"2026-12-28T17:46:32.537Z","level":"verbose","message":"python3 -B Tests/app/run.py us38_what_goes exited with status 0"}
+{"timestamp":"2026-12-28T17:46:32.645Z","level":"info","message":"Log started, command: python3 -B Tests/app/run.py us38_what_goes"}
+{"timestamp":"2026-12-28T17:46:32.645Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -B Tests/app/run.py us38_what_goes"}
+{"timestamp":"2026-12-28T17:46:37.322Z","level":"verbose","message":"python3 -B Tests/app/run.py us38_what_goes exited with status 0"}
+{"timestamp":"2026-12-28T17:46:37.450Z","level":"info","message":"Log started, command: python3 -B Tests/app/run.py us38_what_goes"}
+{"timestamp":"2026-12-28T17:46:37.450Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -B Tests/app/run.py us38_what_goes"}
+{"timestamp":"2026-12-28T17:46:42.180Z","level":"verbose","message":"python3 -B Tests/app/run.py us38_what_goes exited with status 0"}
+{"timestamp":"2026-12-28T17:46:42.307Z","level":"info","message":"Log started, command: python3 -B Tests/app/run.py us38_what_goes"}
+{"timestamp":"2026-12-28T17:46:42.308Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -B Tests/app/run.py us38_what_goes"}
+{"timestamp":"2026-12-28T17:46:47.057Z","level":"verbose","message":"python3 -B Tests/app/run.py us38_what_goes exited with status 0"}
+{"timestamp":"2026-12-28T17:46:47.184Z","level":"info","message":"Log started, command: python3 -B Tests/app/run.py us38_what_goes"}
+{"timestamp":"2026-12-28T17:46:47.184Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -B Tests/app/run.py us38_what_goes"}
+{"timestamp":"2026-12-28T17:46:52.003Z","level":"verbose","message":"python3 -B Tests/app/run.py us38_what_goes exited with status 0"}
+{"timestamp":"2026-12-28T17:46:58.632Z","level":"info","message":"Log started, command: python3 -"}
+{"timestamp":"2026-12-28T17:46:58.632Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -"}
+{"timestamp":"2026-12-28T17:46:58.643Z","level":"verbose","message":"python3 - exited with status 0"}
+{"timestamp":"2026-12-28T17:50:45.166Z","level":"info","message":"Log started, command: python3 -"}
+{"timestamp":"2026-12-28T17:50:45.166Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -"}
+{"timestamp":"2026-12-28T17:50:45.177Z","level":"verbose","message":"python3 - exited with status 0"}
+{"timestamp":"2026-12-28T17:54:25.241Z","level":"info","message":"Log started, command: python3 -"}
+{"timestamp":"2026-12-28T17:54:25.241Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -"}
+{"timestamp":"2026-12-28T17:54:25.252Z","level":"verbose","message":"python3 - exited with status 0"}
+{"timestamp":"2026-12-28T17:54:25.383Z","level":"info","message":"Log started, command: python3 -B Tests/tools/mutate.py 150 23"}
+{"timestamp":"2026-12-28T17:54:25.383Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -B Tests/tools/mutate.py 150 23"}
+{"timestamp":"2026-12-28T17:59:25.537Z","level":"verbose","message":"python3 -B Tests/tools/mutate.py 150 23 exited with status 0"}
+{"timestamp":"2026-12-28T17:59:49.719Z","level":"info","message":"Log started, command: python3 -B Tests/app/run.py us38_what"}
+{"timestamp":"2026-12-28T17:59:49.719Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -B Tests/app/run.py us38_what"}
+{"timestamp":"2026-12-28T17:59:54.659Z","level":"verbose","message":"python3 -B Tests/app/run.py us38_what exited with status 0"}
+{"timestamp":"2026-12-28T17:59:58.997Z","level":"info","message":"Log started, command: python3 -"}
+{"timestamp":"2026-12-28T17:59:58.997Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -"}
+{"timestamp":"2026-12-28T17:59:59.011Z","level":"verbose","message":"python3 - exited with status 0"}

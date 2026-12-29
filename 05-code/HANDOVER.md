@@ -90,3 +90,7 @@ Run 4 is good enough: 552 of 553 criteria, no failed scenario, about 135 USD in 
 | Needed from the owner | given: stories, screens, start, and the exception for the four reviewed files for run 5, same paths and content. Still: the Mac on and awake |
 
 Start: `werf-p4.sh extend werf run4b run5`, then `werf-p4.sh run werf run5 --from write`.
+
+## Runs 5 and 5b, result (29 Dec 2026)
+
+Run 5 is good enough: 705 of 710 criteria, one failed scenario that is a mistake in the test, about 130 USD in API prices. Run 5b repairs one security fault: git could start a program from a crafted repository. Run 5b is the build to use: `factory/components/werf/runs/run5b/build`. See the [run journal](../factory/components/werf/RUN-JOURNAL.md).
