@@ -201,3 +201,20 @@ The three keys count by their place on the keyboard, so they work with every lay
 **Esc** closes, one at a time: ghost files, a lens that stays on, the marks of Compare.
 
 **Checked for clashes:** Option-1 to Option-3 were kept free in section 4, and macOS does not use them.
+
+## 8. Build phase 6
+
+Draft, 29 Dec 2026, not approved.
+
+**No new key at the start.** The actions of plugins are in the right-click menu and in the one bar with `>`; the user can give each one a key in the settings (tab Keys), as for every command. The Plugins tab is in Settings, Cmd-comma.
+
+| In | Arrows | Enter or Space | Esc | Tab |
+|---|---|---|---|---|
+| Line of text of an action | as in a text field | Enter sends the text and runs the action | closes; nothing is sent, nothing starts | does nothing |
+| D18 Approve a plugin | none | Enter presses Cancel (P3); Space presses the button that has the keyboard | Cancel | through the buttons |
+| Plugins tab | Up and Down through the rows | Space switches the row; Enter opens D18 on a row that waits | closes Settings | through the controls of a row |
+| Field of a source section | as in a text field | Enter asks the plugin | empties the field, then gives the keyboard back to the sidebar | next control |
+
+**Esc** while an action of a plugin works ends it, as Cancel in its notice does; nothing changes. With ghost files open, Esc closes them first, as everywhere.
+
+**Checked for clashes:** no key is added, so none can clash.
