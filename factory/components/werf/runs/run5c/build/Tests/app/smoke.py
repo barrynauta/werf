@@ -1,0 +1,82 @@
+"""The part of smoke.sh that starts WerfTest.app. It uses the keyboard, not the pointer."""
+import os, sys, zipfile
+from things import photo
+from werf import Werf, Failed, equal, until
+
+try:
+    with Werf({"a.txt": "one"}) as w:
+        w.do("wait left:row:a.txt", "wait right:list")
+        state = w.state()["panes"]
+        assert state["left"]["shown"] and state["right"]["shown"]
+        print("ok: two panes")
+        w.do("press left:row:a.txt")
+        until(lambda: w.pane("left")["selected"] == ["a.txt"], "a.txt is not selected")
+        w.key("f5")
+        w.has("Downloads/a.txt", "one")
+        w.has("a.txt", "one")
+        print("ok: F5 copies")
+        w.key("cmd+z")
+        w.gone("Downloads/a.txt")
+        w.has("a.txt", "one")
+        print("ok: Cmd-Z takes the copy back")
+        w.do("press left:row:a.txt")
+        w.key("cmd+b")
+        until(lambda: [i["path"] for i in w.state()["boat"]["items"]] == [str(w.path("a.txt"))], "not on the boat")
+        w.has("a.txt", "one")
+        print("ok: Cmd-B puts it on the boat, and it stays in its folder")
+        w.key("cmd+j")
+        tab = lambda: w.state()["lower"]["halves"][0]["tabs"][0]
+        until(lambda: w.state()["lower"]["shown"] and "".join(tab()["text"]).strip(), "no prompt in the lower area", 15)
+        w.do("type pwd")
+        w.key("return")
+        until(lambda: str(w.home) in "".join(tab()["text"]), "pwd does not answer")
+        print("ok: the lower area opens, and pwd answers")
+        w.key("cmd+j")
+        photo(w.path("p.jpg"), 640, 480)
+        w.do("wait left:row:p.jpg", "press left:row:p.jpg")
+        w.key("shift+cmd+p")
+        until(lambda: (p := w.state()["preview"])["area"] and (p["path"], p["shows"]) == (str(w.path("p.jpg")), "picture"), "no picture in the preview")
+        print("ok: the preview area shows a picture")
+        w.do('press "left:view:icons"', "wait left:item:p.jpg")
+        until(lambda: w.pane("left")["view"] == "icons", "no icons")
+        w.do('press "left:view:list"', "wait left:row:p.jpg")
+        until(lambda: w.pane("left")["view"] == "list", "no list")
+        print("ok: icons, and back to the list")
+        for name, text in {"Old/a": "a", "Old/b": "b", "Old/c": "c", "New/a": "a", "New/b": "b", "New/c": "c", "New/only": "new"}.items():
+            w.write(name, text)
+            os.utime(w.path(name), (1_790_000_000, 1_790_000_000))
+        def opens(side, folder):
+            w.do(f"wait {side}:row:{folder}", f"press {side}:row:{folder}")
+            until(lambda: w.pane(side)["selected"] == [folder], f"{folder} is not selected")
+            w.key("cmd+down")
+            until(lambda: w.pane(side)["folder"] == str(w.path(folder)), f"{folder} is not open")
+        w.key("tab", "cmd+up")
+        opens("right", "Old")
+        w.key("tab")
+        opens("left", "New")
+        w.do("wait compare.button", "press compare.button", "wait compare.mark:only")
+        equal([(m["name"], m["what"]) for m in w.state()["compare"]["marks"]], [("only", "onlyLeft")])
+        w.do("press compare.mark:only")
+        w.has("Old/only", "new")
+        print("ok: two folders are compared, and a mark copies the missing file")
+        w.key("esc", "cmd+up")
+        with zipfile.ZipFile(w.path("s.zip"), "w") as zip:
+            zip.writestr("inside.txt", "from the zip")
+        opened = lambda: w.pane("left")["zip"] == str(w.path("s.zip"))
+        w.do("wait left:row:s.zip", "press left:row:s.zip")
+        until(lambda: w.pane("left")["selected"] == ["s.zip"], "the zip is not selected")
+        w.key("cmd+down")
+        until(opened, "the zip is not open")
+        w.do("wait left:row:inside.txt", "press left:row:inside.txt")
+        until(lambda: w.pane("left")["selected"] == ["inside.txt"], "nothing is selected in the zip")
+        w.key("f5")
+        w.has("Old/inside.txt", "from the zip")
+        # Before the copy says that it is done, a quit would ask about it.
+        until(lambda: any("inside.txt" in text for text in w.ids("message").values()), "the copy does not end")
+        print("ok: a zip opens like a folder, and a file comes out of it")
+        w.quit()
+        equal(w.seen()[-1], {"seen": "ended"})
+        print("ok: quit")
+except (Failed, AssertionError) as error:
+    print(f"FAIL: {error}", file=sys.stderr)
+    sys.exit(1)

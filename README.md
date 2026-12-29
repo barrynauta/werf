@@ -52,8 +52,9 @@ It has grown into the [requirements](01-requirements/REQUIREMENTS.md).
 - The third part adds a preview area with a filmstrip, Markdown and code in colour, an Info tab, icons and columns, groups, Finder tags, cloud files that you can keep or remove, workspaces, and four themes.
 - The fourth part compares two folders and can make them the same, opens zip files as folders, shows git states and words, and marks what changed since your last visit.
 - Together they pass 705 of the 710 criteria in the test suite. One test fails, because it expects a wrong name; two criteria are for a person after all, and one is measured by the build itself. With those two, 24 criteria are for a person to check. See the [run journal](factory/components/werf/RUN-JOURNAL.md).
-- The code is in [`factory/components/werf/runs/run5b/build`](factory/components/werf/runs/run5b/build). Building it still needs the owner's own signing certificate. That changes with [Werf Practice](docs/proposal-werf-practice.md), a version to try without risk for your files.
+- The code is in [`factory/components/werf/runs/run5c/build`](factory/components/werf/runs/run5c/build). Building it still needs the owner's own signing certificate. That changes with [Werf Practice](docs/proposal-werf-practice.md), a version to try without risk for your files.
 - Two weak spots of the first build are repaired: the undo of a copy or move no longer gets lost when the start disk is full, and Werf no longer quits without a question while it empties the Trash.
+- A security review of 29 Dec 2026 found two medium weak spots in the connection to Claude Code: a session could claim a folder that you allowed for good, and another program could listen in when Werf is closed. Both are repaired in run 5c, with most of the low points; see the [review](docs/security-review-2026-12-29.md).
 - Next: the owner decides. Werf Practice is parked.
 
 Still open: what the ForkLift trial shows to be missing.

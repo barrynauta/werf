@@ -242,3 +242,15 @@ Run 4b is the build to use. Waiting for the owner: the criteria for a person (ph
 **Open from the design review of run 5, not repaired:** a change that another program makes in the data folder at the same moment can be lost; refused or widened access is not always logged; each terminal looks five times a second; some limits on size are missing; rules in the app (NAT-04); fixed sizes in views (NAT-19).
 
 Run 5b is the build to use. Waiting for the owner: the 33 choices of the builder in `DEVIATIONS.md`, the 24 criteria for a person, the wrong name in one test, and a look at the reference pictures.
+
+## 29 Dec 2026: run 5c, the security repair
+
+- The security review of run 5b (`docs/security-review-2026-12-29.md`) found 2 medium points (C1, C2) and several low ones. Barry approved the stories US-44 and US-45, the repair by hand (S23), a zip limit of 50,000 entries as a setting, and the start of run 5c ("yes", 20 to 35 USD).
+- A copy of run 5b. Claude Code changed the code and wrote the tests itself; no agent of the factory wrote. A second reviewer read the repair; one of its points (a `versions` folder that is a link) was repaired too, one claim about C1 was wrong, and four low points stay open. See `runs/run5c/build/BUILD-LOG.md`.
+- The tests were written after the code and were not first shown to fail on run 5b.
+- 495 unit tests and 204 stage scenarios passed. Two rounds side by side, each in its own fresh test Mac, ended 29 Dec 15:50, with the same checksums at start and end: round 1 746 passed and 0 failed, round 2 745 passed and 1 failed (340 skipped in both); load 20 of 20; API 308 passed and the same 1 error as run 5b.
+- The failure is US-19 AC3: the notice first named the folder and the test program, and a moment later the session. A timing race in the notice, not in the repaired code: the scenario repeated 8 times in one test Mac passed 8 of 8.
+- As in run 5b, this round ran without the engine: no new design review, no scan by Semgrep and Sonar. `report/` is the one of run 5b; the results of 5c are in this entry and the build log.
+
+Run 5c is the build to use. Open: the low points LOW2 to LOW5 and F8, the brief wrong name in the notice of US-19 AC3, and what was open after run 5b.
+

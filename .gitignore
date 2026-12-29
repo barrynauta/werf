@@ -8,3 +8,4 @@ factory/components/werf/runs/run*/report/security/*/gitleaks.json
 !factory/components/werf/runs/*/build/Sources/**/.mcp.json
 # A copy of the git of Xcode, for the test Mac. Not ours to publish.
 factory/components/werf/runs/*/tests/support/fixtures/git-bin/git
+factory/components/werf/runs/*/tests/work/support/fixtures/git-bin/git
