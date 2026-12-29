@@ -110,7 +110,7 @@ stateDiagram-v2
   off --> idle: user switches it on
 ```
 
-- **Where plugins live.** `~/Library/Application Support/Werf/plugins/<id>/`, with folder rights 0700 as the rest of Werf's data (5.3). Werf's own plugins are inside the app and use the same form.
+- **Where plugins live.** `~/Library/Application Support/Werf/plugins/<id>/`, with folder rights 0700 as the rest of Werf's data (5.3). Werf's own plugins are not inside the app: each is built and tested in its own folder of the repository and put in the plugins folder by its own install step, like any other plugin (D33). A new or changed plugin needs no build of Werf.
 - **The manifest**, `plugin.json`: id, name, version, the program to start, the kinds with their file types, whether it wants contents, the level, and a short text for the approval screen.
 - **The fingerprint.** At the yes Werf notes the SHA-256 of the manifest and of the program. Before each start it checks them again. Another fingerprint means: back to waiting, with the message that the plugin has changed.
 - **A fault** is a crash, a time limit passed, an answer that does not fit its schema, or memory above the limit. Werf ends the process. At the third fault in 10 minutes the plugin is suspended and the user is told.

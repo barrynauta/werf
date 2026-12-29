@@ -1204,7 +1204,7 @@ The same 1042 texts as [texts.json](texts.json), with the place where each one i
 
 ## Phase 6: about these texts
 
-Draft of 29 Dec 2026, not approved, for US-46 to US-53. The approval texts of the two levels are word for word those of docs/proposal-plugins.md, section 5. A plugin's own words (its name, its `about`, a `text` answer and a `cannot` reason) are data: they stand in quotes, with control and direction characters shown visibly. The texts of Werf's own plugins, `own.*`, are copied by the build into their manifests; those of qmd Search, `qmd.*`, into the manifest in `plugins/qmd-search`.
+Draft of 29 Dec 2026, not approved, for US-46 to US-53. The approval texts of the two levels are word for word those of docs/proposal-plugins.md, section 5. A plugin's own words (its name, its `about`, a `text` answer and a `cannot` reason) are data: they stand in quotes, with control and direction characters shown visibly. The texts of the plugins of the repository, `own.*` and `qmd.*`, are copied by each plugin's own build into its manifest in `plugins/<id>/`; the build of Werf does not hold them (D33).
 
 ## Phase 6: settings, tab Plugins
 
@@ -1217,7 +1217,6 @@ Draft of 29 Dec 2026, not approved, for US-46 to US-53. The approval texts of th
 | `set.pluginsFolder` | Your plugins are in {folder}. Put a plugin's folder there, then open this tab again. | Plugins |
 | `set.pluginsShow` | Show in Finder | Plugins, after `set.pluginsFolder` |
 | `set.pluginsNone` | No plugins yet. | Plugins, in place of the list |
-| `plug.own` | Comes with Werf | Plugins, a row of Werf's own |
 | `plug.version` | Version {version} | Plugins, a row |
 | `plug.adds` | Adds {kinds} | Plugins, a row; D18 |
 | `plug.kind.action` | an action | {kinds} |
@@ -1309,7 +1308,7 @@ Draft of 29 Dec 2026, not approved, for US-46 to US-53. The approval texts of th
 | `plug.source.again` | Ask Again | a source section, a button at its title |
 | `plug.source.field.aria` | {label} for {name} | the field of a source that asks for text |
 
-## Phase 6: Werf's own plugins
+## Phase 6: the plugins of Werf's repository
 
 | Key | Text | Where |
 |---|---|---|

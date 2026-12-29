@@ -1,6 +1,6 @@
 # Werf: user stories (step 3)
 
-Status: **phase 1**, the file manager of the build order (ARCHITECTURE.md 8.1), is approved by Barry (product owner), 23 Dec 2026, with D18, D20, D21 and D22. **Phase 2** is approved by Barry on 25 Dec 2026, see [its section](#build-phase-2). **Phase 3** is approved by Barry on 26 Dec 2026, see [its section](#build-phase-3). **Phase 4** is approved by Barry on 27 Dec 2026, see [its section](#build-phase-4). **Phase 6** (plugins) is a draft, see [the last section](#build-phase-6). The stories of phase 5 follow later.
+Status: **phase 1**, the file manager of the build order (ARCHITECTURE.md 8.1), is approved by Barry (product owner), 23 Dec 2026, with D18, D20, D21 and D22. **Phase 2** is approved by Barry on 25 Dec 2026, see [its section](#build-phase-2). **Phase 3** is approved by Barry on 26 Dec 2026, see [its section](#build-phase-3). **Phase 4** is approved by Barry on 27 Dec 2026, see [its section](#build-phase-4). **Phase 6** (plugins) is a draft, with S26 to S32 accepted (D33), see [the last section](#build-phase-6). The stories of phase 5 follow later.
 
 **Who wrote what.** AI drafted these stories from the approved steps 1 and 2; the product owner decides.
 - **main** criteria say what the approved texts already say: a requirement, a flow or one of its failure exits.
@@ -355,7 +355,7 @@ Approved by Barry (product owner), 29 Dec 2026. From the [security review of 29 
 
 ## Build phase 6
 
-Draft, not approved: plugins (ARCHITECTURE.md 8.1, 5.10 and 6.14), from [docs/proposal-plugins.md](../docs/proposal-plugins.md) and the draft of step 1, section 9 (WRF-R100 to WRF-R116, FLOW.20). The rules for main and corner criteria are those of phase 1; "main" here means what that draft says, which is itself not approved yet. D4 stands until the owner answers S26. Questions S26 to S32 are open.
+Draft, not approved: plugins (ARCHITECTURE.md 8.1, 5.10 and 6.14), from [docs/proposal-plugins.md](../docs/proposal-plugins.md) and the draft of step 1, section 9 (WRF-R100 to WRF-R116, FLOW.20). The rules for main and corner criteria are those of phase 1; "main" here means what that draft says, which is itself not approved yet. D4 is lifted for this phase, and S26 to S32 are accepted as proposed (D33, 29 Dec 2026).
 
 | Story | Group | Title | Priority | Main | Corner |
 |---|---|---|---|---|---|

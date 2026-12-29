@@ -714,7 +714,7 @@ Fingerprints are in the plan as `fingerprint` and `targetFingerprint`. `showGhos
 
 | Command | Does |
 |---|---|
-| `plugin list` | reads the plugins folders and prints per plugin its state, kinds, level and fingerprints, or why it is broken |
+| `plugin list` | reads the plugins folder and prints per plugin its state, kinds, level and fingerprints, or why it is broken |
 | `plugin approve <id>`, `plugin take-back <id>`, `plugin on <id>`, `plugin off <id>` | changes the yes and the state, as the Plugins tab does; exists only here, never in a release app |
 | `plugin check <id> <tool> <request.json> <answer.json>` | checks an answer against its form and the rules of 5.10 for that request, and prints the plan with origin `plugin`, or the refusal with its code. Starts nothing |
 | `plugin call <id> <tool> <request.json> [--profile-out <file>]` | starts the plugin through PluginHost with its level, its limits and its profile, and prints its answer, the plan that it gives, or its fault. `--profile-out` keeps a copy of the profile for the test |
@@ -965,11 +965,10 @@ Phase 6, draft (A21). In `test.json`:
 | Field | Means | Left out |
 |---|---|---|
 | `sandbox` | `false`: Werf acts as if `/usr/bin/sandbox-exec` is missing | what the Mac has |
-| `ownPlugins` | `false`: Werf's own plugins are not listed | listed |
 | `pluginTimes` | seconds in place of the limits of 5.10: `{"column": 2, "preview": 5, "source": 10, "action": 60, "idle": 30, "check": 5}`; each may be left out | the limits of 5.10 |
 | `programs.qmd` | path of the stand-in for qmd, for qmd Search | qmd is not installed |
 
-The plugins folder is `<test folder>/state/plugins`, as 5.3 gives it. The 10 minutes of the faults follow `now`; the times of `pluginTimes` are real.
+The plugins folder is `<test folder>/state/plugins`, as 5.3 gives it. A test that needs a plugin of the repository (5.10) puts it there with that plugin's own install step. The 10 minutes of the faults follow `now`; the times of `pluginTimes` are real.
 
 **The made-up plugin** belongs to the test, as the stand-in for Claude Code does. It is one program, in any language, with a manifest that the test writes. It speaks the protocol of 5.10 and does what its arguments say:
 
@@ -1001,7 +1000,7 @@ The state also has:
 
 ```json
 { "plugins": { "on": true, "sandbox": true, "timers": 0, "watches": 0,
-    "list": [ { "id": "rename-pattern", "where": "own", "state": "waiting", "why": null,
+    "list": [ { "id": "rename-pattern", "state": "waiting", "why": null,
       "level": "contained", "contents": false, "running": false, "pid": null,
       "memoryMB": null, "faults": 0 } ] } }
 ```
@@ -1032,7 +1031,11 @@ Draft of 29 Dec 2026, not approved, for WRF-R100 to WRF-R116 (step 1, section 9)
 | `plugin-profiles/<call>.sb` | the sandbox profile of one start | while that process runs; at every start everything here goes |
 | `plugins.json` | the yes, the state and the faults per plugin | always |
 
-Werf's own plugins are in `Werf.app/Contents/Resources/plugins/<id>/`, in the same form; their data folder is `plugin-data/<id>/` too. An id is 1 to 40 characters of `a` to `z`, `0` to `9` and `-`, and the folder of a plugin has the id as its name. Werf reads both folders at start and each time the Plugins tab of the settings opens; there is no file watch on them (WRF-R102).
+An id is 1 to 40 characters of `a` to `z`, `0` to `9` and `-`, and the folder of a plugin has the id as its name. Werf reads the plugins folder at start and each time the Plugins tab of the settings opens; there is no file watch on it (WRF-R102).
+
+**The plugins of the repository** (WRF-R116, D33). Rename by Pattern, PDF Merge and Split, Note Facts and qmd Search are not part of the app. Each has its own folder `plugins/<id>/` in the repository, with its own build, its own tests and an install step that copies the built plugin into `plugins/<id>/` of the state folder, as a user would by hand. Their tests run each plugin against the protocol of this section with a small test host, `plugins/test-host`: it starts the plugin as PluginHost does (a contained one under the profile of 6.14), sends calls, and checks the answers against the forms of this section, kept as JSON Schema files in `plugins/protocol/` that the tests of PluginBook use too. So a plugin is changed and tested without a build of Werf, and Werf only finds it in the plugins folder.
+
+**The host knows no plugin.** PluginBook and PluginHost are built once. A new or changed plugin needs no build of Werf; a build is needed only for a new kind, a new version of this protocol, or a change to the host itself.
 
 **The manifest, `plugin.json`.**
 
@@ -1073,13 +1076,13 @@ Werf's own plugins are in `Werf.app/Contents/Resources/plugins/<id>/`, in the sa
 **`plugins.json`**, in the grammar of 5.3 with the kind `plugins`. One entry per plugin with a yes:
 
 ```json
-{ "id": "rename-pattern", "changed": "2026-12-29T10:00:00Z", "where": "own",
+{ "id": "rename-pattern", "changed": "2026-12-29T10:00:00Z",
   "state": "on", "manifest": "sha256:9f2c…", "program": "sha256:41ab…",
   "level": "contained", "contents": false, "approvedAt": "2026-12-29T10:00:00Z",
   "faults": ["2026-12-29T10:05:00Z"], "suspendedBy": null }
 ```
 
-`where` is `user` or `own`; `state` is `on`, `off` or `suspended`; `faults` holds the times of the faults of the last 10 minutes; `suspendedBy` is the code of the fault that suspended it. A plugin without an entry is waiting. An entry whose fingerprints differ from the files is "changed", and the plugin waits again. Taking the yes back removes the entry. The default for a broken or missing file is no entry, so no plugin runs (OWT-A10).
+`state` is `on`, `off` or `suspended`; `faults` holds the times of the faults of the last 10 minutes; `suspendedBy` is the code of the fault that suspended it. A plugin without an entry is waiting. An entry whose fingerprints differ from the files is "changed", and the plugin waits again. Taking the yes back removes the entry. The default for a broken or missing file is no entry, so no plugin runs (OWT-A10).
 
 New settings in `settings.json`: `pluginsOn` (true) and `pluginMemoryMB` (300, from 100 to 2,000). New kind in the log: `plugin`, with the fields `plugin` (the id) and `pluginKind`; `result` is `done`, `failed` or `refused`; the codes are those of 4.10. New codes of `security`: `pluginApproved`, `pluginTakenBack`.
 
@@ -1328,7 +1331,7 @@ Draft of 29 Dec 2026, not approved. The formats are in 5.10.
 | Part | Does | Does not |
 |---|---|---|
 | `PluginBook`, an actor in WerfCore | reads manifests and fingerprints that PluginHost gives it; keeps the states, the yes and the faults (`plugins.json` through I2); applies the rules of WRF-R104 and WRF-R112 to what may be sent; checks every answer (5.10); turns `plan` and `files` answers into plans of origin `plugin`; keeps the cache of the columns. Testable without a Mac (NAT-04) | start a process, read a file, or draw anything |
-| `PluginHost`, in WerfSystem | reads the two plugins folders and computes the fingerprints; starts and ends processes; writes the sandbox profile of each start; watches time and memory; makes and removes fresh folders; at start, checks that the contained level can be used | decide whether a plugin may run, or what an answer means |
+| `PluginHost`, in WerfSystem | reads the plugins folder and computes the fingerprints; starts and ends processes; writes the sandbox profile of each start; watches time and memory; makes and removes fresh folders; at start, checks that the contained level can be used | decide whether a plugin may run, or what an answer means |
 | Werf app | the actions in the menus and the one bar, the line of text, the columns, the preview, the sidebar sections, D18 and the Plugins tab (step 4); notices | hold a rule of its own |
 | werfcore-test | the `plugin` commands of 5.8 | anything outside `--root` |
 
@@ -1490,7 +1493,7 @@ All proposed. The level of all is design, unless named.
 | 3 Daily comfort | preview area, other views, actions on cloud files, tags, themes, workspaces | the rest of WRF-R11, WRF-R12, WRF-R19, WRF-R20, WRF-R38, WRF-R42, WRF-R59, WRF-R64, WRF-R65, the tags and the folding sections of WRF-R66 (D26), WRF-R68, WRF-R69, WRF-R79, WRF-R80. Workspaces hold files, apps and web pages too (D30) | the checks of its stories pass |
 | 4 Extras | compare and sync, divider, lenses, marks, zip, git, duck | WRF-R39, WRF-R41, WRF-R43, WRF-R72, WRF-R74, WRF-R75, WRF-R77 | as the stories say |
 | 5 Plain words | requests, recipes, "Ask Claude" for a vague search | WRF-R78, WRF-R87, the last part of WRF-R86, and `?` and "Ask Claude" of WRF-R71 | as the stories say |
-| 6 Plugins (draft) | PluginBook and PluginHost, the four kinds, the contained level, the approval screen and the Plugins tab, Werf's three own plugins, and qmd Search as a separate plugin | WRF-R100 to WRF-R116, FLOW.20 | as the stories say (US-46 to US-53); phase 5 stays separate and is not built with it |
+| 6 Plugins (draft) | PluginBook and PluginHost, the four kinds, the contained level, the approval screen and the Plugins tab, and the list of secret files of 6.10 (S30). The four plugins of the repository are built and tested in their own folders and put in place by their own install step (5.10, D33); they are not part of the build of the app | WRF-R100 to WRF-R116, FLOW.20 | as the stories say (US-46 to US-53); phase 5 stays separate and is not built with it |
 
 Menu items, window areas and the parts of the one bar appear with the phase that fills them. The 7 day measurement of WRF-R29 starts after phase 1 and is repeated after phase 3. The order keeps D3 (WRF-R82 to WRF-R84 after the ghost files) and WRF-R78 (after WRF-R71 to WRF-R77).
 

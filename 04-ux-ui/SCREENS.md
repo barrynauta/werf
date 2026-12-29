@@ -1050,11 +1050,11 @@ Status: draft, 29 Dec 2026, not approved. For US-46 to US-53. No sketch yet; the
 
 ### 10.2 SC9 Settings, tab "Plugins"
 
-`set.tab.plugins`. At the top `set.pluginsOn` with `set.pluginsOn.help`, and `set.pluginMemory`. Then `set.pluginsFolder` with `set.pluginsShow`. Then one row per plugin, Werf's own first, then the others by name; `set.pluginsNone` when there are none.
+`set.tab.plugins`. At the top `set.pluginsOn` with `set.pluginsOn.help`, and `set.pluginMemory`. Then `set.pluginsFolder` with `set.pluginsShow`. Then one row per plugin, by name; `set.pluginsNone` when there are none.
 
 | Part of a row | Content |
 |---|---|
-| Left | the name, `plug.version`, and `plug.own` for Werf's own |
+| Left | the name and `plug.version` |
 | Middle | `plug.adds` with the kinds, and the level: `plug.level.contained` or `plug.level.open` |
 | State | `plug.state.*`, always as words, with a sign before it; a colour is never the only sign |
 | Right | the switch (`plug.switch.aria`) when it has a yes; `plug.approve` when it waits or changed; `plug.takeBack` and `plug.show` in a menu behind "…" |
@@ -1119,7 +1119,6 @@ A fault that does not suspend is a message, not a notice: `plug.fault.msg`. `plu
 | 38 | The notice of an action that works has Cancel, which ends the process and is no fault |
 | 39 | The level stands in a box of its own on D18, larger than the rest |
 | 40 | A merged PDF is called Merged.pdf, as several items give Archive.zip; the pages of a split PDF are called by the name of the PDF and a number |
-| 41 | Werf's own plugins stand first in the Plugins tab |
 
 ### 10.8 Criteria mapped to screens
 

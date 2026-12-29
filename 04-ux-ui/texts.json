@@ -950,7 +950,6 @@
   "set.pluginsFolder": "Your plugins are in {folder}. Put a plugin's folder there, then open this tab again.",
   "set.pluginsShow": "Show in Finder",
   "set.pluginsNone": "No plugins yet.",
-  "plug.own": "Comes with Werf",
   "plug.version": "Version {version}",
   "plug.adds": "Adds {kinds}",
   "plug.kind.action": "an action",
