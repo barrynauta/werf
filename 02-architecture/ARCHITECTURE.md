@@ -1378,7 +1378,7 @@ While a plugin is `on`, its process has its own small cycle: `idle` (no process)
 
 **Ending.** Werf closes the standard input, waits 2 seconds, then sends TERM to the whole process group, and after 2 more seconds KILL to the group. The same at idle, off, a fault and a quit, so no process that the plugin started is left. While a process runs, one timer of 5 seconds checks the memory (the sum of the footprints that macOS reports for the processes of the group), the disk use of its data and fresh folder, and its idle time; the timer ends with the last process.
 
-**The profiles.** A contained plugin runs under `trial/plugin-sandbox/contained-r1.sb`, the profile of the trial tightened after the review 06-r1; an open one under `trial/plugin-sandbox/open-r1.sb` (S33). Both are not tried yet and are tried again before the build (`trial/plugin-sandbox/RESULTS.md`). The contained profile:
+**The profiles.** A contained plugin runs under `trial/plugin-sandbox/contained-r1.sb`, the profile of the trial tightened after the review 06-r1; an open one under `trial/plugin-sandbox/open-r1.sb` (S33). Both were tried with the probes on 29 Dec 2026 and hold (`trial/plugin-sandbox/RESULTS.md`). The contained profile:
 
 - denies `process-fork`, which neither Python nor Swift needs for a plain plugin, and allows `process-exec` only for the exact files PROGRAM and RUNTIME_PROGRAM, not for the folders around them;
 - allows metadata only for what it may read and for the folders above those paths: PluginHost adds `(allow file-read-metadata (literal "<folder>"))` for each folder above the plugin folder, the runtime folder, the data folder, the fresh folder and each sent item, so a guessed path elsewhere shows nothing;
@@ -1533,7 +1533,7 @@ Menu items, window areas and the parts of the one bar appear with the phase that
 - The way to start a program without Werf's access (A3) uses a macOS function that Apple does not document, though large projects such as LLVM's debugger and Chromium use it.
 - Phase 6, draft: an open plugin can read what the user can, and send it away. It writes only in its own folder, the fresh folder and the folders of its manifest (S33). Werf can refuse to start it, end it, and show its plans first; no more. A program that it starts stays under its profile, but can leave its process group; Werf cannot end that one.
 - Phase 6: the contained level uses `sandbox-exec`, which Apple marks as deprecated. If Apple removes it, every plugin stops with `noSandbox`.
-- Phase 6: a contained plugin sees the size and date of the paths it may read and of the folders above them, and can read the system folders and `/opt/homebrew` (trial; the tighter metadata rule of 06-r1 is not tried yet).
+- Phase 6: a contained plugin sees the size and date of the paths it may read and of the folders above them, and can read the system folders and `/opt/homebrew` (trial; with the tighter metadata rule of 06-r1, tried on 29 Dec 2026, only the folders on the way to them).
 - Phase 6: disk use is checked every 5 seconds, so a plugin can pass its limit by what it writes in that time.
 - Phase 6: a program with the user's rights can change a plugin between the check of its fingerprint and its start. It can also forge a yes, by editing both `plugins.json` and Werf's own record of 6.5 (S35). As in 6.5, the fingerprint and the record are a barrier against a change by mistake or by an update, not a lock.
 - Phase 6: of the runtime of a plugin, such as Python, only its program and its version are in the fingerprint (A20). An update of a library in its folder that changes neither does not ask again.
@@ -1599,7 +1599,7 @@ Checks on 23 Dec 2026, with made-up files, except T2, which read the existing qm
 | Python of pyenv | 5.10 `runtime` | starts only when `/opt/homebrew` may be read; the profile allows that |
 | `sandbox-exec` itself | 6.14 | marked deprecated in its manual, but present and working; checked at every start of Werf |
 | A plugin that keeps running with a profile fixed at its start; a language other than Python or Swift | A18 | not tried. Until then a contained plugin with contents is started for each call (6.14). A plugin in another language runs under the same profile; when it cannot start there, that is a fault `pluginCrash` |
-| The profiles `contained-r1.sb` and `open-r1.sb` after the review 06-r1 (no fork, exact programs, metadata only for its own paths, folder items without a read rule, open plugins that write only in their folders) | 6.14 | not tried yet. Tried again with the probes before the build (RESULTS.md); until then they are a draft |
+| The profiles `contained-r1.sb` and `open-r1.sb` after the review 06-r1 (no fork, exact programs, metadata only for its own paths, folder items without a read rule, open plugins that write only in their folders) | 6.14 | tried on 29 Dec 2026 and hold: contained reads only the sent file and writes only its folders, no network, no fork, no other program; open reads all and uses the network but writes only its folders; `sandbox-exec` becomes the plugin process (RESULTS.md) |
 
 **Not tested.** Until a test has a result, Werf uses the last column (D17).
 

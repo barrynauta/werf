@@ -1,5 +1,5 @@
 (version 1)
-; Werf, open plugin (S33), 29 Dec 2026. NOT TRIED YET: run the probes before the build.
+; Werf, open plugin (S33), 29 Dec 2026. tried on 29 Dec 2026 with the probes (RESULTS.md).
 ; Reads and connects as the user; writes only OWN, FRESH and the folders of "writes".
 (allow default)
 (deny file-write*)

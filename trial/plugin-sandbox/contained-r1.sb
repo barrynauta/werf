@@ -1,6 +1,5 @@
 (version 1)
-; Werf, contained plugin, after the review 06-r1 (29 Dec 2026). NOT TRIED YET:
-; run the probes again before the build (RESULTS.md, "Profiles after the review").
+; Werf, contained plugin, after the review 06-r1 (29 Dec 2026). tried on 29 Dec 2026 with the probes (RESULTS.md, "Profiles after the review").
 ; No network; no fork; starts only PROGRAM or RUNTIME_PROGRAM; reads only the system,
 ; its own folder, its runtime and the files Werf adds rules for; writes only OWN and FRESH.
 (deny default)
