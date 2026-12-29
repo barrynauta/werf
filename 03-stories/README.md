@@ -331,3 +331,24 @@ Approved by Barry (product owner), 27 Dec 2026, with D32: extras (ARCHITECTURE.m
 | WRF-R85 | US-41 (AC5, AC10) |
 | WRF-R91 | US-37 (AC29) |
 | WRF-R92 | US-35 (AC18) |
+
+## Security repair
+
+Approved by Barry (product owner), 29 Dec 2026. From the [security review of 29 Dec 2026](../docs/security-review-2026-12-29.md) of run 5b. The rules for main and corner criteria are those of phase 1. S23 to S25 answered: built by hand from run 5b, zip limit 50,000, the secret list comes with phase 5.
+
+| Story | Group | Title | Priority | Main | Corner |
+|---|---|---|---|---|---|
+| [US-44](US-44.md) | Security | Only a real session gets in, and only Werf hears it | P1 | 10 | 4 |
+| [US-45](US-45.md) | Security | A strange file stays a file | P2 | 5 | 5 |
+| 2 stories | | | | 15 | 9 |
+
+| Requirement | Criteria of the security repair |
+|---|---|
+| WRF-R11 | US-45 (AC9, AC10) |
+| WRF-R14 | US-44 (AC12) |
+| WRF-R41 | US-45 (AC5, AC6) |
+| WRF-R52 | US-44 (AC5, AC10, AC12, AC13, AC14); US-45 (AC1, AC3, AC4, AC7, AC8, AC10) |
+| WRF-R82 | US-44 (AC1, AC2, AC3, AC4, AC8, AC9, AC11) |
+| WRF-R83 | US-44 (AC6, AC8) |
+| WRF-R84 | US-44 (AC5, AC7); US-45 (AC1, AC2, AC3) |
+| WRF-R86 | US-45 (AC4) |
