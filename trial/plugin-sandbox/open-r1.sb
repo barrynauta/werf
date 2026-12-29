@@ -1,0 +1,9 @@
+(version 1)
+; Werf, open plugin (S33), 29 Dec 2026. NOT TRIED YET: run the probes before the build.
+; Reads and connects as the user; writes only OWN, FRESH and the folders of "writes".
+(allow default)
+(deny file-write*)
+(allow file-write* (subpath (param "OWN")) (subpath (param "FRESH")))
+(allow file-write-data (literal "/dev/null"))
+; Added by PluginHost per start, not here:
+;   (allow file-write* (subpath "<folder>"))  for each folder of "writes" in the manifest

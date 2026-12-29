@@ -1,0 +1,25 @@
+(version 1)
+; Werf, contained plugin, after the review 06-r1 (29 Dec 2026). NOT TRIED YET:
+; run the probes again before the build (RESULTS.md, "Profiles after the review").
+; No network; no fork; starts only PROGRAM or RUNTIME_PROGRAM; reads only the system,
+; its own folder, its runtime and the files Werf adds rules for; writes only OWN and FRESH.
+(deny default)
+(allow process-exec (literal (param "PROGRAM")) (literal (param "RUNTIME_PROGRAM")))
+(allow signal (target self))
+(allow sysctl-read)
+(allow file-read*
+  (literal "/")
+  (subpath "/usr/lib") (subpath "/usr/share") (subpath "/System")
+  (subpath "/Library/Apple") (subpath "/private/var/db/dyld")
+  (subpath "/private/var/db/timezone") (subpath "/private/etc")
+  (literal "/dev/null") (literal "/dev/urandom") (literal "/dev/random")
+  (subpath "/opt/homebrew")
+  (subpath (param "PLUGIN")) (subpath (param "RUNTIME")))
+(allow file-read* file-write* (subpath (param "OWN")) (subpath (param "FRESH")))
+(allow file-write-data (literal "/dev/null"))
+; Added by PluginHost per start, not here:
+;   (allow file-read-metadata (literal "<folder>"))  for each folder above PLUGIN, RUNTIME,
+;                                                     OWN, FRESH and each sent item
+;   (allow file-read-metadata (literal "<item>"))     for each sent item
+;   (allow file-read* (literal "<file>"))             for each sent file that may be read
+; A sent folder gets no read rule. There is no global file-read-metadata and no process-fork.

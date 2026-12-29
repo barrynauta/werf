@@ -30,3 +30,18 @@ What it showed on the way:
 - **`sandbox-exec` is marked deprecated** in its manual, but is present and works. The same note as for A3: if Apple removes it, contained plugins stop and only the open level is left. Werf must check at start that it exists and refuse contained plugins clearly when not.
 
 Not tried: a plugin that keeps running across calls with a profile fixed at its start (then each new item needs a restart, or the items are handed over as open file handles), and a plugin in another language than Python or Swift.
+
+## Profiles after the review (06-r1), not tried yet
+
+The second reader of phase 6 (`validation/06-r1`) found gaps in `contained.sb`. The draft has two new profiles, which are **not tried**: `contained-r1.sb` (no `process-fork`; `process-exec` only for the exact program and runtime program; no global metadata, only for the paths of the plugin and the folders above them; a sent folder gets no read rule) and `open-r1.sb` (S33: reads and connects as the user, writes only its own folder, the fresh folder and the folders of its manifest). `contained.sb` stays as the record of what was tried.
+
+Step before the build, by hand, as the first trial: run `probe.py` and `probe.swift` again under both new profiles, with these checks added, and write the results here.
+
+1. A plain Python and a plain Swift plugin still start and answer without `process-fork`, also Python of pyenv.
+2. Starting a copy of itself (fork) is refused for the contained profile.
+3. Starting another program in the plugin folder or in `/opt/homebrew` is refused; the program and the runtime program start.
+4. The metadata of `~/.ssh/id_rsa`, `~/.zshrc` and a file next to the sent items is not visible; that of the sent items is.
+5. A sent folder with `.env`, a hidden file and a plain file: none can be listed or read.
+6. Under `open-r1.sb`: reading a file in the home folder and the network work; writing outside its own folder, the fresh folder and a `writes` folder is refused, also for a program that it starts.
+
+Until these have a result, contained and open plugins rest on a profile that is a draft.

@@ -1,6 +1,6 @@
 # Proposal: plugins for Werf
 
-Status: proposal, 29 Dec 2026. Not approved, nothing built. D4 ("no plugins in version 1") stands until the owner decides otherwise. The answers Q3 and V8 of 22 and 23 Dec 2026 are kept and used here.
+Status: proposal, 29 Dec 2026. Not approved, nothing built. D4 ("no plugins in version 1") stands until the owner decides otherwise. The answers Q3 and V8 of 22 and 23 Dec 2026 are kept and used here. *Updated 29 Dec 2026:* the owner lifted D4 for phase 6 (D33). Where this proposal and the drafts of phase 6 differ after the review 06-r1, the drafts hold; for example, an open plugin now writes only its own folders (S33).
 
 ## 1. Why, and what not
 
@@ -83,7 +83,7 @@ Two levels. The approval screen names the level in plain words.
 | Writing | only its own folder and the fresh folder Werf gives for a `files` answer | everything the user can write |
 | Approval text | "Sees names and places. Changes nothing itself. You decide on every change." | "Can read all your files and could send them away." (V8) |
 
-How "contained" is enforced: Werf starts the plugin with a macOS sandbox profile that denies network and limits reading and writing to the paths above. The function for this (`sandbox_init` with a profile, as `sandbox-exec` uses) is not documented by Apple but is used by large projects; the same note as for A3 holds. Before this is built, a trial in phase 0 style must show that it holds for a Swift and a Python plugin (see section 9).
+How "contained" is enforced: Werf starts the plugin with a macOS sandbox profile that denies network and limits reading and writing to the paths above. Werf starts the plugin through the command `/usr/bin/sandbox-exec` with a profile; the command calls the function `sandbox_init` inside and then becomes the plugin. Apple marks the command as deprecated and does not document the profile language, but large projects use it; the same note as for A3 holds. Before this is built, a trial in phase 0 style must show that it holds for a Swift and a Python plugin (see section 9).
 
 Always, for both levels:
 

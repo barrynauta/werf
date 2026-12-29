@@ -2,12 +2,12 @@
 @US-52 @P2
 Feature: US-52 [macOS] Rename by pattern, PDFs and facts of notes
   As a user,
-  I want three small plugins that come with Werf: rename many files at once, merge and split PDFs, and see the type and date of my notes,
+  I want three small plugins from Werf's repository: rename many files at once, merge and split PDFs, and see the type and date of my notes,
   so that the jobs I asked Claude for before have their own button, and the plugin system proves itself every day.
 
   @AC_US-52_AC1 @main @WRF-R116 @WRF-R104
   Scenario: US-52 AC1 (main)
-    Given Werf's own plugins are waiting
+    Given the three plugins are put in the plugins folder by their install steps, and are waiting
     When the user approves each of them
     Then each approval screen shows the text of the contained level; PDF Merge and Split and Note Facts also say that they read contents
 
@@ -70,3 +70,9 @@ Feature: US-52 [macOS] Rename by pattern, PDFs and facts of notes
     Given a folder of 1,000 notes with 30 rows in view
     When the columns of Note Facts are on
     Then Note Facts can read those 30 notes and no others
+
+  @AC_US-52_AC12 @corner @WRF-R116 @WRF-R100
+  Scenario: US-52 AC12 (corner)
+    Given the code of Rename by Pattern is changed in its own folder of the repository
+    When its own build and tests run
+    Then they run against the small test host and pass, and no build of Werf is made or needed

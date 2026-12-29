@@ -7,9 +7,9 @@ Feature: US-53 [macOS] Search with qmd from the sidebar
 
   @AC_US-53_AC1 @main @WRF-R116 @WRF-R104
   Scenario: US-53 AC1 (main)
-    Given the folder `plugins/qmd-search` is copied into the plugins folder
+    Given the user has put qmd Search in the plugins folder with its install step
     When the user approves it
-    Then the approval screen shows the text of the open level
+    Then the approval screen shows the text of the open level, with the folders that it writes in
 
   @AC_US-53_AC2 @main @WRF-R111 @WRF-R106
   Scenario: US-53 AC2 (main)
@@ -33,7 +33,7 @@ Feature: US-53 [macOS] Search with qmd from the sidebar
   Scenario: US-53 AC5 (main)
     Given the stand-in takes 12 seconds
     When the user searches
-    Then after 10 seconds Werf ends it and says that it gave no answer in time, and the section stays empty
+    Then after 10 seconds Werf ends it and says that it gave no answer in time, it counts as a fault, and the section stays empty
 
   @AC_US-53_AC6 @corner @WRF-R111
   Scenario: US-53 AC6 (corner)

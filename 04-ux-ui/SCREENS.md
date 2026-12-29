@@ -1050,7 +1050,7 @@ Status: draft, 29 Dec 2026, not approved. For US-46 to US-53. No sketch yet; the
 
 ### 10.2 SC9 Settings, tab "Plugins"
 
-`set.tab.plugins`. At the top `set.pluginsOn` with `set.pluginsOn.help`, and `set.pluginMemory`. Then `set.pluginsFolder` with `set.pluginsShow`. Then one row per plugin, by name; `set.pluginsNone` when there are none.
+`set.tab.plugins`. At the top `set.pluginsOn` with `set.pluginsOn.help`, `set.pluginMemory` and `set.pluginData`. Then `set.pluginsFolder` with `set.pluginsShow`. Then one row per plugin, by name; `set.pluginsNone` when there are none.
 
 | Part of a row | Content |
 |---|---|
@@ -1063,6 +1063,7 @@ Status: draft, 29 Dec 2026, not approved. For US-46 to US-53. No sketch yet; the
 |---|---|
 | `set.pluginsOn` | on |
 | `set.pluginMemory` | 300 MB (100 to 2,000) |
+| `set.pluginData` | 1,000 MB (100 to 20,000) |
 
 Switching on `set.pluginsOn` or a plugin needs a real click or key; else `set.realClick`. Switching off and Take Back Yes always work. The tab reads the plugins folders each time it opens (WRF-R102).
 
@@ -1074,7 +1075,7 @@ A sheet over the settings, in the look of D11.
 |---|---|
 | Title | `plug.ok.title` |
 | What it adds | `plug.ok.adds`, with the titles of its actions, columns, previews and sections |
-| Level, in a box of its own, larger than the rest | `plug.ok.contained`, and `plug.ok.contents` when it reads contents; or `plug.ok.open` |
+| Level, in a box of its own, larger than the rest | `plug.ok.contained`, and `plug.ok.contents` when it reads contents; or `plug.ok.open` with `plug.ok.writes` (one folder per line, whole paths) or `plug.ok.writesNone`. Then `plug.ok.protected` for an open plugin and for a contained one that reads contents |
 | Its own words | `plug.ok.its`, in quotes, in the plain text colour |
 | Where from | `plug.ok.from`, with the whole path |
 | The rule | `plug.ok.once` |
@@ -1089,7 +1090,8 @@ Enter and Esc press Cancel (P3), because the sheet widens access. A click on App
 | A plugin has changed | `plug.changed` | `plug.changed.go`, `common.close` |
 | A plugin is suspended | `plug.suspended` with a `plug.fault.*` | `plug.suspended.on` (needs a real click), `common.close` |
 | No sandbox | `plug.noSandbox` | `common.close` |
-| An action works | `plug.working` | `common.cancel`, which ends the process |
+| An action works | `plug.working` | none; the time limit of 5.10 ends it |
+| A plugin needs a protected folder (WRF-R117) | `plug.access` with `plug.access.fullDisk` or `plug.access.files` | `plug.access.open`, `common.close` |
 | A `text` or `cannot` answer | `plug.says` or `plug.cannot`, the plugin's words in quotes | `common.close` |
 
 A fault that does not suspend is a message, not a notice: `plug.fault.msg`. `plug.tooMany` is a message too. No notice of a plugin ever takes the keyboard.
@@ -1116,7 +1118,6 @@ A fault that does not suspend is a message, not a notice: `plug.fault.msg`. `plu
 | 35 | An action shows only when every selected item has one of its types |
 | 36 | The actions of plugins stand in their own group of the right-click menu, after Share |
 | 37 | A source section starts folded, also after a restart, so it is never asked at start |
-| 38 | The notice of an action that works has Cancel, which ends the process and is no fault |
 | 39 | The level stands in a box of its own on D18, larger than the rest |
 | 40 | A merged PDF is called Merged.pdf, as several items give Archive.zip; the pages of a split PDF are called by the name of the PDF and a number |
 
@@ -1128,7 +1129,7 @@ A fault that does not suspend is a message, not a notice: `plug.fault.msg`. `plu
 | US-47 | 10.2, 10.4; messages for faults |
 | US-48 | SC2 right-click, SC4 and 10.5 for the line of text, SC5, SC7, 10.4 |
 | US-49 | SC2 details, SC14, SC15, SC3 and 10.5 |
-| US-50 | 10.2 for `plug.state.noSandbox`; no screen of its own |
+| US-50 | 10.2 for `plug.state.noSandbox`; 10.4 for `plug.access` (AC18); no screen of its own |
 | US-51 | 10.2; no screen of its own |
 | US-52 | 10.5, SC5, SC2 |
 | US-53 | SC3 and 10.5 |

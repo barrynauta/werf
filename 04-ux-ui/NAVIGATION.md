@@ -215,6 +215,6 @@ Draft, 29 Dec 2026, not approved.
 | Plugins tab | Up and Down through the rows | Space switches the row; Enter opens D18 on a row that waits | closes Settings | through the controls of a row |
 | Field of a source section | as in a text field | Enter asks the plugin | empties the field, then gives the keyboard back to the sidebar | next control |
 
-**Esc** while an action of a plugin works ends it, as Cancel in its notice does; nothing changes. With ghost files open, Esc closes them first, as everywhere.
+**Esc** with ghost files of a plugin open closes them, as everywhere. There is no way to stop an action that works before its time limit; no requirement asks for one (06-r1 F11).
 
 **Checked for clashes:** no key is added, so none can clash.
