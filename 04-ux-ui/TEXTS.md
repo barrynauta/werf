@@ -1,4 +1,4 @@
-# Werf: texts (step 4, build phases 1 to 4, and a draft for phase 6)
+# Werf: texts (step 4, build phases 1 to 4 and 6)
 
 The same 1051 texts as [texts.json](texts.json), with the place where each one is shown. English only. The build takes them from the JSON file, so change both.
 
@@ -1204,7 +1204,7 @@ The same 1051 texts as [texts.json](texts.json), with the place where each one i
 
 ## Phase 6: about these texts
 
-Draft of 29 Dec 2026, not approved, for US-46 to US-53. The approval texts of the two levels are word for word those of docs/proposal-plugins.md, section 5. A plugin's own words (its name, its `about`, a `text` answer and a `cannot` reason) are data: they stand in quotes, with control and direction characters shown visibly. The texts of the plugins of the repository, `own.*` and `qmd.*`, are copied by each plugin's own build into its manifest in `plugins/<id>/`; the build of Werf does not hold them (D33).
+Approved by Barry (designer), 29 Dec 2026, with D33, for US-46 to US-53. The approval texts of the two levels are word for word those of docs/proposal-plugins.md, section 5. A plugin's own words (its name, its `about`, a `text` answer and a `cannot` reason) are data: they stand in quotes, with control and direction characters shown visibly. The texts of the plugins of the repository, `own.*` and `qmd.*`, are copied by each plugin's own build into its manifest in `plugins/<id>/`; the build of Werf does not hold them (D33).
 
 ## Phase 6: settings, tab Plugins
 

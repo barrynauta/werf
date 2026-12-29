@@ -1,6 +1,6 @@
 # Werf: requirements (step 1)
 
-Status: approved by Barry (business owner), 23 Dec 2026, with D7 to D22. Section 9 is a draft of 29 Dec 2026 for build phase 6 (plugins), not approved; D4 stands until the owner decides (03-stories/QUESTIONS.md, S26). "People write" means human-dictated: the business owner decides what each requirement says; AI may help to write it down, word it and check it. Nothing here is invented by AI. Baseline: STANDARDS.md (approved 22 Dec 2026, Q1). The answers to Q1 to Q39 and V1 to V12, and the decisions D1 to D20, are worked in (23 Dec 2026); a requirement that an answer changed names the question.
+Status: approved by Barry (business owner), 23 Dec 2026, with D7 to D22. Section 9, for build phase 6 (plugins), is approved by Barry (business owner), 29 Dec 2026, with D33; D4 is lifted for that phase. "People write" means human-dictated: the business owner decides what each requirement says; AI may help to write it down, word it and check it. Nothing here is invented by AI. Baseline: STANDARDS.md (approved 22 Dec 2026, Q1). The answers to Q1 to Q39 and V1 to V12, and the decisions D1 to D20, are worked in (23 Dec 2026); a requirement that an answer changed names the question.
 
 Sources: "business owner, dictated 22 Dec 2026" is what Barry asked for. "(accepted proposal)" is a proposal Claude made on 22 or 23 Dec 2026 and Barry accepted (see inputs/dictation/). "SAT default" is the default of the Personal App SAT, used because the dictation says nothing.
 
@@ -167,9 +167,9 @@ Dictated: WRF-R29. The others are the Personal App SAT's NFR catalogue; the SAT 
 
 In [QUESTIONS.md](QUESTIONS.md), ids Q1, Q2, ... Each with a proposed answer from the AI check; the business owner decides. All 39 are answered (Q6 and Q23 to Q39 on 23 Dec 2026, the others on 22 Dec 2026), and so are V1 to V9 of validation round 1 and V10 to V12 of round 2 (23 Dec 2026).
 
-## 9. Draft for build phase 6: plugins
+## 9. Build phase 6: plugins
 
-Status: **draft, 29 Dec 2026, not approved.** The owner asked for a plugin system on 29 Dec 2026. The content follows [docs/proposal-plugins.md](../docs/proposal-plugins.md) and the result of the sandbox trial ([trial/plugin-sandbox/RESULTS.md](../trial/plugin-sandbox/RESULTS.md)). It keeps the answers Q3 and V8. D4 ("no plugins in version 1") is lifted for this phase (S26, D33, 29 Dec 2026); the rest of this section is still a draft. WRF-R22, WRF-R23 and FLOW.13 stay retired; the ids below are new. Details that the proposal leaves open have a proposed answer in [QUESTIONS.md](QUESTIONS.md), Q40 to Q49; the requirements follow those proposed answers until the owner decides.
+Status: **approved by Barry (business owner), 29 Dec 2026, with D33.** The owner asked for a plugin system on 29 Dec 2026. The content follows [docs/proposal-plugins.md](../docs/proposal-plugins.md) and the result of the sandbox trial ([trial/plugin-sandbox/RESULTS.md](../trial/plugin-sandbox/RESULTS.md)). It keeps the answers Q3 and V8. D4 ("no plugins in version 1") is lifted for this phase (S26, D33, 29 Dec 2026). WRF-R22, WRF-R23 and FLOW.13 stay retired; the ids below are new. Details that the proposal leaves open have a proposed answer in [QUESTIONS.md](QUESTIONS.md), Q40 to Q49; the requirements follow those proposed answers until the owner decides.
 
 Sources: "proposal" is docs/proposal-plugins.md of 29 Dec 2026 with its section; "trial" is the sandbox trial of the same day.
 

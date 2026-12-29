@@ -17,3 +17,4 @@ other:
   - {path: STANDARDS.md, to: specs/STANDARDS.md}
   - {path: RULES.md, to: specs/RULES.md}
   - {path: RULES.json, to: specs/RULES.json}
+  - {path: trial/plugin-sandbox, to: specs/trial/plugin-sandbox}   # run 6: the sandbox profiles and probes, used as written (6.14)
