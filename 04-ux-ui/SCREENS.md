@@ -1028,3 +1028,108 @@ In D16 Enter shows the plan, which changes nothing yet. In D17 Enter presses Can
 | US-41 | 9.4 |
 | US-42 | 9.5 |
 | US-43 | SC9; no screen of its own |
+
+## 10. Build phase 6: plugins
+
+Status: draft, 29 Dec 2026, not approved. For US-46 to US-53. No sketch yet; the screens follow the patterns of the earlier phases (PATTERNS.md), and the texts are in TEXTS.md, "Phase 6".
+
+### 10.1 What changes in the earlier screens
+
+| Screen | Change |
+|---|---|
+| SC1 Notices | four new kinds, 10.4 |
+| SC2 Pane | right-click: the actions of plugins in a group of their own after Share, with a line above it, sorted by title. The menu of details: the columns of plugins after Git, by their title. A cell of a plugin column shows `plug.cell.waiting` until its answer comes |
+| SC3 Sidebar | a section per source of a plugin, with its own title, after Claude sessions and before Recent (10.5). Hidden and folded as every section |
+| SC4 One bar | `>` lists the actions of plugins with their titles. An action that asks for text turns the field into a line with `plug.input.hint` (10.5) |
+| SC5 Ghost files | a plan of a plugin, as a plan of a session in 7.3, with `plug.ghost` in its first row and every folder named; a `files` answer with `plug.files` |
+| SC7 Recent Moves | `action.plugin` names the plugin and its action |
+| SC9 Settings | the seventh tab, Plugins, 10.2 |
+| SC14 Preview | a preview of a plugin with `plug.preview.by` in a small line under it |
+| SC15 Info | the values of plugin columns that are on, each under its title, after Kind |
+| Status line | `plug.column.slow`, once per folder |
+
+### 10.2 SC9 Settings, tab "Plugins"
+
+`set.tab.plugins`. At the top `set.pluginsOn` with `set.pluginsOn.help`, and `set.pluginMemory`. Then `set.pluginsFolder` with `set.pluginsShow`. Then one row per plugin, Werf's own first, then the others by name; `set.pluginsNone` when there are none.
+
+| Part of a row | Content |
+|---|---|
+| Left | the name, `plug.version`, and `plug.own` for Werf's own |
+| Middle | `plug.adds` with the kinds, and the level: `plug.level.contained` or `plug.level.open` |
+| State | `plug.state.*`, always as words, with a sign before it; a colour is never the only sign |
+| Right | the switch (`plug.switch.aria`) when it has a yes; `plug.approve` when it waits or changed; `plug.takeBack` and `plug.show` in a menu behind "…" |
+
+| Setting | Start value |
+|---|---|
+| `set.pluginsOn` | on |
+| `set.pluginMemory` | 300 MB (100 to 2,000) |
+
+Switching on `set.pluginsOn` or a plugin needs a real click or key; else `set.realClick`. Switching off and Take Back Yes always work. The tab reads the plugins folders each time it opens (WRF-R102).
+
+### 10.3 D18 Approve a plugin
+
+A sheet over the settings, in the look of D11.
+
+| Part | Texts |
+|---|---|
+| Title | `plug.ok.title` |
+| What it adds | `plug.ok.adds`, with the titles of its actions, columns, previews and sections |
+| Level, in a box of its own, larger than the rest | `plug.ok.contained`, and `plug.ok.contents` when it reads contents; or `plug.ok.open` |
+| Its own words | `plug.ok.its`, in quotes, in the plain text colour |
+| Where from | `plug.ok.from`, with the whole path |
+| The rule | `plug.ok.once` |
+| Buttons | `plug.ok.go`, `common.cancel` |
+
+Enter and Esc press Cancel (P3), because the sheet widens access. A click on Approve that a program sent: `plug.ok.notReal`, and the sheet stays.
+
+### 10.4 Notices
+
+| Notice | Texts | Buttons |
+|---|---|---|
+| A plugin has changed | `plug.changed` | `plug.changed.go`, `common.close` |
+| A plugin is suspended | `plug.suspended` with a `plug.fault.*` | `plug.suspended.on` (needs a real click), `common.close` |
+| No sandbox | `plug.noSandbox` | `common.close` |
+| An action works | `plug.working` | `common.cancel`, which ends the process |
+| A `text` or `cannot` answer | `plug.says` or `plug.cannot`, the plugin's words in quotes | `common.close` |
+
+A fault that does not suspend is a message, not a notice: `plug.fault.msg`. `plug.tooMany` is a message too. No notice of a plugin ever takes the keyboard.
+
+### 10.5 Line of text, columns and sources
+
+| Part | Look |
+|---|---|
+| Line of text of an action | the one bar, with the plugin's label as `plug.input.hint` in the field. Enter sends, Esc closes and sends nothing |
+| Plugin column | as every column; its header is the plugin's title, a number stands at the right, a date in the form of the column Changed, a yes or no as `plug.cell.yes` or `plug.cell.no` |
+| Source section | its title with `plug.source.again` at the right, shown when the pointer is there or the title has the keyboard. Unfolded: the field (when it asks for text), then the items with the icon of their kind and their title or name; `plug.source.asking` after half a second; `plug.source.empty` |
+| Preview of a plugin | text and Markdown as in SC14; a PNG fitted to the area; a table as a plain list with its headers |
+
+### 10.6 Dialogs
+
+| Dialog | Shown when | Texts | Buttons |
+|---|---|---|---|
+| D18 Approve a plugin | `plug.approve` | 10.3 | `plug.ok.go`, `common.cancel` |
+
+### 10.7 Chosen by AI, can be changed
+
+| # | Choice |
+|---|---|
+| 35 | An action shows only when every selected item has one of its types |
+| 36 | The actions of plugins stand in their own group of the right-click menu, after Share |
+| 37 | A source section starts folded, also after a restart, so it is never asked at start |
+| 38 | The notice of an action that works has Cancel, which ends the process and is no fault |
+| 39 | The level stands in a box of its own on D18, larger than the rest |
+| 40 | A merged PDF is called Merged.pdf, as several items give Archive.zip; the pages of a split PDF are called by the name of the PDF and a number |
+| 41 | Werf's own plugins stand first in the Plugins tab |
+
+### 10.8 Criteria mapped to screens
+
+| Story | Screen |
+|---|---|
+| US-46 | 10.2, D18 (10.3), 10.4 for a changed plugin |
+| US-47 | 10.2, 10.4; messages for faults |
+| US-48 | SC2 right-click, SC4 and 10.5 for the line of text, SC5, SC7, 10.4 |
+| US-49 | SC2 details, SC14, SC15, SC3 and 10.5 |
+| US-50 | 10.2 for `plug.state.noSandbox`; no screen of its own |
+| US-51 | 10.2; no screen of its own |
+| US-52 | 10.5, SC5, SC2 |
+| US-53 | SC3 and 10.5 |

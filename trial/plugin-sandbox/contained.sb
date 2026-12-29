@@ -1,0 +1,20 @@
+(version 1)
+; Werf, contained plugin: no network, reads only the system, its own folder,
+; its runtime and the items Werf sent; writes only its own data folder and the fresh folder.
+(deny default)
+(allow process-fork)
+(allow process-exec (subpath (param "PLUGIN")) (subpath (param "RUNTIME")))
+(allow signal (target self))
+(allow sysctl-read)
+(allow file-read-metadata)
+(allow file-read*
+  (literal "/")
+  (subpath "/usr/lib") (subpath "/usr/share") (subpath "/System")
+  (subpath "/Library/Apple") (subpath "/private/var/db/dyld")
+  (subpath "/private/var/db/timezone") (subpath "/private/etc")
+  (literal "/dev/null") (literal "/dev/urandom") (literal "/dev/random")
+  (subpath "/opt/homebrew")
+  (subpath (param "PLUGIN")) (subpath (param "RUNTIME")))
+(allow file-read* (subpath (param "ITEMS")))
+(allow file-read* file-write* (subpath (param "OWN")) (subpath (param "FRESH")))
+(allow file-write-data (literal "/dev/null"))
