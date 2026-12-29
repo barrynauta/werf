@@ -1,0 +1,185 @@
+diff --git a/BUILD-LOG.md b/BUILD-LOG.md
+index 6a8d774..cede113 100644
+--- a/BUILD-LOG.md
++++ b/BUILD-LOG.md
+@@ -1,5 +1,23 @@
+ # Build log
+ 
++## Run 5d, sessions of programs left out of the list, by hand (29 December 2026)
++
++A copy of run 5c. Claude Code changed the code itself, at the owner's ask (D34, US-18/AC13). No agent of the factory wrote.
++
++- **The fault.** Every session file of Claude Code came in the sidebar, also when a program had started the session. Tokenotch starts one every 5.5 minutes and it ends at once, so the list filled with rows that say "finished" for a day.
++- **The repair.** `SessionFile` reads `entrypoint`. A session whose word starts with `sdk-` stays in `SessionBook` for its permission and its changes, but is not in the list, not in the count of waiting sessions and not in `sessions.json`. After its end it goes at the next look. Any other word, or none, is listed as before.
++- **Seen on this Mac:** `sdk-cli` for Tokenotch and for a factory step, `cli` for the four sessions of the owner. `sdk-ts` and `sdk-py` are the expected words for the Agent SDK; they were not seen here.
++- **Known limits.** A `claude -p` that the user types in a terminal is left out too. A session whose hook reports before its file is read can stand in the list for a moment. Rows of programs that run 5c already kept in `sessions.json` go when their 24 hours are over.
++
++| Check | Result |
++|---|---|
++| New unit test, on the code of run 5c | failed, as it should |
++| `swift test` | 498 tests passed |
++| 205 app scenarios on the stage, six parts at once while run 6 was building | 199 passed, 6 failed on waiting times |
++| The same 6 again, two at a time | all passed |
++
++Not done: the black-box screen suite in a test Mac, and the engine's design review and scans.
++
+ ## Run 5c, the security repair by hand (29 December 2026)
+ 
+ A copy of run 5b. Claude Code changed the code itself, after the security review of 29 Dec 2026 (`docs/security-review-2026-12-29.md` in the Werf repository) and the stories US-44 and US-45. No agent of the factory wrote code or tests.
+diff --git a/Sources/Werf/Model/Places.swift b/Sources/Werf/Model/Places.swift
+index 46ecaf7..3423767 100644
+--- a/Sources/Werf/Model/Places.swift
++++ b/Sources/Werf/Model/Places.swift
+@@ -245,7 +245,7 @@ extension AppModel {
+             return favoritesFrom.map { Message("side.favoritesOld", ["date": texts.day($0)]) }
+         case .sessions:
+             if claude.book.isUnreadable { return Message("sess.unreadable") }
+-            return claude.book.sessions.isEmpty ? Message("sess.none") : nil
++            return claude.book.list.isEmpty ? Message("sess.none") : nil
+         case .recent:
+             if !documentsAreReadable { return Message("side.documentsUnreadable") }
+             return recentFolders.isEmpty && recentDocuments.isEmpty ? Message("side.recentEmpty") : nil
+diff --git a/Sources/WerfCore/Sessions.swift b/Sources/WerfCore/Sessions.swift
+index 4480222..1f7eff5 100644
+--- a/Sources/WerfCore/Sessions.swift
++++ b/Sources/WerfCore/Sessions.swift
+@@ -37,6 +37,8 @@ public struct SessionFile: Equatable, Sendable {
+     public var name: String?
+     public var state: SessionState
+     public var updated: Date?
++    /// A program started it with `claude -p` or the Agent SDK, so nobody can talk to it (US-18/AC13).
++    public var isFromProgram = false
+ 
+     /// Nothing for a file that is no session that a person can see.
+     public init?(name file: String, _ data: Data) {
+@@ -48,6 +50,8 @@ public struct SessionFile: Equatable, Sendable {
+         id = fields["sessionId"]?.text
+         folder = fields["cwd"]?.text.flatMap(ItemPath.init(absolute:))
+         name = fields["name"]?.text.flatMap { $0.isEmpty ? nil : $0 }
++        // `sdk-cli`, `sdk-ts`, `sdk-py`. Any other word, or none, may be a person's.
++        isFromProgram = fields["entrypoint"]?.text?.hasPrefix("sdk-") == true
+         updated = fields["updatedAt"]?.double.map { Date(timeIntervalSince1970: $0 / 1000) }
+         state =
+             switch fields["status"]?.text {
+@@ -130,6 +134,8 @@ public struct Session: Codable, Equatable, Sendable, Identifiable {
+     public var state = SessionState.unknown
+     public var app: String?
+     public var ended: Date?
++    /// Started by a program: known for its permission and its changes, but not in the list (US-18/AC13).
++    public var isFromProgram: Bool?
+ 
+     public var id: ProcessKey { key }
+ 
+@@ -176,6 +182,8 @@ public struct SessionBook: Equatable, Sendable {
+             if let name = file.name { session.name = name }
+             session.app = app ?? session.app
+             session.ended = nil
++            // Never back: a file that is half written says nothing about it.
++            if file.isFromProgram { session.isFromProgram = true }
+             fileState[key] = file.state
+             sessions[key] = session
+             settle(key)
+@@ -197,9 +205,10 @@ public struct SessionBook: Equatable, Sendable {
+         reported[key] = nil
+     }
+ 
+-    /// Sessions that ended more than a day ago go away.
++    /// Sessions that ended more than a day ago go away; one of a program goes at the next look, when its end was handled.
+     public mutating func forget(now: Date) {
+-        for (key, session) in sessions where session.ended.map({ now.timeIntervalSince($0) > Self.keptAfterEnd }) == true {
++        for (key, session) in sessions {
++            guard let ended = session.ended, now.timeIntervalSince(ended) > (session.isFromProgram == true ? 0 : Self.keptAfterEnd) else { continue }
+             sessions[key] = nil
+         }
+     }
+@@ -242,18 +251,21 @@ public struct SessionBook: Equatable, Sendable {
+     }
+ 
+     /// How many sessions wait for the user: for the next words, or for an answer (AD-17).
+-    public var waiting: Int { sessions.values.count { $0.state == .turn || $0.state == .asks } }
++    public var waiting: Int { shown.count { $0.state == .turn || $0.state == .asks } }
++
++    /// What a person can talk to.
++    private var shown: [Session] { sessions.values.filter { $0.isFromProgram != true } }
+ 
+     /// The list of the sidebar.
+     public var list: [Session] {
+-        sessions.values.sorted { one, other in
++        shown.sorted { one, other in
+             if one.state != other.state { return one.state.rank < other.state.rank }
+             if one.title != other.title { return one.title.localizedStandardCompare(other.title) == .orderedAscending }
+             return one.key.pid < other.key.pid
+         }
+     }
+ 
+-    public var finished: [Session] { sessions.values.filter { $0.ended != nil }.sorted { $0.key.pid < $1.key.pid } }
++    public var finished: [Session] { shown.filter { $0.ended != nil }.sorted { $0.key.pid < $1.key.pid } }
+ }
+ 
+ // MARK: - Who may ask
+diff --git a/Tests/WerfCoreTests/AccessTests.swift b/Tests/WerfCoreTests/AccessTests.swift
+index f9b881e..3330ed0 100644
+--- a/Tests/WerfCoreTests/AccessTests.swift
++++ b/Tests/WerfCoreTests/AccessTests.swift
+@@ -168,6 +168,33 @@ struct SessionBookTests {
+         #expect(later.list.isEmpty)
+     }
+ 
++    @Test("US-18/AC13: a session that a program started is not in the list, not counted and not kept", arguments: ["sdk-cli", "sdk-ts", "sdk-py"])
++    func startedByAProgram(_ entry: String) {
++        var book = SessionBook()
++        let quiet = file(1, #","status":"idle","entrypoint":"\#(entry)""#)
++        // Its hook can report before its file is read.
++        book.take(HookReport(.stop, session: "s1", folder: path("x")), from: one, app: nil, now: now)
++        book.read([(quiet, one, "Tokenotch"), (file(2, #","status":"idle","entrypoint":"cli""#), two, "Warp")], isAlive: { _ in true }, now: now)
++        #expect(book.list.map(\.key) == [two] && book.waiting == 1)
++        // A file that is half written does not bring it back.
++        book.read([(SessionFile(name: "1.json", Data("{".utf8))!, one, nil), (file(2, #","status":"idle""#), two, nil)], isAlive: { _ in true }, now: now)
++        #expect(book.list.map(\.key) == [two])
++        // Its permission and its changes still need it while it lives.
++        #expect(book.sessions[one]?.app == "Tokenotch")
++        book.read([], isAlive: { _ in false }, now: now + 1)
++        #expect(book.list.map(\.key) == [two] && book.finished.map(\.key) == [two])
++        #expect(book.sessions[one]?.ended != nil)
++        book.read([], isAlive: { _ in false }, now: now + 2)
++        #expect(book.sessions[one] == nil && book.sessions[two] != nil)
++    }
++
++    @Test("US-18/AC13: any other start, or none in the file, is in the list", arguments: ["", #","entrypoint":"cli""#, #","entrypoint":"claude-vscode""#, #","entrypoint":7"#])
++    func startedByAPerson(_ more: String) {
++        var book = SessionBook()
++        book.read([(file(1, #","status":"idle""# + more), one, nil)], isAlive: { _ in true }, now: now)
++        #expect(book.list.count == 1)
++    }
++
+     @Test("US-18/AC3: a hook says that a question is open, and when it is not")
+     func questions() {
+         var book = SessionBook()
+diff --git a/Tests/app/sessions.py b/Tests/app/sessions.py
+index e12da8a..a6d736f 100644
+--- a/Tests/app/sessions.py
++++ b/Tests/app/sessions.py
+@@ -63,6 +63,23 @@ def us18_list():
+         until(lambda: "finished" in {s["state"] for s in w.sessions()}, "not finished")  # AC6
+ 
+ 
++def us18_started_by_a_program():
++    with Claude({"Documents/d.txt": ""}) as w:
++        quiet = w.outside("Documents", app="Tokenotch", name="quiet")
++        quiet.status("idle", entrypoint="sdk-cli")
++        until(lambda: not w.sessions(), f"in the list: {w.sessions()}")  # AC13
++        w.do("wait sess.none")
++        mine = w.outside("Documents", name="boat-shed")
++        mine.status("idle", entrypoint="cli")
++        until(lambda: [s["name"] for s in w.sessions()] == ["boat-shed"], f"wrong: {w.sessions()}")
++        quiet.end()
++        mine.end()
++        until(lambda: [(s["name"], s["state"]) for s in w.sessions()] == [("boat-shed", "finished")], f"wrong: {w.sessions()}")
++        w.quit()
++        w.start()
++        equal([s["name"] for s in w.sessions()], ["boat-shed"])
++
++
+ def us18_old_and_unreadable():
+     with Claude({}, {"now": "2026-12-25T12:00:00Z"}) as w:
+         s = w.outside("Documents", name="boat-shed")

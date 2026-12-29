@@ -650,7 +650,7 @@ VoiceOver names the halves `low.left.aria` and `low.right.aria`, and a cross `lo
 
 #### SC12 Claude sessions, a section of the sidebar
 
-- **Purpose:** see which session needs the user.
+- **Purpose:** see which session needs the user. A session that a program started is not in the list (D34).
 - **Reached from:** SC3. Sketch: [window-phase-2.svg](wireframes/window-phase-2.svg).
 
 | Element | Text key | Notes |
