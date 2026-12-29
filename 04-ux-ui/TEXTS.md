@@ -606,6 +606,7 @@ The same 1051 texts as [texts.json](texts.json), with the place where each one i
 | `cmd.split` | Split the Lower Area | Terminal |
 | `cmd.closeHalf` | Close This Half | Terminal |
 | `cmd.stayHere` | Stay in This Folder | Terminal, right-click on a tab |
+| `cmd.renameTab` | Rename Tab | Terminal, right-click on a tab, one bar |
 | `cmd.changes` | What Claude Changed… | Go, right-click on a session |
 | `cmd.takeBackYes` | Take Back Permission | right-click on a session |
 | `menu.terminal` | Terminal | menu bar |
@@ -676,6 +677,7 @@ The same 1051 texts as [texts.json](texts.json), with the place where each one i
 | `low.unsureCopied.one` | Werf cannot see if {session} is ready. The path is copied. | message, also from the boat |
 | `low.programCopied` | {program} runs here. {n} paths are copied. | message |
 | `low.programCopied.one` | {program} runs here. The path is copied. | message |
+| `low.imageOnlyClaude` | An image can be pasted only where Claude runs. | message |
 | `low.ended` | This session has ended. | quiet line in a Claude tab |
 | `low.cannotContinue` | This conversation cannot be continued: Claude Code no longer has it. | quiet line in a Claude tab |
 | `low.claudeTab.asks.aria` | Claude: {folder}, asks you | VoiceOver, a tab with the yellow dot |

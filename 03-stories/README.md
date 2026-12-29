@@ -353,6 +353,25 @@ Approved by Barry (product owner), 29 Dec 2026. From the [security review of 29 
 | WRF-R84 | US-44 (AC5, AC7); US-45 (AC1, AC2, AC3) |
 | WRF-R86 | US-45 (AC4) |
 
+## Names of tabs, and pasting
+
+Asked for by Barry (product owner), 29 Dec 2026 (D36), and built by hand in run 5e. The rules for main and corner criteria are those of phase 1.
+
+| Story | Group | Title | Priority | Main | Corner |
+|---|---|---|---|---|---|
+| [US-54](US-54.md) | Terminal and Claude | Give a tab a name | P2 | 6 | 1 |
+| [US-55](US-55.md) | Terminal and Claude | Paste files and images into a session | P2 | 5 | 0 |
+| 2 stories | | | | 11 | 1 |
+
+| Requirement | Criteria |
+|---|---|
+| WRF-R36 | US-54 (AC6) |
+| WRF-R37 | US-54 (AC3) |
+| WRF-R53 | US-55 (AC1) |
+| WRF-R89 | US-55 (AC2, AC4) |
+| WRF-R118 | US-54 (AC1, AC2, AC3, AC4, AC5, AC6, AC7) |
+| WRF-R119 | US-55 (AC1, AC2, AC3, AC4, AC5) |
+
 ## Build phase 6
 
 Draft, not approved: plugins (ARCHITECTURE.md 8.1, 5.10 and 6.14), from [docs/proposal-plugins.md](../docs/proposal-plugins.md) and the draft of step 1, section 9 (WRF-R100 to WRF-R117, FLOW.20). The rules for main and corner criteria are those of phase 1; "main" here means what that draft says, which is itself not approved yet. D4 is lifted for this phase, and S26 to S35 are accepted (D33, 29 Dec 2026). The findings of the second reader are worked in ([validation/06-r1](../validation/06-r1/worked-in.md)).

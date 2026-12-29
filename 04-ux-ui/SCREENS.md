@@ -618,7 +618,7 @@ While Werf counts, the size so far decides. All six have the same frame, 559 by 
 
 | Element | Text key | Notes |
 |---|---|---|
-| Tabs | the folder name; when a program runs, its name. Claude: `low.claudeTab` | a yellow dot when Claude asks something there, for VoiceOver `low.claudeTab.asks.aria` |
+| Tabs | the user's own name; else the folder name, and when a program runs, its name. Claude: the name of the session, else `low.claudeTab` | a double click types a new name (D36); right-click: `cmd.renameTab`, on a terminal also `cmd.stayHere`. A yellow dot when Claude asks something there, for VoiceOver `low.claudeTab.asks.aria` |
 | Plus behind the tabs | `low.new.aria` | menu: `cmd.newTerminal`, `cmd.newClaude` |
 | Pin on a terminal tab | `low.pin.aria`, `cmd.stayHere` | filled when the tab stays in its folder |
 | Right end | `low.split.aria`, `cmd.split`; with two halves `cmd.closeHalf`; in a Claude tab `low.changes` | "Close This Half" moves its tabs to the other half, so nothing stops |
@@ -645,6 +645,8 @@ VoiceOver names the halves `low.left.aria` and `low.right.aria`, and a cross `lo
 |---|---|---|
 | Drop items on a terminal | 6.7 | the paths stand at the prompt, quoted for the shell, nothing runs; else, while a program runs, copied: `low.programCopied`; a name with a line end: `low.nameCopied` |
 | Drop items on a Claude tab | 6.7 | one path per item at the prompt, nothing is sent; else copied: `low.asksCopied`, `low.nameCopied`, `low.unsureCopied` |
+| Type a name for a tab | I2 `save(window)` | the field stands on the tab with the name selected, `rename.field.aria`. Return or a click elsewhere keeps it, Esc does not; empty gives the automatic name back |
+| Cmd-V in a tab | 6.7 | files as with a drop, text as text, an image only where Claude runs, else `low.imageOnlyClaude` |
 | `cmd.openIn` | macOS | the folder in the external terminal; `low.appMissing` with `low.useOther` |
 | Close a tab with a program | 6.11 | D9; without a program it closes at once. A shell that ends closes its tab. A Claude tab asks only when Claude is working or asks something, as at Quit |
 
