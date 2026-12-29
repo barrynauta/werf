@@ -1,6 +1,6 @@
-# Werf: texts (step 4, build phases 1 to 3)
+# Werf: texts (step 4, build phases 1 to 4)
 
-The same 834 texts as [texts.json](texts.json), with the place where each one is shown. English only. The build takes them from the JSON file, so change both.
+The same 944 texts as [texts.json](texts.json), with the place where each one is shown. English only. The build takes them from the JSON file, so change both.
 
 - `{...}` is filled in by Werf. `{what}` is a name in quotes for one item, else "3 items".
 - A key that ends in `.one` is the form for one, in `.many` for several. A key that ends in `.aria` is read by VoiceOver and not shown.
@@ -1066,3 +1066,138 @@ The same 834 texts as [texts.json](texts.json), with the place where each one is
 | `set.previewLimit` | Download for a preview without asking, up to, in MB | Lists |
 | `set.previewWait` | After staying on a file for, in seconds | Lists |
 | `set.previewFolder` | Ask to go on after, in MB per folder | Lists |
+
+## Phase 4: commands
+
+| Key | Text | Where |
+|---|---|---|
+| `cmd.compare` | Compare the Two Folders | View, one bar; a tick while the marks are in view |
+| `cmd.makeSame` | Make the Same… | View, below Compare, one bar |
+| `cmd.zip` | Zip | File, right-click, one bar |
+| `cmd.unzip` | Unzip | File, right-click on a zip, one bar |
+| `cmd.lensSize` | Lens: Size | View, one bar; a tick while it is on |
+| `cmd.lensAge` | Lens: Age | View, one bar |
+| `cmd.lensGit` | Lens: Git | View, one bar |
+| `action.sync` | Make the Same: {folder} | {action} in the undo texts |
+| `action.zip` | Zip of {what} | {action} in the undo texts |
+| `action.unzip` | Unzip of {what} | {action} in the undo texts |
+
+## Phase 4: Compare and Make the Same
+
+| Key | Text | Where |
+|---|---|---|
+| `cmp.button` | Compare | on the divider |
+| `cmp.button.aria` | These folders look alike: {n} names are the same. Compare them | the button |
+| `cmp.off.aria` | Take the marks away | the button while the marks are in view |
+| `cmp.area.aria` | Differences between the two folders | the marks as an area |
+| `cmp.only` | {name} is only in {folder}. Click to copy it to {other}. | at a mark |
+| `cmp.differs` | {name} is different: {details}. Click to copy it from {folder} to {other}. | at a mark |
+| `cmp.size` | {size} here, {otherSize} there | {details} |
+| `cmp.newer` | newer in {folder} | {details} |
+| `cmp.result` | {n} only on one side, {m} different | status line while the marks are in view |
+| `cmp.same` | No differences. Folders with the same name are compared by name only. | status line |
+| `cmp.names` | Folders with the same name are compared by name only. | status line, second part |
+| `cmp.hidden` | {n} hidden items left out | status line, only when there are any |
+| `cmp.hidden.one` | 1 hidden item left out | status line |
+| `cmp.unread` | {name} could not be compared: {reason}. | message |
+| `cmp.sameFolder` | Both panes show the same folder. | message, for both commands |
+| `sync.title` | Make the same | D16 |
+| `sync.body` | Which folder is right? The other one gets its files, also in subfolders. | D16 |
+| `sync.toRight` | From {left} to {right} | D16, a choice |
+| `sync.toLeft` | From {right} to {left} | D16, a choice |
+| `sync.show` | Show What Changes | D16 |
+| `sync.nothing` | {left} and {right} are the same. There is nothing to do. | message |
+| `sync.inside` | {folder} lies inside the other folder, so they cannot be made the same. | message |
+| `sync.line` | {folder} gets {n} new and {m} changed items | ghost line |
+| `sync.extraStay` | {n} extra items stay | ghost line, with the switch off |
+| `sync.extraStay.one` | 1 extra item stays | ghost line |
+| `sync.extra` | Move extra items to the Trash | switch in the ghost line, off each time |
+| `sync.extraGo` | {n} extra items go to the Trash | ghost line, with the switch on |
+| `sync.extraGo.one` | 1 extra item goes to the Trash | ghost line |
+| `sync.hidden` | {n} of these are hidden | ghost line, only when there are any |
+| `sync.newer` | {n} are newer in {folder} and stay, unless you choose Replace | ghost line |
+| `sync.newer.one` | 1 is newer in {folder} and stays, unless you choose Replace | ghost line |
+| `sync.unread` | {name} cannot be read, so nothing in it changes on either side | ghost line |
+| `sync.sourceGone` | {folder} is gone. Nothing was copied, and nothing went to the Trash. | message |
+| `sync.done` | {folder} is up to date. ⌘Z to undo | message |
+| `ghost.row.goes` | goes to the Trash | behind an extra item |
+| `ghost.row.newer` | newer, stays | behind an item that is newer on the receiving side |
+| `ghost.newer` | {name} is newer in {folder} than the one you copy. | ghost line, warning |
+| `reason.back` | it is in the other folder again | list of D7 |
+
+## Phase 4: zip files
+
+| Key | Text | Where |
+|---|---|---|
+| `zip.readOnly` | A zip is read only. Copy the item out first. | message |
+| `zip.damaged` | {name} is damaged and cannot be opened. | message |
+| `zip.protected` | {name} is protected with a password. Werf cannot open it. Use Open With to choose another app. | message |
+| `zip.gone` | {name} is gone. This is the folder it was in. | message |
+| `zip.outside` | {n} items were left out, because they point outside the zip | D7 |
+| `zip.outside.one` | 1 item was left out, because it points outside the zip | D7 |
+| `zip.larger` | {name} is larger than the zip says, so Werf stopped. | message |
+| `zip.noRoom` | {disk} has no room for this: {size} is needed. | message |
+| `zip.tooLarge` | This item is too large for a preview. Copy it out to open it. | preview |
+| `zip.inside.aria` | {name}, zip file, read only | the last part of the path |
+| `zip.made` | {name} is made. ⌘Z to undo | message |
+| `zip.unpacked` | {name} is unpacked in {folder}. ⌘Z to undo | message |
+| `zip.archive` | Archive | name of a zip with several items |
+| `zip.unread` | No zip is made: {name} cannot be read. | message |
+| `zip.changed` | No zip is made: {name} changed meanwhile. Try again. | message |
+| `zip.missing.title` | {n} items are missing | D17 |
+| `zip.missing.title.one` | 1 item is missing | D17 |
+| `zip.missing.go` | Zip the Others | D17 |
+| `zip.download.title` | Download {size} first? | D17 |
+| `zip.download.body` | {what} must be downloaded for this. | D17 |
+| `zip.download.go` | Download | D17 |
+| `queue.zip` | Zipping {what} | SC6 |
+| `queue.unzip` | Unpacking {what} | SC6 |
+| `boat.zip` | Zip Here | menu of Launch, after Copy Here |
+| `boat.check.zip` | Zip {n} | D10 |
+
+## Phase 4: git, lenses and marks
+
+| Key | Text | Where |
+|---|---|---|
+| `col.git` | Git | column, off at the start |
+| `git.conflict` | Conflict | column, lens |
+| `git.changed` | Changed | column, lens |
+| `git.renamed` | Renamed | column, lens |
+| `git.added` | Added | column, lens |
+| `git.new` | New | column, lens |
+| `git.branch` | Branch {name} | status line |
+| `git.noBranch` | No branch | status line |
+| `git.deleted` | {n} deleted | status line, only when there are any |
+| `git.none` | No repository here | status line |
+| `git.missing` | Git is not installed. Everything else works. | message, once |
+| `git.slow` | Git gave no answer in 10 seconds. | status line |
+| `git.failed` | Git could not read this repository. | status line |
+| `git.cloud` | Werf does not ask git in a cloud drive. | status line |
+| `lens.size` | Size | button in the status line |
+| `lens.age` | Age | button in the status line |
+| `lens.git` | Git | button in the status line |
+| `lens.size.aria` | Size lens: hold to see sizes as bars | button |
+| `lens.age.aria` | Age lens: hold to see what is old | button |
+| `lens.git.aria` | Git lens: hold to see what git says | button |
+| `lens.size.help` | Longer bar, larger item | status line, while the lens is on |
+| `lens.age.help` | More faded, longer ago | status line |
+| `lens.git.help` | What git says about each item | status line |
+| `lens.listOnly` | Lenses work in the list. | status line |
+| `age.today` | today | behind the name, lens Age |
+| `age.days` | {n} days | lens Age |
+| `age.days.one` | 1 day | lens Age |
+| `age.months` | {n} months | lens Age, from 60 days |
+| `age.years` | {n} years | lens Age, from 24 months |
+| `age.future` | in the future | lens Age |
+| `mark.changed.aria` | changed since your last visit | mark at a row |
+| `mark.count` | {n} items changed since your last visit | line above the list, 10 seconds |
+| `mark.now.aria` | is changing now | moving mark |
+| `mark.claude` | Claude is writing | behind the moving mark |
+
+## Phase 4: settings
+
+| Key | Text | Where |
+|---|---|---|
+| `set.compareButton` | Offer Compare when two folders look alike | Lists |
+| `set.changeMarks` | Mark what changed since my last visit | Lists |
+| `set.zipInWerf` | Open a zip in Werf | Lists |

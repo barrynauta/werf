@@ -44,16 +44,17 @@ It has grown into the [requirements](01-requirements/REQUIREMENTS.md).
 
 ## Status
 
-26 Dec 2026: the first two parts of the app are built and in use by the owner. The third part, with the preview, more views, tags, workspaces and themes, is built and tested, and waits for the owner's own check. There is no download yet.
+29 Dec 2026: four parts of the app are built and tested. The last one, with comparing folders, zip files and git, waits for the owner's own check. There is no download yet.
 
 - The requirements, the architecture, the stories and the screens of the first version are approved, see [README-steps.md](README-steps.md).
 - The file manager is built: two panes, tabs, the sidebar, search, and copying, moving, renaming, the Trash, undo and recovery after a crash.
 - The second part is built as well: a boat to collect files on, a terminal below the panes, and Claude Code sessions next to your files. A session can propose a plan that you see as ghost files before anything moves, and what a session changed can be put back. The tests use a stand-in for Claude Code; the owner uses it with real sessions.
 - The third part adds a preview area with a filmstrip, Markdown and code in colour, an Info tab, icons and columns, groups, Finder tags, cloud files that you can keep or remove, workspaces, and four themes.
-- Together they pass 552 of the 553 criteria that can be tested by a machine, with no failed test; the last one is measured by the build itself. Eighteen more are for a person to check. See the [run journal](factory/components/werf/RUN-JOURNAL.md).
-- The code is in [`factory/components/werf/runs/run4b/build`](factory/components/werf/runs/run4b/build). Building it still needs the owner's own signing certificate. That changes with [Werf Practice](docs/proposal-werf-practice.md), a version to try without risk for your files.
+- The fourth part compares two folders and can make them the same, opens zip files as folders, shows git states and words, and marks what changed since your last visit.
+- Together they pass 705 of the 710 criteria in the test suite. One test fails, because it expects a wrong name; two criteria are for a person after all, and one is measured by the build itself. With those two, 24 criteria are for a person to check. See the [run journal](factory/components/werf/RUN-JOURNAL.md).
+- The code is in [`factory/components/werf/runs/run5b/build`](factory/components/werf/runs/run5b/build). Building it still needs the owner's own signing certificate. That changes with [Werf Practice](docs/proposal-werf-practice.md), a version to try without risk for your files.
 - Two weak spots of the first build are repaired: the undo of a copy or move no longer gets lost when the start disk is full, and Werf no longer quits without a question while it empties the Trash.
-- Next: zip files, or Werf Practice; the owner decides.
+- Next: the owner decides. Werf Practice is parked.
 
 Still open: what the ForkLift trial shows to be missing.
 

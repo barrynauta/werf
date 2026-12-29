@@ -61,3 +61,21 @@ What that means:
 - Finder's tags work here too: US-31.
 - I choose how Werf looks: US-32.
 - Werf stays light, private and quiet: US-33.
+
+# Build phase 4 (27 Dec 2026)
+
+**As a** user,
+**I want** the extras that a good file manager has, out of sight until I need them,
+**so that** Werf does the whole job and stays quiet.
+
+What that means:
+
+- Two folders next to each other show where they differ: US-35.
+- A second copy is made right again in one step: US-36.
+- A zip opens like a folder: US-37.
+- Files go into one zip, also from the boat: US-38.
+- A repository shows what git says: US-39.
+- One key shows size, age or git for the whole list: US-40.
+- What changed while I was away is marked for a moment: US-41.
+- The duck stands where there is nothing else: US-42.
+- What is off costs nothing: US-43.

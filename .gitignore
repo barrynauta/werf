@@ -6,3 +6,5 @@ factory/components/werf/runs/run*/report/security/*/*grep.json
 factory/components/werf/runs/run*/report/security/*/gitleaks.json
 # Part of the app: the file that tells Claude Code about WerfLink. Many people ignore this name everywhere.
 !factory/components/werf/runs/*/build/Sources/**/.mcp.json
+# A copy of the git of Xcode, for the test Mac. Not ours to publish.
+factory/components/werf/runs/*/tests/support/fixtures/git-bin/git

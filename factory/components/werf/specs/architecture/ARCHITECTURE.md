@@ -521,6 +521,8 @@ State folder, on this Mac only, not a part of a restore: `~/Library/Application 
 
 At every start, before the window can be used, Werf removes from `versions/` every copy that `changes.jsonl` does not name and everything past its age, and empties `preview/`. While it runs, it checks the ages once an hour.
 
+Phase 4. New settings in `settings.json`: `compareButton`, `changeMarks`, `zipInWerf`, all true at the start. The column `git` is kept per folder in `folders.json` as every column. The marks of WRF-R75 use `lastVisit` there; what Werf itself changed is kept beside it as `own`, a list of at most 200 names with their dates, emptied at the next visit. A pane inside a zip is saved in `window.json` as the folder that holds the zip, with the zip selected. New kinds in the log: `sync`, `compare`, `zipOpen` and `git`; new codes: `zipDamaged`, `zipProtected`, `zipUnsafe` and, for `security`, `accessRefused`.
+
 ### 5.4 Tools for Claude (I4)
 
 WerfLink speaks MCP over standard input and output. These seven tools are the whole list (WRF-R83); any other call gets `notPermittedAction`.
@@ -624,7 +626,7 @@ Each is one type behind one protocol, so that a format change breaks one place (
 | Finder's favorites | S1; read again on a file event | last good list |
 | Recent documents | Spotlight, last used date (Q26); recent folders from Werf's own history (A8) | section is empty and says so |
 | Claude sessions | only `~/.claude/sessions/<pid>.json` (S6); never the `.key` files next to them. Only `interactive` and `bg`, only when the process lives; a session with another Claude Code process above it is left out. Used fields: `pid`, `sessionId`, `cwd`, `kind`, `status`, `updatedAt` (milliseconds), and `name` and `waitingFor` when they are there. The app of a session is the nearest process above it that belongs to an app bundle, else the parent process | `unknown`, and the hook reports still work |
-| git | `git status --porcelain=v2 -z`, without optional locks, with the file monitor and hooks switched off by option; only when the column or lens is on; 10 s. Never in a cloud drive, because there it downloaded online only files (tested, 9.2). Elsewhere WerfLink starts it with the download of online only files switched off, a macOS setting per process | status is empty with a reason |
+| git | `git status --porcelain=v2 --branch -z`, without optional locks, with the file monitor, hooks and filters switched off by option (6.10); only when the column or lens is on; 10 s. Never in a cloud drive, because there it downloaded online only files (tested, 9.2). Elsewhere WerfLink starts it with the download of online only files switched off, a macOS setting per process | status is empty with a reason |
 | Finding files | Spotlight through macOS, limited to the open folder or to the whole Mac; at most 200 results, the rest counted; 10 s. Typed text goes in as data, never as a piece of query language (D7). Whether a disk is indexed is asked per disk (`mdutil -s`); a folder that the user keeps out of Spotlight looks the same as "nothing found" | says so |
 | Cloud state | S3; whether a file is completely in the cloud comes from macOS too (`isUbiquitousItemUploaded`, 9.2) | shown as an ordinary file |
 | Keep offline, remove download | the calls of macOS for a file in a cloud drive, the same for every drive. Remove download is grey until the file is completely in the cloud. Macs have no public way to pin a file for good: Werf downloads it, remembers it (5.3), and downloads it again when it sees that the drive took it away while its folder is in view. "Remove Download" also ends the keeping; "Stop Keeping Offline" ends only the keeping, and the file stays on this Mac | the action says why it failed; the file is unchanged |
@@ -693,6 +695,8 @@ Fingerprints are in the plan as `fingerprint` and `targetFingerprint`. `showGhos
 **Points.** Every change on disk and every flushed journal line is one call, numbered from 1 in the order they happen; the test program does one item at a time, so the same plan on the same files has the same numbers. `--trace` prints one line per call: `{"type":"call","n":3,"call":"copy","path":"right/.werf-6f1c-1.partial","bytes":104857600}`. The names are `journal`, `makeFolder`, `makeFile`, `clone`, `copy`, `place`, `rename`, `trash`, `untrash`, `delete`, `setTags`. A point is `<n>`, right after call n (`0` is before the first), or `<n>+<bytes>`, inside copy n after that many bytes of it. At `--stop-after` the process ends itself with the signal KILL, so nothing is cleaned up or flushed. A point that does not exist is wrong use, and nothing runs.
 
 **Exit codes.** 0: done, also when items were skipped and are listed. 1: refused, cancelled, or at least one item failed. 2: wrong use. 137: stopped by `--stop-after`. Outside `session` a run that pauses on a full disk is cancelled and ends with 1; inside `session` it stays paused and waits. `session` ends with 0 when every line was understood.
+
+**Phase 4.** `compare <left> <right>` prints one line per name that is not equal, and one with the counts: `{"type":"difference","name":"a.txt","what":"onlyLeft"}`; `what` is `onlyLeft`, `onlyRight`, `differs` (with `newer`: `left`, `right` or `same`) or `unread`. New values of `action`: `sync` with `from`, `to` and `extras` (false when left out); `zip` with `items` and `to`; `extract` with `zip`, `items` (names in the zip, or null for "Unzip") and `to`. They give a plan, and `run` runs it. In a plan of a sync a step also has `why`: `new`, `changed`, `newerThere` or `extra`. New names of calls: `zipWrite` and `extract`, with `bytes`, so `--stop-after` and `pauseAt` work inside them.
 
 ### 5.9 Test build of the app (I9)
 
@@ -901,6 +905,37 @@ A button with a fixed text has its text key as identifier, as above, in the half
 
 Rows that are scrolled out of view may be missing from the accessibility interface. A test then scrolls, or asks the state for the number of rows.
 
+Phase 4. In `test.json`:
+
+| Field | Means | Left out |
+|---|---|---|
+| `programs.git` | path of the git to use, also a stand-in, or null: not installed | the git of the Mac |
+| `unreadable` | paths whose size and date cannot be read; for a folder, its list | none |
+| `noCaseDisks` | names of disks that do not tell capitals apart, before what macOS says | what macOS says |
+| `reduceMotion` | what macOS says about "Reduce motion" | the state of the Mac |
+
+`speed` also holds the making and unpacking of a zip. New lines in `seen.jsonl`: `{"seen":"git","folder":"..."}` for every start of git, and the times `compared` and `zipShown`. The state also has:
+
+```json
+{ "compare": { "offered": true, "on": true, "hidden": 0,
+    "marks": [ { "name": "a.txt", "what": "onlyLeft", "y": 212, "line": false } ] },
+  "sync": { "from": "/x/home/A", "to": "/x/home/B", "extras": false,
+    "new": 1, "changed": 1, "extra": 1, "newer": 0, "hidden": 0, "unread": [] },
+  "lens": { "name": "size", "stays": false },
+  "git": { "branch": "main", "deleted": 0, "why": null },
+  "duck": ["left"] }
+```
+
+`compare` and `lens` are null when off, `sync` without such a plan. `why` is `none`, `missing`, `slow`, `failed` or `cloud`. `duck` holds `left`, `right`, `queue` and `status`, where one is drawn. Each entry of `panes.*` also has `zip` (null, or the path of the zip that is open; `folder` is then the place in it), `changedCount`, and `marks`: per row in view `{"name", "changed", "now", "claude", "git", "bar", "age", "strength"}`, `bar` from 0 to 1, `strength` in percent.
+
+| Identifier | Element |
+|---|---|
+| `compare.button`, `compare.mark:<name>`, `compare.text` | the button on the divider, a mark, the text at a mark |
+| `sync.toLeft`, `sync.toRight`, `sync.extra` | the two directions of D16, the switch in the ghost line |
+| `lens:<name>` | a button in the status line: `size`, `age` or `git` |
+| `git`, `mark` | parts inside a row: the word, the dot |
+| `context:cmd.zip`, `context:cmd.unzip`, `boat.zip` | the actions |
+
 ## 6. Mechanisms
 
 ### 6.1 One path for every file change
@@ -1015,6 +1050,16 @@ The changes view shows the differences of a text file line by line. The core wor
 
 Quick Look gives previews and thumbnails. Before any call Werf checks the cloud state; for an online only file it asks for the file's icon, not a thumbnail. Markdown is drawn as text by Werf itself: pictures from the web are not loaded and HTML is shown as text, so a preview sends nothing (WRF-R53). An SVG picture is drawn by Werf with `NSImage`, never by Quick Look, which loaded a picture and a style from the web for one (tested on 26 Dec 2026, 9.2); that holds for its thumbnail too. A web page file and a mail file are shown as text by Werf: Quick Look loaded parts of a web page from the web, and for a mail it is not certain (tested, 9.2). Code is coloured up to 1 MB; larger files are shown plain. Zip entries are unpacked to `preview/` (5.3) for the preview, up to 100 MB; a path that points out of the zip is refused.
 
+**Zip files, phase 4.** One type of Werf stands before ZIPFoundation 0.9.21, with these rules (tested, 9.2):
+
+- The package skips protected items and ends its list there without an error. So Werf first reads the number of items and the flags in the directory of the zip itself. One protected item makes the whole zip `zipProtected`; another number than the list gives makes it `zipDamaged`.
+- The package takes the dates of a zip as UTC. A zip holds the time on the clock of the Mac that made it, so Werf reads them in the zone of this Mac, and writes them so.
+- The package gives names as they stand in the zip, also `../` and whole paths. Werf refuses a name with a part `..`, one that starts with `/`, and a link whose target lies outside the new folder. It makes a link last, and never writes through one.
+- `__MACOSX` and `._name` are left out. The right to run a program is kept.
+- Making a zip writes to a temporary name and checks the fingerprint of every source at the end; then it gets its name (6.2). "Unzip" does the same with a folder, which appears when it is complete. Undo removes only what is unchanged.
+
+**Making folders the same, phase 4.** The planner reads both trees first, without following links, and matches names by the rule of the receiving disk (capitals, and one Unicode form). At Enter it checks that the source folder is still the same one on the same disk; if not, nothing runs. An extra item goes to the Trash only if just before that the source folder can be read and still has no item with that name. A folder that could not be read is left alone on both sides. Extra items go last, after all copies have succeeded or were listed.
+
 ### 6.9 Clock, secrets, log, entitlements
 
 | Rule | Applied as |
@@ -1049,7 +1094,10 @@ Security events are logged with a code: call refused, permission given or taken 
 | A zip holds a path or a link that points out of it | refused, for the preview and for copying out |
 | A session puts a private file on the stack between the user's own items | it is named before every stack action, and the user can leave it out (WRF-R26) |
 | A session or another program puts an address or a program in `workspaces.json` | an address that does not start with http:// or https:// is never opened and shows as missing. Werf keeps a fingerprint (SHA-256) of the target of every pinned item that the user added in Werf, in `access.json`. An item without one opens only after D15, which shows its whole path or address; "Open All" then asks for each such item in one list, however few items there are |
-| A repository's settings make git run a program | file monitor and hooks off; see section 9 |
+| A repository's settings make git run a program | per call: `core.fsmonitor=false`, `core.hooksPath=/dev/null`, and for every filter in the settings an empty `clean` and `process` and `required=false`. The names are read first with `git config --name-only --includes -z --get-regexp '^filter\.'`, which runs nothing (tested, 9.2) |
+| A zip lies about the size of an item | unpacking stops at the size that the zip names, and the partial file goes |
+| An item from a downloaded zip starts without a check of macOS | the quarantine mark of the zip goes on everything that comes out of it, also for a preview |
+| A link on the receiving side of a sync leads elsewhere | it is a clash; nothing is written or moved to the Trash through it |
 
 ### 6.11 Closing and quitting (A13, D8)
 
@@ -1169,7 +1217,7 @@ Menu items, window areas and the parts of the one bar appear with the phase that
 - The copy before a change is made before Claude Code asks for permission. What the user changes while that question is open can show as a change of the session. Putting back shows ghost files first, and the version that is replaced goes to the Trash.
 - The connection reads Claude Code's process, signature and files. An update of Claude Code can break this; then sessions show as `unknown` or must be allowed by hand. Check it after each update.
 - Without a safe rename (some network disks and formats), another program can take a name in the short moment between check and rename.
-- git can run a filter program that a repository's own settings name. Werf switches off what can be switched off, and asks git only when the column or lens is on.
+- git runs no program that a repository's own settings name (6.10). A side effect: a file that such a filter handles, as with git LFS, can say Changed after its date changed, while git in a terminal says nothing.
 - "Delete now" removes the item, not copies that backups or cloud drives keep. Emptying the Trash in Finder does not remove Werf's earlier versions, and neither does a final delete of an item that was renamed and then saved by another program; the 7 days do.
 - Whether VoiceOver can read the terminal, and how much memory it uses after days, is not known yet.
 - The way to start a program without Werf's access (A3) uses a macOS function that Apple does not document, though large projects such as LLVM's debugger and Chromium use it.
@@ -1215,6 +1263,14 @@ Checks on 23 Dec 2026, with made-up files, except T2, which read the existing qm
 | Remove download before the file is completely in the cloud, on Dropbox, iCloud Drive and Google Drive | S16, WRF-R20 | macOS refuses (error 512), and the state said so beforehand |
 | Remove download, then download again, 1.5 MB, on Dropbox and iCloud Drive | S16, WRF-R20 | works; back after 1.1 and 0.4 s |
 | The same on Google Drive | S16, WRF-R20 | the file was not in the cloud after 60 s, because the app of the drive was not running. The rule above keeps the action grey then |
+
+**Results for phase 4**, 27 Dec 2026, with made-up files.
+
+| Test | Source | Result |
+|---|---|---|
+| ZIPFoundation 0.9.21: Swift 6 mode, 20,000 names | ADR-002 | builds; 50 ms |
+| The same: a protected item, dates, unsafe names, a wrong size, two equal names | 6.8, 6.10 | a protected item ends the list without an error; dates are taken as UTC; unsafe names come unchanged. The rules of 6.8 cover all three. A wrong size can be stopped, and equal names both come |
+| `git status` in a repository that names programs for the file monitor, a hook and a filter | 5.7, 6.10 | plain git ran the first two, and git with only those two switched off ran the filter. With all options of 6.10 none ran. The reading left `.git` unchanged |
 
 **Not tested.** Until a test has a result, Werf uses the last column (D17).
 

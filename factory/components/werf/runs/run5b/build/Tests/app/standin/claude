@@ -1,0 +1,173 @@
+#!/usr/bin/python3 -B
+"""A stand-in for Claude Code (ARCHITECTURE 5.9). It does what the test writes in its `do` file, and
+says what happened in its `said` file. It never talks to anything but the WerfLink of the test."""
+import json, os, pathlib, select, subprocess, sys, threading, time
+
+root = pathlib.Path(os.environ["WERF_TEST_FOLDER"])
+words = sys.argv[1:]
+if words[:1] == ["plugin"]:
+    with open(root / "plugin.jsonl", "a") as file:
+        file.write(json.dumps(words) + "\n")
+    answers = root / "plugin.answers"
+    codes = json.loads(answers.read_text()) if answers.exists() else {}
+    code = codes.get(" ".join(words[1:3]), codes.get(words[1], 0))
+    if code == "silent":
+        time.sleep(300)
+    sys.exit(code)
+
+
+def option(name):
+    return words[words.index(name) + 1] if name in words else None
+
+
+pid = os.getpid()
+place = root / f"claude/{pid}"
+place.mkdir(parents=True)
+resumed = option("--resume")
+if resumed in (root / "unknown").read_text().split() if (root / "unknown").exists() else False:
+    print("No conversation found with session ID", resumed)
+    sys.exit(1)
+now = {"sessionId": resumed or option("--session-id") or f"s-{pid}", "status": "idle"}
+if os.environ.get("CLAUDE_TEST_NAME"):
+    now["name"] = os.environ["CLAUDE_TEST_NAME"]
+folder = os.getcwd()
+link = os.environ["CLAUDE_TEST_LINK"]
+lock = threading.Lock()
+(place / "start.json").write_text(json.dumps({"words": words, "cwd": folder, "env": dict(os.environ)}))
+
+
+def say(**fields):
+    with lock, open(place / "said", "a") as file:
+        file.write(json.dumps(fields) + "\n")
+
+
+def session_file():
+    sessions = pathlib.Path(os.environ["CLAUDE_TEST_SESSIONS"])
+    sessions.mkdir(exist_ok=True)
+    new = sessions / f".{pid}.new"
+    fields = {"pid": pid, "cwd": folder, "kind": "interactive", "updatedAt": int(time.time() * 1000), **now}
+    new.write_text(json.dumps(fields))
+    new.rename(sessions / f"{pid}.json")
+
+
+def hook(event, **more):
+    report = {"hook_event_name": event, "session_id": now["sessionId"], "cwd": folder, **more}
+    start = time.time()
+    child = subprocess.run([link, "hook"], input=json.dumps(report), text=True, capture_output=True)
+    return {"code": child.returncode, "out": child.stdout, "seconds": time.time() - start}
+
+
+class Tools:
+    """The MCP server of Werf, started with the first call."""
+
+    def __init__(self):
+        self.child, self.number, self.waiting = None, 0, {}
+
+    def send(self, **message):
+        self.child.stdin.write(json.dumps({"jsonrpc": "2.0", **message}) + "\n")
+        self.child.stdin.flush()
+
+    def start(self):
+        env = {**os.environ, "CLAUDE_CODE_SESSION_ID": now["sessionId"]}
+        self.child = subprocess.Popen([link, "mcp"], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, env=env)
+        self.send(id=0, method="initialize", params={
+            "protocolVersion": "2025-06-18", "capabilities": {}, "clientInfo": {"name": "stand-in", "version": "1"}})
+        self.child.stdout.readline()
+        self.send(method="notifications/initialized")
+        threading.Thread(target=self.read, daemon=True).start()
+
+    def read(self):
+        for line in self.child.stdout:
+            message = json.loads(line)
+            if message.get("id") in self.waiting:
+                self.waiting.pop(message["id"])(message)
+
+    def call(self, name, given, done):
+        if not self.child:
+            self.start()
+        self.number += 1
+        self.waiting[self.number] = done
+        self.send(id=self.number, method="tools/call", params={"name": name, "arguments": given})
+        return self.number
+
+
+tools = Tools()
+
+
+def act(line):
+    do, number = line.pop("do"), line.pop("id")
+    if do == "status":
+        now.pop("waitingFor", None)
+        now.update(line)
+        session_file()
+        say(id=number)
+    elif do == "clear":
+        hook("SessionEnd", reason="clear")
+        now["sessionId"] = line["session"]
+        hook("SessionStart", source="clear")
+        session_file()
+        say(id=number)
+    elif do == "hook":
+        say(id=number, **hook(**line))
+    elif do == "edit":
+        report = {"tool_name": "Write", "tool_input": {"file_path": line["file"]}, "tool_use_id": f"t{number}"}
+        first = hook("PreToolUse", **report)
+        pathlib.Path(line["file"]).write_text(line["text"])
+        hook("PostToolUse", **report)
+        say(id=number, **first)
+    elif do == "bash":
+        report = {"tool_name": "Bash", "tool_input": {"command": line["command"]}, "tool_use_id": f"t{number}"}
+        first = hook("PreToolUse", **report)
+        subprocess.run(["/bin/sh", "-c", line["command"]], cwd=folder)
+        last = hook("PostToolUse", **report)
+        say(id=number, before=first["seconds"], after=last["seconds"])
+    elif do == "tool":
+        def done(message):
+            result = message.get("result", {})
+            text = "".join(part.get("text", "") for part in result.get("content", []))
+            say(id=number, text=text, isError=result.get("isError", False), raw=message.get("error"))
+        call = tools.call(line["name"], line["input"], done)
+        say(call=call, of=number)
+    elif do == "stop":
+        tools.send(method="notifications/cancelled", params={"requestId": line["call"], "reason": "the user"})
+        say(id=number)
+    elif do == "print":
+        sys.stdout.write(line["text"])
+        sys.stdout.flush()
+        say(id=number)
+    elif do == "exit":
+        say(id=number)
+        (pathlib.Path(os.environ["CLAUDE_TEST_SESSIONS"]) / f"{pid}.json").unlink(missing_ok=True)
+        os._exit(line.get("code", 0))
+
+
+has_terminal = sys.stdin.isatty()
+if has_terminal:
+    import tty
+    tty.setraw(0)
+    sys.stdout.write("\x1b[?2004hStand-in for Claude\r\n> ")
+    sys.stdout.flush()
+if not os.environ.get("CLAUDE_TEST_SLOW"):
+    hook("SessionStart", source="resume" if resumed else "startup")
+    session_file()
+say(ready=True)
+offset = 0
+while True:
+    if has_terminal and select.select([0], [], [], 0.02)[0]:
+        typed = os.read(0, 65536)
+        if not typed:
+            break
+        with open(place / "typed", "ab") as file:
+            file.write(typed)
+        sys.stdout.write(typed.decode(errors="replace").replace("\x1b[200~", "").replace("\x1b[201~", ""))
+        sys.stdout.flush()
+    elif not has_terminal:
+        time.sleep(0.02)
+        if os.getppid() == 1:
+            break
+    if (place / "do").exists():
+        text = (place / "do").read_text()
+        whole = text[:text.rfind("\n") + 1]
+        for line in whole[offset:].splitlines():
+            threading.Thread(target=act, args=(json.loads(line),), daemon=True).start() if '"tool"' not in line else act(json.loads(line))
+        offset = len(whole)
