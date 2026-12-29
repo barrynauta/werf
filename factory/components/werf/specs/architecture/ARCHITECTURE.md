@@ -4,6 +4,8 @@ Status: approved by Barry (architect), 23 Dec 2026, with D15 to D22. Drafted by 
 
 Traces to: WRF-R01 to WRF-R92 and FLOW.01 to FLOW.19 (section 10), decisions D1 to D22, ADR-001 and ADR-002 (accepted).
 
+**Phase 6, plugins: approved by Barry (architect), 29 Dec 2026, with D33.** Sections 5.10 and 6.14, and the rows and paragraphs marked "phase 6", trace to WRF-R100 to WRF-R117 and FLOW.20 of step 1 (section 9). Its open choices are A18 to A21.
+
 Baseline applied: STD-01, STD-03, STD-04, STD-06 to STD-14.
 
 **The design in short.** Werf is one Mac app on a core that can be tested without a window. Every change to a file, whoever asks for it, becomes a plan and takes one path: plan, ghost files when needed, the user's Enter, queue, journal, undo. Claude talks to Werf through a small helper inside the app, can look and propose, and has no way to say yes.
@@ -37,6 +39,7 @@ flowchart LR
 | Warp, Terminal, iTerm | a folder that Werf opens there | no | Werf offers another one |
 | git | status, read only | no | column or lens says so |
 | Time Machine, git or sync | Werf's data folder | yes, a restore or a sync | nothing changes |
+| Plugins (phase 6) | the items that Werf sends them; their answers (5.10) | no: Werf starts and ends them | that plugin is broken, changed or suspended; everything else works |
 
 ## 2. Parts
 
@@ -58,7 +61,7 @@ flowchart TB
   link[WerfLink] -. local socket .-> app
 ```
 
-Inside the core each area is one Swift actor or value type: `Planner`, `OperationQueue`, `Journal`, `UndoStack`, `ChangeStore`, `SessionBook`, `UserData`. State for the window lives on the main actor; everything slow runs off it (NAT-03).
+Inside the core each area is one Swift actor or value type: `Planner`, `OperationQueue`, `Journal`, `UndoStack`, `ChangeStore`, `SessionBook`, `UserData`, and in phase 6 `PluginBook` (6.14). WerfSystem gets `PluginHost` in phase 6. A plugin is a separate program that Werf starts; it is not a part of Werf (draft). State for the window lives on the main actor; everything slow runs off it (NAT-03).
 
 ## 3. Domain model and state model
 
@@ -75,7 +78,7 @@ This table is the glossary (DDD-01 to DDD-04). Identity is the key by which outs
 | Pinned item | a pointer in a workspace; nothing is copied | uuid | path or web address, own note |
 | Folder memory | view, details, sort order, grouping and last visit of a folder | folder path | as named |
 | Stack item | a pointer to an item | path | added at, added by (`user`, `claude`) |
-| Plan | a proposed set of steps | uuid | origin (`user`, `sync`, `divider`, `putBack`, `request`, `recipe`, `session`), steps, state |
+| Plan | a proposed set of steps | uuid | origin (`user`, `sync`, `divider`, `putBack`, `request`, `recipe`, `session`, and in phase 6 `plugin`), steps, state |
 | Step | one change in a plan | number in the plan | kind, source, target, fingerprint of the source and, at a clash, of the item in the target; clash, choice |
 | Run | an accepted plan in the queue | the plan's uuid | items, progress, state |
 | Undo step | how to reverse one run | the run's uuid | reverse steps with fingerprints |
@@ -83,12 +86,13 @@ This table is the glossary (DDD-01 to DDD-04). Identity is the key by which outs
 | Change | one item that a session changed | uuid | session, path, old place, kind, certainty (`reported`, `probably`), version id or place in the Trash, state |
 | Earlier version | the kept copy of an item from before a change | uuid | original path, fingerprint, size, date |
 | Content permission | the user's yes to read contents | folder path | given at |
+| Plugin (phase 6) | a separate program that Werf starts (6.14) | its id | manifest, fingerprints, level, contents, state, faults |
 
 Value sets, the same in core, files and tools:
 
 | Set | Values |
 |---|---|
-| Step kind | `copy`, `move`, `rename`, `makeFolder`, `trash`; and for the user only `deleteNow`, `emptyTrash`, `duplicate`, `makeFile`, `zip`, `extract`, `setTags` |
+| Step kind | `copy`, `move`, `rename`, `makeFolder`, `trash`; and for the user only `deleteNow`, `emptyTrash`, `duplicate`, `makeFile`, `zip`, `extract`, `setTags`; and for plans of a plugin only `place` (phase 6, 5.10) |
 | Choice at a clash | `replace`, `skip`, `keepBoth`, `merge` (two folders). "Compare" opens both items and leaves the choice open |
 | Run item state | `pending`, `running`, `done`, `skipped`, `failed`, `cancelled` |
 | Session state | `working`, `turn` (your turn), `asks` (a question is open), `finished`, `unknown` |
@@ -382,6 +386,7 @@ sequenceDiagram
 | FLOW.16 | Each action is a small plan | 4.1 |
 | FLOW.17 | Look and propose | 4.3, 4.4 |
 | FLOW.18 | Record, then a plan with origin `putBack` | 4.5, 4.1 |
+| FLOW.20 (phase 6) | PluginHost reads the folders; PluginBook keeps the yes; a call starts the plugin; PluginBook checks the answer and makes a plan with origin `plugin`; ghost files, queue, journal, undo | 6.14, 4.1 |
 
 ### 4.10 Every failure exit
 
@@ -413,6 +418,12 @@ The core returns one closed set of errors; the texts come in step 4. No error le
 | `werfNotRunning`, `notAllowed`, `notPermittedAction`, `notConnected` | FLOW.17 | clear answer to the session; Werf offers to set up the connection |
 | `changedSince` | FLOW.15, FLOW.17, FLOW.18 | plans: item skipped and listed; put back: both versions shown, user chooses |
 | `noEarlierVersion` | FLOW.18 | item says so and why |
+| `pluginBroken` (with the reason: `noManifest`, `badManifest`, `noProgram`, `badKind`, `sameId`, `newer`, `badWrites`) | FLOW.20 | listed as broken with the reason; nothing of it starts (phase 6) |
+| `pluginChanged` | FLOW.20 | does not start; waits for a new yes, and Werf says so |
+| `noSandbox` | FLOW.20 | no plugin starts, and the Plugins tab says why |
+| `pluginCrash`, `pluginTime`, `pluginLarge`, `pluginForm`, `pluginRule`, `pluginMemory`, `pluginDisk` | FLOW.20 | process ended; a message names the plugin and the fault; nothing in the panes changes; a fresh folder is removed |
+| `pluginSuspended` | FLOW.20 | at the third fault in 10 minutes; its parts go, a notice says so, until the user switches it on |
+| `tooManyItems` | FLOW.20 | more than 5,000 items: nothing is sent, and Werf says so |
 
 ## 5. Interfaces
 
@@ -427,6 +438,7 @@ The core returns one closed set of errors; the texts come in step 4. No error le
 | I7 | readers of other programs | WerfSystem and git, Spotlight, Finder's lists, Claude Code's files | 5.7 | existing |
 | I8 | test program | the factory and the core | 5.8 | new (A5) |
 | I9 | test build of the app | the factory and the app | 5.9 | new |
+| I10 | MCP over standard input and output, with the Werf profile | PluginHost and a plugin | 5.10 | new, on the MCP standard (phase 6) |
 
 ### 5.1 File system protocol (I1)
 
@@ -698,6 +710,18 @@ Fingerprints are in the plan as `fingerprint` and `targetFingerprint`. `showGhos
 
 **Phase 4.** `compare <left> <right>` prints one line per name that is not equal, and one with the counts: `{"type":"difference","name":"a.txt","what":"onlyLeft"}`; `what` is `onlyLeft`, `onlyRight`, `differs` (with `newer`: `left`, `right` or `same`) or `unread`. New values of `action`: `sync` with `from`, `to` and `extras` (false when left out); `zip` with `items` and `to`; `extract` with `zip`, `items` (names in the zip, or null for "Unzip") and `to`. They give a plan, and `run` runs it. In a plan of a sync a step also has `why`: `new`, `changed`, `newerThere` or `extra`. New names of calls: `zipWrite` and `extract`, with `bytes`, so `--stop-after` and `pauseAt` work inside them.
 
+**Phase 6.** The test program gets the command group `plugin`, with the plugins folder and `plugins.json` inside `state/`:
+
+| Command | Does |
+|---|---|
+| `plugin list` | reads the plugins folder and prints per plugin its state, kinds, level and fingerprints, or why it is broken |
+| `plugin approve <id>`, `plugin take-back <id>`, `plugin on <id>`, `plugin off <id>` | changes the yes and the state, as the Plugins tab does; exists only here, never in a release app |
+| `plugin check <id> <tool> <request.json> <answer.json>` | checks an answer against its form and the rules of 5.10 for that request, and prints the plan with origin `plugin`, or the refusal with its code. Starts nothing |
+| `plugin call <id> <tool> <request.json> [--profile-out <file>]` | starts the plugin through PluginHost with its level, its limits and its profile, and prints its answer, the plan that it gives, or its fault. `--profile-out` keeps a copy of the profile for the test |
+| `plugin profile <id> <request.json>` | prints the profile that a start for this request would use, and starts nothing |
+
+`session` also takes `{"do":"pluginCall","plugin":"<id>","tool":"...","request":{...}}`, so that the faults count over several lines and `--now` moves the 10 minutes. Paths in a request are relative to `--root`, as everywhere in 5.8; the plugin itself gets them absolute. Exit codes as above: 1 also for a fault or a refused answer.
+
 ### 5.9 Test build of the app (I9)
 
 The suite drives a second app, `WerfTest.app`, made from the same source with the compile flag `WERF_TEST`. Everything of this section exists only there. The release app `Werf.app` holds none of it, and a check of the build searches its program for the names below (OWT-A02). `WerfTest.app` has its own bundle id, `be.nauta.werf.test`, and the same local signature.
@@ -936,6 +960,177 @@ Phase 4. In `test.json`:
 | `git`, `mark` | parts inside a row: the word, the dot |
 | `context:cmd.zip`, `context:cmd.unzip`, `boat.zip` | the actions |
 
+Phase 6 (A21). In `test.json`:
+
+| Field | Means | Left out |
+|---|---|---|
+| `sandbox` | `false`: Werf acts as if `/usr/bin/sandbox-exec` is missing, so no plugin starts | what the Mac has |
+| `pluginTimes` | seconds in place of the limits of 5.10: `{"column": 2, "preview": 5, "source": 10, "action": 60, "idle": 30, "check": 5}`; each may be left out | the limits of 5.10 |
+| `programs.qmd` | path of the stand-in for qmd, for qmd Search | qmd is not installed |
+
+The plugins folder is `<test folder>/state/plugins`, as 5.3 gives it. A test that needs a plugin of the repository (5.10) puts it there with that plugin's own install step. The 10 minutes of the faults follow `now`; the times of `pluginTimes` are real.
+
+**The made-up plugin** belongs to the test, as the stand-in for Claude Code does. It is one program, in any language, with a manifest that the test writes. It speaks the protocol of 5.10 and does what its arguments say:
+
+| Argument | Does |
+|---|---|
+| `--answers <file>` | answers each tool with the answer that this file gives for it, as it stands, also when it is wrong |
+| `--crash-after <n>` | ends itself with the signal KILL during call n |
+| `--hang` | reads every call and never answers |
+| `--slow <s>` | waits s seconds before each answer |
+| `--leak <MB>` | grows by that many MB a second while it runs |
+| `--large <MB>` | answers with a text of that size |
+| `--callback` | sends Werf a request (`sampling/createMessage`, then `roots/list`) before it answers, and notes what came back |
+| `--extra-tool <name>` | lists one more tool, which writes a mark file in its data folder when it is called |
+| `--probe` | tries each check of the trial (`trial/plugin-sandbox/probe.py`) on the paths in its arguments, and writes `probe.json` in its own data folder: per check `ok` or `denied`, never contents |
+| `--log-calls` | writes per call the tool and the paths it got to `calls.jsonl` in its own data folder |
+| `--fork` | starts a copy of itself that keeps running and writes a mark file in the data folder each second; `probe.json` says whether the start was refused |
+| `--fill <MB>` | writes that many MB a second into its own data folder, or into the fresh folder with `--fill-fresh` |
+
+The test reads `probe.json` and `calls.jsonl` in `<test folder>/state/plugin-data/<id>/`. A stand-in for qmd is a program that answers the search of qmd Search with a fixed list of paths.
+
+New lines in `seen.jsonl`:
+
+| Line | When |
+|---|---|
+| `{"seen":"pluginStarted","plugin":"x","pid":4711,"level":"contained","sandboxed":true}` | a plugin process starts |
+| `{"seen":"pluginCall","plugin":"x","tool":"werf.column.type","items":200,"ms":40}` | a call ends, with or without a fault |
+| `{"seen":"pluginEnded","plugin":"x","why":"idle"}` | a process ends; `why` is `idle`, `answered` (started for one call, A18), `off`, `fault` or `quit` |
+| `{"seen":"pluginFault","plugin":"x","code":"pluginTime"}` | a fault, with a code of 4.10 |
+
+The state also has:
+
+```json
+{ "plugins": { "on": true, "sandbox": true, "timers": 0, "watches": 0,
+    "list": [ { "id": "rename-pattern", "state": "waiting", "why": null,
+      "level": "contained", "contents": false, "running": false, "pid": null,
+      "memoryMB": null, "faults": 0 } ] } }
+```
+
+`state` is `waiting`, `on`, `off`, `suspended`, `changed`, `broken` or `noSandbox`, and `why` the code of 4.10 for the last three. `timers` and `watches` count the timers and file watches that Werf holds for plugins at that moment; a test checks that both are 0 when no plugin runs. `pid` lets a test look at the process itself; it is also the id of the plugin's process group, so a test can check that no process of the group is left. Each entry of `panes.*.marks` also has `plugin`: per plugin column `{"<id>.<name>": value or "waiting"}`.
+
+| Identifier | Element |
+|---|---|
+| `settings:plugins`, `settings:plugin:<id>`, with `:switch`, `:approve`, `:takeBack` and `:show` | the Plugins tab, a row, its switch and its buttons |
+| `dialog:approve`, `plug.ok.go` | D18 and its button |
+| `bar.input` | the line of text that an action asks for |
+| `context:plugin:<id>.<name>`, `menu:plugin:<id>.<name>` | an action in the right-click menu and in the menu bar |
+| `left:column:plugin:<id>.<name>`, and `plugin:<id>.<name>` inside a row | a column of a plugin |
+| `sidebar:plugin:<id>.<name>`, with `:title`, `:field`, `:again` and `:<n>` | a source, its title, its field, "Ask Again" and its items |
+| `preview.by` | the line under a preview of a plugin |
+
+### 5.10 Plugins (I10), phase 6
+
+Approved 29 Dec 2026 (D33), for WRF-R100 to WRF-R117 (step 1, section 9). The design is that of [docs/proposal-plugins.md](../docs/proposal-plugins.md); the open choices are A18 to A21 in [QUESTIONS.md](QUESTIONS.md). How the parts work together is in 6.14.
+
+**Folders.** All in the state folder of 5.3, so they are on this Mac only and not part of a restore (A19):
+
+| Path | Content | Kept |
+|---|---|---|
+| `plugins/<id>/` | a plugin that the user put there: `plugin.json` and its program. Rights 0700, as the rest of the folder | until the user removes it |
+| `plugin-data/<id>/` | the plugin's own data folder; a plugin writes nowhere else, besides a fresh folder and, for an open one, the folders of `writes` | until its plugin is gone; then removed at the next start |
+| `plugin-fresh/<call>/` | the fresh folder of one call of an action that may answer with `files` | removed as soon as the plan has run or is cancelled, at a fault and at a quit; after a crash, at the next start, when everything here goes |
+| `plugin-profiles/<call>.sb` | the sandbox profile of one start | while that process runs; at every start everything here goes |
+| `plugins.json` | the yes, the state and the faults per plugin | always |
+
+An id is 1 to 40 characters of `a` to `z`, `0` to `9` and `-`, and the folder of a plugin has the id as its name. Werf reads the plugins folder at start and each time the Plugins tab of the settings opens; there is no file watch on it (WRF-R102).
+
+**The plugins of the repository** (WRF-R116, D33). Rename by Pattern, PDF Merge and Split, Note Facts and qmd Search are not part of the app. Each has its own folder `plugins/<id>/` in the repository, with its own build, its own tests and an install step that copies the built plugin into `plugins/<id>/` of the state folder, as a user would by hand. Their tests run each plugin against the protocol of this section with a small test host, `plugins/test-host`: it starts the plugin as PluginHost does (a contained one under the profile of 6.14), sends calls, and checks the answers against the forms of this section, kept as JSON Schema files in `plugins/protocol/` that the tests of PluginBook use too. So a plugin is changed and tested without a build of Werf, and Werf only finds it in the plugins folder.
+
+**The host knows no plugin.** PluginBook and PluginHost are built once. A new or changed plugin needs no build of Werf; a build is needed only for a new kind, a new version of this protocol, or a change to the host itself.
+
+**The manifest, `plugin.json`.**
+
+```json
+{ "format": "werf.plugin", "version": 1,
+  "id": "rename-pattern", "name": "Rename by Pattern", "pluginVersion": "1.0.0",
+  "program": "bin/rename-pattern", "arguments": [], "runtime": null,
+  "level": "contained", "contents": false, "writes": [],
+  "about": "Gives the selected items new names from a pattern that you type.",
+  "kinds": [
+    { "kind": "action", "name": "rename", "title": "Rename by Pattern…", "types": ["*"],
+      "target": false, "asks": "New name", "answers": ["plan"] } ] }
+```
+
+| Field | Means | Rules |
+|---|---|---|
+| `format`, `version` | as in 5.3 | another format, or a newer version: broken |
+| `id` | as above; the same as the name of the folder | a second plugin with the same id is broken |
+| `name`, `pluginVersion`, `about` | shown on the approval screen and in the Plugins tab | at most 60, 20 and 300 characters; control and direction characters are shown visibly (NAT-18) |
+| `program` | the program to start, relative to the plugin's folder | a regular file that exists and stays inside the folder, also after links are resolved |
+| `arguments` | a list of texts | passed as a list, never through a shell |
+| `runtime` | null, or `{"program": path, "folder": path}`: an interpreter, such as a Python installation, and the folder that holds it (trial) | absolute paths; `program` lies inside `folder`; `folder` is not the home folder, not the top of a disk, and holds none of Werf's folders. Werf then starts `runtime.program` with `program` and `arguments` |
+| `level` | `contained`, also when left out, or `open` | |
+| `contents` | `true`: it wants to read the items it is sent | counts only for `contained`; an open plugin reads anyway, and the approval screen says so |
+| `writes` | for `open` only: the folders, besides its own, that it may write in, shown on the approval screen (S33) | at most 10 absolute paths, resolved; not the home folder, not the top of a disk, and none that holds or lies in Werf's folders or `~/.claude`; else broken, `badWrites`. A contained plugin with `writes` is broken too |
+| `kinds` | 1 to 10 entries, below | each `name` once per kind; it is the tool `werf.<kind>.<name>` |
+
+| Kind | Fields of its entry |
+|---|---|
+| `action` | `title` (the menu item, at most 40 characters), `types`, `target` (true: the folder of the other pane is sent), `asks` (null, or the label of one line of text, Q42), `answers` (some of `plan`, `files`, `text`; `cannot` is always allowed) |
+| `column` | `title` (the column header), `types`, `value`: `text`, `number`, `date` or `bool` |
+| `preview` | `types` |
+| `source` | `title` (the title of the section), `asks` |
+
+`types` is a list of name endings in small letters without the dot, such as `pdf` and `md`, and `folder` for folders, or `["*"]` for every item.
+
+**Fingerprint.** `sha256:` and the hex of the SHA-256 of the bytes of `plugin.json`, and the same for the program file at its real path. When `runtime` is not null, also the same for `runtime.program` at its real path, and its version: the first line that `runtime.program --version` writes, at most 100 characters, read under the plugin's profile within 2 seconds at the yes and at the first start after each start of Werf (A20). The libraries that the runtime loads from its folder are not in it (9.1).
+
+**`plugins.json`**, in the grammar of 5.3 with the kind `plugins`. One entry per plugin with a yes:
+
+```json
+{ "id": "rename-pattern", "changed": "2026-12-29T10:00:00Z",
+  "state": "on", "manifest": "sha256:9f2c…", "program": "sha256:41ab…",
+  "runtime": null, "runtimeVersion": null,
+  "level": "contained", "contents": false, "approvedAt": "2026-12-29T10:00:00Z",
+  "faults": ["2026-12-29T10:05:00Z"], "suspendedBy": null }
+```
+
+`state` is `on`, `off` or `suspended`; `faults` holds the times of the faults of the last 10 minutes; `suspendedBy` is the code of the fault that suspended it. `runtime` and `runtimeVersion` are null without a runtime. A plugin without an entry is waiting. An entry whose fingerprints differ from the files is "changed", and the plugin waits again. Werf also keeps its own record of each yes (the id and the fingerprints) with the user's last choices of 6.5 in the state folder; an entry that this record does not hold counts as no entry, and the plugin waits again (S35). Taking the yes back removes the entry. The default for a broken or missing file is no entry, so no plugin runs (OWT-A10).
+
+New settings in `settings.json`: `pluginsOn` (true), `pluginMemoryMB` (300, from 100 to 2,000) and `pluginDataMB` (1,000, from 100 to 20,000). New kind in the log: `plugin`, with the fields `plugin` (the id) and `pluginKind`; `result` is `done`, `failed` or `refused`; the codes are those of 4.10. New codes of `security`: `pluginApproved`, `pluginTakenBack`.
+
+**The protocol.** Werf is the MCP client, the plugin the server, over standard input and output, with the MCP Swift SDK (AD-14). Werf reads every message into fixed types, at most 4 MB (OWT-A08). After each start: `initialize`, in which Werf offers no capability (no sampling, no roots, no elicitation), then `tools/list` once, then `tools/call`. Werf asks one call at a time per process.
+
+- A request from the plugin to Werf, whatever its method, gets the JSON-RPC error "method not found", and nothing else happens. Notifications from the plugin are ignored.
+- A tool whose name the manifest does not name is ignored. A kind of the manifest whose tool is missing from `tools/list` is a fault `pluginForm`.
+- What the plugin writes to standard error is read all the time while the process runs, on its own, and thrown away, never logged, so that a full pipe never blocks the plugin, its answers or its end.
+
+Each answer is one MCP text content that holds JSON, as in 5.4. Every `cannot` may also hold `"access": "fullDisk"` or `"access": "files"`: the plugin could not read a folder that macOS protects, behind Full Disk Access or behind Files and Folders (WRF-R117). An item is `{path, name, size, modified, kind}` as in 5.4.
+
+| Tool | Arguments | Answer |
+|---|---|---|
+| `werf.action.<name>` | `{"items": [item], "folder": "/x", "otherFolder": "/y" or null, "input": text or null, "fresh": path or null}`. `otherFolder` only when `target` is true; `fresh` only when `files` is in `answers` | `{"answer": "plan", "title": "...", "steps": [step]}`; `{"answer": "files", "files": [{"file": "a.pdf", "name": "Merged.pdf"}]}`; `{"answer": "text", "text": "..."}`; `{"answer": "cannot", "reason": "..."}` |
+| `werf.column.<name>` | `{"items": [item]}`, at most 200 | `{"values": [{"path": "/x/a.md", "value": ...}]}`; a value of the type of the manifest, or null |
+| `werf.preview.<name>` | `{"item": item}` | `{"shows": "text", "text": "..."}`; `{"shows": "markdown", "text": "..."}`; `{"shows": "png", "data": "<base64>"}`; `{"shows": "table", "columns": ["..."], "rows": [["..."]]}`; `{"shows": "cannot", "reason": "..."}` |
+| `werf.source.<name>` | `{"input": text or null}` | `{"items": [{"path": "/x", "title": "..." or null}]}`; `{"answer": "cannot", "reason": "..."}` |
+
+A step is one of 5.4 (`move`, `copy`, `rename`, `makeFolder`, `trash`), with absolute paths. In a `files` answer, `file` is the plain name of a regular file directly in the fresh folder, not a link, and `name` is a valid name without `/`. A text is at most 2,000 characters, a reason 300 and a title 100. A table has at most 50 columns and 2,000 rows. `data` must be a PNG (its first bytes say so). A date is a time as in 5.3, a `bool` is true or false.
+
+**What PluginBook checks** on every answer, before anything is shown. A failure is a fault: `pluginForm` when the answer does not fit its form, `pluginRule` when it breaks a rule.
+
+| Answer | Checks |
+|---|---|
+| any | it fits the schema of its tool; its `answer` or `shows` is one that the manifest allows |
+| `plan` | at most 2,000 steps and 30 folders, as in 5.4. Each source is an item that Werf sent in this call. Each target lies directly in the folder of a sent item, in the folder of either pane, or in a folder that an earlier `makeFolder` step of the same plan makes in one of those (Q43). Links are resolved first (6.1, rule 6). Werf's own folders and `~/.claude` are refused (6.10). Names are valid on the receiving disk |
+| `files` | each `file` exists in the fresh folder as a regular file; at most 2,000 files |
+| column | each path is one that was sent; a path that was sent and is missing counts as null |
+| source | at most 5,000 items, each an absolute path |
+
+A plan that passes becomes a plan of origin `plugin`, of the same type as a plan from Claude (AD-04), with the plugin's id and name. A `files` answer becomes such a plan with steps `place`: `{"kind": "place", "from": "<fresh>/a.pdf", "to": "<folder of the active pane>/Merged.pdf"}`. A `place` is a move out of the fresh folder that never replaces, so a clash waits for a choice (WRF-R31); to another disk it is a copy, as in 6.2. Undo moves a placed item to the Trash, as an undo of a copy does.
+
+**Limits** (WRF-R113). `pluginMemoryMB` is a setting; the others are fixed.
+
+| Limit | Value |
+|---|---|
+| answer | 4 MB |
+| time per call | column 2 s, preview 5 s, source 10 s (Q44), action 60 s; the first call after a start also gets the time of the start |
+| items per call | 5,000; a column gets at most 200 |
+| memory while it runs | 300 MB, checked every 5 seconds, for all processes of its group (6.14) |
+| disk | its data folder `pluginDataMB` (1 GB), and 500 MB for the fresh folder of one call; checked with the memory every 5 seconds, after each answer, and for the data folder before a start |
+| idle | 30 seconds without a call, then the process is ended |
+| faults | the third in 10 minutes suspends the plugin |
+
 ## 6. Mechanisms
 
 ### 6.1 One path for every file change
@@ -1134,6 +1329,114 @@ Tested with Finder and Chrome (9.2); a mail application is not tested. A drop wi
 | Look in the Trash | one list of the items in the Trash folders of all connected disks and of iCloud Drive. No new files, renames or pastes there |
 | Bring back by dragging | a plan of kind move through 6.1, with undo. Putting back in one step stays with Cmd-Z and the list of recent moves |
 
+### 6.14 Plugins (WRF-R100 to WRF-R117), phase 6
+
+Approved 29 Dec 2026 (D33). The formats are in 5.10.
+
+| Part | Does | Does not |
+|---|---|---|
+| `PluginBook`, an actor in WerfCore | reads manifests and fingerprints that PluginHost gives it; keeps the states, the yes and the faults (`plugins.json` through I2); applies the rules of WRF-R104 and WRF-R112 to what may be sent; checks every answer (5.10); turns `plan` and `files` answers into plans of origin `plugin`; keeps the cache of the columns. Testable without a Mac (NAT-04) | start a process, read a file, or draw anything |
+| `PluginHost`, in WerfSystem | reads the plugins folder and computes the fingerprints; starts and ends processes and their groups; writes the sandbox profile of each start; watches time, memory and disk; makes and removes fresh folders; at start, checks that a sandbox profile can be used | decide whether a plugin may run, or what an answer means |
+| Werf app | the actions in the menus and the one bar, the line of text, the columns, the preview, the sidebar sections, D18 and the Plugins tab (step 4); notices | hold a rule of its own |
+| werfcore-test | the `plugin` commands of 5.8 | anything outside `--root` |
+
+The plugin is the only new process. It is a child of Werf, never of WerfLink, and has no way to reach Werf other than its own answers.
+
+**States** of a plugin (WRF-R102, WRF-R103, WRF-R105, WRF-R113):
+
+```mermaid
+stateDiagram-v2
+  [*] --> found: folder read at start or when the Plugins tab opens
+  found --> waiting: manifest valid, no yes
+  found --> broken: manifest wrong or program missing
+  broken --> found: read again
+  waiting --> on: user's own yes (6.5)
+  on --> off: user switches it off
+  off --> on: user switches it on (6.5)
+  on --> suspended: third fault in 10 minutes
+  suspended --> on: user switches it on again (6.5)
+  on --> changed: fingerprint differs before a start
+  off --> changed: fingerprint differs when read
+  changed --> on: user's own yes again
+  on --> waiting: user takes the yes back
+  off --> waiting: user takes the yes back
+  waiting --> [*]: folder gone
+```
+
+While a plugin is `on`, its process has its own small cycle: `idle` (no process), `starting`, `running`, `ending`. A process exists only between a call and the end of its idle time.
+
+**What starts a process.** Only a call that the user's action needs: the action that the user picks, a column that is switched on and has rows in view, a preview of a selected file of one of its types, a source section that the user unfolds or asks again. Nothing starts at the start of Werf, at a timer, or because a file changed. While no plugin process runs, Werf holds no timer and no file watch for plugins (WRF-R115).
+
+**A start**, in this order:
+
+1. PluginBook says that the plugin is `on`. PluginHost computes both fingerprints again; when they differ from the yes, nothing starts and the plugin is `changed` (WRF-R103).
+2. For every plugin, PluginHost writes its profile (below) to `plugin-profiles/<call>.sb`. When the check at start found no sandbox, nothing starts: `noSandbox`. A data folder above `pluginDataMB` is a fault `pluginDisk`, and nothing starts.
+3. PluginHost starts the program the way 6.7 starts a shell, so that it does not get Werf's Full Disk Access (A3, Q41), and in a process group of its own (`POSIX_SPAWN_SETPGROUP`). Every plugin starts as `/usr/bin/sandbox-exec -f <profile> -D PLUGIN=<folder> -D PROGRAM=<real path of the program> -D RUNTIME=<runtime folder, or the plugin folder> -D RUNTIME_PROGRAM=<real path of the runtime program, or the program> -D OWN=<plugin-data/id> -D FRESH=<fresh folder, or a path that does not exist> <runtime program, when there is one> <program> <arguments>`. `sandbox-exec` puts the profile in place and then replaces itself with the program, so the process that Werf started is the plugin itself; its process id is also the id of its group. The environment holds only `HOME` (the data folder for a contained plugin, the user's home for an open one), `TMPDIR` (inside the data folder for a contained one), `PATH=/usr/bin:/bin`, `LANG` and `WERF_PLUGIN_DATA`. The working folder is the data folder.
+4. `initialize`, `tools/list`, then the call (5.10).
+
+**Which processes stay.** An open plugin, and a contained one without contents, stays until 30 seconds after its last call. A contained plugin with contents is started for each call, with the items of that call in its profile, and is ended after the answer (A18): a profile cannot grow while the program runs (trial).
+
+**Ending.** Werf closes the standard input, waits 2 seconds, then sends TERM to the whole process group, and after 2 more seconds KILL to the group. The same at idle, off, a fault and a quit, so no process that the plugin started is left. While a process runs, one timer of 5 seconds checks the memory (the sum of the footprints that macOS reports for the processes of the group), the disk use of its data and fresh folder, and its idle time; the timer ends with the last process.
+
+**The profiles.** A contained plugin runs under `trial/plugin-sandbox/contained-r1.sb`, the profile of the trial tightened after the review 06-r1; an open one under `trial/plugin-sandbox/open-r1.sb` (S33). Both were tried with the probes on 29 Dec 2026 and hold (`trial/plugin-sandbox/RESULTS.md`). The contained profile:
+
+- denies `process-fork`, which neither Python nor Swift needs for a plain plugin, and allows `process-exec` only for the exact files PROGRAM and RUNTIME_PROGRAM, not for the folders around them;
+- allows metadata only for what it may read and for the folders above those paths: PluginHost adds `(allow file-read-metadata (literal "<folder>"))` for each folder above the plugin folder, the runtime folder, the data folder, the fresh folder and each sent item, so a guessed path elsewhere shows nothing;
+- in place of the parameter ITEMS of the trial, gets one rule per file that may be read: `(allow file-read* (literal "<path>"))`, and `(allow file-read-metadata (literal "<path>"))` for every sent item. A file may be read only when the plugin is contained with `contents` true, the user said yes to that, and the file is neither hidden nor on the list of secret files (6.10, WRF-R112). A sent folder gets no read rule: it cannot be listed, and the files in it are read only when they are sent themselves (WRF-R112).
+
+The open profile allows what the user can do, except writing: it allows writing only in OWN, FRESH, each folder of `writes` and `/dev/null`. Programs that an open plugin starts stay under its profile and in its group. A path is written with `\` and `"` escaped. A path with a control character gets no rule; that item goes as a name only. Without contents no file gets a read rule. Reading `/opt/homebrew` and the system folders stays allowed, because a runtime needs its libraries (trial).
+
+**The check at start.** Once at the start of Werf, PluginHost starts `/usr/bin/true` through `sandbox-exec` with a profile that allows only that. When it fails or the program is missing, every plugin shows `noSandbox`, and none starts (WRF-R104).
+
+**Faults** (WRF-R113). Each ends the process at once with KILL, and counts once:
+
+| Code | When |
+|---|---|
+| `pluginCrash` | the process ends during a call, or cannot be started |
+| `pluginTime` | the time limit of the call (5.10) passes |
+| `pluginLarge` | a message is larger than 4 MB |
+| `pluginForm` | an answer does not fit its form (5.10), or a tool of the manifest is missing |
+| `pluginRule` | an answer breaks a rule of 5.10 |
+| `pluginMemory` | the memory check finds more than `pluginMemoryMB` |
+| `pluginDisk` | the data folder holds more than `pluginDataMB`, or the fresh folder of a call more than 500 MB |
+
+The third fault within 10 minutes by the core's `Clock` makes the plugin `suspended`, with the code of that fault, in `plugins.json`. Nothing that a faulty call gave is shown or used. "cannot" is not a fault.
+
+**Columns.** The pane asks PluginBook for the values of the rows in view. PluginBook keeps, per column, the answers in memory by path, size and date modified, for the 20,000 items used last; switching off, a change of the plugin and a suspension empty it. It asks in groups of at most 200, one call at a time per plugin; rows that come into view during a call are asked after it. A call that passes its 2 seconds is a fault `pluginTime`, as every time limit (WRF-R113); its folder is noted in memory, and is not asked again until it is opened again (Q46). The value types sort as in the core: text by the rules of the list, numbers and dates by value, `bool` with no before yes; an empty cell always comes last.
+
+**Previews.** Werf draws the answer with its own code. `text` and `markdown` go through the Markdown view of 6.8, with its rules: no pictures from the web, HTML as text. `png` is decoded by macOS from the data only, never from a path or an address. `table` is drawn as a read only list. Order for a file type (Q45): what Werf draws itself, then a plugin that is on for that type (the first by name), then Quick Look.
+
+**Sources.** A source section starts folded, also after a restart, so it is never asked at start. Unfolding it, or "Ask Again", sends one call; the items are kept in memory until the section is folded. Werf shows an item only when the path exists (read without following a last link) and lies outside Werf's data folder, state folder and app.
+
+**Contents for an open plugin.** An open plugin gets the same arguments as a contained one: names, never contents in the call. It can read the files itself, as the user can, and write only where its profile allows; its approval text says both.
+
+**Protected folders** (WRF-R117, S34). A `cannot` with `access` is not a fault. Werf shows the notice `plug.access`, which names the plugin, the program to switch on (the runtime program when there is one, else the program, by its real path) and the place: Full Disk Access for `fullDisk`, Files and Folders for `files`. Its button `plug.access.open` opens System Settings at that place, with `x-apple.systempreferences:com.apple.preference.security?Privacy_AllFiles` or `?Privacy_FilesAndFolders`. Werf switches nothing itself and never passes its own access on.
+
+**Abuse cases**, as rows of 6.10:
+
+| Attempt | What stops it |
+|---|---|
+| A plugin proposes a plan that takes an item it was not given, or puts one out of view | the checks of 5.10; the plan is refused as a whole, and it is a fault |
+| A plugin plan targets Werf's own folders, `~/.claude` or a link out | 6.1 rule 6 and 6.10, as for a session |
+| A plugin is changed after the yes, also by its own update | the fingerprints before every start (WRF-R103) |
+| A contained plugin tries to read, write, connect or start a program | the profile (tested in the trial, 9.2) |
+| A contained plugin starts a copy of itself that outlives it | `process-fork` is denied; at every end the whole group gets TERM and KILL |
+| A contained plugin starts another program from its own folder or from the runtime folder, such as one in `/opt/homebrew` | `process-exec` only for the exact program and runtime program |
+| A contained plugin is sent a folder and reads `.env` or a hidden file in it | a sent folder gets no read rule (WRF-R112) |
+| A contained plugin guesses paths, such as `~/.ssh/id_rsa`, to learn whether they exist | metadata only for its own paths and the folders above them |
+| An open plugin deletes or overwrites a file itself | its profile allows writing only in its own folder, the fresh folder and `writes` (S33) |
+| A plugin fills the disk | the disk limits; KILL and `pluginDisk` |
+| A Python update changes what a plugin does | the runtime program and its version are in the fingerprint (A20) |
+| A file name holds text that would change the profile | escaping; a name with a control character gets no rule |
+| A plugin answers with HTML, or a picture that loads from the web | never drawn as HTML; PNG from data only; the rules of 6.8 |
+| A plugin calls Werf back, asks for a model or lists more tools | "method not found"; the extra tool is never called (5.10) |
+| A plugin floods its output | 4 MB per message; standard error is read all the time and thrown away |
+| A plugin names a file in its fresh folder with `..`, a link or a folder | refused, `pluginRule` |
+| A plugin lists Werf's own folders as a source | left out |
+| A plugin grows without end, or hangs | the memory check and the time limits; KILL |
+| A program puts itself in the plugins folder | it waits for the user's yes, with its plain approval text |
+| A program edits `plugins.json` to give a plugin a yes | a yes that Werf did not record itself counts as none (S35); the yes is for those exact files; a barrier, not a lock (9.1) |
+
 ## 7. NFRs
 
 Measured on Barry's Mac (Apple M5 Max, 64 GB, macOS 27.2.1; the report names it again), release build, test files only. "95%" is over 20 runs.
@@ -1163,6 +1466,9 @@ Measured on Barry's Mac (Apple M5 Max, 64 GB, macOS 27.2.1; the report names it 
 | accessibility (WRF-R56, WRF-R79) | labels; contrast | every control; 4.5 to 1 | four themes, dimmed pane, own picture | UI test and contrast check (NFR-10) |
 | maintainability (WRF-R57) | line coverage; mutation score; concurrency errors | 80%; 80%; 0 | WerfCore | factory steps |
 | operability (WRF-R58) | names or paths in the log | 0 | after the full test run with known odd names | search in the log, a person |
+| resource use (WRF-R115), phase 6 | plugin processes; timers and file watches for plugins; CPU; memory | 0; 0; below 1%; below 300 MB | 5 plugins off; and 5 on, none used for 30 s; otherwise idle as WRF-R47 | state of 5.9, sampler, Werf process only |
+| fault tolerance (WRF-R113, WRF-R115), phase 6 | a leaking plugin ended; click to selection meanwhile | within 5 s after its limit; 200 ms | made-up plugin that grows 50 MB a second | test with 5.9 |
+| security (WRF-R104), phase 6 | what a contained plugin can read, write, reach and start; where an open plugin can write | only what 6.14 allows | the probe of the trial, in Swift and in Python | test with the made-up plugin; a person reviews the profile and tries to get out |
 
 Not applicable, as in step 1 section 6: interoperability, availability, portability, menu bar popover.
 
@@ -1194,6 +1500,9 @@ All proposed. The level of all is design, unless named.
 | AD-18 | A test program outside the app (A5) | test only through the window: slow, and crash points cannot be reached | contract | PRIN-02, NAT-15 | WRF-R50, WRF-R57 |
 | AD-19 | git is the installed program; files are found with Spotlight (D7) | a git library: another package; an index of our own or qmd: a project of its own, and a link to a knowledge base | design | REUSE-03 | WRF-R43, WRF-R86 |
 | AD-20 | Folder sizes are counted in the background at low priority, kept in memory for 2,000 folders and dropped on a file event | keep them on disk: old numbers after a restart | design | NFR-05, NAT-12 | WRF-R09 |
+| AD-21 | A plugin is a separate program that Werf starts and ends, speaking MCP over standard input and output (phase 6) | code loaded into Werf: cannot be unloaded, and a fault takes Werf down; modules built in behind a setting: not a plugin system; a socket that plugins connect to: another program can listen there (the fault C2 of the security review) | design | NAT-04, OWT-A01, REUSE-04 | WRF-R100 |
+| AD-22 | Each level is a sandbox profile per start through `sandbox-exec`, made from the profile of the trial, with one rule per file; the open one limits only writing (phase 6) | only the open level: every plugin reads everything; the App Sandbox per plugin: a signed helper app for each one | design | OWT-A02, NAT-10 | WRF-R104, WRF-R112 |
+| AD-23 | PluginBook in the core decides and checks; PluginHost only runs processes (phase 6) | the rules in the host: not testable without processes | design | NAT-04 | WRF-R103, WRF-R107, WRF-R113 |
 
 ### 8.1 Build order
 
@@ -1205,6 +1514,7 @@ All proposed. The level of all is design, unless named.
 | 3 Daily comfort | preview area, other views, actions on cloud files, tags, themes, workspaces | the rest of WRF-R11, WRF-R12, WRF-R19, WRF-R20, WRF-R38, WRF-R42, WRF-R59, WRF-R64, WRF-R65, the tags and the folding sections of WRF-R66 (D26), WRF-R68, WRF-R69, WRF-R79, WRF-R80. Workspaces hold files, apps and web pages too (D30) | the checks of its stories pass |
 | 4 Extras | compare and sync, divider, lenses, marks, zip, git, duck | WRF-R39, WRF-R41, WRF-R43, WRF-R72, WRF-R74, WRF-R75, WRF-R77 | as the stories say |
 | 5 Plain words | requests, recipes, "Ask Claude" for a vague search | WRF-R78, WRF-R87, the last part of WRF-R86, and `?` and "Ask Claude" of WRF-R71 | as the stories say |
+| 6 Plugins | PluginBook and PluginHost, the four kinds, the contained level, the approval screen and the Plugins tab, and the list of secret files of 6.10 (S30). The four plugins of the repository are built and tested in their own folders and put in place by their own install step (5.10, D33); they are not part of the build of the app | WRF-R100 to WRF-R117, FLOW.20 | as the stories say (US-46 to US-53); phase 5 stays separate and is not built with it |
 
 Menu items, window areas and the parts of the one bar appear with the phase that fills them. The 7 day measurement of WRF-R29 starts after phase 1 and is repeated after phase 3. The order keeps D3 (WRF-R82 to WRF-R84 after the ghost files) and WRF-R78 (after WRF-R71 to WRF-R77).
 
@@ -1221,6 +1531,13 @@ Menu items, window areas and the parts of the one bar appear with the phase that
 - "Delete now" removes the item, not copies that backups or cloud drives keep. Emptying the Trash in Finder does not remove Werf's earlier versions, and neither does a final delete of an item that was renamed and then saved by another program; the 7 days do.
 - Whether VoiceOver can read the terminal, and how much memory it uses after days, is not known yet.
 - The way to start a program without Werf's access (A3) uses a macOS function that Apple does not document, though large projects such as LLVM's debugger and Chromium use it.
+- Phase 6: an open plugin can read what the user can, and send it away. It writes only in its own folder, the fresh folder and the folders of its manifest (S33). Werf can refuse to start it, end it, and show its plans first; no more. A program that it starts stays under its profile, but can leave its process group; Werf cannot end that one.
+- Phase 6: the contained level uses `sandbox-exec`, which Apple marks as deprecated. If Apple removes it, every plugin stops with `noSandbox`.
+- Phase 6: a contained plugin sees the size and date of the paths it may read and of the folders above them, and can read the system folders and `/opt/homebrew` (trial; with the tighter metadata rule of 06-r1, tried on 29 Dec 2026, only the folders on the way to them).
+- Phase 6: disk use is checked every 5 seconds, so a plugin can pass its limit by what it writes in that time.
+- Phase 6: a program with the user's rights can change a plugin between the check of its fingerprint and its start. It can also forge a yes, by editing both `plugins.json` and Werf's own record of 6.5 (S35). As in 6.5, the fingerprint and the record are a barrier against a change by mistake or by an update, not a lock.
+- Phase 6: of the runtime of a plugin, such as Python, only its program and its version are in the fingerprint (A20). An update of a library in its folder that changes neither does not ask again.
+- Phase 6: after a crash of Werf, a plugin that does not end when its input closes can go on running until it ends itself. It has no way to reach Werf.
 
 ### 9.2 Small checks made for this step, and what is not tested
 
@@ -1271,6 +1588,18 @@ Checks on 23 Dec 2026, with made-up files, except T2, which read the existing qm
 | ZIPFoundation 0.9.21: Swift 6 mode, 20,000 names | ADR-002 | builds; 50 ms |
 | The same: a protected item, dates, unsafe names, a wrong size, two equal names | 6.8, 6.10 | a protected item ends the list without an error; dates are taken as UTC; unsafe names come unchanged. The rules of 6.8 cover all three. A wrong size can be stopped, and equal names both come |
 | `git status` in a repository that names programs for the file monitor, a hook and a filter | 5.7, 6.10 | plain git ran the first two, and git with only those two switched off ran the filter. With all options of 6.10 none ran. The reading left `.git` unchanged |
+
+**Results for phase 6**, 29 Dec 2026, with made-up files in a scratch folder, on macOS 27.2.1. The full record is [trial/plugin-sandbox/RESULTS.md](../trial/plugin-sandbox/RESULTS.md).
+
+| Test | Source | Result |
+|---|---|---|
+| A contained plugin in Python and in Swift, with `sandbox-exec` and `contained.sb` | 6.14, AD-22 | holds: the item that was sent can be read; another file next to it, the home folder, `~/.ssh` and `~/.zshrc` cannot; writing works only in its own and the fresh folder; renaming or deleting the item is refused; no network, also not to this Mac or DNS; no other program starts |
+| The same in Swift with AppKit: an Apple Event to Finder, opening an app, the clipboard | 6.14 | refused, or empty |
+| Metadata of a path | 6.14, 9.1 | visible: whether it exists, its size and its date |
+| Python of pyenv | 5.10 `runtime` | starts only when `/opt/homebrew` may be read; the profile allows that |
+| `sandbox-exec` itself | 6.14 | marked deprecated in its manual, but present and working; checked at every start of Werf |
+| A plugin that keeps running with a profile fixed at its start; a language other than Python or Swift | A18 | not tried. Until then a contained plugin with contents is started for each call (6.14). A plugin in another language runs under the same profile; when it cannot start there, that is a fault `pluginCrash` |
+| The profiles `contained-r1.sb` and `open-r1.sb` after the review 06-r1 (no fork, exact programs, metadata only for its own paths, folder items without a read rule, open plugins that write only in their folders) | 6.14 | tried on 29 Dec 2026 and hold: contained reads only the sent file and writes only its folders, no network, no fork, no other program; open reads all and uses the network but writes only its folders; `sandbox-exec` becomes the plugin process (RESULTS.md) |
 
 **Not tested.** Until a test has a result, Werf uses the last column (D17).
 
@@ -1336,6 +1665,15 @@ Checks on 23 Dec 2026, with made-up files, except T2, which read the existing qm
 | WRF-R91 | 6.12 |
 | WRF-R92 | Werf app, `window.json` |
 | FLOW.01 to FLOW.12, FLOW.14 to FLOW.19 | 4.9 and 4.10 |
+| WRF-R100, WRF-R101, WRF-R102 (phase 6) | 5.10, 6.14, AD-21 |
+| WRF-R103, WRF-R105 | 5.10 `plugins.json`, 6.14 states, 6.5 |
+| WRF-R104, WRF-R112 | 6.14 profile and start, AD-22, 9.2 |
+| WRF-R106, WRF-R107, WRF-R108 | 5.10 checks and `place`, 6.1, 6.14, AD-04, AD-23 |
+| WRF-R109, WRF-R110, WRF-R111 | 6.14 columns, previews and sources, 6.8 |
+| WRF-R113, WRF-R114 | 5.10 limits, 6.14 faults, 4.10, 5.3 log |
+| WRF-R115 | section 7, 6.14, 5.9 |
+| WRF-R116 | 5.10, 8.1 |
+| FLOW.20 | 4.9 and 4.10 |
 
 Points for step 2 from the validation rounds:
 
