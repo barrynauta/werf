@@ -1,6 +1,6 @@
 # Werf: texts (step 4, build phases 1 to 4, and a draft for phase 6)
 
-The same 1042 texts as [texts.json](texts.json), with the place where each one is shown. English only. The build takes them from the JSON file, so change both.
+The same 1051 texts as [texts.json](texts.json), with the place where each one is shown. English only. The build takes them from the JSON file, so change both.
 
 - `{...}` is filled in by Werf. `{what}` is a name in quotes for one item, else "3 items".
 - A key that ends in `.one` is the form for one, in `.many` for several. A key that ends in `.aria` is read by VoiceOver and not shown.
@@ -1204,7 +1204,7 @@ The same 1042 texts as [texts.json](texts.json), with the place where each one i
 
 ## Phase 6: about these texts
 
-Draft of 29 Dec 2026, not approved, for US-46 to US-53. The approval texts of the two levels are word for word those of docs/proposal-plugins.md, section 5. A plugin's own words (its name, its `about`, a `text` answer and a `cannot` reason) are data: they stand in quotes, with control and direction characters shown visibly. The texts of Werf's own plugins, `own.*`, are copied by the build into their manifests; those of qmd Search, `qmd.*`, into the manifest in `plugins/qmd-search`.
+Draft of 29 Dec 2026, not approved, for US-46 to US-53. The approval texts of the two levels are word for word those of docs/proposal-plugins.md, section 5. A plugin's own words (its name, its `about`, a `text` answer and a `cannot` reason) are data: they stand in quotes, with control and direction characters shown visibly. The texts of the plugins of the repository, `own.*` and `qmd.*`, are copied by each plugin's own build into its manifest in `plugins/<id>/`; the build of Werf does not hold them (D33).
 
 ## Phase 6: settings, tab Plugins
 
@@ -1214,10 +1214,10 @@ Draft of 29 Dec 2026, not approved, for US-46 to US-53. The approval texts of th
 | `set.pluginsOn` | Use plugins | Plugins; switching it on needs a real click |
 | `set.pluginsOn.help` | When this is off, no plugin starts and nothing of them is shown. | Plugins |
 | `set.pluginMemory` | End a plugin that uses more memory than, in MB | Plugins |
+| `set.pluginData` | End a plugin whose own folder holds more than, in MB | Plugins |
 | `set.pluginsFolder` | Your plugins are in {folder}. Put a plugin's folder there, then open this tab again. | Plugins |
 | `set.pluginsShow` | Show in Finder | Plugins, after `set.pluginsFolder` |
 | `set.pluginsNone` | No plugins yet. | Plugins, in place of the list |
-| `plug.own` | Comes with Werf | Plugins, a row of Werf's own |
 | `plug.version` | Version {version} | Plugins, a row |
 | `plug.adds` | Adds {kinds} | Plugins, a row; D18 |
 | `plug.kind.action` | an action | {kinds} |
@@ -1232,7 +1232,7 @@ Draft of 29 Dec 2026, not approved, for US-46 to US-53. The approval texts of th
 | `plug.state.suspended` | Switched off after 3 faults: {fault} | Plugins, a row |
 | `plug.state.changed` | Changed since your yes. Approve it again to use it. | Plugins, a row |
 | `plug.state.broken` | Cannot be used: {reason} | Plugins, a row |
-| `plug.state.noSandbox` | Cannot start: this Mac offers no sandbox for contained plugins. | Plugins, a row |
+| `plug.state.noSandbox` | Cannot start: this Mac offers no sandbox for plugins. | Plugins, a row |
 | `plug.approve` | Approve… | Plugins, a row that waits or changed; opens D18 |
 | `plug.takeBack` | Take Back Yes | Plugins, a row with a yes |
 | `plug.show` | Show in Finder | Plugins, a row |
@@ -1243,6 +1243,7 @@ Draft of 29 Dec 2026, not approved, for US-46 to US-53. The approval texts of th
 | `plug.why.badKind` | it names a kind that Werf does not know | {reason} |
 | `plug.why.sameId` | another plugin has the same id | {reason} |
 | `plug.why.newer` | it needs a newer version of Werf | {reason} |
+| `plug.why.badWrites` | it asks to write in a folder that plugins may not write in | {reason} |
 
 ## Phase 6: approving a plugin (D18)
 
@@ -1252,7 +1253,10 @@ Draft of 29 Dec 2026, not approved, for US-46 to US-53. The approval texts of th
 | `plug.ok.adds` | It adds {kinds}. | D18 |
 | `plug.ok.contained` | Sees names and places. Changes nothing itself. You decide on every change. | D18, contained level (proposal, section 5) |
 | `plug.ok.contents` | It also reads the contents of the items you give it, and nothing else. | D18, contained level with contents |
-| `plug.ok.open` | Can read all your files and could send them away. | D18, open level (V8) |
+| `plug.ok.open` | Can read all your files and could send them away. It writes only in its own folder and in the folders listed here; every other change you decide on. | D18, open level (V8, S33) |
+| `plug.ok.writes` | Folders it may write in: {folders} | D18, open level, under `plug.ok.open` |
+| `plug.ok.writesNone` | Folders it may write in: only its own. | D18, open level, when its manifest names none |
+| `plug.ok.protected` | It cannot read folders that macOS protects, such as those of Mail, Messages and Safari, unless you give it access in System Settings. Werf does not pass its own access on. | D18, open level and contained level with contents (S34) |
 | `plug.ok.its` | In its own words: “{about}” | D18 |
 | `plug.ok.from` | Version {version}, from {folder} | D18 |
 | `plug.ok.once` | This yes is for this version only. When the plugin changes, Werf asks again. | D18 |
@@ -1267,7 +1271,11 @@ Draft of 29 Dec 2026, not approved, for US-46 to US-53. The approval texts of th
 | `plug.changed.go` | Open Settings | notice, opens the tab Plugins |
 | `plug.suspended` | {name} is switched off after 3 faults in 10 minutes. The last one: {fault}. | notice |
 | `plug.suspended.on` | Switch On Again | notice; needs a real click |
-| `plug.noSandbox` | Contained plugins cannot start: this Mac offers no sandbox for them. Open plugins still work. | notice, once per start, only when a contained plugin is on |
+| `plug.noSandbox` | Plugins cannot start: this Mac offers no sandbox for them. | notice, once per start, only when a plugin is on |
+| `plug.access` | {name} cannot read a folder that macOS protects. To allow it, switch on {program} in System Settings, under {place}. Werf does not do this for you. | notice, a `cannot` answer with `access` (WRF-R117) |
+| `plug.access.fullDisk` | Privacy and Security, Full Disk Access | {place} |
+| `plug.access.files` | Privacy and Security, Files and Folders | {place} |
+| `plug.access.open` | Open System Settings | notice `plug.access`, opens System Settings at {place} |
 | `plug.working` | {name} is working… | notice while an action runs, after half a second |
 | `plug.fault.msg` | {name} could not do this: {fault}. Nothing has changed. | message |
 | `plug.fault.crash` | it stopped | {fault} |
@@ -1276,6 +1284,7 @@ Draft of 29 Dec 2026, not approved, for US-46 to US-53. The approval texts of th
 | `plug.fault.form` | its answer did not fit | {fault} |
 | `plug.fault.rule` | it proposed something that plugins may not do | {fault} |
 | `plug.fault.memory` | it used more than {n} MB of memory | {fault} |
+| `plug.fault.disk` | it wrote more than {n} MB | {fault} |
 | `plug.tooMany` | {name} takes at most 5,000 items at a time. Select fewer. | message |
 | `plug.says` | {name}: “{text}” | notice, a `text` answer |
 | `plug.cannot` | {name} cannot do this: “{reason}” | notice, a `cannot` answer |
@@ -1309,7 +1318,7 @@ Draft of 29 Dec 2026, not approved, for US-46 to US-53. The approval texts of th
 | `plug.source.again` | Ask Again | a source section, a button at its title |
 | `plug.source.field.aria` | {label} for {name} | the field of a source that asks for text |
 
-## Phase 6: Werf's own plugins
+## Phase 6: the plugins of Werf's repository
 
 | Key | Text | Where |
 |---|---|---|

@@ -75,7 +75,7 @@ Feature: US-48 [macOS] An action of a plugin changes files only after my Enter
   Scenario: US-48 AC12 (main)
     Given an action plugin answers with two new files in its fresh folder
     When the answer comes, and the user presses Enter
-    Then the ghost files show both in the folder of the active pane, Enter places them there, and Cmd-Z moves them to the Trash
+    Then the ghost files show both in the folder of the active pane, Enter places them there and the fresh folder is gone, and Cmd-Z moves them to the Trash
 
   @AC_US-48_AC13 @main @WRF-R108
   Scenario: US-48 AC13 (main)

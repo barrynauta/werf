@@ -41,74 +41,80 @@ Feature: US-47 [macOS] Switch plugins off, and stop one that goes wrong
     When 60 seconds pass after the user ran it
     Then Werf ends the process and says that it gave no answer in time; meanwhile a click on a file shows its selection within 200 ms
 
-  @AC_US-47_AC7 @corner @WRF-R113
-  Scenario: US-47 AC7 (corner)
-    Given an action plugin works, and its notice is in view
-    When the user presses Cancel in the notice
-    Then the process ends, nothing changes, and it does not count as a fault
-
-  @AC_US-47_AC8 @main @WRF-R113
-  Scenario: US-47 AC8 (main)
+  @AC_US-47_AC7 @main @WRF-R113
+  Scenario: US-47 AC7 (main)
     Given an action plugin that answers with more than 4 MB
     When the user runs it
     Then the process ends, Werf names the fault, and nothing is shown
 
-  @AC_US-47_AC9 @main @WRF-R113
-  Scenario: US-47 AC9 (main)
+  @AC_US-47_AC8 @main @WRF-R113
+  Scenario: US-47 AC8 (main)
     Given a column plugin that answers with a text where its manifest says number, or an action plugin that answers with a step "deleteNow"
     When Werf gets the answer
     Then the answer is refused as a whole, nothing is shown, and it counts as a fault
 
-  @AC_US-47_AC10 @main @WRF-R113 @WRF-R29
-  Scenario: US-47 AC10 (main)
+  @AC_US-47_AC9 @main @WRF-R113 @WRF-R29
+  Scenario: US-47 AC9 (main)
     Given a plugin that grows 50 MB a second
     When its memory passes 300 MB
     Then Werf ends it within 5 seconds and names the fault, and a click on a file shows its selection within 200 ms the whole time
 
-  @AC_US-47_AC11 @main @WRF-R113 @FLOW.20
-  Scenario: US-47 AC11 (main)
+  @AC_US-47_AC10 @main @WRF-R113 @FLOW.20
+  Scenario: US-47 AC10 (main)
     Given a plugin had two faults in the last 10 minutes
     When it has a third
     Then it is suspended: its parts are gone, and a notice names it and the last fault, with Switch On Again
 
-  @AC_US-47_AC12 @main @WRF-R113
-  Scenario: US-47 AC12 (main)
+  @AC_US-47_AC11 @main @WRF-R113
+  Scenario: US-47 AC11 (main)
     Given a suspended plugin
     When the user clicks Switch On Again
     Then it is on again with no faults counted, and its action works
 
-  @AC_US-47_AC13 @corner @WRF-R113
-  Scenario: US-47 AC13 (corner)
+  @AC_US-47_AC12 @corner @WRF-R113
+  Scenario: US-47 AC12 (corner)
     Given a plugin had two faults, and 10 minutes pass
     When it has one more
     Then it is not suspended
 
-  @AC_US-47_AC14 @corner @WRF-R113
-  Scenario: US-47 AC14 (corner)
+  @AC_US-47_AC13 @corner @WRF-R113
+  Scenario: US-47 AC13 (corner)
     Given a plugin is suspended
     When Werf quits and starts again
     Then it is still suspended, and nothing of it starts
 
-  @AC_US-47_AC15 @main @WRF-R113 @FLOW.20
-  Scenario: US-47 AC15 (main)
+  @AC_US-47_AC14 @main @WRF-R113 @FLOW.20
+  Scenario: US-47 AC14 (main)
     Given an action plugin is on, and the user selects 5,001 items
     When the user picks its action
     Then nothing is sent and nothing starts, and Werf says that it takes at most 5,000 items
 
-  @AC_US-47_AC16 @main @WRF-R114 @WRF-R58
-  Scenario: US-47 AC16 (main)
+  @AC_US-47_AC15 @main @WRF-R114 @WRF-R58
+  Scenario: US-47 AC15 (main)
     Given the faults of this story have happened, with files that have odd names
     When the user opens the log
     Then each call and each fault has a line with the plugin, the kind, the number of items, the time and the code, and no name, path or contents
 
-  @AC_US-47_AC17 @corner @WRF-R100
-  Scenario: US-47 AC17 (corner)
+  @AC_US-47_AC16 @corner @WRF-R100
+  Scenario: US-47 AC16 (corner)
     Given a plugin that asks Werf for a model or for its folders before it answers
     When the user runs its action
     Then Werf answers "method not found" to each request, nothing else happens, and the plugin's own answer is used as usual
 
-  @AC_US-47_AC18 @corner @WRF-R100
-  Scenario: US-47 AC18 (corner)
+  @AC_US-47_AC17 @corner @WRF-R100
+  Scenario: US-47 AC17 (corner)
     Given a plugin that lists one more tool than its manifest names
     When the user uses all of its parts
     Then that tool is never called
+
+  @AC_US-47_AC18 @main @WRF-R113
+  Scenario: US-47 AC18 (main)
+    Given a plugin that writes 100 MB a second into its own data folder
+    When its data folder passes 1 GB
+    Then Werf ends it within 5 seconds, names the fault, and the plugin does not start again while its data folder is above the limit
+
+  @AC_US-47_AC19 @corner @WRF-R113 @WRF-R105
+  Scenario: US-47 AC19 (corner)
+    Given an open plugin that starts a copy of itself that keeps running
+    When its process ends after 30 seconds without a call
+    Then no process of its group is left, and its copy writes no more marks

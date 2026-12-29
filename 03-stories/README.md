@@ -1,6 +1,6 @@
 # Werf: user stories (step 3)
 
-Status: **phase 1**, the file manager of the build order (ARCHITECTURE.md 8.1), is approved by Barry (product owner), 23 Dec 2026, with D18, D20, D21 and D22. **Phase 2** is approved by Barry on 25 Dec 2026, see [its section](#build-phase-2). **Phase 3** is approved by Barry on 26 Dec 2026, see [its section](#build-phase-3). **Phase 4** is approved by Barry on 27 Dec 2026, see [its section](#build-phase-4). **Phase 6** (plugins) is a draft, see [the last section](#build-phase-6). The stories of phase 5 follow later.
+Status: **phase 1**, the file manager of the build order (ARCHITECTURE.md 8.1), is approved by Barry (product owner), 23 Dec 2026, with D18, D20, D21 and D22. **Phase 2** is approved by Barry on 25 Dec 2026, see [its section](#build-phase-2). **Phase 3** is approved by Barry on 26 Dec 2026, see [its section](#build-phase-3). **Phase 4** is approved by Barry on 27 Dec 2026, see [its section](#build-phase-4). **Phase 6** (plugins) is a draft, with S26 to S35 accepted (D33), see [the last section](#build-phase-6). The stories of phase 5 follow later.
 
 **Who wrote what.** AI drafted these stories from the approved steps 1 and 2; the product owner decides.
 - **main** criteria say what the approved texts already say: a requirement, a flow or one of its failure exits.
@@ -145,7 +145,7 @@ Drafted by AI on 25 Dec 2026 from the approved steps 1 and 2, approved the same 
 | [US-20](US-20.md) | Claude and my files | Claude proposes, I decide | P1 | 21 | 4 |
 | [US-21](US-21.md) | Claude and my files | See what Claude changed, and put it back | P1 | 18 | 5 |
 | [US-22](US-22.md) | Quality | The new parts are as light, private and safe as the rest | P2 | 10 | 2 |
-| 8 stories | | | | 122 | 31 |
+| 8 stories | | | | 84 | 38 |
 
 | Requirement or flow | Criteria of phase 2 |
 |---|---|
@@ -355,24 +355,24 @@ Approved by Barry (product owner), 29 Dec 2026. From the [security review of 29 
 
 ## Build phase 6
 
-Draft, not approved: plugins (ARCHITECTURE.md 8.1, 5.10 and 6.14), from [docs/proposal-plugins.md](../docs/proposal-plugins.md) and the draft of step 1, section 9 (WRF-R100 to WRF-R116, FLOW.20). The rules for main and corner criteria are those of phase 1; "main" here means what that draft says, which is itself not approved yet. D4 stands until the owner answers S26. Questions S26 to S32 are open.
+Draft, not approved: plugins (ARCHITECTURE.md 8.1, 5.10 and 6.14), from [docs/proposal-plugins.md](../docs/proposal-plugins.md) and the draft of step 1, section 9 (WRF-R100 to WRF-R117, FLOW.20). The rules for main and corner criteria are those of phase 1; "main" here means what that draft says, which is itself not approved yet. D4 is lifted for this phase, and S26 to S35 are accepted (D33, 29 Dec 2026). The findings of the second reader are worked in ([validation/06-r1](../validation/06-r1/worked-in.md)).
 
 | Story | Group | Title | Priority | Main | Corner |
 |---|---|---|---|---|---|
-| [US-46](US-46.md) | Plugins | Install a plugin and say yes to it | P1 | 11 | 5 |
-| [US-47](US-47.md) | Plugins | Switch plugins off, and stop one that goes wrong | P1 | 13 | 5 |
+| [US-46](US-46.md) | Plugins | Install a plugin and say yes to it | P1 | 12 | 8 |
+| [US-47](US-47.md) | Plugins | Switch plugins off, and stop one that goes wrong | P1 | 14 | 5 |
 | [US-48](US-48.md) | Plugins | An action of a plugin changes files only after my Enter | P1 | 15 | 5 |
 | [US-49](US-49.md) | Plugins | Columns, previews and sidebar sections from a plugin | P2 | 11 | 5 |
-| [US-50](US-50.md) | Security | A contained plugin stays in its box | P1 | 8 | 4 |
+| [US-50](US-50.md) | Security | A contained plugin stays in its box | P1 | 10 | 8 |
 | [US-51](US-51.md) | Quality | Plugins cost nothing while I do not use them | P2 | 10 | 0 |
-| [US-52](US-52.md) | First plugins | Rename by pattern, PDFs and facts of notes | P2 | 6 | 5 |
+| [US-52](US-52.md) | First plugins | Rename by pattern, PDFs and facts of notes | P2 | 6 | 6 |
 | [US-53](US-53.md) | First plugins | Search with qmd from the sidebar | P3 | 6 | 1 |
-| 8 stories | | | | 80 | 30 |
+| 8 stories | | | | 84 | 38 |
 
 | Requirement or flow | Criteria of phase 6 |
 |---|---|
-| FLOW.20 | US-46 (AC2, AC8, AC9); US-47 (AC5, AC11, AC15); US-48 (AC8) |
-| WRF-R29 | US-47 (AC10); US-51 (AC5) |
+| FLOW.20 | US-46 (AC2, AC8, AC9); US-47 (AC5, AC10, AC14); US-48 (AC8) |
+| WRF-R29 | US-47 (AC9); US-51 (AC5) |
 | WRF-R31 | US-48 (AC7); US-52 (AC4) |
 | WRF-R32 | US-48 (AC4) |
 | WRF-R47 | US-51 (AC1, AC2) |
@@ -381,27 +381,28 @@ Draft, not approved: plugins (ARCHITECTURE.md 8.1, 5.10 and 6.14), from [docs/pr
 | WRF-R53 | US-49 (AC10); US-50 (AC4); US-51 (AC6) |
 | WRF-R55 | US-51 (AC8) |
 | WRF-R56 | US-51 (AC7) |
-| WRF-R58 | US-47 (AC16) |
+| WRF-R58 | US-47 (AC15) |
 | WRF-R60 | US-49 (AC1) |
 | WRF-R66 | US-49 (AC12, AC16) |
 | WRF-R69 | US-49 (AC6) |
 | WRF-R73 | US-48 (AC3) |
 | WRF-R83 | US-48 (AC5) |
 | WRF-R90 | US-48 (AC4) |
-| WRF-R100 | US-47 (AC17, AC18); US-51 (AC3) |
+| WRF-R100 | US-47 (AC16, AC17); US-51 (AC3); US-52 (AC12) |
 | WRF-R101 | US-46 (AC15) |
-| WRF-R102 | US-46 (AC1, AC2, AC11, AC12, AC15) |
-| WRF-R103 | US-46 (AC3, AC5, AC6, AC7, AC8, AC9, AC10, AC13, AC16); US-47 (AC4) |
-| WRF-R104 | US-46 (AC3, AC4, AC14); US-50 (AC1, AC2, AC3, AC4, AC5, AC6, AC8, AC9, AC10, AC11, AC12); US-52 (AC1); US-53 (AC1) |
-| WRF-R105 | US-47 (AC1, AC2, AC3, AC4); US-51 (AC4) |
+| WRF-R102 | US-46 (AC1, AC2, AC11, AC12, AC15, AC19) |
+| WRF-R103 | US-46 (AC3, AC5, AC6, AC7, AC8, AC9, AC10, AC13, AC16, AC18, AC20); US-47 (AC4) |
+| WRF-R104 | US-46 (AC3, AC4, AC14, AC17, AC19); US-50 (AC1, AC2, AC3, AC4, AC5, AC6, AC8, AC9, AC10, AC11, AC12, AC14, AC15, AC16, AC17); US-52 (AC1); US-53 (AC1) |
+| WRF-R105 | US-47 (AC1, AC2, AC3, AC4, AC19); US-51 (AC4) |
 | WRF-R106 | US-48 (AC1, AC2, AC3, AC16, AC17, AC18, AC20); US-53 (AC2) |
 | WRF-R107 | US-48 (AC3, AC4, AC5, AC6, AC7, AC8, AC9, AC10, AC11, AC19); US-52 (AC2) |
 | WRF-R108 | US-48 (AC12, AC13, AC14, AC15); US-52 (AC6, AC7) |
 | WRF-R109 | US-49 (AC1, AC2, AC3, AC4, AC5, AC6, AC7, AC8); US-52 (AC9) |
 | WRF-R110 | US-49 (AC9, AC10, AC11) |
 | WRF-R111 | US-49 (AC12, AC13, AC14, AC15, AC16); US-53 (AC2, AC3, AC6) |
-| WRF-R112 | US-46 (AC5); US-50 (AC2, AC7); US-52 (AC11) |
-| WRF-R113 | US-47 (AC5, AC6, AC7, AC8, AC9, AC10, AC11, AC12, AC13, AC14, AC15); US-53 (AC4, AC5) |
-| WRF-R114 | US-47 (AC16) |
+| WRF-R112 | US-46 (AC5); US-50 (AC2, AC7, AC13, AC16); US-52 (AC11) |
+| WRF-R113 | US-47 (AC5, AC6, AC7, AC8, AC9, AC10, AC11, AC12, AC13, AC14, AC18, AC19); US-49 (AC5); US-53 (AC4, AC5) |
+| WRF-R114 | US-47 (AC15) |
 | WRF-R115 | US-51 (AC1, AC2, AC4, AC5) |
-| WRF-R116 | US-46 (AC13); US-52 (AC1, AC2, AC3, AC4, AC5, AC6, AC7, AC8, AC9, AC10, AC11); US-53 (AC1, AC7) |
+| WRF-R116 | US-46 (AC13); US-52 (AC1, AC2, AC3, AC4, AC5, AC6, AC7, AC8, AC9, AC10, AC11, AC12); US-53 (AC1, AC7) |
+| WRF-R117 | US-50 (AC18) |

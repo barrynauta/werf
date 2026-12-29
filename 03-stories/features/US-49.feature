@@ -29,11 +29,11 @@ Feature: US-49 [macOS] Columns, previews and sidebar sections from a plugin
     When the user clicks its header
     Then the rows are sorted by date, and the empty ones stand last
 
-  @AC_US-49_AC5 @main @WRF-R109
+  @AC_US-49_AC5 @main @WRF-R109 @WRF-R113
   Scenario: US-49 AC5 (main)
     Given a column plugin that answers after 3 seconds
     When the folder opens and the user scrolls
-    Then the cells show "…" and then stay empty, no new call is made in that folder, and opening the folder again asks again
+    Then the cells show "…" and then stay empty, it counts as a fault, no new call is made in that folder, and opening the folder again asks again
 
   @AC_US-49_AC6 @main @WRF-R109 @WRF-R69
   Scenario: US-49 AC6 (main)

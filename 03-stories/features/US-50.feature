@@ -2,7 +2,7 @@
 @US-50 @P1
 Feature: US-50 [macOS] A contained plugin stays in its box
   As a user,
-  I want a plugin that I approved as contained to reach nothing more than the items I gave it,
+  I want a plugin that I approved as contained to reach nothing more than the items I gave it, and an open one to write nowhere but its own folders,
   so that "Changes nothing itself" is true, and macOS keeps that promise, not only Werf.
 
   @AC_US-50_AC1 @main @WRF-R104
@@ -51,7 +51,7 @@ Feature: US-50 [macOS] A contained plugin stays in its box
   Scenario: US-50 AC8 (main)
     Given the test build acts as if this Mac has no sandbox
     When Werf starts
-    Then contained plugins do not start, the Plugins tab says why with each of them, and an open plugin still works
+    Then no plugin starts, contained or open, and the Plugins tab says why with each of them
 
   @AC_US-50_AC9 @main @WRF-R104
   Scenario: US-50 AC9 (main)
@@ -76,3 +76,39 @@ Feature: US-50 [macOS] A contained plugin stays in its box
     Given a contained plugin, with the probe
     When it tries to change its own program
     Then it is refused, and its fingerprint stays the same
+
+  @AC_US-50_AC13 @corner @WRF-R112
+  Scenario: US-50 AC13 (corner)
+    Given a contained plugin that reads contents gets a folder that holds `.env`, a hidden file and a plain file
+    When it tries to list the folder and to read the three files
+    Then each is refused, and it got the name and place of the folder
+
+  @AC_US-50_AC14 @corner @WRF-R104
+  Scenario: US-50 AC14 (corner)
+    Given a contained plugin, with the probe and `--fork`
+    When it tries to start a copy of itself
+    Then it is refused, and no second process of it exists
+
+  @AC_US-50_AC15 @corner @WRF-R104
+  Scenario: US-50 AC15 (corner)
+    Given a contained plugin in Python, whose runtime folder holds other programs
+    When it tries to start another program from its own folder and from the runtime folder
+    Then each is refused
+
+  @AC_US-50_AC16 @corner @WRF-R104 @WRF-R112
+  Scenario: US-50 AC16 (corner)
+    Given a contained plugin, with the probe
+    When it asks for the size and date of `~/.ssh/id_rsa`, `~/.zshrc` and a file next to its items
+    Then it learns nothing of them, not even whether they exist
+
+  @AC_US-50_AC17 @main @WRF-R104
+  Scenario: US-50 AC17 (main)
+    Given an open plugin, with the probe, whose manifest names one folder to write in
+    When it writes in its own folder, in that folder, and in another folder of the home folder, also through a program that it starts
+    Then the first two work, the third is refused, and the file there is unchanged
+
+  @AC_US-50_AC18 @main @WRF-R117
+  Scenario: US-50 AC18 (main)
+    Given an open plugin that answers "cannot" because macOS protects a folder behind Full Disk Access
+    When the answer comes
+    Then a notice names the plugin, the program to switch on and Full Disk Access; its button opens System Settings at that place; nothing is switched on, and it does not count as a fault

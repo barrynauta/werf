@@ -94,5 +94,5 @@ What that means:
 - A plugin can add a column, a preview or a section of the sidebar: US-49.
 - A contained plugin reaches only what I gave it: US-50.
 - What I do not use costs nothing: US-51.
-- Werf's own plugins rename by a pattern, merge and split PDFs, and show facts of notes: US-52.
+- The plugins of Werf's repository rename by a pattern, merge and split PDFs, and show facts of notes: US-52.
 - qmd can be searched from the sidebar, as a plugin outside Werf: US-53.

@@ -25,9 +25,9 @@ Feature: US-46 [macOS] Install a plugin and say yes to it
 
   @AC_US-46_AC4 @main @WRF-R104
   Scenario: US-46 AC4 (main)
-    Given an open plugin is waiting
+    Given an open plugin whose manifest names one folder to write in is waiting
     When the user clicks Approve
-    Then the approval screen says "Can read all your files and could send them away."
+    Then the approval screen says "Can read all your files and could send them away. It writes only in its own folder and in the folders listed here; every other change you decide on.", and lists that folder
 
   @AC_US-46_AC5 @main @WRF-R103 @WRF-R112
   Scenario: US-46 AC5 (main)
@@ -79,9 +79,9 @@ Feature: US-46 [macOS] Install a plugin and say yes to it
 
   @AC_US-46_AC13 @main @WRF-R116 @WRF-R103
   Scenario: US-46 AC13 (main)
-    Given Werf starts for the first time with this version
+    Given the install steps of Rename by Pattern, PDF Merge and Split and Note Facts have put them in the plugins folder
     When the user opens the Plugins tab
-    Then Rename by Pattern, PDF Merge and Split and Note Facts are listed as Werf's own, each waiting for a yes, and none of them has started
+    Then the three are listed, each waiting for a yes, and none of them has started
 
   @AC_US-46_AC14 @corner @WRF-R104
   Scenario: US-46 AC14 (corner)
@@ -97,6 +97,30 @@ Feature: US-46 [macOS] Install a plugin and say yes to it
 
   @AC_US-46_AC16 @corner @WRF-R103
   Scenario: US-46 AC16 (corner)
-    Given Werf's own Rename by Pattern was on, and Werf is updated to a build in which that plugin changed
+    Given Rename by Pattern was on, and its own install step puts a new version in the plugins folder, with no new build of Werf
     When the user picks Rename by Pattern
     Then nothing starts, and Werf asks for a new yes, as for any changed plugin
+
+  @AC_US-46_AC17 @main @WRF-R104
+  Scenario: US-46 AC17 (main)
+    Given an open plugin, or a contained plugin that asks for contents, is waiting
+    When the user clicks Approve
+    Then the approval screen says that it cannot read folders that macOS protects, such as those of Mail, Messages and Safari, unless the user gives it access in System Settings, and that Werf does not pass its own access on
+
+  @AC_US-46_AC18 @corner @WRF-R103
+  Scenario: US-46 AC18 (corner)
+    Given an approved plugin in Python, whose manifest names its runtime, and the runtime program is replaced by another version
+    When Werf needs the plugin
+    Then nothing starts, the plugin waits for a new yes, and Werf says that it has changed
+
+  @AC_US-46_AC19 @corner @WRF-R104 @WRF-R102
+  Scenario: US-46 AC19 (corner)
+    Given an open plugin whose manifest names the home folder, or a folder that holds Werf's data folder, as a folder to write in
+    When Werf reads the plugins folder
+    Then the plugin is listed as broken with the reason, and nothing of it starts
+
+  @AC_US-46_AC20 @corner @WRF-R103
+  Scenario: US-46 AC20 (corner)
+    Given a waiting plugin, and another program writes a yes for it with the right fingerprints into the file of the yes
+    When Werf needs the plugin
+    Then nothing starts, and the plugin is still waiting for a yes, because Werf did not record that yes itself
