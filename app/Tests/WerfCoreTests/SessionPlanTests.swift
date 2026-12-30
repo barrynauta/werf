@@ -162,3 +162,16 @@ struct SessionPlanTests {
         #expect([FolderMarks.leavesMac, .hidden, .system].allSatisfy { appTexts.has($0.textKey) })
     }
 }
+
+@Suite("The address of a tab in another terminal (US-18/AC14)")
+struct TabAddressTests {
+    @Test func onlyTheExactFormOfWarp() {
+        let id = "7c3c9261e11e4710a71c1e01ec644fce"
+        #expect(TabAddress.inWarp("warp://session/" + id)?.absoluteString == "warp://session/" + id)
+        for wrong in [
+            nil, "", "warp://session/", "warp://session/" + id + "0", "warp://session/" + id.dropLast() + "/", "warp://session/" + id + "?x=1",
+            "warp://action/new_tab?path=/", "https://session/" + id, "file:///Applications", " warp://session/" + id,
+            "warp://session/" + id.dropLast() + "é",
+        ] { #expect(TabAddress.inWarp(wrong) == nil, "\(wrong ?? "nothing")") }
+    }
+}

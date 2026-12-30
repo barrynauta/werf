@@ -128,6 +128,8 @@ protocol World: AnyObject, Sendable {
     /// Whether AirDrop could be asked to send these.
     func airDrop(_ items: [ItemPath], from view: NSView?)
     func openLink(_ url: URL)
+    /// Brings the app that a session runs in to the front, in Warp with the tab of that session.
+    func bringForward(_ session: ProcessKey)
 
     // Cloud files, tags, metadata and themes (US-24 to US-34)
 
@@ -440,6 +442,20 @@ extension MacWorld {
     }
 
     func openLink(_ url: URL) { NSWorkspace.shared.open(url) }
+
+    func bringForward(_ session: ProcessKey) {
+        // A session in tmux or screen has no app around it, so there is nothing to bring.
+        guard Processes.isAlive(session), let app = Processes.app(session.pid), app != Bundle.main.bundlePath else { return }
+        let place = URL(fileURLWithPath: app)
+        let how = NSWorkspace.OpenConfiguration()
+        how.activates = true
+        if Bundle(url: place)?.bundleIdentifier?.hasPrefix("dev.warp.") == true,
+            let tab = TabAddress.inWarp(Processes.value(TabAddress.warp, of: session.pid)) {
+            NSWorkspace.shared.open([tab], withApplicationAt: place, configuration: how)
+        } else {
+            NSWorkspace.shared.openApplication(at: place, configuration: how)
+        }
+    }
 
     var press: PressSource { Presses.source }
 

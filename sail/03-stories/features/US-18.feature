@@ -39,7 +39,7 @@ Feature: US-18 [macOS] See where my Claude sessions stand
   Scenario: US-18 AC6 (main)
     Given a session ended 1 hour ago
     When the user looks at the list
-    Then it is there as finished
+    Then it is there as finished, under the line of US-59
 
   @AC_US-18_AC7 @main @WRF-R85 @FLOW.17
   Scenario: US-18 AC7 (main)
@@ -76,3 +76,21 @@ Feature: US-18 [macOS] See where my Claude sessions stand
     Given the section with the sessions is shown
     When the user hides it
     Then it is gone from the sidebar, also after a restart, and "Show Section" brings it back
+
+  @AC_US-18_AC13 @main @WRF-R85
+  Scenario: US-18 AC13 (main)
+    Given a program started a session without a person, with `claude -p` or the Agent SDK
+    When the user looks at the list
+    Then that session is not there, not while it runs and not after it ended
+
+  @AC_US-18_AC14 @main @WRF-R85
+  Scenario: US-18 AC14 (main)
+    Given a session of the list runs in a tab of Warp, and its folder is already open
+    When the user clicks it
+    Then Warp comes to the front with the tab of that session
+
+  @AC_US-18_AC15 @corner @WRF-R85 @WRF-R52
+  Scenario: US-18 AC15 (corner)
+    Given a session in Warp whose address of its tab has another form than that of Warp
+    When the user clicks it
+    Then Warp comes to the front, and the address is not used

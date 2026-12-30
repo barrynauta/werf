@@ -39,18 +39,28 @@ public enum Processes {
         return String(decoding: buffer.prefix { $0 != 0 }.map(UInt8.init(bitPattern:)), as: UTF8.self)
     }
 
+    /// One value from the surroundings that a process of this user started with. Nothing else of them is kept.
+    public static func value(_ wanted: String, of pid: Int32) -> String? {
+        let start = Array((wanted + "=").utf8)
+        return raw(pid)?.parts.last { $0.starts(with: start) }.map { String(decoding: $0.dropFirst(start.count), as: UTF8.self) }
+    }
+
     /// The arguments of a process of this user, with the program first.
     public static func arguments(_ pid: Int32) -> [String] {
+        guard let (count, all) = raw(pid) else { return [] }
+        // First comes the path of the program, then its arguments.
+        return all.dropFirst().prefix(count).map { String(decoding: $0, as: UTF8.self) }
+    }
+
+    /// The path of the program, its arguments and its surroundings, and how many arguments there are.
+    private static func raw(_ pid: Int32) -> (count: Int, parts: [ArraySlice<UInt8>])? {
         var name = [CTL_KERN, KERN_PROCARGS2, pid]
         var size = 0
-        guard sysctl(&name, 3, nil, &size, nil, 0) == 0, size > 4 else { return [] }
+        guard sysctl(&name, 3, nil, &size, nil, 0) == 0, size > 4 else { return nil }
         var buffer = [UInt8](repeating: 0, count: size)
-        guard sysctl(&name, 3, &buffer, &size, nil, 0) == 0, size > 4 else { return [] }
+        guard sysctl(&name, 3, &buffer, &size, nil, 0) == 0, size > 4 else { return nil }
         let count = buffer.withUnsafeBytes { Int($0.loadUnaligned(as: Int32.self)) }
-        var parts = buffer[4..<size].split(separator: 0, maxSplits: Int.max, omittingEmptySubsequences: true).prefix(count + 1)
-        // First comes the path of the program, then its arguments.
-        if !parts.isEmpty { parts.removeFirst() }
-        return parts.prefix(count).map { String(decoding: $0, as: UTF8.self) }
+        return (max(count, 0), buffer[4..<size].split(separator: 0, omittingEmptySubsequences: true))
     }
 
     /// The folder that a process is in now.
@@ -101,12 +111,17 @@ public enum Processes {
 
     /// The nearest app around a process, else the program above it (5.7).
     public static func appName(_ pid: Int32) -> String? {
-        let above = above(pid)
-        for facts in above {
+        if let app = app(pid) { return ((app as NSString).lastPathComponent as NSString).deletingPathExtension }
+        return above(pid).first.flatMap { name($0.pid) }
+    }
+
+    /// Where the nearest app around a process is.
+    public static func app(_ pid: Int32) -> String? {
+        for facts in above(pid) {
             guard let path = path(facts.pid), let end = path.range(of: ".app/Contents/") else { continue }
-            return ((String(path[..<end.lowerBound])) as NSString).lastPathComponent
+            return String(path[..<end.lowerBound]) + ".app"
         }
-        return above.first.flatMap { name($0.pid) }
+        return nil
     }
 }
 

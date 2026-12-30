@@ -279,7 +279,7 @@ class StandIn:
         return sess
 
     # ----- start it outside Werf
-    def start(self, name="standin", folder=None, app=None, sid=None, args=(), tty=False, wait=True, **config):
+    def start(self, name="standin", folder=None, app=None, sid=None, args=(), tty=False, wait=True, tab=None, **config):
         """Starts a stand-in as a child of the test. `app` is told to Werf in `sessionApps` (for the session list)."""
         self.count += 1
         sid = sid or f"s-t{self.count}"
@@ -289,6 +289,8 @@ class StandIn:
             self.write_config(name=name, **config)
         env = {"HOME": str(self.root / "home"), "WERF_TEST_FOLDER": str(self.root), "WERF_STANDIN_ID": sid,
                "WERF_STANDIN_NAME": name, "PATH": os.environ.get("PATH", "/usr/bin:/bin")}
+        if tab:
+            env["WARP_FOCUS_URL"] = tab
         proc = subprocess.Popen([self.script, "--session-id", sid, *args], cwd=folder, env=env,
                                 stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         sess = Session(self, sid, proc.pid, proc, name, folder)

@@ -779,3 +779,40 @@ def us18_12c(context):
     x.right_click(x.get(ident="sidebar"), 0.5, 0.4)
     x.press(x.get(text=T("cmd.showSection", section=T("side.sessions")), role="AXMenuItem", exact=True))
     eventually(lambda: section_shown(x), "the section is back")
+
+
+# US-18/AC14 and AC15 (run 6g): a click on a session elsewhere brings its app to the front.
+WARP_TAB = "warp://session/" + "0123456789abcdef" * 2
+
+
+def brought(x):
+    return [(l["app"], l["tab"]) for l in x.seen() if l.get("seen") == "broughtForward"]
+
+
+@app_step("a session of the list runs in a tab of Warp, and its folder is already open")
+def g14(context):
+    warp_setup(context, tab=WARP_TAB)
+    x = context.ui
+    x.go("left", x.path(B))
+    x.wait_folder("left", x.path(B))
+    assert not brought(x)
+
+
+@app_step("Warp comes to the front with the tab of that session")
+def t14(context):
+    x = context.ui
+    eventually(lambda: brought(x) == [("Warp", WARP_TAB)], f"Warp with its tab: {brought(x)}")
+    x.wait_folder("left", x.path(B))
+
+
+@app_step("a session in Warp whose address of its tab has another form than that of Warp")
+def g15(context):
+    warp_setup(context, tab="warp://action/new_tab?path=/")
+
+
+@app_step("Warp comes to the front, and the address is not used")
+def t15(context):
+    x = context.ui
+    eventually(lambda: brought(x), "an app is brought to the front")
+    time.sleep(0.5)
+    assert brought(x) == [("Warp", "")], brought(x)

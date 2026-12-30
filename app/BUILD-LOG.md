@@ -1,5 +1,15 @@
 # Build log
 
+## Run 6g, a click brings a session elsewhere to the front, by hand (30 December 2026)
+
+A copy of run 6f. A click on a session in the sidebar that runs in another app still opens its folder, and now also brings that app to the front (D46, US-18/AC14 and AC15).
+
+- The app is the nearest one around the process of the session. macOS opens it, so no extra permission is needed.
+- In Warp the tab of the session comes forward: Warp gives every program in a tab the value `WARP_FOCUS_URL`. Werf reads that one value at the click, uses it only in its exact form, and gives it to that Warp only.
+- In tmux there is no app around the session, so only the folder opens.
+
+600 unit tests, 253 app scenarios on the stage and 454 command line scenarios passed (the 3 known faults of the suite remain). In a clean virtual Mac 44 screen scenarios of US-17, US-18 and US-19 passed, with the two new ones. Six failed: US-17 (AC1, AC7, AC8, AC11) and US-18 (AC6, AC10) still expect the behaviour from before D39 and D40, and fail in the same way on run 6f. The 85 reference pictures are the same. The jump to a real tab of Warp is for a person to check.
+
 ## Run 6f, whole dates in Info, by hand (30 December 2026)
 
 A copy of run 6e. A value in the Info tab takes up to six lines instead of two, so a long date is no longer cut in a narrow pane (US-26/AC14). One line of code changed.

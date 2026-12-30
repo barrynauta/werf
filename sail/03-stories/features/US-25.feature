@@ -89,3 +89,9 @@ Feature: US-25 [macOS] Read Markdown and code
     Given a text file that is not in UTF-8, and one without an extension
     When the user selects each of them
     Then the text is readable, or the preview says that it cannot show it
+
+  @AC_US-25_AC15 @corner @WRF-R12
+  Scenario: US-25 AC15 (corner)
+    Given a note that starts with properties between two lines `---`, and a page that starts with a line `---` and then text
+    When the user selects each of them
+    Then the properties of the note stand line by line in a dim block above the text, not as a heading; the other page is drawn as it was

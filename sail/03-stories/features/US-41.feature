@@ -94,3 +94,9 @@ Feature: US-41 [macOS] See what changed while I was away
     Given the same folder is open in both panes
     When a file in it changes
     Then both panes show the same mark
+
+  @AC_US-41_AC16 @main @WRF-R122
+  Scenario: US-41 AC16 (main)
+    Given an item has a dot
+    When the user rests the pointer on its row
+    Then the tooltip starts with "Changed since your last visit" or "Changing now", and it does so only while the dot is there

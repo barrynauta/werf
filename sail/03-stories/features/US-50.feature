@@ -112,3 +112,15 @@ Feature: US-50 [macOS] A contained plugin stays in its box
     Given an open plugin that answers "cannot" because macOS protects a folder behind Full Disk Access
     When the answer comes
     Then a notice names the plugin, the program to switch on and Full Disk Access; its button opens System Settings at that place; nothing is switched on, and it does not count as a fault
+
+  @AC_US-50_AC19 @corner @WRF-R104
+  Scenario: US-50 AC19 (corner)
+    Given a contained plugin, with the probe, and another program of the user with a made-up key in its environment
+    When it asks macOS for the list of programs, and for the arguments, the environment and the open files of that one
+    Then each is refused
+
+  @AC_US-50_AC20 @corner @WRF-R104
+  Scenario: US-50 AC20 (corner)
+    Given a contained plugin, with the probe, on a Mac with Homebrew, also one that names all of Homebrew as its runtime folder
+    When it lists the data folder and the settings of Homebrew, and the top of the data disk
+    Then each is refused, and Python and its libraries of Homebrew still start

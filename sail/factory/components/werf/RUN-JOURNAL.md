@@ -396,4 +396,14 @@ Run 6e is not the build to use: see run 6f.
 
 **Open:** US-24/AC27 and US-25/AC15 have scenarios on the stage only, and what run 6b left open.
 
-Run 6f is the build to use.
+Run 6f is not the build to use: see run 6g.
+
+## 30 Dec 2026: run 6g, a click brings a session elsewhere to the front
+
+- Built by hand at the owner's ask (D46, US-18/AC14 and AC15). `runs/run6g/run6g.patch` goes on run 6f and has the build log; `runs/run6g/tests.patch` goes on the suite of run 6f. `app/` and `tests/` hold run 6g.
+- 600 unit tests, 253 app scenarios on the stage and 454 command line scenarios passed (the 3 known faults of the suite remain). In a clean virtual Mac 44 screen scenarios of US-17, US-18 and US-19 passed, with the two new ones. Six failed: US-17 (AC1, AC7, AC8, AC11) and US-18 (AC6, AC10) still expect the behaviour from before D39 and D40, and fail in the same way on run 6f.
+- The feature files next to the stories were out of date since run 5d; they are generated again.
+
+**Open:** the owner checks the jump to a real tab of Warp; the six old scenarios of US-17 and US-18; and what run 6b left open.
+
+Run 6g is the build to use.

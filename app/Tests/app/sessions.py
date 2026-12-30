@@ -316,6 +316,34 @@ def us19_unknown_program():
             child.wait()
 
 
+def us18_brings_its_app():
+    """AC14, AC15: a click on a session elsewhere brings its app to the front, in Warp with its own tab."""
+    tab = "warp://session/" + "7c3c9261" * 4
+    with Claude({}) as w:
+        def click(name):
+            until(lambda: any(s["name"] == name for s in w.sessions()), f"no {name}")
+            before = len(w.seen("broughtForward"))
+            w.do(f'click "sidebar:sessions:{[s["name"] for s in w.sessions()].index(name) + 1}"')
+            time.sleep(0.5)
+            return [(l["app"], l["tab"]) for l in w.seen("broughtForward")[before:]]
+        w.outside("Documents", name="in-warp", tab=tab)
+        w.outside("Documents", name="odd-tab", tab="warp://action/new_tab?path=/")
+        w.outside("Documents", name="in-terminal", app="Terminal", tab=tab)
+        until(lambda: len(w.sessions()) == 3, "not three")
+        time.sleep(1)  # the rows stand still
+        equal(click("in-warp"), [("Warp", tab)])
+        equal(w.pane("left")["folder"], str(w.path("Documents")))
+        equal(click("in-warp"), [("Warp", tab)])  # also when its folder is already open
+        equal(click("odd-tab"), [("Warp", "")])
+        equal(click("in-terminal"), [("Terminal", "")])
+        w.key("cmd+j")
+        w.claude()
+        until(lambda: len(w.sessions()) == 4, "not four")
+        time.sleep(1)
+        inside = next(s["name"] for s in w.sessions() if s["name"] not in ("in-warp", "odd-tab", "in-terminal"))
+        equal(click(inside), [])
+
+
 def us19_connect():
     with Claude({}) as w:
         plugin = w.folder / "plugin.jsonl"

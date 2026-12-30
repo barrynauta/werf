@@ -100,3 +100,9 @@ Feature: US-49 [macOS] Columns, previews and sidebar sections from a plugin
     Given a source section
     When the user hides it with a right-click on the sidebar
     Then it is hidden like any other section, and the plugin is not asked
+
+  @AC_US-49_AC17 @corner @WRF-R110
+  Scenario: US-49 AC17 (corner)
+    Given a preview plugin answers with Markdown that holds links to the web and to files
+    When the preview shows
+    Then the words of the links show as plain text, and a click on them opens nothing
