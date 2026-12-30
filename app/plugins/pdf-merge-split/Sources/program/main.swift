@@ -1,0 +1,3 @@
+import PDFMergeSplit
+
+plugin.run()
