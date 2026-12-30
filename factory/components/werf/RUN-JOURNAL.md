@@ -255,6 +255,17 @@ Run 5b is the build to use. Waiting for the owner: the 33 choices of the builder
 Run 5c is the build to use. Open: the low points LOW2 to LOW5 and F8, the brief wrong name in the notice of US-19 AC3, and what was open after run 5b.
 
 
+## 29 Dec 2026: run 6 prepared, build phase 6
+
+- Barry approved steps 1 to 4 of phase 6 and the start of the run: "Merge pr 23 and prepare the run and run afterwards". Expected about 100 USD in API prices (85 to 120), on his Claude subscription.
+- 122 new criteria in 8 stories, 117 for the suite. By a person: US-51 AC1, AC2, AC8 and AC9, and US-53 AC7; and, as a check of its own before the first real use, the contained level (S32). Q40 to Q49 and A18 to A21 are followed as proposed, as the stories say.
+- Run 6 extends run 5c. In scope: US-1 to US-53 without US-23, 878 criteria, 27 of them for a person.
+- The feature files of US-44 and US-45 were missing and are now made by `gherkin.py` from the approved stories. The input now also holds `trial/plugin-sandbox`, because 6.14 uses its profiles as written.
+- The input scan gives the same four hits in the engine's own texts as for runs 4 and 5 (E5). Gate passed.
+- Open in the specs, not changed here: the check of step 4 finds that `plug.cell.waiting.aria` ("waiting for {name}") does not hold its visible label "…" (WCAG 2.5.3).
+- The factory runs from its own worktree (`_tools/werf-p6.sh`, branch `run6-prep`). The dry run of `extend werf run5c run6` and `run werf run6 --from write` (in a copy named run6dry, removed after) shows every step, nothing missing.
+- The exception of the engine's guard names runs 3, 4 and 5 only. Run 5c holds the same four files with the same checksums, so run 6 needs the same exception, once Barry says yes.
+
 ## 29 Dec 2026: run 5d, sessions of programs left out of the list
 
 - The owner saw a list full of finished sessions. Most came from Tokenotch, which starts a session every 5.5 minutes. Sessions that a program started are no longer listed (D34, US-18/AC13).

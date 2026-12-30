@@ -3,7 +3,7 @@
 component: Werf
 local_source:
   process: ../../..
-  commit: 8a95895
+  commit: c3b4022
   approvals: validation/approvals.json
 stories: {source: local, path: 03-stories}
 api: []                     # no HTTP API (Personal App SAT)
@@ -17,3 +17,4 @@ other:
   - {path: STANDARDS.md, to: specs/STANDARDS.md}
   - {path: RULES.md, to: specs/RULES.md}
   - {path: RULES.json, to: specs/RULES.json}
+  - {path: trial/plugin-sandbox, to: specs/trial/plugin-sandbox}   # run 6: the sandbox profiles and probes, used as written (6.14)

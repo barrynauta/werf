@@ -1,6 +1,6 @@
-# Build profile of werf, run 5 (build phase 4: compare, zip, git, lenses, marks, duck). Confirmed by the owner on
-# 27 Dec 2026 ("yes, approved, start the build"). Run 5 extends run 4b
-# (`extend werf run4b run5`). The profiles of the earlier runs are in git and in their exports.
+# Build profile of werf, run 6 (build phase 6: the plugin system). Steps 1 to 4 approved by the owner on
+# 29 Dec 2026 with D33, and the start of the run ("Merge pr 23 and prepare the run and run afterwards"). Run 6
+# extends run 5c (`extend werf run5c run6`). The profiles of the earlier runs are in git and in their exports.
 component: werf
 start: bash stack.sh up
 agents:
@@ -11,33 +11,32 @@ agents:
     report_70b: sonnet
   max_budget_usd: 120     # per agent call
 scope:
-  run: run 5 = build phase 4 (ARCHITECTURE 8.1), as an extension of run 4b (run 4 with the two changes of D31, 552 of 553)
-  build: on top of the app of run 4b, in Werf.app and WerfTest.app; Compare with its button and marks on the divider, "Make the Same" with its plan, a zip opened like a folder, Zip and Unzip, the column Git, the lenses Size, Age and Git, the marks for what changed and what is changing now, and the two pictures of the duck
-  frozen:                 # change only where a story in scope, D32 or 5.9 needs it; list each change in EXTEND-NOTES.md
-    - werfcore-test (commands, options, output and exit codes of 5.8)
-    - the behaviour of WerfCore, Werf.app and WerfTest.app as the suite of run 4b tests it
-    - the look, the texts and the keys of phases 1 to 3, except where SCREENS.md section 9 and NAVIGATION.md section 7 change them
+  run: run 6 = build phase 6 (ARCHITECTURE 8.1, 5.10, 6.14, D33), as an extension of run 5c (run 5b with the security repair of US-44 and US-45)
+  build: on top of the app of run 5c. The plugin host, built once and knowing no plugin - PluginBook (an actor in WerfCore), PluginHost (in WerfSystem), the four kinds (action, column, preview, sidebar source), the contained and the open level with their sandbox profiles, the approval screen D18, the Plugins tab, the notices and the list of secret files of 6.10; the `plugin` commands of werfcore-test (5.8); the additions of the test build (5.9 - test.json `sandbox`, `pluginTimes`, `programs.qmd`, the made-up plugin, the stand-in for qmd, the new lines of seen.jsonl). Then the four first plugins of WRF-R116 (Rename by Pattern, PDF Merge and Split, Note Facts, qmd Search), each in its own folder `plugins/<id>/` of work/ with its own build, its own tests against the protocol (`plugins/protocol/`, JSON Schema) and the small test host `plugins/test-host`, and its own install step that copies it into the plugins folder of the state folder. No plugin is ever inside Werf.app or WerfTest.app, and the build of the app does not build them (D33)
+  frozen:                 # change only where a story in scope, D33 or 5.9 needs it; list each change in EXTEND-NOTES.md
+    - werfcore-test (commands, options, output and exit codes of 5.8), except the new command group `plugin`
+    - the behaviour of WerfCore, Werf.app and WerfTest.app as the suite of run 5c tests it
+    - the look, the texts and the keys of phases 1 to 4, except where SCREENS.md, NAVIGATION.md section 8 and TEXTS.md "Phase 6" change them
   not_built: everything of phase 5 (plain words and what comes with it), and Werf Practice (D23)
-  stories: [US-1, US-2, US-3, US-4, US-5, US-6, US-7, US-8, US-9, US-10, US-11, US-12, US-13, US-14, US-15, US-16, US-17, US-18, US-19, US-20, US-21, US-22, US-24, US-25, US-26, US-27, US-28, US-29, US-30, US-31, US-32, US-33, US-34, US-35, US-36, US-37, US-38, US-39, US-40, US-41, US-42, US-43]
+  stories: [US-1, US-2, US-3, US-4, US-5, US-6, US-7, US-8, US-9, US-10, US-11, US-12, US-13, US-14, US-15, US-16, US-17, US-18, US-19, US-20, US-21, US-22, US-24, US-25, US-26, US-27, US-28, US-29, US-30, US-31, US-32, US-33, US-34, US-35, US-36, US-37, US-38, US-39, US-40, US-41, US-42, US-43, US-44, US-45, US-46, US-47, US-48, US-49, US-50, US-51, US-52, US-53]
   left_out:
     - {reason: "needs a person or a real service; checked by hand with the owner after the run", criteria: [US-3/AC22, US-10/AC1, US-10/AC5, US-10/AC6, US-14/AC4, US-14/AC5, US-14/AC7, US-14/AC9, US-16/AC17, US-16/AC25, US-22/AC2, US-22/AC4, US-22/AC5, US-22/AC8, US-22/AC12, US-33/AC1, US-33/AC2, US-33/AC7, US-43/AC1, US-43/AC2, US-43/AC7, US-43/AC10]}
+    - {reason: "phase 6, by a person as the story says (US-51 notes, S31; US-53 notes): resource use measured on the owner's Mac, the four tasks without a manual, the upgrade from the owner's own data of phase 4, and once with the real qmd", criteria: [US-51/AC1, US-51/AC2, US-51/AC8, US-51/AC9, US-53/AC7]}
   notes:
-    - US-14/AC8 has a scenario for the labels; "also shown by a shape or text" is looked at by the owner after the run
-    - The owner's own Claude Code is out of bounds. No agent, build, smoke script or test reads or changes ~/.claude, runs `claude plugin` or starts a real Claude session. The stand-in and the session files of 5.9 are used, with every path inside the test folder. "Connect Claude" in the test build runs its commands against the stand-in
+    - Safety before looks. Build PluginBook and PluginHost with the rules of 6.14 first, each rule with a test that fails without it, before the approval screen, the Plugins tab and the plugins themselves
+    - The sandbox profiles are those of the trial, used as written - trial/plugin-sandbox/contained-r1.sb for a contained plugin and open-r1.sb for an open one (specs/trial/plugin-sandbox, RESULTS.md). PluginHost adds only the rules that 6.14 names (one literal rule per file, metadata for the folders above). Do not loosen a rule; a plugin that cannot start under its profile is a fault
+    - Fake plugins for every way a plugin goes wrong, from the made-up plugin of 5.9 - one that forks (--fork), leaks memory (--leak), fills its disk (--fill), hangs (--hang), crashes (--crash-after), answers too much (--large) or in the wrong form (--answers), calls back (--callback), lists an extra tool (--extra-tool) and tries to get out (--probe, in Python and in Swift). Each must leave the panes as they were and no process behind (TERM and KILL to the whole group)
+    - Off costs nothing, measured - with plugins installed and off, and on but unused for 30 seconds, no plugin process, no timer and no file watch exist; give each a test (US-51 AC3, AC4, AC5). The CPU and memory figures of US-51 AC1 and AC2 are measured in the VM as an indication; the owner's Mac decides
+    - A plugin is started only by the user's action (6.14); nothing starts at the start of Werf, at a timer or because a file changed. The yes needs a real click or key (6.5), and a yes that Werf did not record itself means waiting again (S35)
+    - The owner's own Claude Code and qmd are out of bounds. No agent, build, smoke script or test reads or changes ~/.claude, runs `claude plugin`, starts a real Claude session, runs the real qmd or reads a real qmd index. qmd Search is tested with the stand-in of 5.9 (`programs.qmd`); the stand-in for Claude Code and the session files of 5.9 are used as before, with every path inside the test folder
+    - The write folder of qmd Search (`writes`, S33) comes from the real qmd documentation only, never from running qmd. Write in plugins/qmd-search/README.md which page says it, and list the check by the owner with the real qmd (US-53 AC7) in DEVIATIONS.md if the documentation leaves it open
+    - No network in tests, except a server on 127.0.0.1 that counts requests. A contained plugin has no network; give it a test with such a counter that stays at 0. Nothing that draws a plugin preview may connect (6.8)
+    - Each of the four plugins is built and tested in its own folder against the protocol and the test host, without a build of Werf; the suite installs a plugin with that plugin's own install step into <test folder>/state/plugins, never into an app bundle. Write each in Swift or Python, as the trial held
+    - PDF Merge and Split, Note Facts and the other test files are made by the tests, in the test folder; no file of the owner is used
+    - The manual security check of the contained level (S32, US-50 notes) is done by a person who did not write PluginHost, the profiles or the tests, before the first real use. It is not part of this run; the run leaves the profiles and their tests easy to read
+    - Q40 to Q49 and A18 to A21 are followed as proposed, as the stories say
     - No program of the build is started against the owner's real files; Werf.app is started only in a clean virtual Mac
-    - The keyboard rules of NAVIGATION.md section 5 (which keys do nothing in a terminal, and when the keyboard goes to the pane) protect against lost files. Give each a scenario and a unit test
-    - US-16/AC17 and US-16/AC25 are checked by a person, because macOS needs a permission for them; the build still has a test that a shell starts without Werf's access when the setting is off
-    - The boat has six pictures (specs/ux/art/boat-*.png); draw nothing in their place
-    - US-27 and US-34 use the stand-ins of 5.9. No test touches a real cloud drive, a real browser or a real app of the owner; a person does US-27 AC9 and AC10 and US-34 AC7 once for real
-    - Nothing that draws a preview may connect (6.8). SVG, web pages, mail, Markdown and code are drawn by Werf; give each a test with a server on 127.0.0.1 that counts requests, also for thumbnails and the space bar
-    - The rule for pinned items that the user did not add (6.10, D15) comes before "Open All", with a test that fails without it
-    - Icons, columns and the list share one list of items, one selection and one set of keys; a rule against lost files is written once, not per view
-    - US-36 and US-37 can lose files. Before their screens, build the rules of 6.8 in WerfCore, each with a test that fails without it - the source is read again at Enter, a source that cannot be read moves nothing to the Trash, links are never followed, names match by the rule of the receiving disk, nothing in a zip is written outside its new folder
-    - The options for git in 6.10 are on every call of git, in one place. Test with a repository that names programs for the file monitor, a hook and a filter; each would write a file, and none may
-    - ZIPFoundation stands behind one type of Werf (6.8). It lists a zip with a protected item as empty without an error and reads dates as UTC (9.2); test both
-    - The duck has two pictures (specs/ux/art/duck-*.png); draw nothing in their place
-    - Zips for tests are made by the tests, in the test folder; no file of the owner is used
-    - Safety before looks - the check of 6.5, the checks of 6.4 and the rules without a Trash come first, each with a test that fails without it
+    - The earlier notes of runs 1 to 5c still hold where they are not changed here (the keyboard rules of NAVIGATION.md section 5, previews that never connect, the rules against lost files written once, git options in one place)
 stack:
   language: Swift 6.4 (Swift 6 language mode, complete concurrency checking, NAT-03); AppKit for lists, SwiftUI for the rest (AD-02)
   toolchain: Xcode 27.3, Swift 6.4.4, on macOS 27.2 (Apple M5 Max), minimum macOS 27.0
@@ -51,7 +50,7 @@ places:
   RELEASE_BUNDLE: build/Werf.app  # what the owner uses; never started by the suite
   LINK: WerfLink                  # the helper inside both bundles, at Contents/Helpers/WerfLink
 tests:
-  harness: Python 3, behave, black-box; the scenarios of runs 1 to 4b run unchanged, the new app scenarios drive WerfTest.app through the macOS accessibility interface and 5.9
+  harness: Python 3, behave, black-box; the scenarios of runs 1 to 5c run unchanged, the new app scenarios drive WerfTest.app through the macOS accessibility interface and 5.9
   ui_driver: macos-ax
   ui_isolation:
     target: vm
@@ -65,15 +64,18 @@ tests:
   ui: "'run.sh ui' starts one WerfTest.app per scenario with its own --test-folder and ends it after"
   reset: every scenario has its own --test-folder or --root; disk images as in decision E1, always detached at the end
   driver: the test writer extends support/macax.py where it lacks something (drag, double and right click, click with a key, F5 and F6, search by identifier); a wider version from the Quadrant suite is put in support/ before the start
-  timing: no scenario waits in real time for more than 5 s; the clock is `now` or --now. The load scenarios US-3/AC14, US-3/AC15, US-3/AC18 and US-12/AC11 are exempt and run apart
-  load: the times of section 7 for phases 1 to 4, from the `time` lines of 5.9, 20 runs each; measured in the VM as an indication, the owner's Mac decides
+  timing: no scenario waits in real time for more than 5 s; the clock is `now` or --now. The load scenarios US-3/AC14, US-3/AC15, US-3/AC18 and US-12/AC11 are exempt and run apart; the limits and the idle time of plugins are made short with `pluginTimes` of 5.9, which are real seconds
+  load: the times of section 7 for phases 1 to 4 and 6, from the `time` lines of 5.9, 20 runs each; measured in the VM as an indication, the owner's Mac decides
 finish_line:
   - the start command succeeds from a clean state and places the test program, WerfTest.app and Werf.app, both signed (`codesign --verify` passes)
-  - "smoke.sh: the smoke of run 1, plus: start WerfTest.app on a fresh --test-folder, see two panes, copy a file with F5, undo it, put it on the boat, open the lower area and see `pwd` answer, open the preview area on a picture, switch to icons and back, compare two folders, open a zip, quit"
-  - "a check that Werf.app holds no name of 5.9 (test.json, do.jsonl, seen.jsonl, --test-folder, realInput, signedAs, WERF_TEST_FOLDER)"
+  - "smoke.sh: the smoke of run 1, plus: start WerfTest.app on a fresh --test-folder, see two panes, copy a file with F5, undo it, put it on the boat, open the lower area and see `pwd` answer, open the preview area on a picture, switch to icons and back, compare two folders, open a zip, install a test plugin with its install step, approve it with a real click, run its action, undo it, quit"
+  - "a check that Werf.app holds no name of 5.9 (test.json, do.jsonl, seen.jsonl, --test-folder, realInput, signedAs, WERF_TEST_FOLDER, pluginTimes)"
+  - "no plugin inside an app bundle: Werf.app and WerfTest.app hold no plugin.json, no program of a plugin and none of the ids and texts (own.*, qmd.*) of the four plugins (D33)"
+  - each of the four plugins builds in its own folder and passes its own tests against plugins/protocol and plugins/test-host, without a build of Werf; its install step puts it into a plugins folder that it is given
+  - the sandbox profiles of the build are those of trial/plugin-sandbox (contained-r1.sb, open-r1.sb) plus only the rules that 6.14 adds; a test shows each rule of 6.14 fails without it
   - Werf.app opens on a Mac where it never ran, without a question or a file to make first
   - swift test green with code coverage on, the report kept; line coverage of WerfCore at least 80 % (WRF-R57)
-  - the whole suite of run 4b passes; an old scenario that fails is a regression
-  - no program or test writes outside --root, --test-folder or its own temporary folder; the real Trash is never used
+  - the whole suite of run 5c passes; an old scenario that fails is a regression
+  - no program or test writes outside --root, --test-folder or its own temporary folder; the real Trash, ~/.claude and the real qmd are never used; no plugin process is left after a test
   - every change to a frozen part is listed in EXTEND-NOTES.md with the story that needs it
   - Trivy scan of work/ (Package.resolved); HIGH and CRITICAL fixed or listed with a reason in SECURITY-SCAN.md

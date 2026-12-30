@@ -204,7 +204,7 @@ The three keys count by their place on the keyboard, so they work with every lay
 
 ## 8. Build phase 6
 
-Draft, 29 Dec 2026, not approved.
+Approved by Barry (designer), 29 Dec 2026, with D33.
 
 **No new key at the start.** The actions of plugins are in the right-click menu and in the one bar with `>`; the user can give each one a key in the settings (tab Keys), as for every command. The Plugins tab is in Settings, Cmd-comma.
 

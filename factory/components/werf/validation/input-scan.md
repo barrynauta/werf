@@ -1,6 +1,6 @@
 # Input scan (step 10a): werf
 
-`spec-factory/pipeline/check_input.py` (engine cc0452a). Files scanned: 107 input, 53 briefs. Findings: 2 blocker, 2 major, 0 info.
+`spec-factory/pipeline/check_input.py` (engine cc0452a). Files scanned: 128 input, 53 briefs. Findings: 2 blocker, 2 major, 0 info.
 
 Codes: pipeline/10-input-scan.md. A blocker stops the gate until a decision closes it (false positive, file fixed at the source, or accepted risk).
 

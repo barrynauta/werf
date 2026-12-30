@@ -1,6 +1,6 @@
-# Werf: texts (step 4, build phases 1 to 4)
+# Werf: texts (step 4, build phases 1 to 4 and 6)
 
-The same 944 texts as [texts.json](texts.json), with the place where each one is shown. English only. The build takes them from the JSON file, so change both.
+The same 1051 texts as [texts.json](texts.json), with the place where each one is shown. English only. The build takes them from the JSON file, so change both.
 
 - `{...}` is filled in by Werf. `{what}` is a name in quotes for one item, else "3 items".
 - A key that ends in `.one` is the form for one, in `.many` for several. A key that ends in `.aria` is read by VoiceOver and not shown.
@@ -1201,3 +1201,144 @@ The same 944 texts as [texts.json](texts.json), with the place where each one is
 | `set.compareButton` | Offer Compare when two folders look alike | Lists |
 | `set.changeMarks` | Mark what changed since my last visit | Lists |
 | `set.zipInWerf` | Open a zip in Werf | Lists |
+
+## Phase 6: about these texts
+
+Approved by Barry (designer), 29 Dec 2026, with D33, for US-46 to US-53. The approval texts of the two levels are word for word those of docs/proposal-plugins.md, section 5. A plugin's own words (its name, its `about`, a `text` answer and a `cannot` reason) are data: they stand in quotes, with control and direction characters shown visibly. The texts of the plugins of the repository, `own.*` and `qmd.*`, are copied by each plugin's own build into its manifest in `plugins/<id>/`; the build of Werf does not hold them (D33).
+
+## Phase 6: settings, tab Plugins
+
+| Key | Text | Where |
+|---|---|---|
+| `set.tab.plugins` | Plugins | SC9, tab |
+| `set.pluginsOn` | Use plugins | Plugins; switching it on needs a real click |
+| `set.pluginsOn.help` | When this is off, no plugin starts and nothing of them is shown. | Plugins |
+| `set.pluginMemory` | End a plugin that uses more memory than, in MB | Plugins |
+| `set.pluginData` | End a plugin whose own folder holds more than, in MB | Plugins |
+| `set.pluginsFolder` | Your plugins are in {folder}. Put a plugin's folder there, then open this tab again. | Plugins |
+| `set.pluginsShow` | Show in Finder | Plugins, after `set.pluginsFolder` |
+| `set.pluginsNone` | No plugins yet. | Plugins, in place of the list |
+| `plug.version` | Version {version} | Plugins, a row |
+| `plug.adds` | Adds {kinds} | Plugins, a row; D18 |
+| `plug.kind.action` | an action | {kinds} |
+| `plug.kind.column` | a column | {kinds} |
+| `plug.kind.preview` | a preview | {kinds} |
+| `plug.kind.source` | a sidebar section | {kinds} |
+| `plug.level.contained` | Contained | Plugins, a row |
+| `plug.level.open` | Open: can read all your files | Plugins, a row |
+| `plug.state.waiting` | Waiting for your yes | Plugins, a row |
+| `plug.state.on` | On | Plugins, a row |
+| `plug.state.off` | Off | Plugins, a row |
+| `plug.state.suspended` | Switched off after 3 faults: {fault} | Plugins, a row |
+| `plug.state.changed` | Changed since your yes. Approve it again to use it. | Plugins, a row |
+| `plug.state.broken` | Cannot be used: {reason} | Plugins, a row |
+| `plug.state.noSandbox` | Cannot start: this Mac offers no sandbox for plugins. | Plugins, a row |
+| `plug.approve` | Approve… | Plugins, a row that waits or changed; opens D18 |
+| `plug.takeBack` | Take Back Yes | Plugins, a row with a yes |
+| `plug.show` | Show in Finder | Plugins, a row |
+| `plug.switch.aria` | {name}: on or off | the switch of a row |
+| `plug.why.noManifest` | plugin.json is missing | {reason} of `plug.state.broken` |
+| `plug.why.badManifest` | plugin.json cannot be read | {reason} |
+| `plug.why.noProgram` | the program it names is not there | {reason} |
+| `plug.why.badKind` | it names a kind that Werf does not know | {reason} |
+| `plug.why.sameId` | another plugin has the same id | {reason} |
+| `plug.why.newer` | it needs a newer version of Werf | {reason} |
+| `plug.why.badWrites` | it asks to write in a folder that plugins may not write in | {reason} |
+
+## Phase 6: approving a plugin (D18)
+
+| Key | Text | Where |
+|---|---|---|
+| `plug.ok.title` | Approve {name}? | D18 |
+| `plug.ok.adds` | It adds {kinds}. | D18 |
+| `plug.ok.contained` | Sees names and places. Changes nothing itself. You decide on every change. | D18, contained level (proposal, section 5) |
+| `plug.ok.contents` | It also reads the contents of the items you give it, and nothing else. | D18, contained level with contents |
+| `plug.ok.open` | Can read all your files and could send them away. It writes only in its own folder and in the folders listed here; every other change you decide on. | D18, open level (V8, S33) |
+| `plug.ok.writes` | Folders it may write in: {folders} | D18, open level, under `plug.ok.open` |
+| `plug.ok.writesNone` | Folders it may write in: only its own. | D18, open level, when its manifest names none |
+| `plug.ok.protected` | It cannot read folders that macOS protects, such as those of Mail, Messages and Safari, unless you give it access in System Settings. Werf does not pass its own access on. | D18, open level and contained level with contents (S34) |
+| `plug.ok.its` | In its own words: “{about}” | D18 |
+| `plug.ok.from` | Version {version}, from {folder} | D18 |
+| `plug.ok.once` | This yes is for this version only. When the plugin changes, Werf asks again. | D18 |
+| `plug.ok.go` | Approve | D18 |
+| `plug.ok.notReal` | Nothing was approved: that click came from another program. Click it yourself at the Mac. | D18, notice |
+
+## Phase 6: notices and messages
+
+| Key | Text | Where |
+|---|---|---|
+| `plug.changed` | {name} has changed since your yes, so it does not run. | notice |
+| `plug.changed.go` | Open Settings | notice, opens the tab Plugins |
+| `plug.suspended` | {name} is switched off after 3 faults in 10 minutes. The last one: {fault}. | notice |
+| `plug.suspended.on` | Switch On Again | notice; needs a real click |
+| `plug.noSandbox` | Plugins cannot start: this Mac offers no sandbox for them. | notice, once per start, only when a plugin is on |
+| `plug.access` | {name} cannot read a folder that macOS protects. To allow it, switch on {program} in System Settings, under {place}. Werf does not do this for you. | notice, a `cannot` answer with `access` (WRF-R117) |
+| `plug.access.fullDisk` | Privacy and Security, Full Disk Access | {place} |
+| `plug.access.files` | Privacy and Security, Files and Folders | {place} |
+| `plug.access.open` | Open System Settings | notice `plug.access`, opens System Settings at {place} |
+| `plug.working` | {name} is working… | notice while an action runs, after half a second |
+| `plug.fault.msg` | {name} could not do this: {fault}. Nothing has changed. | message |
+| `plug.fault.crash` | it stopped | {fault} |
+| `plug.fault.time` | it gave no answer in {n} seconds | {fault} |
+| `plug.fault.large` | its answer was larger than 4 MB | {fault} |
+| `plug.fault.form` | its answer did not fit | {fault} |
+| `plug.fault.rule` | it proposed something that plugins may not do | {fault} |
+| `plug.fault.memory` | it used more than {n} MB of memory | {fault} |
+| `plug.fault.disk` | it wrote more than {n} MB | {fault} |
+| `plug.tooMany` | {name} takes at most 5,000 items at a time. Select fewer. | message |
+| `plug.says` | {name}: “{text}” | notice, a `text` answer |
+| `plug.cannot` | {name} cannot do this: “{reason}” | notice, a `cannot` answer |
+
+## Phase 6: actions, plans and new files
+
+| Key | Text | Where |
+|---|---|---|
+| `plug.input.aria` | Text for {name} | the line of text in the one bar |
+| `plug.input.hint` | {label}, then Enter. Esc sends nothing. | the line of text in the one bar |
+| `plug.ghost` | {name} proposes {n} changes | ghost line, in place of `plan.ghost` |
+| `plug.ghost.one` | {name} proposes 1 change | ghost line |
+| `plug.files` | {name} made {n} new items for {folder} | ghost line of a `files` answer |
+| `plug.files.one` | {name} made 1 new item for {folder} | ghost line |
+| `plug.done` | {n} changes made by {name}. ⌘Z to undo | message |
+| `plug.notReal` | Nothing has changed: that Enter came from another program. Press it yourself at the Mac. | notice |
+| `action.plugin` | {name}: {title} | {action} in the undo texts and in SC7 |
+
+## Phase 6: columns, previews and sidebar sections
+
+| Key | Text | Where |
+|---|---|---|
+| `plug.cell.waiting` | … | a cell until its answer comes |
+| `plug.cell.waiting.aria` | waiting for {name} | the same cell |
+| `plug.cell.yes` | Yes | a cell of a yes or no column |
+| `plug.cell.no` | No | the same |
+| `plug.column.slow` | {name} was too slow here. Open the folder again to try again. | status line, once per folder |
+| `plug.preview.by` | Preview by {name} | under a preview of a plugin |
+| `plug.source.asking` | Asking {name}… | a source section, after half a second |
+| `plug.source.empty` | Nothing here. | a source section |
+| `plug.source.again` | Ask Again | a source section, a button at its title |
+| `plug.source.field.aria` | {label} for {name} | the field of a source that asks for text |
+
+## Phase 6: the plugins of Werf's repository
+
+| Key | Text | Where |
+|---|---|---|
+| `own.rename.name` | Rename by Pattern | its manifest, `name` |
+| `own.rename.about` | Gives the selected items new names from a pattern that you type. | its manifest, `about` |
+| `own.rename.title` | Rename by Pattern… | right-click menu, one bar |
+| `own.rename.label` | New name: {name} is the old name, {n} a number, {date} the date | line of text; the braces are shown as they are, they are the signs of the pattern |
+| `own.rename.slash` | a name cannot hold / or : | its `cannot` reason |
+| `own.pdf.name` | PDF Merge and Split | its manifest, `name` |
+| `own.pdf.about` | Merges the selected PDFs into one, or splits a PDF into one file per page. | its manifest, `about` |
+| `own.pdf.merge` | Merge PDFs | right-click menu, one bar |
+| `own.pdf.split` | Split PDF into Pages | right-click menu, one bar |
+| `own.pdf.merged` | Merged | the name of a merged PDF, as Archive for a zip |
+| `own.pdf.locked` | {name} is protected or damaged | its `cannot` reason |
+| `own.notes.name` | Note Facts | its manifest, `name` |
+| `own.notes.about` | Shows the type and the date from the front matter of Markdown notes. | its manifest, `about` |
+| `own.notes.type` | Type | column header |
+| `own.notes.date` | Date | column header |
+| `qmd.name` | qmd Search | manifest of the plugin in plugins/qmd-search, `name` |
+| `qmd.about` | Searches your qmd index and lists the notes it finds. | its manifest, `about` |
+| `qmd.title` | qmd | its sidebar section |
+| `qmd.label` | Search | the field of its section |
+| `qmd.missing` | qmd is not installed | its `cannot` reason |

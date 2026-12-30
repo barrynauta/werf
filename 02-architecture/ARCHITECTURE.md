@@ -4,7 +4,7 @@ Status: approved by Barry (architect), 23 Dec 2026, with D15 to D22. Drafted by 
 
 Traces to: WRF-R01 to WRF-R92 and FLOW.01 to FLOW.19 (section 10), decisions D1 to D22, ADR-001 and ADR-002 (accepted).
 
-**Phase 6, plugins: draft of 29 Dec 2026, not approved.** Sections 5.10 and 6.14, and the rows and paragraphs marked "phase 6", trace to the draft WRF-R100 to WRF-R117 and FLOW.20 of step 1 (section 9). Its open choices are A18 to A21.
+**Phase 6, plugins: approved by Barry (architect), 29 Dec 2026, with D33.** Sections 5.10 and 6.14, and the rows and paragraphs marked "phase 6", trace to WRF-R100 to WRF-R117 and FLOW.20 of step 1 (section 9). Its open choices are A18 to A21.
 
 Baseline applied: STD-01, STD-03, STD-04, STD-06 to STD-14.
 
@@ -39,7 +39,7 @@ flowchart LR
 | Warp, Terminal, iTerm | a folder that Werf opens there | no | Werf offers another one |
 | git | status, read only | no | column or lens says so |
 | Time Machine, git or sync | Werf's data folder | yes, a restore or a sync | nothing changes |
-| Plugins (phase 6, draft) | the items that Werf sends them; their answers (5.10) | no: Werf starts and ends them | that plugin is broken, changed or suspended; everything else works |
+| Plugins (phase 6) | the items that Werf sends them; their answers (5.10) | no: Werf starts and ends them | that plugin is broken, changed or suspended; everything else works |
 
 ## 2. Parts
 
@@ -86,7 +86,7 @@ This table is the glossary (DDD-01 to DDD-04). Identity is the key by which outs
 | Change | one item that a session changed | uuid | session, path, old place, kind, certainty (`reported`, `probably`), version id or place in the Trash, state |
 | Earlier version | the kept copy of an item from before a change | uuid | original path, fingerprint, size, date |
 | Content permission | the user's yes to read contents | folder path | given at |
-| Plugin (phase 6, draft) | a separate program that Werf starts (6.14) | its id | manifest, fingerprints, level, contents, state, faults |
+| Plugin (phase 6) | a separate program that Werf starts (6.14) | its id | manifest, fingerprints, level, contents, state, faults |
 
 Value sets, the same in core, files and tools:
 
@@ -386,7 +386,7 @@ sequenceDiagram
 | FLOW.16 | Each action is a small plan | 4.1 |
 | FLOW.17 | Look and propose | 4.3, 4.4 |
 | FLOW.18 | Record, then a plan with origin `putBack` | 4.5, 4.1 |
-| FLOW.20 (phase 6, draft) | PluginHost reads the folders; PluginBook keeps the yes; a call starts the plugin; PluginBook checks the answer and makes a plan with origin `plugin`; ghost files, queue, journal, undo | 6.14, 4.1 |
+| FLOW.20 (phase 6) | PluginHost reads the folders; PluginBook keeps the yes; a call starts the plugin; PluginBook checks the answer and makes a plan with origin `plugin`; ghost files, queue, journal, undo | 6.14, 4.1 |
 
 ### 4.10 Every failure exit
 
@@ -438,7 +438,7 @@ The core returns one closed set of errors; the texts come in step 4. No error le
 | I7 | readers of other programs | WerfSystem and git, Spotlight, Finder's lists, Claude Code's files | 5.7 | existing |
 | I8 | test program | the factory and the core | 5.8 | new (A5) |
 | I9 | test build of the app | the factory and the app | 5.9 | new |
-| I10 | MCP over standard input and output, with the Werf profile | PluginHost and a plugin | 5.10 | new, on the MCP standard (phase 6, draft) |
+| I10 | MCP over standard input and output, with the Werf profile | PluginHost and a plugin | 5.10 | new, on the MCP standard (phase 6) |
 
 ### 5.1 File system protocol (I1)
 
@@ -710,7 +710,7 @@ Fingerprints are in the plan as `fingerprint` and `targetFingerprint`. `showGhos
 
 **Phase 4.** `compare <left> <right>` prints one line per name that is not equal, and one with the counts: `{"type":"difference","name":"a.txt","what":"onlyLeft"}`; `what` is `onlyLeft`, `onlyRight`, `differs` (with `newer`: `left`, `right` or `same`) or `unread`. New values of `action`: `sync` with `from`, `to` and `extras` (false when left out); `zip` with `items` and `to`; `extract` with `zip`, `items` (names in the zip, or null for "Unzip") and `to`. They give a plan, and `run` runs it. In a plan of a sync a step also has `why`: `new`, `changed`, `newerThere` or `extra`. New names of calls: `zipWrite` and `extract`, with `bytes`, so `--stop-after` and `pauseAt` work inside them.
 
-**Phase 6, draft.** The test program gets the command group `plugin`, with the plugins folder and `plugins.json` inside `state/`:
+**Phase 6.** The test program gets the command group `plugin`, with the plugins folder and `plugins.json` inside `state/`:
 
 | Command | Does |
 |---|---|
@@ -960,7 +960,7 @@ Phase 4. In `test.json`:
 | `git`, `mark` | parts inside a row: the word, the dot |
 | `context:cmd.zip`, `context:cmd.unzip`, `boat.zip` | the actions |
 
-Phase 6, draft (A21). In `test.json`:
+Phase 6 (A21). In `test.json`:
 
 | Field | Means | Left out |
 |---|---|---|
@@ -1019,9 +1019,9 @@ The state also has:
 | `sidebar:plugin:<id>.<name>`, with `:title`, `:field`, `:again` and `:<n>` | a source, its title, its field, "Ask Again" and its items |
 | `preview.by` | the line under a preview of a plugin |
 
-### 5.10 Plugins (I10), phase 6, draft
+### 5.10 Plugins (I10), phase 6
 
-Draft of 29 Dec 2026, not approved, for WRF-R100 to WRF-R117 (step 1, section 9). The design is that of [docs/proposal-plugins.md](../docs/proposal-plugins.md); the open choices are A18 to A21 in [QUESTIONS.md](QUESTIONS.md). How the parts work together is in 6.14.
+Approved 29 Dec 2026 (D33), for WRF-R100 to WRF-R117 (step 1, section 9). The design is that of [docs/proposal-plugins.md](../docs/proposal-plugins.md); the open choices are A18 to A21 in [QUESTIONS.md](QUESTIONS.md). How the parts work together is in 6.14.
 
 **Folders.** All in the state folder of 5.3, so they are on this Mac only and not part of a restore (A19):
 
@@ -1335,9 +1335,9 @@ Tested with Finder and Chrome (9.2); a mail application is not tested. A drop wi
 | Look in the Trash | one list of the items in the Trash folders of all connected disks and of iCloud Drive. No new files, renames or pastes there |
 | Bring back by dragging | a plan of kind move through 6.1, with undo. Putting back in one step stays with Cmd-Z and the list of recent moves |
 
-### 6.14 Plugins (WRF-R100 to WRF-R117), phase 6, draft
+### 6.14 Plugins (WRF-R100 to WRF-R117), phase 6
 
-Draft of 29 Dec 2026, not approved. The formats are in 5.10.
+Approved 29 Dec 2026 (D33). The formats are in 5.10.
 
 | Part | Does | Does not |
 |---|---|---|
@@ -1506,9 +1506,9 @@ All proposed. The level of all is design, unless named.
 | AD-18 | A test program outside the app (A5) | test only through the window: slow, and crash points cannot be reached | contract | PRIN-02, NAT-15 | WRF-R50, WRF-R57 |
 | AD-19 | git is the installed program; files are found with Spotlight (D7) | a git library: another package; an index of our own or qmd: a project of its own, and a link to a knowledge base | design | REUSE-03 | WRF-R43, WRF-R86 |
 | AD-20 | Folder sizes are counted in the background at low priority, kept in memory for 2,000 folders and dropped on a file event | keep them on disk: old numbers after a restart | design | NFR-05, NAT-12 | WRF-R09 |
-| AD-21 | A plugin is a separate program that Werf starts and ends, speaking MCP over standard input and output (phase 6, draft) | code loaded into Werf: cannot be unloaded, and a fault takes Werf down; modules built in behind a setting: not a plugin system; a socket that plugins connect to: another program can listen there (the fault C2 of the security review) | design | NAT-04, OWT-A01, REUSE-04 | WRF-R100 |
-| AD-22 | Each level is a sandbox profile per start through `sandbox-exec`, made from the profile of the trial, with one rule per file; the open one limits only writing (phase 6, draft) | only the open level: every plugin reads everything; the App Sandbox per plugin: a signed helper app for each one | design | OWT-A02, NAT-10 | WRF-R104, WRF-R112 |
-| AD-23 | PluginBook in the core decides and checks; PluginHost only runs processes (phase 6, draft) | the rules in the host: not testable without processes | design | NAT-04 | WRF-R103, WRF-R107, WRF-R113 |
+| AD-21 | A plugin is a separate program that Werf starts and ends, speaking MCP over standard input and output (phase 6) | code loaded into Werf: cannot be unloaded, and a fault takes Werf down; modules built in behind a setting: not a plugin system; a socket that plugins connect to: another program can listen there (the fault C2 of the security review) | design | NAT-04, OWT-A01, REUSE-04 | WRF-R100 |
+| AD-22 | Each level is a sandbox profile per start through `sandbox-exec`, made from the profile of the trial, with one rule per file; the open one limits only writing (phase 6) | only the open level: every plugin reads everything; the App Sandbox per plugin: a signed helper app for each one | design | OWT-A02, NAT-10 | WRF-R104, WRF-R112 |
+| AD-23 | PluginBook in the core decides and checks; PluginHost only runs processes (phase 6) | the rules in the host: not testable without processes | design | NAT-04 | WRF-R103, WRF-R107, WRF-R113 |
 
 ### 8.1 Build order
 
@@ -1520,7 +1520,7 @@ All proposed. The level of all is design, unless named.
 | 3 Daily comfort | preview area, other views, actions on cloud files, tags, themes, workspaces | the rest of WRF-R11, WRF-R12, WRF-R19, WRF-R20, WRF-R38, WRF-R42, WRF-R59, WRF-R64, WRF-R65, the tags and the folding sections of WRF-R66 (D26), WRF-R68, WRF-R69, WRF-R79, WRF-R80. Workspaces hold files, apps and web pages too (D30) | the checks of its stories pass |
 | 4 Extras | compare and sync, divider, lenses, marks, zip, git, duck | WRF-R39, WRF-R41, WRF-R43, WRF-R72, WRF-R74, WRF-R75, WRF-R77 | as the stories say |
 | 5 Plain words | requests, recipes, "Ask Claude" for a vague search | WRF-R78, WRF-R87, the last part of WRF-R86, and `?` and "Ask Claude" of WRF-R71 | as the stories say |
-| 6 Plugins (draft) | PluginBook and PluginHost, the four kinds, the contained level, the approval screen and the Plugins tab, and the list of secret files of 6.10 (S30). The four plugins of the repository are built and tested in their own folders and put in place by their own install step (5.10, D33); they are not part of the build of the app | WRF-R100 to WRF-R117, FLOW.20 | as the stories say (US-46 to US-53); phase 5 stays separate and is not built with it |
+| 6 Plugins | PluginBook and PluginHost, the four kinds, the contained level, the approval screen and the Plugins tab, and the list of secret files of 6.10 (S30). The four plugins of the repository are built and tested in their own folders and put in place by their own install step (5.10, D33); they are not part of the build of the app | WRF-R100 to WRF-R117, FLOW.20 | as the stories say (US-46 to US-53); phase 5 stays separate and is not built with it |
 
 Menu items, window areas and the parts of the one bar appear with the phase that fills them. The 7 day measurement of WRF-R29 starts after phase 1 and is repeated after phase 3. The order keeps D3 (WRF-R82 to WRF-R84 after the ghost files) and WRF-R78 (after WRF-R71 to WRF-R77).
 
@@ -1537,7 +1537,7 @@ Menu items, window areas and the parts of the one bar appear with the phase that
 - "Delete now" removes the item, not copies that backups or cloud drives keep. Emptying the Trash in Finder does not remove Werf's earlier versions, and neither does a final delete of an item that was renamed and then saved by another program; the 7 days do.
 - Whether VoiceOver can read the terminal, and how much memory it uses after days, is not known yet.
 - The way to start a program without Werf's access (A3) uses a macOS function that Apple does not document, though large projects such as LLVM's debugger and Chromium use it.
-- Phase 6, draft: an open plugin can read what the user can, and send it away. It writes only in its own folder, the fresh folder and the folders of its manifest (S33). Werf can refuse to start it, end it, and show its plans first; no more. A program that it starts stays under its profile, but can leave its process group; Werf cannot end that one.
+- Phase 6: an open plugin can read what the user can, and send it away. It writes only in its own folder, the fresh folder and the folders of its manifest (S33). Werf can refuse to start it, end it, and show its plans first; no more. A program that it starts stays under its profile, but can leave its process group; Werf cannot end that one.
 - Phase 6: the contained level uses `sandbox-exec`, which Apple marks as deprecated. If Apple removes it, every plugin stops with `noSandbox`.
 - Phase 6: a contained plugin sees the size and date of the paths it may read and of the folders above them, and can read the system folders and `/opt/homebrew` (trial; with the tighter metadata rule of 06-r1, tried on 29 Dec 2026, only the folders on the way to them).
 - Phase 6: disk use is checked every 5 seconds, so a plugin can pass its limit by what it writes in that time.
@@ -1671,7 +1671,7 @@ Checks on 23 Dec 2026, with made-up files, except T2, which read the existing qm
 | WRF-R91 | 6.12 |
 | WRF-R92 | Werf app, `window.json` |
 | FLOW.01 to FLOW.12, FLOW.14 to FLOW.19 | 4.9 and 4.10 |
-| WRF-R100, WRF-R101, WRF-R102 (phase 6, draft) | 5.10, 6.14, AD-21 |
+| WRF-R100, WRF-R101, WRF-R102 (phase 6) | 5.10, 6.14, AD-21 |
 | WRF-R103, WRF-R105 | 5.10 `plugins.json`, 6.14 states, 6.5 |
 | WRF-R104, WRF-R112 | 6.14 profile and start, AD-22, 9.2 |
 | WRF-R106, WRF-R107, WRF-R108 | 5.10 checks and `place`, 6.1, 6.14, AD-04, AD-23 |

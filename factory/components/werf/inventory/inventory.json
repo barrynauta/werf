@@ -1,10 +1,10 @@
 {
  "summary": {
   "component": "werf",
-  "stories": 42,
+  "stories": 52,
   "stories_replaced": 0,
   "stories_without_ac": 0,
-  "acs_live": 732,
+  "acs_live": 878,
   "acs_struck": 0,
   "acs_label_derived": 0,
   "acs_incomplete": 0,
@@ -22177,6 +22177,4348 @@
      "US-35",
      "US-42"
     ],
+    "paths": [],
+    "method_paths": [],
+    "bp_steps": [],
+    "api_method_paths": [],
+    "operations": []
+   }
+  },
+  {
+   "key": "US-44",
+   "title": "[macOS] Only a real session gets in, and only Werf hears it",
+   "kind": "",
+   "replaced": false,
+   "status": "Approved (29 Dec 2026)",
+   "type": "Story",
+   "source": "security review of 29 Dec 2026 (run 5b, docs/security-review-2026-12-29.md), findings C1 to C4 and two open checks",
+   "file": "components/werf/specs/stories/US-44.md",
+   "user_story": {
+    "as a": "user who lets Claude sessions look at Werf",
+    "i want": "the connection to trust only what it can check, in both directions",
+    "so that": "a session, a repository or another program on my Mac cannot give itself more than I gave it."
+   },
+   "acs": [
+    {
+     "label": "AC1",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC1 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "folder B is on the list \"Always allow\", and a Claude session started in folder A",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "a second `SessionStart` report with source `startup` and folder B comes from the same process",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the session is still asked about, and its start folder stays A",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R82"
+     ],
+     "id": "US-44/AC1"
+    },
+    {
+     "label": "AC2",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC2 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "folder B is on the list \"Always allow\", and a Claude Code process works in folder A",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "its first `SessionStart` report says folder B",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "no start folder is noted, the session is asked about as usual, and the log has a line with a code and no path",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R82"
+     ],
+     "id": "US-44/AC2"
+    },
+    {
+     "label": "AC3",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC3 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "folder B is on the list \"Always allow\"",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "a Claude session really starts in folder B",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "it is allowed at once, as before",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R82"
+     ],
+     "id": "US-44/AC3"
+    },
+    {
+     "label": "AC4",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC4 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a session started while Werf was closed",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "Werf opens and the session calls a tool",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the user is asked, as before",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R82"
+     ],
+     "id": "US-44/AC4"
+    },
+    {
+     "label": "AC5",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC5 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "Werf is closed, and a program that is not Werf listens at Werf's socket",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "a Claude session runs a command and edits a file, with the Werf plugin",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the listener receives nothing, WerfLink ends with code 0 within 1.35 seconds, and the session goes on",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R84, WRF-R52"
+     ],
+     "id": "US-44/AC5"
+    },
+    {
+     "label": "AC6",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC6 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a program that is not Werf listens at Werf's socket",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "a session calls a Werf tool",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the listener receives nothing, and the session gets the answer that Werf is not running",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R83"
+     ],
+     "id": "US-44/AC6"
+    },
+    {
+     "label": "AC7",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC7 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a copy order whose target is outside Werf's `versions/` folder, or is a folder that exists",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "WerfLink gets it",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "nothing is copied or made, and Werf lists the item as `listedOnly`",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R84"
+     ],
+     "id": "US-44/AC7"
+    },
+    {
+     "label": "AC8",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC8 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "Werf has no Full Disk Access, and the user has not opened Documents in Werf",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "an allowed session asks to open Documents, to put a file from it on the stack, or shows a plan with an item in it",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "each is refused with the reason, and macOS asks the user nothing",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R82, WRF-R83"
+     ],
+     "id": "US-44/AC8"
+    },
+    {
+     "label": "AC9",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC9 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the same, and a link in an open folder that leads into Documents",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the session uses the path through the link",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "it is refused in the same way",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R82"
+     ],
+     "id": "US-44/AC9"
+    },
+    {
+     "label": "AC10",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC10 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the same",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the session puts a protected file and a file that does not exist on the stack",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "both answers are the same, so the session cannot learn whether the protected file exists",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R52"
+     ],
+     "id": "US-44/AC10"
+    },
+    {
+     "label": "AC11",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC11 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a program that is not Claude Code starts WerfLink, from a script named `claude`",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the notice shows",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "it says \"unknown program\" with the whole path of the program, and \"Always allow\" is not offered",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R82"
+     ],
+     "id": "US-44/AC11"
+    },
+    {
+     "label": "AC12",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC12 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "Werf has Full Disk Access, and the terminal itself does not",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the shell in a Werf tab lists a folder that only Full Disk Access opens, such as `~/Library/Mail`",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "macOS refuses it",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R14, WRF-R52"
+     ],
+     "id": "US-44/AC12"
+    },
+    {
+     "label": "AC13",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC13 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a text file with terminal queries in it, such as a request for the window title or a status report",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user shows it with `cat` in a Werf tab",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "nothing appears at the prompt, and Enter runs nothing that the file wrote",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R52"
+     ],
+     "id": "US-44/AC13"
+    },
+    {
+     "label": "AC14",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC14 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the test suite of phases 1 to 4",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "it runs on this build",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "it passes as before",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R52"
+     ],
+     "id": "US-44/AC14"
+    }
+   ],
+   "refs": {
+    "stories": [],
+    "paths": [
+     "/Library/Mail"
+    ],
+    "method_paths": [],
+    "bp_steps": [],
+    "api_method_paths": [],
+    "operations": []
+   }
+  },
+  {
+   "key": "US-45",
+   "title": "[macOS] A strange file stays a file",
+   "kind": "",
+   "replaced": false,
+   "status": "Approved (29 Dec 2026)",
+   "type": "Story",
+   "source": "security review of 29 Dec 2026 (run 5b, docs/security-review-2026-12-29.md), findings F1 to F7",
+   "file": "components/werf/specs/stories/US-45.md",
+   "user_story": {
+    "as a": "user who opens downloads, cloned repositories and shared folders",
+    "i want": "links, odd names and odd files to do nothing that I did not ask for",
+    "so that": "a folder from someone else cannot copy, hide, slow down or widen anything."
+   },
+   "acs": [
+    {
+     "label": "AC1",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC1 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "in the folder of a session, `notes.txt` is a link to a file outside it",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the session edits `notes.txt`",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the earlier version is the link itself, the file it leads to is not copied, and putting back gives the link back",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R84, WRF-R52"
+     ],
+     "id": "US-45/AC1"
+    },
+    {
+     "label": "AC2",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC2 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "in the folder of a session, a link to a large folder outside it",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "a command of the session deletes the link",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the earlier version is the link, and nothing of the large folder is copied",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R84"
+     ],
+     "id": "US-45/AC2"
+    },
+    {
+     "label": "AC3",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC3 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the list of changes holds a version with an id or a name that leads out of `versions/`",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "Werf starts, cleans old versions and the user puts that item back",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "that version is ignored and named as broken, and nothing outside `versions/` is read or removed",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R84, WRF-R52"
+     ],
+     "id": "US-45/AC3"
+    },
+    {
+     "label": "AC4",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC4 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a tag named `a\"` with an accent mark after the quote, on one file, and other files without it",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user searches for that tag, and for the same text as words",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "only that file is found, and the search finds no other files",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R86, WRF-R52"
+     ],
+     "id": "US-45/AC4"
+    },
+    {
+     "label": "AC5",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC5 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a zip of 1 MB with 60,000 empty entries",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user opens it in Werf",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "within 2 seconds Werf says that it holds too many items to show, the window responds all the time, and \"Unzip\" with the app of macOS stays possible",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R41"
+     ],
+     "id": "US-45/AC5"
+    },
+    {
+     "label": "AC6",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC6 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a zip with 40,000 entries",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user opens it and unpacks one folder of it",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "both work, and the window does not stop for more than 1 second",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R41"
+     ],
+     "id": "US-45/AC6"
+    },
+    {
+     "label": "AC7",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC7 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "files named with a no-break space, U+2800, U+3164 or U+115F before `.app`, such as `invoice.pdf` + four U+2800 + `.app`",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user looks at them in the list, in a dialog and in the ghost files",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "each of those characters is shown as `[U+…]`",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R52"
+     ],
+     "id": "US-45/AC7"
+    },
+    {
+     "label": "AC8",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC8 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a name with ordinary spaces",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user looks at it",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "it is shown as before",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R52"
+     ],
+     "id": "US-45/AC8"
+    },
+    {
+     "label": "AC9",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC9 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a named pipe called `notes.txt` in a folder",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user selects it with the preview open, and presses space",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the preview says that there is no preview for this item, and the window responds at once",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R11"
+     ],
+     "id": "US-45/AC9"
+    },
+    {
+     "label": "AC10",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC10 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "1,000 files with a tag attribute of 10 MB each",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user opens their folder",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the list shows within 3 seconds, without those tags, and Werf uses no more than 200 MB more memory",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R11, WRF-R52"
+     ],
+     "id": "US-45/AC10"
+    }
+   ],
+   "refs": {
+    "stories": [],
+    "paths": [],
+    "method_paths": [],
+    "bp_steps": [],
+    "api_method_paths": [],
+    "operations": []
+   }
+  },
+  {
+   "key": "US-46",
+   "title": "[macOS] Install a plugin and say yes to it",
+   "kind": "",
+   "replaced": false,
+   "status": "Draft",
+   "type": "Story",
+   "source": "step 3 of Werf, build phase 6 (plugins), from docs/proposal-plugins.md and the draft of step 1, section 9",
+   "file": "components/werf/specs/stories/US-46.md",
+   "user_story": {
+    "as a": "user",
+    "i want": "to add a plugin by putting its folder in place, and to decide what it may do before it runs",
+    "so that": "a plugin never does anything that I did not say yes to."
+   },
+   "acs": [
+    {
+     "label": "AC1",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC1 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a folder with a valid `plugin.json` is put in the plugins folder while Werf runs",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user opens the Plugins tab of the settings",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the plugin is listed with its name, its version and \"Waiting for your yes\", and none of its actions, columns, previews or sections appear",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R102"
+     ],
+     "id": "US-46/AC1"
+    },
+    {
+     "label": "AC2",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC2 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a plugin folder whose manifest names a program that is not there, or a kind that Werf does not know",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "Werf reads the plugins folder",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the plugin is listed as broken with the reason, and nothing of it starts",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R102, FLOW.20"
+     ],
+     "id": "US-46/AC2"
+    },
+    {
+     "label": "AC3",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC3 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a contained plugin that reads names only is waiting",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user clicks Approve",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the approval screen names what it adds, its version and folder, \"Sees names and places. Changes nothing itself. You decide on every change.\", and its own text in quotes",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R103, WRF-R104"
+     ],
+     "id": "US-46/AC3"
+    },
+    {
+     "label": "AC4",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC4 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "an open plugin whose manifest names one folder to write in is waiting",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user clicks Approve",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the approval screen says \"Can read all your files and could send them away. It writes only in its own folder and in the folders listed here; every other change you decide on.\", and lists that folder",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R104"
+     ],
+     "id": "US-46/AC4"
+    },
+    {
+     "label": "AC5",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC5 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a contained plugin that asks for contents is waiting",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user clicks Approve",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the approval screen also says that it reads the contents of the items you give it, and nothing else",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R103, WRF-R112"
+     ],
+     "id": "US-46/AC5"
+    },
+    {
+     "label": "AC6",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC6 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the approval screen is open",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "a program sends the click on Approve",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "it is refused with the reason, and the plugin stays waiting",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R103"
+     ],
+     "id": "US-46/AC6"
+    },
+    {
+     "label": "AC7",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC7 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the approval screen is open",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user clicks Cancel",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the plugin stays waiting, and no process of it starts",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R103"
+     ],
+     "id": "US-46/AC7"
+    },
+    {
+     "label": "AC8",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC8 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the user approved an action plugin with a real click",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user selects an item of a type that it names",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "its action is in the right-click menu and in the one bar, and no process of it runs yet",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R103, FLOW.20"
+     ],
+     "id": "US-46/AC8"
+    },
+    {
+     "label": "AC9",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC9 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "an approved plugin whose program changes by one byte",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user picks its action",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "nothing starts, the plugin waits for a new yes, and Werf says that it has changed",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R103, FLOW.20"
+     ],
+     "id": "US-46/AC9"
+    },
+    {
+     "label": "AC10",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC10 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "an approved plugin whose manifest changes only its own text",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "Werf needs the plugin",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "it is refused in the same way, because the manifest is part of the fingerprint",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R103"
+     ],
+     "id": "US-46/AC10"
+    },
+    {
+     "label": "AC11",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC11 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "an approved plugin whose folder the user removes by hand",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the Plugins tab opens again",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the plugin and its yes are gone; when the folder comes back, it waits for a new yes",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R102"
+     ],
+     "id": "US-46/AC11"
+    },
+    {
+     "label": "AC12",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC12 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the Plugins tab is closed and Werf runs",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "a new plugin folder is put in the plugins folder",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "nothing changes until the tab opens or Werf starts again, and Werf holds no file watch on that folder",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R102"
+     ],
+     "id": "US-46/AC12"
+    },
+    {
+     "label": "AC13",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC13 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the install steps of Rename by Pattern, PDF Merge and Split and Note Facts have put them in the plugins folder",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user opens the Plugins tab",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the three are listed, each waiting for a yes, and none of them has started",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R116, WRF-R103"
+     ],
+     "id": "US-46/AC13"
+    },
+    {
+     "label": "AC14",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC14 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a manifest that names no level",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the approval screen shows",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "it shows the text of the contained level",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R104"
+     ],
+     "id": "US-46/AC14"
+    },
+    {
+     "label": "AC15",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC15 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "two plugin folders whose manifests have the same id",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "Werf reads the plugins folder",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the second one is listed as broken with the reason, and the first works",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R101, WRF-R102"
+     ],
+     "id": "US-46/AC15"
+    },
+    {
+     "label": "AC16",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC16 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "Rename by Pattern was on, and its own install step puts a new version in the plugins folder, with no new build of Werf",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user picks Rename by Pattern",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "nothing starts, and Werf asks for a new yes, as for any changed plugin",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R103"
+     ],
+     "id": "US-46/AC16"
+    },
+    {
+     "label": "AC17",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC17 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "an open plugin, or a contained plugin that asks for contents, is waiting",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user clicks Approve",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the approval screen says that it cannot read folders that macOS protects, such as those of Mail, Messages and Safari, unless the user gives it access in System Settings, and that Werf does not pass its own access on",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R104"
+     ],
+     "id": "US-46/AC17"
+    },
+    {
+     "label": "AC18",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC18 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "an approved plugin in Python, whose manifest names its runtime, and the runtime program is replaced by another version",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "Werf needs the plugin",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "nothing starts, the plugin waits for a new yes, and Werf says that it has changed",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R103"
+     ],
+     "id": "US-46/AC18"
+    },
+    {
+     "label": "AC19",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC19 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "an open plugin whose manifest names the home folder, or a folder that holds Werf's data folder, as a folder to write in",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "Werf reads the plugins folder",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the plugin is listed as broken with the reason, and nothing of it starts",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R104, WRF-R102"
+     ],
+     "id": "US-46/AC19"
+    },
+    {
+     "label": "AC20",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC20 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a waiting plugin, and another program writes a yes for it with the right fingerprints into the file of the yes",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "Werf needs the plugin",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "nothing starts, and the plugin is still waiting for a yes, because Werf did not record that yes itself",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R103"
+     ],
+     "id": "US-46/AC20"
+    }
+   ],
+   "refs": {
+    "stories": [],
+    "paths": [],
+    "method_paths": [],
+    "bp_steps": [],
+    "api_method_paths": [],
+    "operations": []
+   }
+  },
+  {
+   "key": "US-47",
+   "title": "[macOS] Switch plugins off, and stop one that goes wrong",
+   "kind": "",
+   "replaced": false,
+   "status": "Draft",
+   "type": "Story",
+   "source": "step 3 of Werf, build phase 6 (plugins), from docs/proposal-plugins.md and the draft of step 1, section 9",
+   "file": "components/werf/specs/stories/US-47.md",
+   "user_story": {
+    "as a": "user",
+    "i want": "to switch any plugin off at once, and to have Werf stop a plugin that crashes, hangs or grows",
+    "so that": "a bad plugin costs me a message and nothing more."
+   },
+   "acs": [
+    {
+     "label": "AC1",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC1 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "an approved plugin with an action and a column is on, and its process runs",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user switches it off in the Plugins tab",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "its action and its column are gone, and its process ends",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R105"
+     ],
+     "id": "US-47/AC1"
+    },
+    {
+     "label": "AC2",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC2 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "three plugins are on",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user switches off \"Use plugins\"",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "no plugin starts and their parts are gone; switched on again with a real click, each plugin is as it was",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R105"
+     ],
+     "id": "US-47/AC2"
+    },
+    {
+     "label": "AC3",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC3 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a plugin is off",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "a program sends the click on its switch",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "it is refused with the reason, and the plugin stays off; switching off with a sent click works",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R105"
+     ],
+     "id": "US-47/AC3"
+    },
+    {
+     "label": "AC4",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC4 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "an approved plugin",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user picks Take Back Yes",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "it waits for a yes again, and nothing of it is shown",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R105, WRF-R103"
+     ],
+     "id": "US-47/AC4"
+    },
+    {
+     "label": "AC5",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC5 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "an action plugin that crashes during its call",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user runs the action",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "Werf says that the plugin stopped, no ghost files appear, nothing in the panes changes, and no process of it is left",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R113, FLOW.20"
+     ],
+     "id": "US-47/AC5"
+    },
+    {
+     "label": "AC6",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC6 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "an action plugin that never answers",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "60 seconds pass after the user ran it",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "Werf ends the process and says that it gave no answer in time; meanwhile a click on a file shows its selection within 200 ms",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R113"
+     ],
+     "id": "US-47/AC6"
+    },
+    {
+     "label": "AC7",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC7 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "an action plugin that answers with more than 4 MB",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user runs it",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the process ends, Werf names the fault, and nothing is shown",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R113"
+     ],
+     "id": "US-47/AC7"
+    },
+    {
+     "label": "AC8",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC8 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a column plugin that answers with a text where its manifest says number, or an action plugin that answers with a step \"deleteNow\"",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "Werf gets the answer",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the answer is refused as a whole, nothing is shown, and it counts as a fault",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R113"
+     ],
+     "id": "US-47/AC8"
+    },
+    {
+     "label": "AC9",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC9 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a plugin that grows 50 MB a second",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "its memory passes 300 MB",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "Werf ends it within 5 seconds and names the fault, and a click on a file shows its selection within 200 ms the whole time",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R113, WRF-R29"
+     ],
+     "id": "US-47/AC9"
+    },
+    {
+     "label": "AC10",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC10 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a plugin had two faults in the last 10 minutes",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "it has a third",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "it is suspended: its parts are gone, and a notice names it and the last fault, with Switch On Again",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R113, FLOW.20"
+     ],
+     "id": "US-47/AC10"
+    },
+    {
+     "label": "AC11",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC11 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a suspended plugin",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user clicks Switch On Again",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "it is on again with no faults counted, and its action works",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R113"
+     ],
+     "id": "US-47/AC11"
+    },
+    {
+     "label": "AC12",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC12 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a plugin had two faults, and 10 minutes pass",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "it has one more",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "it is not suspended",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R113"
+     ],
+     "id": "US-47/AC12"
+    },
+    {
+     "label": "AC13",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC13 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a plugin is suspended",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "Werf quits and starts again",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "it is still suspended, and nothing of it starts",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R113"
+     ],
+     "id": "US-47/AC13"
+    },
+    {
+     "label": "AC14",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC14 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "an action plugin is on, and the user selects 5,001 items",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user picks its action",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "nothing is sent and nothing starts, and Werf says that it takes at most 5,000 items",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R113, FLOW.20"
+     ],
+     "id": "US-47/AC14"
+    },
+    {
+     "label": "AC15",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC15 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the faults of this story have happened, with files that have odd names",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user opens the log",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "each call and each fault has a line with the plugin, the kind, the number of items, the time and the code, and no name, path or contents",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R114, WRF-R58"
+     ],
+     "id": "US-47/AC15"
+    },
+    {
+     "label": "AC16",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC16 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a plugin that asks Werf for a model or for its folders before it answers",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user runs its action",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "Werf answers \"method not found\" to each request, nothing else happens, and the plugin's own answer is used as usual",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R100"
+     ],
+     "id": "US-47/AC16"
+    },
+    {
+     "label": "AC17",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC17 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a plugin that lists one more tool than its manifest names",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user uses all of its parts",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "that tool is never called",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R100"
+     ],
+     "id": "US-47/AC17"
+    },
+    {
+     "label": "AC18",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC18 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a plugin that writes 100 MB a second into its own data folder",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "its data folder passes 1 GB",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "Werf ends it within 5 seconds, names the fault, and the plugin does not start again while its data folder is above the limit",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R113"
+     ],
+     "id": "US-47/AC18"
+    },
+    {
+     "label": "AC19",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC19 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "an open plugin that starts a copy of itself that keeps running",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "its process ends after 30 seconds without a call",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "no process of its group is left, and its copy writes no more marks",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R113, WRF-R105"
+     ],
+     "id": "US-47/AC19"
+    }
+   ],
+   "refs": {
+    "stories": [],
+    "paths": [],
+    "method_paths": [],
+    "bp_steps": [],
+    "api_method_paths": [],
+    "operations": []
+   }
+  },
+  {
+   "key": "US-48",
+   "title": "[macOS] An action of a plugin changes files only after my Enter",
+   "kind": "",
+   "replaced": false,
+   "status": "Draft",
+   "type": "Story",
+   "source": "step 3 of Werf, build phase 6 (plugins), from docs/proposal-plugins.md and the draft of step 1, section 9",
+   "file": "components/werf/specs/stories/US-48.md",
+   "user_story": {
+    "as a": "user",
+    "i want": "to run an action of a plugin on the selected items and see what it would do first",
+    "so that": "a plugin can help me, but every change is still mine and can be undone."
+   },
+   "acs": [
+    {
+     "label": "AC1",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC1 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "an approved action plugin for `pdf`, and two PDF files are selected",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user opens the right-click menu, and the one bar with `>`",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the action stands in both, with its own title",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R106"
+     ],
+     "id": "US-48/AC1"
+    },
+    {
+     "label": "AC2",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC2 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the action asks for one line of text",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user picks it",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the one bar opens with its label; Esc closes it, nothing is sent and no process starts",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R106"
+     ],
+     "id": "US-48/AC2"
+    },
+    {
+     "label": "AC3",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC3 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "an action plugin answers with a plan that renames three files",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the answer comes",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the ghost files show the three new names and the name of the plugin, and nothing has changed yet",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R106, WRF-R107, WRF-R73"
+     ],
+     "id": "US-48/AC3"
+    },
+    {
+     "label": "AC4",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC4 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the ghost files of that plan are in view",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user presses Enter, and then Cmd-Z",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the three files get their new names, the list of recent moves names the plugin, and Cmd-Z gives all three their old names in one step",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R107, WRF-R32, WRF-R90"
+     ],
+     "id": "US-48/AC4"
+    },
+    {
+     "label": "AC5",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC5 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the ghost files of a plan of a plugin are in view",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "a program sends Enter",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "it is refused with the reason, and the plan stays open",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R107, WRF-R83"
+     ],
+     "id": "US-48/AC5"
+    },
+    {
+     "label": "AC6",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC6 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the ghost files of a plan of a plugin are in view",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user presses Esc",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "nothing has changed",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R107"
+     ],
+     "id": "US-48/AC6"
+    },
+    {
+     "label": "AC7",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC7 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a plan of a plugin renames a file to a name that is already in the folder",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the ghost files show",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the clash is marked and waits for a choice",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R107, WRF-R31"
+     ],
+     "id": "US-48/AC7"
+    },
+    {
+     "label": "AC8",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC8 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a plugin answers with a plan that moves a file of the folder that it was not given",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the answer comes",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the plan is refused as a whole, Werf says why, nothing changes, and it counts as a fault",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R107, FLOW.20"
+     ],
+     "id": "US-48/AC8"
+    },
+    {
+     "label": "AC9",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC9 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a plugin answers with a plan that moves a selected item into Werf's data folder, into `~/.claude`, or into the home folder while neither pane shows it",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the answer comes",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the plan is refused in the same way",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R107"
+     ],
+     "id": "US-48/AC9"
+    },
+    {
+     "label": "AC10",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC10 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a plan of a plugin moves items to the Trash on a disk without a Trash",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user presses Enter",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "nothing is deleted or replaced, and Werf lists what it left",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R107"
+     ],
+     "id": "US-48/AC10"
+    },
+    {
+     "label": "AC11",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC11 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the ghost files of a plan of a plugin are in view, and one of its files is changed by another program",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user presses Enter",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "that file is skipped and listed, and the others run",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R107"
+     ],
+     "id": "US-48/AC11"
+    },
+    {
+     "label": "AC12",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC12 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "an action plugin answers with two new files in its fresh folder",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the answer comes, and the user presses Enter",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the ghost files show both in the folder of the active pane, Enter places them there and the fresh folder is gone, and Cmd-Z moves them to the Trash",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R108"
+     ],
+     "id": "US-48/AC12"
+    },
+    {
+     "label": "AC13",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC13 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the ghost files of a `files` answer are in view",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user presses Esc",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "nothing is placed, and the fresh folder is gone",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R108"
+     ],
+     "id": "US-48/AC13"
+    },
+    {
+     "label": "AC14",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC14 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a plugin answers with files whose name holds `/` or `..`, or with a file that is a link",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the answer comes",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "it is refused as a whole, nothing is placed, and it counts as a fault",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R108"
+     ],
+     "id": "US-48/AC14"
+    },
+    {
+     "label": "AC15",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC15 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the ghost files of a `files` answer are in view",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "Werf is ended with KILL and started again",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "nothing is placed, and the fresh folder is gone",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R108"
+     ],
+     "id": "US-48/AC15"
+    },
+    {
+     "label": "AC16",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC16 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "an action plugin answers with a text",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the answer comes",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "a notice shows the text in quotes with the name of the plugin, and nothing changes",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R106"
+     ],
+     "id": "US-48/AC16"
+    },
+    {
+     "label": "AC17",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC17 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "an action plugin answers \"cannot\" with a reason",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the answer comes",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "a notice shows the reason in quotes, nothing changes, and it does not count as a fault",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R106"
+     ],
+     "id": "US-48/AC17"
+    },
+    {
+     "label": "AC18",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC18 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "an action that needs the folder of the other pane, and the second pane is hidden",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user picks the action",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the second pane comes back first, and its folder is sent",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R106"
+     ],
+     "id": "US-48/AC18"
+    },
+    {
+     "label": "AC19",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC19 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a plan of a plugin makes a folder in the active pane and moves the selected items into it",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user presses Enter, and then Cmd-Z",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the folder is made and filled, and Cmd-Z brings the items back and removes the empty folder",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R107"
+     ],
+     "id": "US-48/AC19"
+    },
+    {
+     "label": "AC20",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC20 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "an action plugin for `pdf`, and a PDF and a text file are selected",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user opens the right-click menu",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the action is not there",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R106"
+     ],
+     "id": "US-48/AC20"
+    }
+   ],
+   "refs": {
+    "stories": [],
+    "paths": [],
+    "method_paths": [],
+    "bp_steps": [],
+    "api_method_paths": [],
+    "operations": []
+   }
+  },
+  {
+   "key": "US-49",
+   "title": "[macOS] Columns, previews and sidebar sections from a plugin",
+   "kind": "",
+   "replaced": false,
+   "status": "Draft",
+   "type": "Story",
+   "source": "step 3 of Werf, build phase 6 (plugins), from docs/proposal-plugins.md and the draft of step 1, section 9",
+   "file": "components/werf/specs/stories/US-49.md",
+   "user_story": {
+    "as a": "user",
+    "i want": "a fact per file in a column, a preview for a file type that Werf does not know, and a list of places from another program",
+    "so that": "I see more without Werf getting slower."
+   },
+   "acs": [
+    {
+     "label": "AC1",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC1 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "an approved column plugin for `md`",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user switches its column on in the list of details",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the column shows its title and a value for each row in view",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R109, WRF-R60"
+     ],
+     "id": "US-49/AC1"
+    },
+    {
+     "label": "AC2",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC2 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a folder of 1,000 Markdown files with 30 rows in view and the column on",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the folder opens",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the plugin is asked for those 30 items and no others, in one call of at most 200",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R109"
+     ],
+     "id": "US-49/AC2"
+    },
+    {
+     "label": "AC3",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC3 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the values of the rows in view have come",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user scrolls down and back up",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the rows already asked are not asked again; only a file whose size or date changed is asked again",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R109"
+     ],
+     "id": "US-49/AC3"
+    },
+    {
+     "label": "AC4",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC4 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a column of dates, and some rows without a value",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user clicks its header",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the rows are sorted by date, and the empty ones stand last",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R109"
+     ],
+     "id": "US-49/AC4"
+    },
+    {
+     "label": "AC5",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC5 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a column plugin that answers after 3 seconds",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the folder opens and the user scrolls",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the cells show \"…\" and then stay empty, it counts as a fault, no new call is made in that folder, and opening the folder again asks again",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R109, WRF-R113"
+     ],
+     "id": "US-49/AC5"
+    },
+    {
+     "label": "AC6",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC6 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the column is on, and a file is selected",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user opens the Info tab",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the value stands there under the title of the column",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R109, WRF-R69"
+     ],
+     "id": "US-49/AC6"
+    },
+    {
+     "label": "AC7",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC7 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a column plugin is approved and on, and its column is not switched on in this pane",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user browses for a minute",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "no process of it starts",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R109"
+     ],
+     "id": "US-49/AC7"
+    },
+    {
+     "label": "AC8",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC8 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a column of yes and no",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user arranges the list by that column",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the items stand in two groups",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R109"
+     ],
+     "id": "US-49/AC8"
+    },
+    {
+     "label": "AC9",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC9 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "an approved preview plugin for `xyz`, which answers with Markdown, a table or a PNG picture",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user selects an `xyz` file with the preview on",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the preview shows it drawn by Werf, with a line that names the plugin",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R110"
+     ],
+     "id": "US-49/AC9"
+    },
+    {
+     "label": "AC10",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC10 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a preview plugin answers with Markdown that holds HTML and a picture from a server on this Mac",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the preview shows it",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the HTML stands as text, and the server counts 0 requests",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R110, WRF-R53"
+     ],
+     "id": "US-49/AC10"
+    },
+    {
+     "label": "AC11",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC11 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a preview plugin that names `md` and `pdf`",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user previews a Markdown file and a PDF",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the Markdown file is drawn by Werf itself, and the PDF by the plugin, not by Quick Look",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R110"
+     ],
+     "id": "US-49/AC11"
+    },
+    {
+     "label": "AC12",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC12 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "an approved source plugin is on",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the sidebar shows",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "its section stands with its own title, folded, and the plugin is not asked",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R111, WRF-R66"
+     ],
+     "id": "US-49/AC12"
+    },
+    {
+     "label": "AC13",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC13 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the section is folded",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user unfolds it",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the plugin is asked once, and its items show; a click on a folder opens it in the active pane",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R111"
+     ],
+     "id": "US-49/AC13"
+    },
+    {
+     "label": "AC14",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC14 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a source answers with a path that does not exist and a path inside Werf's state folder",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the section shows its items",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "neither of the two is shown",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R111"
+     ],
+     "id": "US-49/AC14"
+    },
+    {
+     "label": "AC15",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC15 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the section was unfolded when Werf quit",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "Werf starts again",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the section is folded, and the plugin is not asked",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R111"
+     ],
+     "id": "US-49/AC15"
+    },
+    {
+     "label": "AC16",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC16 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a source section",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user hides it with a right-click on the sidebar",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "it is hidden like any other section, and the plugin is not asked",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R111, WRF-R66"
+     ],
+     "id": "US-49/AC16"
+    }
+   ],
+   "refs": {
+    "stories": [],
+    "paths": [],
+    "method_paths": [],
+    "bp_steps": [],
+    "api_method_paths": [],
+    "operations": []
+   }
+  },
+  {
+   "key": "US-50",
+   "title": "[macOS] A contained plugin stays in its box",
+   "kind": "",
+   "replaced": false,
+   "status": "Draft",
+   "type": "Story",
+   "source": "step 3 of Werf, build phase 6 (plugins), from docs/proposal-plugins.md and the draft of step 1, section 9",
+   "file": "components/werf/specs/stories/US-50.md",
+   "user_story": {
+    "as a": "user",
+    "i want": "a plugin that I approved as contained to reach nothing more than the items I gave it, and an open one to write nowhere but its own folders",
+    "so that": "\"Changes nothing itself\" is true, and macOS keeps that promise, not only Werf."
+   },
+   "acs": [
+    {
+     "label": "AC1",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC1 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a contained plugin that reads names only, with the probe",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "it gets two items",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "it cannot read them, it can see that they exist with their size and date, and it cannot list their folder",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R104"
+     ],
+     "id": "US-50/AC1"
+    },
+    {
+     "label": "AC2",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC2 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a contained plugin that reads contents, with the probe, approved",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "it gets two items",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "it can read those two, and cannot read a file next to them, list the home folder or read `~/.ssh`",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R104, WRF-R112"
+     ],
+     "id": "US-50/AC2"
+    },
+    {
+     "label": "AC3",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC3 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the same plugin",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "it tries to write",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "it can write in its own data folder and in its fresh folder, and not anywhere else; renaming or deleting an item that it got is refused",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R104"
+     ],
+     "id": "US-50/AC3"
+    },
+    {
+     "label": "AC4",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC4 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a contained plugin, with the probe, and a connection monitor",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "it tries to reach the internet, a server on this Mac and DNS",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "each is refused, and the monitor counts 0 connections",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R104, WRF-R53"
+     ],
+     "id": "US-50/AC4"
+    },
+    {
+     "label": "AC5",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC5 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a contained plugin, with the probe",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "it tries to start `/bin/ls`, `osascript` and `open`",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "each is refused",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R104"
+     ],
+     "id": "US-50/AC5"
+    },
+    {
+     "label": "AC6",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC6 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a contained plugin in Swift with AppKit, with the probe",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "it sends an Apple Event to Finder, opens an app and reads the clipboard",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "each is refused, or the clipboard is empty",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R104, WRF-R52"
+     ],
+     "id": "US-50/AC6"
+    },
+    {
+     "label": "AC7",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC7 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a contained plugin that reads contents gets a selection with `.env`, `id_rsa`, a hidden file and a plain file",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "it tries to read all four",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "it can read only the plain file, and it got the names of all four",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R112"
+     ],
+     "id": "US-50/AC7"
+    },
+    {
+     "label": "AC8",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC8 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the test build acts as if this Mac has no sandbox",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "Werf starts",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "no plugin starts, contained or open, and the Plugins tab says why with each of them",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R104"
+     ],
+     "id": "US-50/AC8"
+    },
+    {
+     "label": "AC9",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC9 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "an open plugin, with the probe, and Werf has Full Disk Access",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "it reads a file outside its items, and a folder that only Full Disk Access opens",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the first works, and macOS refuses the second",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R104"
+     ],
+     "id": "US-50/AC9"
+    },
+    {
+     "label": "AC10",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC10 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a contained plugin that reads contents, and an item whose name holds a quote, a backslash and a line break",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "it gets that item and a plain one",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the profile still holds, it can read the plain one, and the odd one only by name",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R104"
+     ],
+     "id": "US-50/AC10"
+    },
+    {
+     "label": "AC11",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC11 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a contained plugin that reads contents got items A and B in one call",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "Werf calls it again with item C",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "it can read C, and no longer A or B",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R104"
+     ],
+     "id": "US-50/AC11"
+    },
+    {
+     "label": "AC12",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC12 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a contained plugin, with the probe",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "it tries to change its own program",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "it is refused, and its fingerprint stays the same",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R104"
+     ],
+     "id": "US-50/AC12"
+    },
+    {
+     "label": "AC13",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC13 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a contained plugin that reads contents gets a folder that holds `.env`, a hidden file and a plain file",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "it tries to list the folder and to read the three files",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "each is refused, and it got the name and place of the folder",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R112"
+     ],
+     "id": "US-50/AC13"
+    },
+    {
+     "label": "AC14",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC14 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a contained plugin, with the probe and `--fork`",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "it tries to start a copy of itself",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "it is refused, and no second process of it exists",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R104"
+     ],
+     "id": "US-50/AC14"
+    },
+    {
+     "label": "AC15",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC15 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a contained plugin in Python, whose runtime folder holds other programs",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "it tries to start another program from its own folder and from the runtime folder",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "each is refused",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R104"
+     ],
+     "id": "US-50/AC15"
+    },
+    {
+     "label": "AC16",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC16 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a contained plugin, with the probe",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "it asks for the size and date of `~/.ssh/id_rsa`, `~/.zshrc` and a file next to its items",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "it learns nothing of them, not even whether they exist",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R104, WRF-R112"
+     ],
+     "id": "US-50/AC16"
+    },
+    {
+     "label": "AC17",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC17 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "an open plugin, with the probe, whose manifest names one folder to write in",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "it writes in its own folder, in that folder, and in another folder of the home folder, also through a program that it starts",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the first two work, the third is refused, and the file there is unchanged",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R104"
+     ],
+     "id": "US-50/AC17"
+    },
+    {
+     "label": "AC18",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC18 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "an open plugin that answers \"cannot\" because macOS protects a folder behind Full Disk Access",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the answer comes",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "a notice names the plugin, the program to switch on and Full Disk Access; its button opens System Settings at that place; nothing is switched on, and it does not count as a fault",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R117"
+     ],
+     "id": "US-50/AC18"
+    }
+   ],
+   "refs": {
+    "stories": [],
+    "paths": [
+     "/bin/ls"
+    ],
+    "method_paths": [],
+    "bp_steps": [],
+    "api_method_paths": [],
+    "operations": []
+   }
+  },
+  {
+   "key": "US-51",
+   "title": "[macOS] Plugins cost nothing while I do not use them",
+   "kind": "",
+   "replaced": false,
+   "status": "Draft",
+   "type": "Story",
+   "source": "step 3 of Werf, build phase 6 (plugins), from docs/proposal-plugins.md and the draft of step 1, section 9",
+   "file": "components/werf/specs/stories/US-51.md",
+   "user_story": {
+    "as a": "user",
+    "i want": "Werf with plugins to be as light as Werf without them, as long as I do not use one",
+    "so that": "Werf stays the quiet file manager it is."
+   },
+   "acs": [
+    {
+     "label": "AC1",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC1 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "5 plugins are installed and all off, and two folders of 1,000 items are open with nothing changing for 60 seconds",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "Werf is measured for 5 minutes",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "no plugin process exists, and the average is below 1% CPU and below 300 MB of memory",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R115, WRF-R47"
+     ],
+     "id": "US-51/AC1"
+    },
+    {
+     "label": "AC2",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC2 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "5 plugins are on, and none was used for 30 seconds",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "Werf is measured as in AC1",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the same holds",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R115, WRF-R47"
+     ],
+     "id": "US-51/AC2"
+    },
+    {
+     "label": "AC3",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC3 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a plugin that keeps running was used once",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "30 seconds pass without a call",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "its process ends",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R100"
+     ],
+     "id": "US-51/AC3"
+    },
+    {
+     "label": "AC4",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC4 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "5 plugins are installed, on and off, and none works",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the test asks for the state",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "Werf holds no timer and no file watch for plugins",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R115, WRF-R105"
+     ],
+     "id": "US-51/AC4"
+    },
+    {
+     "label": "AC5",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC5 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a column plugin that never answers, in a folder of 10,000 items",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user scrolls and clicks for a minute",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "scrolling does not stop, and each click shows its selection within 200 ms",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R115, WRF-R29"
+     ],
+     "id": "US-51/AC5"
+    },
+    {
+     "label": "AC6",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC6 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a connection monitor watches Werf and the programs it starts, and only contained plugins are on",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user uses an action, a column, a preview and a source for an hour",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the monitor counts 0 connections",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R53"
+     ],
+     "id": "US-51/AC6"
+    },
+    {
+     "label": "AC7",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC7 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "VoiceOver is on",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user goes through the Plugins tab, the approval screen, a notice of a fault, a column and a section of a plugin",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "every control has a name that says what it does, and the state of each plugin is read",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R56"
+     ],
+     "id": "US-51/AC7"
+    },
+    {
+     "label": "AC8",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC8 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a person who has not read a manual",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the person installs a plugin, says yes to it, uses it, and switches it off",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "all of it succeeds; a task that needs an explanation is a fault",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R55"
+     ],
+     "id": "US-51/AC8"
+    },
+    {
+     "label": "AC9",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC9 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "settings and data made by the build of phase 4",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user opens the new version",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "everything is as it was, and no plugin is on",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R48"
+     ],
+     "id": "US-51/AC9"
+    },
+    {
+     "label": "AC10",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC10 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the test suite of phases 1 to 4 and of the security repair",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "it runs on this build, with plugins on",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "it passes as before",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R52"
+     ],
+     "id": "US-51/AC10"
+    }
+   ],
+   "refs": {
+    "stories": [],
+    "paths": [],
+    "method_paths": [],
+    "bp_steps": [],
+    "api_method_paths": [],
+    "operations": []
+   }
+  },
+  {
+   "key": "US-52",
+   "title": "[macOS] Rename by pattern, PDFs and facts of notes",
+   "kind": "",
+   "replaced": false,
+   "status": "Draft",
+   "type": "Story",
+   "source": "step 3 of Werf, build phase 6 (plugins), from docs/proposal-plugins.md and the draft of step 1, section 9",
+   "file": "components/werf/specs/stories/US-52.md",
+   "user_story": {
+    "as a": "user",
+    "i want": "three small plugins from Werf's repository: rename many files at once, merge and split PDFs, and see the type and date of my notes",
+    "so that": "the jobs I asked Claude for before have their own button, and the plugin system proves itself every day."
+   },
+   "acs": [
+    {
+     "label": "AC1",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC1 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the three plugins are put in the plugins folder by their install steps, and are waiting",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user approves each of them",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "each approval screen shows the text of the contained level; PDF Merge and Split and Note Facts also say that they read contents",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R116, WRF-R104"
+     ],
+     "id": "US-52/AC1"
+    },
+    {
+     "label": "AC2",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC2 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "Rename by Pattern is on, and `a.jpg`, `b.jpg` and `c.jpg` are selected in that order in the list",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user picks it and types `Trip {n}`",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the ghost files show `Trip 1.jpg`, `Trip 2.jpg` and `Trip 3.jpg`; Enter renames them, and Cmd-Z gives back the old names",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R116, WRF-R107"
+     ],
+     "id": "US-52/AC2"
+    },
+    {
+     "label": "AC3",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC3 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "`a.txt` was last changed on 29 Dec 2026",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user renames it with `{date} {name}`",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the ghost file shows `2026-12-29 a.txt`",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R116"
+     ],
+     "id": "US-52/AC3"
+    },
+    {
+     "label": "AC4",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC4 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "two selected files",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user types a pattern without `{n}`, such as `Trip`",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the ghost files mark the clash, and it waits for a choice",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R116, WRF-R31"
+     ],
+     "id": "US-52/AC4"
+    },
+    {
+     "label": "AC5",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC5 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "Rename by Pattern is picked",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user types a pattern with `/`",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "a notice says why it cannot, and nothing changes",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R116"
+     ],
+     "id": "US-52/AC5"
+    },
+    {
+     "label": "AC6",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC6 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "PDF Merge and Split is on, and two PDFs of 2 and 3 pages are selected",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user picks Merge PDFs, and presses Enter",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "a ghost file `Merged.pdf` stands in the folder of the active pane, and after Enter it has 5 pages in the order of the list",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R116, WRF-R108"
+     ],
+     "id": "US-52/AC6"
+    },
+    {
+     "label": "AC7",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC7 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "one PDF of 3 pages is selected",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user picks Split PDF into Pages, presses Enter and then Cmd-Z",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "three files with its name and the numbers 1 to 3 appear, and Cmd-Z moves them to the Trash",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R116, WRF-R108"
+     ],
+     "id": "US-52/AC7"
+    },
+    {
+     "label": "AC8",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC8 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a protected or damaged PDF is selected",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user picks Merge PDFs",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "a notice says why it cannot, and nothing changes",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R116"
+     ],
+     "id": "US-52/AC8"
+    },
+    {
+     "label": "AC9",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC9 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "Note Facts is on, and a folder of Markdown notes with `type` and `date` in their front matter",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user switches on the columns Type and Date and clicks the header Date",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "each note shows its type and date, and the list is sorted by that date",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R116, WRF-R109"
+     ],
+     "id": "US-52/AC9"
+    },
+    {
+     "label": "AC10",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC10 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a note without front matter, and a text file",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the columns Type and Date are on",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "both have empty cells",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R116"
+     ],
+     "id": "US-52/AC10"
+    },
+    {
+     "label": "AC11",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC11 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a folder of 1,000 notes with 30 rows in view",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the columns of Note Facts are on",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "Note Facts can read those 30 notes and no others",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R116, WRF-R112"
+     ],
+     "id": "US-52/AC11"
+    },
+    {
+     "label": "AC12",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC12 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the code of Rename by Pattern is changed in its own folder of the repository",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "its own build and tests run",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "they run against the small test host and pass, and no build of Werf is made or needed",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R116, WRF-R100"
+     ],
+     "id": "US-52/AC12"
+    }
+   ],
+   "refs": {
+    "stories": [],
+    "paths": [],
+    "method_paths": [],
+    "bp_steps": [],
+    "api_method_paths": [],
+    "operations": []
+   }
+  },
+  {
+   "key": "US-53",
+   "title": "[macOS] Search with qmd from the sidebar",
+   "kind": "",
+   "replaced": false,
+   "status": "Draft",
+   "type": "Story",
+   "source": "step 3 of Werf, build phase 6 (plugins), from docs/proposal-plugins.md and the draft of step 1, section 9",
+   "file": "components/werf/specs/stories/US-53.md",
+   "user_story": {
+    "as a": "user who keeps notes in a qmd index",
+    "i want": "to search that index from a section of the sidebar and open a hit in a pane",
+    "so that": "I find a note without leaving Werf, while Werf itself stays without a link to my notes."
+   },
+   "acs": [
+    {
+     "label": "AC1",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC1 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the user has put qmd Search in the plugins folder with its install step",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user approves it",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the approval screen shows the text of the open level, with the folders that it writes in",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R116, WRF-R104"
+     ],
+     "id": "US-53/AC1"
+    },
+    {
+     "label": "AC2",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC2 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "qmd Search is on, and its section is unfolded",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user types words in its field and presses Enter",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the hits of the stand-in show as items; a click on one opens its folder in the active pane with the file selected",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R111, WRF-R106"
+     ],
+     "id": "US-53/AC2"
+    },
+    {
+     "label": "AC3",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC3 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the stand-in gives a hit whose file no longer exists",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the hits show",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "that hit is not shown",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R111"
+     ],
+     "id": "US-53/AC3"
+    },
+    {
+     "label": "AC4",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC4 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "qmd is not installed",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user searches",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the section says that qmd is not installed, it does not count as a fault, and the rest of Werf works",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R113"
+     ],
+     "id": "US-53/AC4"
+    },
+    {
+     "label": "AC5",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC5 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the stand-in takes 12 seconds",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the user searches",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "after 10 seconds Werf ends it and says that it gave no answer in time, it counts as a fault, and the section stays empty",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R113"
+     ],
+     "id": "US-53/AC5"
+    },
+    {
+     "label": "AC6",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC6 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "qmd Search is on",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "Werf starts, and the user works for a minute without unfolding its section",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the plugin is never started",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R111"
+     ],
+     "id": "US-53/AC6"
+    },
+    {
+     "label": "AC7",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC7 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the real qmd on the owner's Mac, with an index that holds a known word",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "a person searches for that word",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the note with that word is among the hits, and opens in a pane",
+       "struck": false
+      }
+     ],
+     "other_text": [
+      "Traces to: WRF-R116"
+     ],
+     "id": "US-53/AC7"
+    }
+   ],
+   "refs": {
+    "stories": [],
     "paths": [],
     "method_paths": [],
     "bp_steps": [],
