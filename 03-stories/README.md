@@ -355,13 +355,14 @@ Approved by Barry (product owner), 29 Dec 2026. From the [security review of 29 
 
 ## Names of tabs, and pasting
 
-Asked for by Barry (product owner), 29 Dec 2026 (D36), and built by hand in run 5e. The rules for main and corner criteria are those of phase 1.
+Asked for by Barry (product owner), 29 and 30 Dec 2026 (D36, D37), and built by hand in runs 5e and 5f. The rules for main and corner criteria are those of phase 1.
 
 | Story | Group | Title | Priority | Main | Corner |
 |---|---|---|---|---|---|
 | [US-54](US-54.md) | Terminal and Claude | Give a tab a name | P2 | 6 | 1 |
 | [US-55](US-55.md) | Terminal and Claude | Paste files and images into a session | P2 | 5 | 0 |
-| 2 stories | | | | 11 | 1 |
+| [US-56](US-56.md) | Terminal and Claude | See which tab needs me | P2 | 5 | 0 |
+| 3 stories | | | | 16 | 1 |
 
 | Requirement | Criteria |
 |---|---|
@@ -371,6 +372,7 @@ Asked for by Barry (product owner), 29 Dec 2026 (D36), and built by hand in run 
 | WRF-R89 | US-55 (AC2, AC4) |
 | WRF-R118 | US-54 (AC1, AC2, AC3, AC4, AC5, AC6, AC7) |
 | WRF-R119 | US-55 (AC1, AC2, AC3, AC4, AC5) |
+| WRF-R120 | US-56 (AC1, AC2, AC3, AC4, AC5) |
 
 ## Build phase 6
 
