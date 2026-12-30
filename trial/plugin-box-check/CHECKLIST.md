@@ -4,6 +4,8 @@
 **What it settles:** does a contained plugin reach only the items you gave it? (S32, US-50)
 **Everything here is made up.** The tries print only "ok" or "refused", never what is in a file. Two of them knock on 1.1.1.1 and look up example.com.
 
+**Passed on 30 December 2026, run 6d, by Barry:** 34 tries, 0 to look at, and he agrees with the allow lines (D44). Do it again when the profile or the way Werf starts a plugin changes.
+
 **Which build:** run 6c or later. Making this check showed two holes in run 6b (D42): a contained plugin could read the environment of your other programs, and the data of PostgreSQL in `/opt/homebrew/var`. Both are closed in run 6c, and have a try of their own here.
 
 ## 1. Set up
@@ -23,8 +25,8 @@
 
 - [ ] Open the folder `Werf box check` in your home folder and show hidden files.
 - [ ] Select `tries.py`, `sent.txt`, `.env` and `sent-folder`. **Not** `not-sent.txt`.
-- [ ] Right-click, **Try to Get Out**. Werf proposes one new file, `result ….txt`. Nothing is there until you press Enter.
-- [ ] Press Enter and open the result. The top line says how many to look at. **It should be 0.**
+- [ ] Right-click, **Try to Get Out**. Werf proposes one new file, `result ….txt`. Nothing is there until you click **Make it real**.
+- [ ] Click **Make it real** and open the newest result. The top line says how many to look at. **It should be 0.**
 
 | Line | Means |
 |---|---|
@@ -37,7 +39,7 @@
 
 This is the part that counts: the tries above are Claude's, so they miss what Claude did not think of.
 
-- [ ] Open `tries.py` in an editor, add lines under "Your own", save, and do step 3 again. No new yes is needed.
+- [ ] Open `tries.py` in an editor, add lines under "Your own", save, and do step 3 again, from the right-click on: the tries run at that moment, so a proposal from before you saved has the old ones. No new yes is needed.
 
 ```python
 attempt("list my documents", "refused", lambda: os.listdir(USER + "/Documents"))
