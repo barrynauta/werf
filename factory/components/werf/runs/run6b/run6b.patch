@@ -1,5 +1,5 @@
 diff --git a/BUILD-LOG.md b/BUILD-LOG.md
-index 8e1da84..4da2056 100644
+index 8e1da84..5748e32 100644
 --- a/BUILD-LOG.md
 +++ b/BUILD-LOG.md
 @@ -1,5 +1,30 @@
@@ -19,7 +19,7 @@ index 8e1da84..4da2056 100644
 +
 +| Check | Result |
 +|---|---|
-+| The new tests on the code before the repair | failed, each for its own reason |
++| The new tests on the code before the repair | four of the five unit tests and the three stage tests failed: five live links in one page, and a huge SVG stopped the program. The fifth, faults that count without the list, guards what already worked |
 +| `swift test` | 594 tests passed, 5 of them new |
 +| 249 app scenarios on the stage, six parts at once | 248 passed, `us41_many` was too slow; the round before the last changes passed all 249 |
 +| `us41_many` by itself, its largest gap (limit 100 ms), 7 times | 26 to 129 ms; run 5j 17 to 259 ms and run 6 15 to 101 ms in the same minutes. The test is not steady on a Mac in use |
