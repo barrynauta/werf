@@ -321,3 +321,12 @@ Run 5h is the build to use.
 **To do in run 6:** apply the patches of runs 5d, 5e, 5f, 5g, 5h and 5i, in that order.
 
 Run 5h stays the build to use: the app of run 5i is the same.
+
+## 30 Dec 2026: run 5j, the finished sessions
+
+- The list of Claude sessions was full of finished ones (D40, US-59). They fold into one line and can be cleared, and a session that goes on after a restart stands there once. A copy of run 5i, changed by hand; `runs/run5j/run5j.patch` goes after `run5i.patch` and holds the build log.
+- 511 unit tests passed, and 218 of 220 stage scenarios. The other two measure time with thousands of files, and passed 3 of 3 times without the unit tests next to them.
+
+**To do in run 6:** apply the patches of runs 5d, 5e, 5f, 5g, 5h, 5i and 5j, in that order.
+
+Run 5j is the build to use.

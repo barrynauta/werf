@@ -1,6 +1,6 @@
 # Werf: texts (step 4, build phases 1 to 4, and a draft for phase 6)
 
-The same 1056 texts as [texts.json](texts.json), with the place where each one is shown. English only. The build takes them from the JSON file, so change both.
+The same 1061 texts as [texts.json](texts.json), with the place where each one is shown. English only. The build takes them from the JSON file, so change both.
 
 - `{...}` is filled in by Werf. `{what}` is a name in quotes for one item, else "3 items".
 - A key that ends in `.one` is the form for one, in `.many` for several. A key that ends in `.aria` is read by VoiceOver and not shown.
@@ -609,6 +609,8 @@ The same 1056 texts as [texts.json](texts.json), with the place where each one i
 | `cmd.renameTab` | Rename Tab | Terminal, right-click on a tab, one bar |
 | `cmd.changes` | What Claude Changed… | Go, right-click on a session |
 | `cmd.takeBackYes` | Take Back Permission | right-click on a session |
+| `cmd.removeSession` | Remove from List | right-click on a finished session |
+| `cmd.clearFinished` | Clear Finished | right-click on the line of the finished ones |
 | `menu.terminal` | Terminal | menu bar |
 | `tool.lower.aria` | Lower area | toolbar button |
 
@@ -711,7 +713,10 @@ The same 1056 texts as [texts.json](texts.json), with the place where each one i
 | `sess.finished` | finished | state |
 | `sess.unknown` | unknown | state |
 | `sess.row.aria` | {session}, {state}, folder {folder}, in {app} | VoiceOver |
-| `sess.none` | No session in the last 24 hours | empty section |
+| `sess.none` | No sessions | empty section |
+| `sess.finishedCount` | Finished ({n}) | line above the finished ones |
+| `sess.cleared` | {n} finished sessions removed from the list. Claude Code keeps the conversations. | message |
+| `sess.cleared.one` | The session is removed from the list. Claude Code keeps the conversation. | message |
 | `sess.unreadable` | Claude's sessions cannot be read. The rest of Werf works. | line in the section |
 | `sess.copied` | Path copied. Paste it in {session} in {app}. | message |
 | `sess.copied.many` | {n} paths copied. Paste them in {session} in {app}. | message |

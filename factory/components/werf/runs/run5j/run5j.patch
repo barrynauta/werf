@@ -1,0 +1,497 @@
+diff --git a/BUILD-LOG.md b/BUILD-LOG.md
+index 765393a..97a6ecb 100644
+--- a/BUILD-LOG.md
++++ b/BUILD-LOG.md
+@@ -1,5 +1,24 @@
+ # Build log
+ 
++## Run 5j, the finished sessions, by hand (30 December 2026)
++
++A copy of run 5i. Claude Code changed the code itself, at the owner's ask (D40, US-59). No agent of the factory wrote.
++
++- **One row for one conversation.** Werf knows a session by its process, so one that went on after a restart stood in the list twice: running and finished. Since run 5h every restart did that. A finished session now goes when its last conversation runs in another process, or ended later there. Two that run both stay, and a session of a program takes no place.
++- **Finished ones fold.** They stand under one line, "Finished (3)", folded at first. `window.json` keeps it open with `sessions.finished` in `unfolded`.
++- **Out of the list.** "Clear Finished" on that line, "Remove from List" on one finished session. Only the list changes: the conversation stays with Claude Code, and the changes stay in Werf.
++- **The text of an empty list** is "No sessions": after clearing, "No session in the last 24 hours" is not true.
++
++| Check | Result |
++|---|---|
++| `swift test`, the three targets next to each other | 511 tests passed, 4 of them new |
++| The two new tests of one row for one conversation | failed without the change |
++| 220 app scenarios on the stage, 3 of them new, six parts at once with the unit tests next to them | 218 passed; `us35_many` and `us41_many` were too slow |
++| Those two again, without the others | 3 of 3 passed, both |
++| Reference picture of the sessions | the same |
++
++Not done: selecting several rows (the owner first tries it this way), the black-box screen suite in a test Mac, and the engine's design review and scans.
++
+ ## Run 5i, tests that close each other's Quick Look, by hand (30 December 2026)
+ 
+ A copy of run 5h. Only `Tests/stage/main.swift` changed; the app is the same as in run 5h.
+diff --git a/Sources/Werf/Model/Claude.swift b/Sources/Werf/Model/Claude.swift
+index 5715f51..45a9474 100644
+--- a/Sources/Werf/Model/Claude.swift
++++ b/Sources/Werf/Model/Claude.swift
+@@ -174,7 +174,8 @@ extension AppModel {
+         let old = claude.book
+         guard book != old else { return }
+         claude.book = book
+-        for (key, session) in book.sessions where session.ended != nil && old.sessions[key]?.ended == nil && old.sessions[key] != nil {
++        // One that ended can be out of the list at once, when another process went on with it.
++        for (key, session) in old.sessions where session.ended == nil && (book.sessions[key].map { $0.ended != nil } ?? true) {
+             ended(key)
+         }
+         for tab in lower.tabs {
+@@ -278,6 +279,23 @@ extension AppModel {
+             ])
+     }
+ 
++    func remove(_ session: Session) {
++        var book = claude.book
++        guard book.remove(session.key) else { return }
++        use(book)
++        sayCleared(1)
++    }
++
++    func clearFinished() {
++        var book = claude.book
++        let count = book.clearFinished()
++        guard count > 0 else { return }
++        use(book)
++        sayCleared(count)
++    }
++
++    private func sayCleared(_ count: Int) { say(texts.key("sess.cleared", count), ["n": texts.number(count)]) }
++
+     /// Items land on a row of the list.
+     func drop(_ items: [ItemPath], on session: Session) {
+         guard !items.isEmpty, session.ended == nil else { return }
+diff --git a/Sources/Werf/Model/Keyboard.swift b/Sources/Werf/Model/Keyboard.swift
+index ac30281..60ae4de 100644
+--- a/Sources/Werf/Model/Keyboard.swift
++++ b/Sources/Werf/Model/Keyboard.swift
+@@ -349,12 +349,12 @@ extension AppModel {
+         return true
+     }
+ 
+-    /// Left on a line goes to what it stands under: the workspace of a pinned item, or the title.
++    /// Left on a line goes to what it stands under: the workspace of a pinned item, the line of the finished sessions, or the title.
+     private func goToTitle() {
+         let stops = sideStops
+         guard stops.indices.contains(hand) else { return }
+-        let isPin = stops[hand].pin != nil
+-        if let above = stops[..<hand].lastIndex(where: { $0.isTitle || isPin && $0.workspace != nil && $0.pin == nil }) { hand = above }
++        let isPin = stops[hand].pin != nil, isFinished = stops[hand].session?.ended != nil
++        if let above = stops[..<hand].lastIndex(where: { $0.isTitle || isFinished && $0.isFinished || isPin && $0.workspace != nil && $0.pin == nil }) { hand = above }
+         showsHand = true
+     }
+ 
+diff --git a/Sources/Werf/Model/Places.swift b/Sources/Werf/Model/Places.swift
+index 3423767..ffabc54 100644
+--- a/Sources/Werf/Model/Places.swift
++++ b/Sources/Werf/Model/Places.swift
+@@ -21,6 +21,8 @@ struct SideLine: Identifiable, Equatable {
+     /// A word behind the name, for a drive that is not available.
+     var suffix: String?
+     var session: Session?
++    /// The line above the finished sessions, which folds them (US-59).
++    var isFinished = false
+     /// The title of the section itself.
+     var isTitle = false
+     /// The workspace, also of a pinned item.
+@@ -31,6 +33,7 @@ struct SideLine: Identifiable, Equatable {
+     var id: String {
+         let section = "sidebar:\(section.rawValue)"
+         if isTitle { return "\(section):title" }
++        if isFinished { return "\(section):finished" }
+         return pin == nil ? "\(section):\(number)" : "\(section):\(number):item:\(pinNumber)"
+     }
+     var pinNumber = 0
+@@ -219,8 +222,17 @@ extension AppModel {
+                 }
+             }
+         case .sessions:
+-            for session in claude.book.list {
++            // The finished ones are the last of the list, under a line of their own.
++            let finished = claude.book.list.count { $0.ended != nil }
++            for (index, session) in claude.book.list.enumerated() {
++                if session.ended != nil {
++                    if !lines.contains(where: \.isFinished) {
++                        add(texts["sess.finishedCount", ["n": texts.number(finished)]], .claude) { $0.isFinished = true }
++                    }
++                    if !showsFinished { break }
++                }
+                 add(session.title.nonEmpty ?? texts["sess.unknown"], .claude) {
++                    $0.number = index + 1
+                     $0.folder = session.folder
+                     $0.session = session
+                 }
+@@ -255,6 +267,7 @@ extension AppModel {
+ 
+     func open(_ line: SideLine) {
+         if line.isTitle { return fold(line.section, !isFolded(line.section)) }
++        if line.isFinished { return foldFinished(showsFinished) }
+         if let workspace = line.workspace { return line.pin.map { show($0, of: workspace) } ?? open(workspace) }
+         if let tag = line.tag { return find(tag) }
+         if let session = line.session { return open(session) }
+diff --git a/Sources/Werf/Model/Workspaces.swift b/Sources/Werf/Model/Workspaces.swift
+index 1d39476..7e526a5 100644
+--- a/Sources/Werf/Model/Workspaces.swift
++++ b/Sources/Werf/Model/Workspaces.swift
+@@ -296,11 +296,23 @@ extension AppModel {
+         windowChanged()
+     }
+ 
++    /// Stands between the ids of the workspaces, which are UUIDs.
++    private static let finished = "sessions.finished"
++    var showsFinished: Bool { window.unfolded.contains(Self.finished) }
++
++    func foldFinished(_ isFolded: Bool) {
++        guard showsFinished == isFolded else { return }
++        if isFolded { window.unfolded.remove(Self.finished) } else { window.unfolded.insert(Self.finished) }
++        windowChanged()
++    }
++
+     /// Left and Right on a title or a workspace. Answers whether the line in hand is one of them.
+     func foldInHand(_ isFolded: Bool) -> Bool {
+         guard let line = sideLineInHand else { return false }
+         if line.isTitle {
+             fold(line.section, isFolded)
++        } else if line.isFinished {
++            foldFinished(isFolded)
+         } else if let workspace = line.workspace, line.pin == nil {
+             fold(workspace, isFolded)
+         } else {
+diff --git a/Sources/Werf/Resources/texts.json b/Sources/Werf/Resources/texts.json
+index 3efbf59..430a953 100644
+--- a/Sources/Werf/Resources/texts.json
++++ b/Sources/Werf/Resources/texts.json
+@@ -559,7 +559,12 @@
+   "sess.finished": "finished",
+   "sess.unknown": "unknown",
+   "sess.row.aria": "{session}, {state}, folder {folder}, in {app}",
+-  "sess.none": "No session in the last 24 hours",
++  "sess.none": "No sessions",
++  "sess.finishedCount": "Finished ({n})",
++  "sess.cleared": "{n} finished sessions removed from the list. Claude Code keeps the conversations.",
++  "sess.cleared.one": "The session is removed from the list. Claude Code keeps the conversation.",
++  "cmd.removeSession": "Remove from List",
++  "cmd.clearFinished": "Clear Finished",
+   "sess.unreadable": "Claude's sessions cannot be read. The rest of Werf works.",
+   "sess.copied": "Path copied. Paste it in {session} in {app}.",
+   "sess.copied.many": "{n} paths copied. Paste them in {session} in {app}.",
+diff --git a/Sources/Werf/Views/Menus.swift b/Sources/Werf/Views/Menus.swift
+index a5f92dd..d4f9376 100644
+--- a/Sources/Werf/Views/Menus.swift
++++ b/Sources/Werf/Views/Menus.swift
+@@ -223,6 +223,10 @@ enum Menus {
+         if app.allowedSessions.contains(session.key) {
+             menu.add(app.texts["cmd.takeBackYes"], "context:cmd.takeBackYes") { app.takeBack(session.key) }
+         }
++        if session.ended != nil {
++            menu.addLine()
++            menu.add(app.texts["cmd.removeSession"], "context:cmd.removeSession") { app.remove(session) }
++        }
+         return menu
+     }
+ 
+@@ -261,6 +265,11 @@ enum Menus {
+     static func line(_ app: AppModel, _ line: SideLine) -> NSMenu? {
+         if let session = line.session { return Self.session(app, session) }
+         if line.isTitle { return sections(app, line.section) }
++        if line.isFinished {
++            let menu = NSMenu()
++            menu.add(app.texts["cmd.clearFinished"], "context:cmd.clearFinished") { app.clearFinished() }
++            return menu
++        }
+         if let workspace = line.workspace { return Self.workspace(app, workspace, line.pin) }
+         let menu = NSMenu()
+         if let favorite = line.favorite {
+diff --git a/Sources/Werf/Views/SidebarView.swift b/Sources/Werf/Views/SidebarView.swift
+index fd136b5..c7b70e5 100644
+--- a/Sources/Werf/Views/SidebarView.swift
++++ b/Sources/Werf/Views/SidebarView.swift
+@@ -179,6 +179,7 @@ private final class SideList: NSView, NSDraggingSource {
+                 button.onPress = { [app] in app.open(line) }
+                 button.onMenu = { [app] _ in Menus.line(app, line) }
+                 if let workspace = line.workspace { dress(button, line, workspace) }
++                if line.isFinished { addFold(button, line, isFolded: !app.showsFinished) { [app] in app.foldFinished($0) } }
+                 if line.favorite?.isOwn == true || line.workspace != nil { button.onDrag = { [weak self] in self?.startDrag(line, $0) } }
+                 lines.append(button)
+                 stops.append(button)
+@@ -240,17 +241,7 @@ private final class SideList: NSView, NSDraggingSource {
+     /// A workspace with its arrow, or an item that is pinned in it (US-34).
+     private func dress(_ button: SidePress, _ line: SideLine, _ workspace: Workspace) {
+         guard let pin = line.pin else {
+-            let isFolded = !app.window.unfolded.contains(workspace.id)
+-            let fold = foldPool.take(line.id, in: button) { FoldPress() }
+-            fold.isFolded = isFolded
+-            fold.isSmall = true
+-            fold.name = app.texts[isFolded ? "side.fold.aria" : "side.unfold.aria", ["section": button.name]]
+-            fold.setAccessibilityIdentifier("\(line.id):fold")
+-            fold.onPress = { [app] in app.fold(workspace, !isFolded) }
+-            fold.onMenu = button.onMenu
+-            fold.needsDisplay = true
+-            button.fold = fold
+-            return
++            return addFold(button, line, isFolded: !app.window.unfolded.contains(workspace.id)) { [app] in app.fold(workspace, $0) }
+         }
+         button.stateText = [line.isMissing ? app.texts["ws.missing"] : nil, pin.note.nonEmpty].compactMap { $0 }.joined(separator: ", ").nonEmpty
+         button.toolTip = ItemName.visible(pin.target.text)
+@@ -258,6 +249,19 @@ private final class SideList: NSView, NSDraggingSource {
+         if case .item = pin.target, !line.isMissing { button.onDouble = { [app] in app.openPins([pin], of: workspace) } }
+     }
+ 
++    /// The small arrow of a line that has others under it.
++    private func addFold(_ button: SidePress, _ line: SideLine, isFolded: Bool, _ act: @escaping (Bool) -> Void) {
++        let fold = foldPool.take(line.id, in: button) { FoldPress() }
++        fold.isFolded = isFolded
++        fold.isSmall = true
++        fold.name = app.texts[isFolded ? "side.fold.aria" : "side.unfold.aria", ["section": button.name]]
++        fold.setAccessibilityIdentifier("\(line.id):fold")
++        fold.onPress = { act(!isFolded) }
++        fold.onMenu = button.onMenu
++        fold.needsDisplay = true
++        button.fold = fold
++    }
++
+     /// A session: its name, its folder when that differs, and what it does.
+     private func dress(_ button: SidePress, _ session: Session) {
+         let texts = app.texts
+@@ -288,7 +292,7 @@ private final class SideList: NSView, NSDraggingSource {
+             let height = press.isTitle ? 20 : Theme.Size.sidebarRow + (hasNote ? Theme.Size.sidebarNote : 0)
+             press.frame = NSRect(x: 6, y: y, width: size.width - 12, height: height)
+             if let fold = press.fold {
+-                fold.frame = press.isTitle ? press.bounds : NSRect(x: 0, y: 0, width: 16, height: height)
++                fold.frame = press.isTitle ? press.bounds : NSRect(x: 0, y: 0, width: press.line?.isFinished == true ? 30 : 16, height: height)
+                 fold.plus?.frame = NSRect(x: press.bounds.maxX - 26, y: 0, width: 22, height: height)
+             }
+             press.eject?.frame = NSRect(x: size.width - 34, y: y + 3, width: 22, height: height - 6)
+@@ -536,6 +540,11 @@ final class SidePress: Press {
+         }
+         if let session { return draw(session, line.title) }
+         if let pin = line.pin { return draw(pin, line) }
++        // Its arrow stands where the sessions have their dot.
++        if line.isFinished {
++            Ink(font: Theme.body, color: Theme.Sidebar.textDim).draw(name, in: NSRect(x: 30, y: 0, width: bounds.width - 36, height: bounds.height))
++            return drawHand()
++        }
+         let isOff = line.suffix != nil
+         let color = isOff ? Theme.Sidebar.textDim : Theme.Sidebar.text
+         // A workspace has room for its arrow.
+diff --git a/Sources/WerfCore/Sessions.swift b/Sources/WerfCore/Sessions.swift
+index 6f85e8c..5e5bd95 100644
+--- a/Sources/WerfCore/Sessions.swift
++++ b/Sources/WerfCore/Sessions.swift
+@@ -212,9 +212,40 @@ public struct SessionBook: Equatable, Sendable {
+                 settle(key)
+             }
+         }
++        replaceFinished()
+         forget(now: now)
+     }
+ 
++    /// A conversation that goes on in another process, as after `claude --resume`, has one row: that of the newer
++    /// process (US-59/AC1). Two that run both stay.
++    private mutating func replaceFinished() {
++        for old in finished {
++            guard let conversation = old.conversation, let ended = old.ended else { continue }
++            let hasNewer = shown.contains { new in
++                guard new.key != old.key, new.conversations.contains(conversation) else { return false }
++                guard let end = new.ended else { return true }
++                return (end, new.key.start, new.key.pid) > (ended, old.key.start, old.key.pid)
++            }
++            if hasNewer { sessions[old.key] = nil }
++        }
++    }
++
++    /// Takes a finished session out of the list. Its conversation stays with Claude Code, and its changes with Werf (US-59/AC6).
++    @discardableResult
++    public mutating func remove(_ key: ProcessKey) -> Bool {
++        guard sessions[key]?.ended != nil else { return false }
++        sessions[key] = nil
++        return true
++    }
++
++    /// Takes out all finished sessions of the list, and says how many (US-59/AC5).
++    @discardableResult
++    public mutating func clearFinished() -> Int {
++        let all = finished
++        for session in all { remove(session.key) }
++        return all.count
++    }
++
+     private mutating func end(_ key: ProcessKey, now: Date) {
+         sessions[key]?.ended = now
+         sessions[key]?.state = .finished
+diff --git a/Tests/WerfCoreTests/AccessTests.swift b/Tests/WerfCoreTests/AccessTests.swift
+index e3e329f..589acb9 100644
+--- a/Tests/WerfCoreTests/AccessTests.swift
++++ b/Tests/WerfCoreTests/AccessTests.swift
+@@ -195,6 +195,83 @@ struct SessionBookTests {
+         #expect(book.sessions[one] == nil && book.sessions[two] != nil)
+     }
+ 
++    /// A session in process `pid` that has the conversation `id` now.
++    private func file(_ pid: Int32, conversation id: String, _ more: String = "") -> SessionFile {
++        var file = file(pid, #","status":"idle""# + more)
++        file.id = id
++        return file
++    }
++
++    @Test("US-59/AC1: a session that goes on takes the place of its finished row, also of one that was kept")
++    func goesOn() {
++        var book = SessionBook()
++        book.read([(file(1, conversation: "a"), one, nil)], isAlive: { _ in true }, now: now)
++        book.read([], isAlive: { _ in false }, now: now + 1)
++        var next = SessionBook(kept: book.finished)
++        next.read([(file(2, conversation: "a"), two, nil)], isAlive: { $0 == two }, now: now + 2)
++        #expect(next.list.map(\.key) == [two] && next.finished.isEmpty)
++        // It ends and another process takes it over in one look.
++        let three = ProcessKey(pid: 3, start: 1)
++        next.read([(file(3, conversation: "a"), three, nil)], isAlive: { $0 == three }, now: now + 3)
++        #expect(next.list.map(\.key) == [three])
++        // After `/clear` it still is the one that went on with "a".
++        next.read([(file(3, conversation: "b"), three, nil)], isAlive: { $0 == three }, now: now + 4)
++        #expect(next.list.map(\.key) == [three] && next.sessions[three]?.conversations == ["a", "b"])
++    }
++
++    @Test("US-59/AC1: of two finished rows with one conversation, as an older version kept them, the last one stays")
++    func keptTwice() {
++        var old = Session(key: one), new = Session(key: two)
++        (old.conversation, old.conversations, old.ended) = ("a", ["a"], now)
++        (new.conversation, new.conversations, new.ended) = ("a", ["a"], now + 5)
++        var book = SessionBook(kept: [old, new])
++        book.read([], isAlive: { _ in false }, now: now + 6)
++        #expect(book.list.map(\.key) == [two])
++        // The same second leaves one of them, not none.
++        new.ended = now
++        book = SessionBook(kept: [old, new])
++        book.read([], isAlive: { _ in false }, now: now + 6)
++        #expect(book.list.count == 1)
++    }
++
++    @Test("US-59/AC2: other conversations stay, two that run stay, and a program takes no place")
++    func staysApart() {
++        var book = SessionBook()
++        book.read([(file(1, conversation: "a"), one, nil)], isAlive: { _ in true }, now: now)
++        book.read([(file(1, conversation: "a"), one, nil), (file(2, conversation: "a"), two, nil)], isAlive: { _ in true }, now: now)
++        #expect(book.list.count == 2)
++        // Its last conversation is "b", and the other one runs with "a".
++        book.read([(file(1, conversation: "b"), one, nil), (file(2, conversation: "a"), two, nil)], isAlive: { _ in true }, now: now)
++        book.read([(file(2, conversation: "a"), two, nil)], isAlive: { $0 == two }, now: now + 1)
++        #expect(book.finished.map(\.key) == [one])
++        let three = ProcessKey(pid: 3, start: 1)
++        book.read([(file(3, conversation: "b", #","entrypoint":"sdk-cli""#), three, nil)], isAlive: { $0 == three }, now: now + 2)
++        #expect(Set(book.finished.map(\.key)) == [one, two])
++        // A session that nobody knows the conversation of is not the same as another one.
++        var odd = SessionBook(kept: [Int32(1), 2].map { number in
++            var session = Session(key: ProcessKey(pid: number, start: 1))
++            session.ended = now
++            return session
++        })
++        odd.read([], isAlive: { _ in false }, now: now + 1)
++        #expect(odd.finished.count == 2)
++    }
++
++    @Test("US-59/AC5, AC6: finished rows can be taken out, one that runs cannot")
++    func takeOut() {
++        var book = SessionBook()
++        let all = (Int32(1)...4).map { ProcessKey(pid: $0, start: 1) }
++        let files = all.map { (file: file($0.pid, conversation: "c\($0.pid)"), key: $0, app: String?.none) }
++        book.read(files, isAlive: { _ in true }, now: now)
++        book.read([files[3]], isAlive: { $0 == all[3] }, now: now + 1)
++        #expect(!book.remove(all[3]) && book.remove(all[0]) && !book.remove(all[0]))
++        #expect(book.finished.map(\.key) == [all[1], all[2]])
++        #expect(book.clearFinished() == 2 && book.clearFinished() == 0)
++        #expect(book.list.map(\.key) == [all[3]])
++        book.read([files[3]], isAlive: { $0 == all[3] }, now: now + 2)
++        #expect(book.list.map(\.key) == [all[3]])
++    }
++
+     @Test("US-18/AC13: any other start, or none in the file, is in the list", arguments: ["", #","entrypoint":"cli""#, #","entrypoint":"claude-vscode""#, #","entrypoint":7"#])
+     func startedByAPerson(_ more: String) {
+         var book = SessionBook()
+diff --git a/Tests/app/sessions.py b/Tests/app/sessions.py
+index a6d736f..2944fbf 100644
+--- a/Tests/app/sessions.py
++++ b/Tests/app/sessions.py
+@@ -80,6 +80,79 @@ def us18_started_by_a_program():
+         equal([s["name"] for s in w.sessions()], ["boat-shed"])
+ 
+ 
++FINISHED = "sidebar:sessions:finished"
++
++
++def in_sidebar(w):
++    """The numbers of the rows with a session that the sidebar shows."""
++    return sorted(int(name.split(":")[2]) for name in w.ids("sidebar:sessions:") if name.split(":")[2].isdigit() and name.count(":") == 2)
++
++
++def us59_finished_are_folded():
++    with Claude({"Documents/d.txt": ""}) as w:
++        runs, *others = [w.outside("Documents", name=name) for name in ("boat", "anchor", "buoy", "crane")]
++        until(lambda: len(w.sessions()) == 4, "not four")
++        equal(FINISHED in w.ids(FINISHED), False)  # AC3: nothing finished, no line
++        for s in others:
++            s.end()
++        until(lambda: [s["state"] for s in w.sessions()] == ["turn"] + ["finished"] * 3, "not finished")
++        w.expect(FINISHED, "Finished (3)")  # AC3
++        equal(in_sidebar(w), [1])
++        w.do(f'click "{FINISHED}"')  # AC4
++        until(lambda: in_sidebar(w) == [1, 2, 3, 4], f"not open: {in_sidebar(w)}")
++        w.expect("sidebar:sessions:2", "anchor")
++        w.quit()
++        w.start()
++        until(lambda: in_sidebar(w) == [1, 2, 3, 4], "not open after a restart")
++        # AC6: one of them, and never one that runs.
++        w.do('menu "sidebar:sessions:3"', "press context:cmd.removeSession")
++        until(lambda: [s["name"] for s in w.sessions()] == ["boat", "anchor", "crane"], f"wrong: {w.sessions()}")
++        w.says("sess.cleared.one")
++        w.do('menu "sidebar:sessions:1"')
++        equal("context:cmd.removeSession" in w.ids("context:"), False)
++        w.key("esc")
++        w.do(f'click "{FINISHED}"')
++        until(lambda: in_sidebar(w) == [1], "not folded")
++        w.do(f'menu "{FINISHED}"', "press context:cmd.clearFinished")  # AC5
++        until(lambda: [s["name"] for s in w.sessions()] == ["boat"], f"wrong: {w.sessions()}")
++        w.says("sess.cleared", n=2)
++        equal(FINISHED in w.ids(FINISHED), False)
++        w.quit()
++        w.start()
++        until(lambda: [s["name"] for s in w.sessions()] == ["boat"], f"back after a restart: {w.sessions()}")
++        runs.end()
++
++
++def us59_by_keyboard():
++    with Claude({"Documents/d.txt": ""}) as w:
++        for s in [w.outside("Documents", name=name) for name in ("anchor", "buoy")]:
++            until(lambda: "turn" in {x["state"] for x in w.sessions()} or w.sessions(), "none")
++            s.end()
++        until(lambda: [s["state"] for s in w.sessions()] == ["finished"] * 2, "not finished")
++        w.key("ctrl+cmd+up", "ctrl+cmd+up", "ctrl+cmd+up")
++        for _ in range(20):
++            if in_sidebar(w):
++                break
++            w.key("down", "right")
++        equal(in_sidebar(w), [1, 2])
++        w.key("down", "down", "left", "left")  # from the second one to the line above them, which then folds
++        until(lambda: in_sidebar(w) == [], "not folded")
++        w.key("return")
++        until(lambda: in_sidebar(w) == [1, 2], "not open")
++
++
++def us59_one_row_after_a_restart():
++    with Claude({"Documents/d.txt": ""}) as w:
++        w.claude()
++        until(lambda: [s["state"] for s in w.sessions()] == ["turn"], "not its turn")
++        for _ in range(2):
++            w.quit()
++            w.start()
++            until(lambda: w.sessions() and w.sessions()[0]["state"] == "turn", "does not go on")
++            time.sleep(0.5)
++            equal([s["state"] for s in w.sessions()], ["turn"])  # AC1
++
++
+ def us18_old_and_unreadable():
+     with Claude({}, {"now": "2026-12-25T12:00:00Z"}) as w:
+         s = w.outside("Documents", name="boat-shed")
