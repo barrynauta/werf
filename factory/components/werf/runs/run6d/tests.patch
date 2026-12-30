@@ -1,0 +1,52 @@
+--- a/lib/texts.json
++++ b/lib/texts.json
+@@ -984,6 +984,8 @@
+   "plug.ok.adds": "It adds {kinds}.",
+   "plug.ok.contained": "Sees names and places. Changes nothing itself. You decide on every change.",
+   "plug.ok.contents": "It also reads the contents of the items you give it, and nothing else.",
++  "plug.ok.contentsToo": "It also reads the contents of the items you give it.",
++  "plug.ok.runtime": "It can also read everything in {folder}",
+   "plug.ok.open": "Can read all your files and could send them away. It writes only in its own folder and in the folders listed here; every other change you decide on.",
+   "plug.ok.writes": "Folders it may write in: {folders}",
+   "plug.ok.writesNone": "Folders it may write in: only its own.",
+--- a/features/steps/zz_ui_run6_plugins.py
++++ b/features/steps/zz_ui_run6_plugins.py
+@@ -144,10 +144,14 @@
+     assert context.writes in sheet or context.writes.replace("/private", "", 1) in sheet, sheet
+ 
+ 
+-@app_step("the approval screen also says that it reads the contents of the items you give it, and nothing else")
++@app_step("the approval screen also says that it reads the contents of the items you give it, and which folder of its runtime")
+ def p46_5t(context):
+     sheet = context.sheets["madeup"]
+-    assert T("plug.ok.contained") in sheet and T("plug.ok.contents") in sheet, sheet
++    # The plugin of the suite runs with a Python, and may read its folder too: the sheet says so (D43).
++    assert T("plug.ok.contained") in sheet and T("plug.ok.contentsToo") in sheet, sheet
++    assert T("plug.ok.contents") not in sheet, sheet
++    folder = T("plug.ok.runtime").split("{folder}")[0].strip()
++    assert folder in sheet and "/python/" in sheet.split(folder)[1].split("It cannot read")[0], sheet
+ 
+ 
+ @app_step("the approval screen says that it cannot read folders that macOS protects, such as those of Mail, Messages and Safari, unless the user gives it access in System Settings, and that Werf does not pass its own access on")
+--- a/features/steps/zzz_placeholders_run6.py
++++ b/features/steps/zzz_placeholders_run6.py
+@@ -80,7 +80,7 @@
+     'an open plugin whose manifest names one folder to write in is waiting',
+     'the approval screen says "Can read all your files and could send them away. It writes only in its own folder and in the folders listed here; every other change you decide on.", and lists that folder',
+     'a contained plugin that asks for contents is waiting',
+-    'the approval screen also says that it reads the contents of the items you give it, and nothing else',
++    'the approval screen also says that it reads the contents of the items you give it, and which folder of its runtime',
+     'the approval screen is open',
+     'a program sends the click on Approve',
+     'it is refused with the reason, and the plugin stays waiting',
+--- a/features/specified/US-46.feature
++++ b/features/specified/US-46.feature
+@@ -38,7 +38,7 @@
+   Scenario: US-46 AC5 (main)
+     Given a contained plugin that asks for contents is waiting
+     When the user clicks Approve
+-    Then the approval screen also says that it reads the contents of the items you give it, and nothing else
++    Then the approval screen also says that it reads the contents of the items you give it, and which folder of its runtime
+ 
+   @ui @D33
+   @AC_US-46_AC6 @main @WRF-R103

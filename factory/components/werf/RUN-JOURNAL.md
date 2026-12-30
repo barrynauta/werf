@@ -365,4 +365,13 @@ Run 6b is not the build to use: see run 6c.
 
 **Open:** the check of the contained level by a person (S32), now with a checklist; the approval screen does not say which folder a plugin may read as its runtime; and what run 6b left open.
 
-Run 6c is the build to use.
+Run 6c is not the build to use: see run 6d.
+
+## 30 Dec 2026: run 6d, the approval screen names the folder of the runtime
+
+- Built by hand at the owner's ask (D43, US-46/AC22). `runs/run6d/run6d.patch` goes on run 6c and has the build log; it leaves out the new reference picture. `runs/run6d/tests.patch` changes the black-box suite with it, for US-46/AC5.
+- 598 unit tests, 27 screen scenarios of US-46, US-50 and US-52 in a virtual Mac and 454 command line scenarios passed. On the stage 248 of 250 at once, and the other two by themselves.
+
+**Open:** the check of the contained level by a person (S32), and what run 6b left open.
+
+Run 6d is the build to use.

@@ -1548,7 +1548,7 @@ Menu items, window areas and the parts of the one bar appear with the phase that
 - Phase 6: a contained plugin sees the size and date of the paths it may read and of the folders above them, and can read the system folders and the programs in `/opt/homebrew` (trial; with the tighter metadata rule of 06-r1, tried on 29 Dec 2026, only the folders on the way to them).
 - Phase 6: disk use is checked every 5 seconds, so a plugin can pass its limit by what it writes in that time.
 - Phase 6: a program with the user's rights can change a plugin between the check of its fingerprint and its start. It can also forge a yes, by editing both `plugins.json` and Werf's own record of 6.5 (S35). As in 6.5, the fingerprint and the record are a barrier against a change by mistake or by an update, not a lock.
-- Phase 6: a contained plugin can read everything in the folder that it names for its runtime, and the approval screen does not say which folder that is. Werf refuses only the home folder, the top of a disk and what holds its own folders (5.10). Open for the owner.
+- Phase 6: a contained plugin can read everything in the folder that it names for its runtime, such as a Python. The approval screen names that folder by its real path (D43), and Werf refuses the home folder, the top of a disk and what holds its own folders (5.10); whether it holds files of the user is for the user to see.
 - Phase 6: of the runtime of a plugin, such as Python, only its program and its version are in the fingerprint (A20). An update of a library in its folder that changes neither does not ask again.
 - Phase 6: after a crash of Werf, a plugin that does not end when its input closes can go on running until it ends itself. It has no way to reach Werf.
 

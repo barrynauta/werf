@@ -991,6 +991,8 @@
   "plug.ok.adds": "It adds {kinds}.",
   "plug.ok.contained": "Sees names and places. Changes nothing itself. You decide on every change.",
   "plug.ok.contents": "It also reads the contents of the items you give it, and nothing else.",
+  "plug.ok.contentsToo": "It also reads the contents of the items you give it.",
+  "plug.ok.runtime": "It can also read everything in {folder}",
   "plug.ok.open": "Can read all your files and could send them away. It writes only in its own folder and in the folders listed here; every other change you decide on.",
   "plug.ok.writes": "Folders it may write in: {folders}",
   "plug.ok.writesNone": "Folders it may write in: only its own.",

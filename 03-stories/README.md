@@ -387,7 +387,7 @@ Approved by Barry (product owner), 29 Dec 2026, with D33: plugins (ARCHITECTURE.
 
 | Story | Group | Title | Priority | Main | Corner |
 |---|---|---|---|---|---|
-| [US-46](US-46.md) | Plugins | Install a plugin and say yes to it | P1 | 12 | 9 |
+| [US-46](US-46.md) | Plugins | Install a plugin and say yes to it | P1 | 12 | 10 |
 | [US-47](US-47.md) | Plugins | Switch plugins off, and stop one that goes wrong | P1 | 14 | 5 |
 | [US-48](US-48.md) | Plugins | An action of a plugin changes files only after my Enter | P1 | 15 | 5 |
 | [US-49](US-49.md) | Plugins | Columns, previews and sidebar sections from a plugin | P2 | 11 | 6 |
@@ -395,7 +395,7 @@ Approved by Barry (product owner), 29 Dec 2026, with D33: plugins (ARCHITECTURE.
 | [US-51](US-51.md) | Quality | Plugins cost nothing while I do not use them | P2 | 10 | 0 |
 | [US-52](US-52.md) | First plugins | Rename by pattern, PDFs and facts of notes | P2 | 6 | 6 |
 | [US-53](US-53.md) | First plugins | Search with qmd from the sidebar | P3 | 6 | 1 |
-| 8 stories | | | | 84 | 42 |
+| 8 stories | | | | 84 | 43 |
 
 | Requirement or flow | Criteria of phase 6 |
 |---|---|
@@ -419,8 +419,8 @@ Approved by Barry (product owner), 29 Dec 2026, with D33: plugins (ARCHITECTURE.
 | WRF-R100 | US-47 (AC16, AC17); US-51 (AC3); US-52 (AC12) |
 | WRF-R101 | US-46 (AC15) |
 | WRF-R102 | US-46 (AC1, AC2, AC11, AC12, AC15, AC19, AC21) |
-| WRF-R103 | US-46 (AC3, AC5, AC6, AC7, AC8, AC9, AC10, AC13, AC16, AC18, AC20, AC21); US-47 (AC4) |
-| WRF-R104 | US-46 (AC3, AC4, AC14, AC17, AC19); US-50 (AC1, AC2, AC3, AC4, AC5, AC6, AC8, AC9, AC10, AC11, AC12, AC14, AC15, AC16, AC17, AC19, AC20); US-52 (AC1); US-53 (AC1) |
+| WRF-R103 | US-46 (AC3, AC5, AC6, AC7, AC8, AC9, AC10, AC13, AC16, AC18, AC20, AC21, AC22); US-47 (AC4) |
+| WRF-R104 | US-46 (AC3, AC4, AC14, AC17, AC19, AC22); US-50 (AC1, AC2, AC3, AC4, AC5, AC6, AC8, AC9, AC10, AC11, AC12, AC14, AC15, AC16, AC17, AC19, AC20); US-52 (AC1); US-53 (AC1) |
 | WRF-R105 | US-47 (AC1, AC2, AC3, AC4, AC19); US-51 (AC4) |
 | WRF-R106 | US-48 (AC1, AC2, AC3, AC16, AC17, AC18, AC20); US-53 (AC2) |
 | WRF-R107 | US-48 (AC3, AC4, AC5, AC6, AC7, AC8, AC9, AC10, AC11, AC19); US-52 (AC2) |

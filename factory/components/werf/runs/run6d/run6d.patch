@@ -1,0 +1,119 @@
+diff --git a/BUILD-LOG.md b/BUILD-LOG.md
+index 5814edb..8eeff29 100644
+--- a/BUILD-LOG.md
++++ b/BUILD-LOG.md
+@@ -1,5 +1,19 @@
+ # Build log
+ 
++## Run 6d, the approval screen names the folder of the runtime, by hand (30 December 2026)
++
++A copy of run 6c. Claude Code changed the code itself, at the owner's ask (D43). No agent of the factory wrote.
++
++- **"It can also read everything in" and the folder.** A contained plugin may read the whole folder of its runtime, such as a Python. The approval screen says so now, in the box of the level, with the real path when the manifest names a link. The line above it then leaves out "and nothing else". An open plugin has no such line, for it reads all files anyway.
++
++| Check | Result |
++|---|---|
++| `swift test`, the three targets next to each other | 598 tests passed |
++| 250 app scenarios on the stage, one of them new, six parts at once | 248 passed. The new one had a mistake in the test, and passed after its repair; `us41_many` was too slow (102 ms, limit 100), and by itself passed 3 of 3 |
++| US-46, US-50 and US-52 on the screen of a clean virtual Mac | all 27 scenarios passed. US-46/AC5 first failed: the suite expected "and nothing else" of a plugin in Python. The criterion and the suite are changed (D43) |
++| The command line half of the black-box suite | 454 passed; the 3 known faults of the suite are still there |
++| `check-release.sh`, signature, 84 reference pictures | ok, none differs; one new, `plugins-approve-runtime` |
++
+ ## Run 6c, two holes in the box of a contained plugin, by hand (30 December 2026)
+ 
+ A copy of run 6b. Claude Code changed the code itself, at the owner's ask (D42). No agent of the factory wrote. The holes came out while the checklist for the check by a person was made.
+diff --git a/Sources/Werf/Model/Dialogs.swift b/Sources/Werf/Model/Dialogs.swift
+index 75fb9c2..f449fcf 100644
+--- a/Sources/Werf/Model/Dialogs.swift
++++ b/Sources/Werf/Model/Dialogs.swift
+@@ -396,7 +396,11 @@ private final class ApprovalText: NSStackView {
+         var level: [(String, String)] = []
+         if manifest.level == .contained {
+             level.append(("plug.ok.contained", texts["plug.ok.contained"]))
+-            if manifest.contents { level.append(("plug.ok.contents", texts["plug.ok.contents"])) }
++            // Its box is open for all of that folder, so the user sees which one, by its real path (D43).
++            let runtime = info.files?.runtimeFolder ?? manifest.runtime?.folder
++            let contents = runtime == nil ? "plug.ok.contents" : "plug.ok.contentsToo"
++            if manifest.contents { level.append((contents, texts[contents])) }
++            if let runtime { level.append(("plug.ok.runtime", texts["plug.ok.runtime", ["folder": "\n" + ItemName.visible(runtime)]])) }
+         } else {
+             level.append(("plug.ok.open", texts["plug.ok.open"]))
+             let folders = (info.files?.writes ?? manifest.writes).map { "\n" + ItemName.visible($0) }.joined()
+diff --git a/Sources/Werf/Resources/texts.json b/Sources/Werf/Resources/texts.json
+index 4c3485e..04a0d31 100644
+--- a/Sources/Werf/Resources/texts.json
++++ b/Sources/Werf/Resources/texts.json
+@@ -994,6 +994,8 @@
+   "plug.ok.adds": "It adds {kinds}.",
+   "plug.ok.contained": "Sees names and places. Changes nothing itself. You decide on every change.",
+   "plug.ok.contents": "It also reads the contents of the items you give it, and nothing else.",
++  "plug.ok.contentsToo": "It also reads the contents of the items you give it.",
++  "plug.ok.runtime": "It can also read everything in {folder}",
+   "plug.ok.open": "Can read all your files and could send them away. It writes only in its own folder and in the folders listed here; every other change you decide on.",
+   "plug.ok.writes": "Folders it may write in: {folders}",
+   "plug.ok.writesNone": "Folders it may write in: only its own.",
+diff --git a/Tests/app/pictures.py b/Tests/app/pictures.py
+index b0dcd83..25565b3 100644
+--- a/Tests/app/pictures.py
++++ b/Tests/app/pictures.py
+@@ -203,6 +203,17 @@ def plugged():
+         shot(w, "plugins-plan")
+ 
+ 
++def running():
++    """D18 for a plugin that names its runtime."""
++    import plugins
++    with Quiet("running", realInput=True) as w:
++        runtime = {"program": "/usr/libexec/path_helper", "folder": "/usr/libexec"}
++        plugins.install(w, "tides", name="Tides", contents=True, runtime=runtime, about="Knows the tides.")
++        plugins.open_tab(w)
++        w.do("click settings:plugin:tides:approve", "wait plug.ok.runtime")
++        shot(w, "plugins-approve-runtime", "plug.ok.go")
++
++
+ def boat():
+     loads = [0, 5, 2_500_000, 60_000_000, 900_000_000, 9_000_000_000]
+     with Quiet("boat") as w:
+@@ -531,7 +542,7 @@ if __name__ == "__main__":
+     KEPT.mkdir(exist_ok=True)
+     NEW.mkdir(parents=True, exist_ok=True)
+     with concurrent.futures.ThreadPoolExecutor(4) as pool:
+-        list(pool.map(run, [window, bar, plans, trash, settings, plugged, boat, lower, sessions, changes, quitting,
++        list(pool.map(run, [window, bar, plans, trash, settings, plugged, running, boat, lower, sessions, changes, quitting,
+                             previews, noted, downloaded, views, tagged, themes, spaces,
+                             comparing, zipped, lenses, repository, ducks]))
+     for line in sorted(bad):
+diff --git a/Tests/app/plugins.py b/Tests/app/plugins.py
+index e59d972..1cb15cd 100644
+--- a/Tests/app/plugins.py
++++ b/Tests/app/plugins.py
+@@ -160,6 +160,29 @@ def us46_what_the_sheet_says():
+         is_now(w, "on", "plain")
+ 
+ 
++def us46_the_sheet_names_the_runtime():
++    """What a contained plugin reads besides the items (AC22)."""
++    with Werf({"Notes/": ""}) as w:
++        # The manifest names a link; the sheet says where that leads.
++        os.symlink("/usr/libexec", w.path("Notes/runtime"))
++        runtime = {"program": str(w.path("Notes/runtime/path_helper")), "folder": str(w.path("Notes/runtime"))}
++        install(w, "contents", runtime=runtime, contents=True, name="Contents")
++        install(w, "names", runtime=runtime, name="Names")
++        install(w, "open", runtime=runtime, level="open", name="Open")
++        install(w, "without", contents=True, name="Without")
++        open_tab(w)
++        keys = {"plug.ok.contained", "plug.ok.contents", "plug.ok.contentsToo", "plug.ok.runtime"}
++        for id, there in {"contents": keys - {"plug.ok.contents"}, "names": {"plug.ok.contained", "plug.ok.runtime"}, "open": set(),
++                          "without": {"plug.ok.contained", "plug.ok.contents"}}.items():
++            w.do(f"wait settings:plugin:{id}:approve", f"click settings:plugin:{id}:approve", "wait plug.ok.go", *[f"wait {key}" for key in there])
++            for key in keys - there:
++                w.missing(key, 0)
++            if "plug.ok.runtime" in there:
++                w.expect("plug.ok.runtime", TEXTS["plug.ok.runtime"].replace("{folder}", ""), "/usr/libexec")
++            w.key("esc")
++            w.missing("plug.ok.go")
++
++
+ def us46_broken_and_changed():
+     with Werf({"a.txt": "a"}) as w:
+         place = install(w)

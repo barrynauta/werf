@@ -1084,7 +1084,7 @@ A sheet over the settings, in the look of D11.
 |---|---|
 | Title | `plug.ok.title` |
 | What it adds | `plug.ok.adds`, with the titles of its actions, columns, previews and sections |
-| Level, in a box of its own, larger than the rest | `plug.ok.contained`, and `plug.ok.contents` when it reads contents; or `plug.ok.open` with `plug.ok.writes` (one folder per line, whole paths) or `plug.ok.writesNone`. Then `plug.ok.protected` for an open plugin and for a contained one that reads contents |
+| Level, in a box of its own, larger than the rest | `plug.ok.contained`, and `plug.ok.contents` when it reads contents. When it names a runtime, `plug.ok.contentsToo` in place of `plug.ok.contents`, and `plug.ok.runtime` with the real path of that folder, on a line of its own (D43). Or `plug.ok.open` with `plug.ok.writes` (one folder per line, whole paths) or `plug.ok.writesNone`. Then `plug.ok.protected` for an open plugin and for a contained one that reads contents |
 | Its own words | `plug.ok.its`, in quotes, in the plain text colour |
 | Where from | `plug.ok.from`, with the whole path |
 | The rule | `plug.ok.once` |
