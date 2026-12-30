@@ -245,7 +245,7 @@ STEPS = [
     'the user goes one folder up',
     'the pane shows the folder that holds Photos.zip, with the zip selected',
     'a photo in the zip is selected',
-    'the user looks at the preview area, or presses the space bar',
+    'the user looks at the preview, or presses the space bar',
     'the photo is shown, and the zip has not changed',
     'a file and a folder in the zip are selected',
     'the user copies them to the other pane',

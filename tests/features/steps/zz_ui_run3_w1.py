@@ -1182,7 +1182,7 @@ def keyboard_tour_phase3(context):
         to_area(x, back=forward)
 
 
-@app_step("the preview area, the filmstrip, the Info tab, the views and Arrange can all be reached and used")
+@app_step("the preview, the filmstrip, the Info tab, the views and Arrange can all be reached and used")
 def us33_4c(context):
     missing = {"preview", "filmstrip", "info", "views", "arrange"} - set(context.reached)
     assert not missing, f"not reached with the keyboard: {sorted(missing)}"

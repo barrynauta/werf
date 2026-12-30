@@ -386,4 +386,14 @@ Run 6d is not the build to use: see run 6e.
 
 **Open:** black-box scenarios for US-60, and what run 6b left open.
 
-Run 6e is the build to use.
+Run 6e is not the build to use: see run 6f.
+
+## 30 Dec 2026: run 6f, whole dates in Info, and US-60 in the black-box suite
+
+- Built by hand at the owner's ask. `runs/run6f/run6f.patch` goes on run 6e and has the build log; it leaves out one reference picture. A value in Info takes up to six lines, so a date in a narrow pane is no longer cut (US-26/AC14).
+- `runs/run6f/tests.patch` goes on the suite of run 6e: the seven criteria of US-60, US-26/AC14 and US-24/AC26 are new, and the steps of US-24, US-33 and US-37 have the words of their stories again. Claude Code, who also wrote the code, wrote these scenarios; they use the real app by mouse and keyboard only.
+- 599 unit tests, 252 of 252 stage scenarios and 454 command line scenarios passed (the 3 known faults of the suite remain). In clean virtual Macs all 84 screen scenarios of US-24, US-26, US-33, US-37 and US-60 passed; US-24/AC21, about speed, failed once while the other suites ran, and passed twice in a quiet moment.
+
+**Open:** US-24/AC27 and US-25/AC15 have scenarios on the stage only, and what run 6b left open.
+
+Run 6f is the build to use.

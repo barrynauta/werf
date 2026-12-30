@@ -50,20 +50,52 @@ def s3(context):
     assert [x.pane(s)["width"] for s in ("left", "right")] == context.panes, "the panes changed"
 
 
-@app_step("the preview area is open")
+@app_step("the preview is in view")
 def s4(context):
     x = context.ui
     x.show(left=x.path("home/Documents"))
     a.open_area(x)
 
 
-@app_then("the preview area is open")
+@app_step("the user quits Werf, opens it again and selects a file")
+def s4_restart(context):
+    x = context.ui
+    x.write("home/Documents/note.txt", "one line\n")
+    x.restart()
+    x.click_row("left", "note.txt")
+
+
+@app_step("the preview is in view, and shows that file")
 def s4_then(context):
-    """US-24/AC13: after a restart. No key is pressed and nothing is started."""
+    """US-24/AC13: nothing opens the lower area here."""
     x = context.ui
     x.alive()
-    eventually(lambda: a.pv(x).get("area"), "the preview area is open after the restart")
+    a.wait_pv(x, "note.txt")
     x.get(ident="lower:right:preview")
+
+
+@app_step("the user selects a photo, then a disk image, then a PDF")
+def s26_when(context):
+    x = context.ui
+    x.write("home/Documents/p.png", a.png(400, 300))
+    x.write("home/Documents/q.dmg", os.urandom(4000))
+    shutil.copy(a.FIXTURES / "small.pdf", x.path("home/Documents/r.pdf")) if (a.FIXTURES / "small.pdf").exists() \
+        else x.write("home/Documents/r.pdf", b"%PDF-1.1\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj\n2 0 obj<</Type/Pages/Kids[3 0 R]"
+                     b"/Count 1>>endobj\n3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 200 200]>>endobj\ntrailer<</Root 1 0 R>>\n%%EOF\n")
+    context.seen = []
+    for name in ("p.png", "q.dmg", "r.pdf"):
+        a.pick(x, name)
+        time.sleep(1)
+        context.seen.append((x.frame(x.get(ident="lower:right:preview")), [x.pane(s)["width"] for s in ("left", "right")],
+                             any(T("look.none") in t for t in x.texts_of(x.get(ident="lower:right:preview")))))
+
+
+@app_step("the preview stays in its place and says for the disk image that there is no preview, and the panes keep their width")
+def s26_then(context):
+    places, panes, none = zip(*context.seen)
+    assert places[0] == places[1] == places[2], places
+    assert panes[0] == panes[1] == panes[2], panes
+    assert none[1] and not none[0], none
 
 
 @app_step("the user hides the lower area, quits Werf and opens it again")
@@ -90,7 +122,7 @@ def s7(context):
     x.click_row("left", "photo.png")
 
 
-@app_step("the preview area shows that photo, as large as fits")
+@app_step("the preview shows that photo, as large as fits")
 def s8(context):
     x = context.ui
     assert a.wait_pv(x, "photo.png")["shows"] == "picture"
@@ -352,7 +384,7 @@ def _only(context):
     return table[name]
 
 
-@app_step("the preview shows its icon, name, size and date, and says that there is no preview")
+@app_step("the Preview tab shows its icon, name, size and date, and says that there is no preview")
 def s34(context):
     x = context.ui
     p = a.wait_pv(x, "odd.zzqx")
@@ -645,6 +677,7 @@ def s59(context):
     x.wait_selected("left", ["a.txt", "b.txt", "c.txt"])
 
 
+@app_step("the user looks at the Preview tab")
 @app_step("the user looks at the preview")
 def s60(context):
     x = context.ui

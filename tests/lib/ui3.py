@@ -45,8 +45,8 @@ def halves(x):
 
 
 def half_name(index, count=2):
-    """`left` or `right`; with one half it is `left`."""
-    return "left" if index == 0 else "right"
+    """`left`, `right` or `third`; with one half it is `left`."""
+    return ("left", "right", "third")[index]
 
 
 def tabs(x, half=0):

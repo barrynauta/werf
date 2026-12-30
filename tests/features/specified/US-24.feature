@@ -15,16 +15,16 @@ Feature: US-24 [macOS] See a file next to my files
   @ui
   @AC_US-24_AC2 @main @WRF-R61
   Scenario: US-24 AC2 (main)
-    Given the preview area is open
+    Given the preview is in view
     When the user hides the lower area, quits Werf and opens it again
     Then there is no preview in the window
 
   @ui
   @AC_US-24_AC3 @main @WRF-R11 @FLOW.04
   Scenario: US-24 AC3 (main)
-    Given the preview area is open
+    Given the preview is in view
     When the user selects a photo in the active pane
-    Then the preview area shows that photo, as large as fits
+    Then the preview shows that photo, as large as fits
 
   @ui
   @AC_US-24_AC4 @main @WRF-R65
@@ -37,7 +37,7 @@ Feature: US-24 [macOS] See a file next to my files
   @ui
   @AC_US-24_AC5 @main @WRF-R11
   Scenario: US-24 AC5 (main)
-    Given the preview area is open
+    Given the preview is in view
     When the user makes the other pane active, where another file is selected
     Then the preview shows the file of that pane
 
@@ -81,21 +81,21 @@ Feature: US-24 [macOS] See a file next to my files
   Scenario: US-24 AC11 (main)
     Given a file that the Mac cannot preview
     When the user selects it
-    Then the preview shows its icon, name, size and date, and says that there is no preview
+    Then the Preview tab shows its icon, name, size and date, and says that there is no preview
 
   @ui
   @AC_US-24_AC12 @main @WRF-R92 @FLOW.02
   Scenario: US-24 AC12 (main)
-    Given the preview area is open
+    Given the preview is in view
     When the user drags the edge at its left and starts Werf again
     Then the preview has the new width
 
   @ui
   @AC_US-24_AC13 @main @WRF-R61
   Scenario: US-24 AC13 (main)
-    Given the preview area is open
-    When the user quits Werf and opens it again
-    Then the preview area is open
+    Given the preview is in view
+    When the user quits Werf, opens it again and selects a file
+    Then the preview is in view, and shows that file
 
   @ui
   @AC_US-24_AC14 @main @WRF-R45
@@ -165,7 +165,7 @@ Feature: US-24 [macOS] See a file next to my files
   @AC_US-24_AC23 @corner @WRF-R11
   Scenario: US-24 AC23 (corner)
     Given a folder is selected, or nothing
-    When the user looks at the preview
+    When the user looks at the Preview tab
     Then for a folder it shows icon, name and number of items; for nothing it says so
 
   @ui @NAT-16
@@ -181,3 +181,10 @@ Feature: US-24 [macOS] See a file next to my files
     Given a damaged photo and a damaged PDF
     When the user selects them
     Then the preview says that it cannot show them, and Werf goes on working
+
+  @ui
+  @AC_US-24_AC26 @main @WRF-R61 @WRF-R65
+  Scenario: US-24 AC26 (main)
+    Given the preview is in view
+    When the user selects a photo, then a disk image, then a PDF
+    Then the preview stays in its place and says for the disk image that there is no preview, and the panes keep their width

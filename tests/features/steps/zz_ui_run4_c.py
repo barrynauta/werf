@@ -957,7 +957,7 @@ def s8(context):
     time.sleep(1)
 
 
-@app_step("the user closes the preview area")
+@app_step("the user closes the lower area")
 def s8w(context):
     x = context.ui
     x.key("cmd+j")

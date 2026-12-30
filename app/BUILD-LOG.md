@@ -1,5 +1,17 @@
 # Build log
 
+## Run 6f, whole dates in Info, by hand (30 December 2026)
+
+A copy of run 6e. A value in the Info tab takes up to six lines instead of two, so a long date is no longer cut in a narrow pane (US-26/AC14). One line of code changed.
+
+| Check | Result |
+|---|---|
+| `swift test`, the three targets next to each other | 599 tests passed |
+| 252 app scenarios on the stage, four parts at once | 252 passed |
+| 84 screen scenarios of US-24, US-26, US-33, US-37 and US-60 in a clean virtual Mac | passed. US-24/AC21, about speed, failed once while the other suites ran, and passed twice in a quiet moment |
+| The command line half of the black-box suite | 454 passed; the 3 known faults of the suite are still there |
+| `check-release.sh`, signature, 85 reference pictures | ok; one picture was made again |
+
 ## Run 6e, a third pane at the bottom, by hand (30 December 2026)
 
 A copy of run 6d. Claude Code changed the code itself, at the owner's ask (D45). No agent of the factory wrote.

@@ -96,3 +96,10 @@ Feature: US-26 [macOS] Everything about a file in one panel
     Given the Info tab shows a file
     When another program changes the size of that file
     Then the new size is shown within 2 seconds
+
+  @ui
+  @AC_US-26_AC14 @corner @WRF-R69 @WRF-R92
+  Scenario: US-26 AC14 (corner)
+    Given the Info tab stands in a pane of the smallest width
+    When the user selects a file with a long date
+    Then the whole date can be read, over more lines

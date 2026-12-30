@@ -15,7 +15,7 @@ Feature: US-33 [macOS] The new parts are as light, private and safe as the rest
   @ui @wip @manual
   @AC_US-33_AC2 @main @WRF-R53
   Scenario: US-33 AC2 (main)
-    Given the preview area is open and a connection monitor watches Werf and the programs that draw its previews
+    Given the preview is in view and a connection monitor watches Werf and the programs that draw its previews
     When an hour of browsing in local folders passes
     Then the monitor counts 0 connections
 
@@ -31,7 +31,7 @@ Feature: US-33 [macOS] The new parts are as light, private and safe as the rest
   Scenario: US-33 AC4 (main)
     Given a photo is selected in a pane
     When the user uses only the keyboard
-    Then the preview area, the filmstrip, the Info tab, the views and Arrange can all be reached and used
+    Then the preview, the filmstrip, the Info tab, the views and Arrange can all be reached and used
 
   @ui
   @AC_US-33_AC5 @main @WRF-R44
@@ -58,7 +58,7 @@ Feature: US-33 [macOS] The new parts are as light, private and safe as the rest
   @AC_US-33_AC8 @corner @WRF-R29
   Scenario: US-33 AC8 (corner)
     Given the preview was open while 2,000 photos went by
-    When the user closes the preview area
+    When the user closes the lower area
     Then within a minute the memory of Werf is at most 50 MB above what it was before
 
   @ui @NAT-16

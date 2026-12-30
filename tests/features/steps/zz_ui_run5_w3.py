@@ -114,7 +114,7 @@ def ac4g(context):
     x.wait_selected("left", ["beach.png"])
 
 
-@app_step("the user looks at the preview area, or presses the space bar")
+@app_step("the user looks at the preview, or presses the space bar")
 def ac4w(context):
     x = context.ui
     x.key("cmd+shift+p")

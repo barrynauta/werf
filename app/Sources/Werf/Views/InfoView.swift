@@ -55,7 +55,7 @@ struct InfoView: View {
         HStack(alignment: .firstTextBaseline, spacing: Theme.Space.normal) {
             Line(row.label, isDim: true).lineLimit(1).frame(width: Theme.Size.infoLabel, alignment: .leading)
             // An empty value stays there for VoiceOver.
-            Line(row.value.isEmpty ? " " : row.value).lineLimit(row.field == "path" ? 4 : 2).truncationMode(.middle).frame(maxWidth: .infinity, alignment: .leading)
+            Line(row.value.isEmpty ? " " : row.value).lineLimit(6).truncationMode(.middle).frame(maxWidth: .infinity, alignment: .leading)
                 .help(row.value).key("info.value:\(row.field)")
             if row.field == "tags" {
                 WButton(
