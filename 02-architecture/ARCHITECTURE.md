@@ -864,7 +864,7 @@ From phase 3 the state also has:
   "folded": ["devices"], "rowHeight": 26 }
 ```
 
-The object `preview` is about the area on the right; while it is hidden or not drawn, its `path` is null. `quickLook` is a second object with the same fields for the floating window, null when it is closed. With `page`, `code` or `text` each of them also has:
+The object `preview` is about the area on the right; while it is hidden or not drawn, its `path` is null. `quickLook` is a second object with the same fields for the floating window, null when it is closed. `quickLookPanel` is the file that the window of macOS itself has, or null; macOS tells the end of that window up to 0.2 seconds late, so an end counts only for the look that the window has as its source (D38). With `page`, `code` or `text` each of them also has:
 
 ```json
 { "text": "all text that is drawn", "blocks": ["heading", "bold", "list", "table", "taskList", "code"],

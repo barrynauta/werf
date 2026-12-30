@@ -202,7 +202,7 @@ Approved by Barry (product owner), 26 Dec 2026, with D30: daily comfort (ARCHITE
 
 | Story | Group | Title | Priority | Main | Corner |
 |---|---|---|---|---|---|
-| [US-24](US-24.md) | See your files | See a file next to my files | P1 | 17 | 8 |
+| [US-24](US-24.md) | See your files | See a file next to my files | P1 | 18 | 9 |
 | [US-25](US-25.md) | See your files | Read Markdown and code | P1 | 8 | 6 |
 | [US-26](US-26.md) | See your files | Everything about a file in one panel | P1 | 11 | 2 |
 | [US-27](US-27.md) | See your files | Cloud files without surprises | P1 | 13 | 3 |
@@ -226,7 +226,7 @@ Approved by Barry (product owner), 26 Dec 2026, with D30: daily comfort (ARCHITE
 | WRF-R05 | US-29 (AC11, AC14) |
 | WRF-R06 | US-28 (AC6); US-34 (AC4) |
 | WRF-R09 | US-26 (AC5) |
-| WRF-R11 | US-24 (AC3, AC5, AC7, AC16, AC22, AC23); US-25 (AC9, AC10) |
+| WRF-R11 | US-24 (AC3, AC5, AC7, AC16, AC22, AC23, AC27); US-25 (AC9, AC10) |
 | WRF-R12 | US-25 (AC1, AC2, AC3, AC5, AC6, AC7, AC8, AC9, AC11, AC12, AC13, AC14) |
 | WRF-R14 | US-29 (AC11) |
 | WRF-R19 | US-24 (AC17); US-25 (AC10, AC12); US-26 (AC11); US-27 (AC1, AC2, AC3, AC4, AC5, AC6, AC7, AC8); US-29 (AC13) |

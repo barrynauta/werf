@@ -1,0 +1,148 @@
+diff --git a/BUILD-LOG.md b/BUILD-LOG.md
+index 22bc065..fc39995 100644
+--- a/BUILD-LOG.md
++++ b/BUILD-LOG.md
+@@ -1,5 +1,21 @@
+ # Build log
+ 
++## Run 5g, Quick Look from file to file, by hand (30 December 2026)
++
++A copy of run 5f. Claude Code changed the code itself, at the owner's ask (D38, US-24/AC27). No agent of the factory wrote.
++
++- **Cause.** After Werf closes the window of macOS (`QLPreviewPanel`), macOS calls `endPreviewPanelControl` 30 to 170 ms later. When the next file was open by then, Werf took that end for the user closing the new window. The window also still had the old look as its source.
++- **Repair.** `LookModel.panelEnded` closes only when the window has this look as its source. Otherwise it is the late end of the look before, and the look takes the window again.
++- **Test.** `us24_quick_from_file_to_file` closes and opens at once, and asks the window of macOS which file it has (`quickLookPanel` in the state, new). It fails without the repair. It also presses the close button of the window, on the stage only.
++
++| Check | Result |
++|---|---|
++| `swift test` | 501 tests passed |
++| 213 app scenarios on the stage, 1 of them new, six parts at once | all passed, `us24_nothing_connects` too |
++| The new scenario | failed without the repair, 3 of 3 passed with it |
++
++This closes the open fault under run 5f. Not done: the black-box screen suite in a test Mac, and the engine's design review and scans.
++
+ ## Run 5f, the tab that needs the user, by hand (30 December 2026)
+ 
+ A copy of run 5e. Claude Code changed the code itself, at the owner's ask (D37, US-56). No agent of the factory wrote.
+diff --git a/Sources/Werf/TestDriver.swift b/Sources/Werf/TestDriver.swift
+index 305ef26..07d283e 100644
+--- a/Sources/Werf/TestDriver.swift
++++ b/Sources/Werf/TestDriver.swift
+@@ -262,7 +262,7 @@ final class TestDriver {
+                     "state": session.state.rawValue,
+                 ] as [String: Any]
+             },
+-            "preview": preview, "quickLook": quickLook ?? NSNull(), "theme": theme,
++            "preview": preview, "quickLook": quickLook ?? NSNull(), "quickLookPanel": LookModel.inPanel ?? NSNull(), "theme": theme,
+             "info": ["path": app.info.path?.absolute ?? NSNull(), "size": app.info.size ?? NSNull(), "counting": app.info.isCounting] as [String: Any],
+             "compare": compare ?? NSNull(), "sync": sync ?? NSNull(),
+             "lens": app.lens.name.map { ["name": $0.rawValue, "stays": app.lens.stays] as [String: Any] } ?? NSNull(),
+diff --git a/Sources/Werf/Views/Look.swift b/Sources/Werf/Views/Look.swift
+index c444519..dedc49b 100644
+--- a/Sources/Werf/Views/Look.swift
++++ b/Sources/Werf/Views/Look.swift
+@@ -96,8 +96,35 @@ final class LookModel: NSObject, QLPreviewPanelDataSource, QLPreviewPanelDelegat
+         return app.take(event)
+     }
+ 
+-    /// The user closed the window with its own button.
+-    func wasClosed() { if usesQuickLook { app.closeLook() } }
++    /// The window of macOS stopped with what it showed. The user closed it with its own button, or this is the
++    /// end of the look before this one: macOS tells that up to 0.2 seconds late, when the next file can be open.
++    func panelEnded() {
++        guard usesQuickLook, let panel = QLPreviewPanel.shared() else { return }
++        if panel.dataSource === self { return app.closeLook() }
++        // macOS is still busy with the end; after it the window is free for this file.
++        Task { [weak self] in self?.takePanel() }
++    }
++
++    private func takePanel() {
++        guard isOpen, usesQuickLook, let panel = QLPreviewPanel.shared() else { return }
++        panel.orderFront(nil)
++        panel.updateController()
++        if panel.dataSource !== self {
++            panel.dataSource = self
++            panel.delegate = self
++        }
++        panel.reloadData()
++    }
++
++    #if WERF_TEST
++    /// The file that the window of macOS really has, or nothing when it is not on the screen.
++    static var inPanel: String? {
++        guard QLPreviewPanel.sharedPreviewPanelExists(), let panel = QLPreviewPanel.shared(), panel.isVisible,
++            let source = panel.dataSource as? LookModel, source.isOpen
++        else { return nil }
++        return (panel.currentPreviewItem as? NSURL)?.path
++    }
++    #endif
+ 
+     // MARK: Werf's own window
+ 
+diff --git a/Sources/Werf/Views/MainWindow.swift b/Sources/Werf/Views/MainWindow.swift
+index 9415b8d..3878601 100644
+--- a/Sources/Werf/Views/MainWindow.swift
++++ b/Sources/Werf/Views/MainWindow.swift
+@@ -112,7 +112,7 @@ final class MainWindow: NSWindow, NSWindowDelegate {
+         }
+     }
+     nonisolated override func endPreviewPanelControl(_ panel: QLPreviewPanel!) {
+-        MainActor.assumeIsolated { app.look?.wasClosed() }
++        MainActor.assumeIsolated { app.look?.panelEnded() }
+     }
+ 
+     // MARK: Menus that a key or the one bar opens
+diff --git a/Tests/app/preview.py b/Tests/app/preview.py
+index 7fc67f0..e7221a7 100644
+--- a/Tests/app/preview.py
++++ b/Tests/app/preview.py
+@@ -205,6 +205,37 @@ def us24_edge_and_tab():
+         until(lambda: look(w)["width"] == 320, "not the first width")
+ 
+ 
++def us24_quick_from_file_to_file():
++    """AC27: the end of the last look, which macOS tells late, does not close the next one."""
++    with Werf({f"{n}.csv": f"{n},b\n1,2\n" for n in "ab"}) as w:
++
++        def stands(n):
++            path = str(w.path(f"{n}.csv"))
++            until(lambda: w.state()["quickLookPanel"] == path, f"macOS does not show {n}: {w.state()['quickLookPanel']}")
++            time.sleep(0.4)
++            state = w.state()
++            equal(((state["quickLook"] or {}).get("path"), state["quickLookPanel"]), (path, path))  # it stays
++
++        for n in "abab":
++            w.do(f'click "left:row:{n}.csv"')
++            w.key("space")
++            stands(n)
++            w.do("key space", "key space")  # closed, and open again before macOS is ready with the first
++            stands(n)
++            other = "b" if n == "a" else "a"
++            w.do("key space", "key down" if n == "a" else "key up", "key space")
++            stands(other)
++            w.key("space")
++            until(lambda: w.state()["quickLook"] is None and w.state()["quickLookPanel"] is None, "Quick Look stays")
++        if IS_STAGE:  # the window of macOS has a close button of its own
++            for n in "ab":
++                w.do(f'click "left:row:{n}.csv"')
++                w.key("space")
++                stands(n)
++                w.do("closelook")
++                until(lambda: w.state()["quickLook"] is None, "Werf does not see that the user closed it")
++
++
+ def us24_nothing_connects():
+     """AC15 and US-25/AC4: no kind of file makes a connection, in the area, as a thumbnail or with the space bar."""
+     with Werf(start=False) as w, Server() as server:
+diff --git a/Tests/stage/Steps.swift b/Tests/stage/Steps.swift
+index 0407903..9d130d9 100644
+--- a/Tests/stage/Steps.swift
++++ b/Tests/stage/Steps.swift
+@@ -487,6 +487,7 @@ nonisolated final class Steps: @unchecked Sendable {
+             for text in main({ (NSApp.orderedWindows + NSApp.windows.filter { !NSApp.orderedWindows.contains($0) }).map { "\($0.className) \($0.isVisible) \($0.canBecomeKey) \($0.isKeyWindow) \($0.frame) \($0.title)" } }) { print(text) }
+         case "picture": try main { try picture(one, to: two) }
+         case "compare": try main { try compare(one, with: two) }
++        case "closelook": main { QLPreviewPanel.shared()?.performClose(nil) }
+         case "sleep": usleep(UInt32((Double(one) ?? 0) * 1_000_000))
+         case "say": print(line.dropFirst(4))
+         case "drag", "hold", "optdrag", "cmddrag":
