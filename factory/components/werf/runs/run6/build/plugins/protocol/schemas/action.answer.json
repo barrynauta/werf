@@ -1,0 +1,169 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "werf.plugin 1: action.answer",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "answer": {
+          "const": "plan"
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "steps": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 2000,
+          "items": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "move",
+                      "copy",
+                      "rename"
+                    ]
+                  },
+                  "from": {
+                    "type": "string",
+                    "pattern": "^/"
+                  },
+                  "to": {
+                    "type": "string",
+                    "pattern": "^/"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "from",
+                  "to"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "const": "makeFolder"
+                  },
+                  "to": {
+                    "type": "string",
+                    "pattern": "^/"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "to"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "const": "trash"
+                  },
+                  "from": {
+                    "type": "string",
+                    "pattern": "^/"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "from"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          }
+        }
+      },
+      "required": [
+        "answer",
+        "title",
+        "steps"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "answer": {
+          "const": "files"
+        },
+        "files": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 2000,
+          "items": {
+            "type": "object",
+            "properties": {
+              "file": {
+                "type": "string",
+                "pattern": "^[^/]+$"
+              },
+              "name": {
+                "type": "string",
+                "pattern": "^[^/]+$"
+              }
+            },
+            "required": [
+              "file",
+              "name"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "answer",
+        "files"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "answer": {
+          "const": "text"
+        },
+        "text": {
+          "type": "string",
+          "maxLength": 2000
+        }
+      },
+      "required": [
+        "answer",
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "answer": {
+          "const": "cannot"
+        },
+        "reason": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "access": {
+          "enum": [
+            "fullDisk",
+            "files"
+          ]
+        }
+      },
+      "required": [
+        "answer",
+        "reason"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

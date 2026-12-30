@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "werf.plugin 1: preview.answer",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "shows": {
+          "enum": [
+            "text",
+            "markdown"
+          ]
+        },
+        "text": {
+          "type": "string",
+          "maxLength": 2000
+        }
+      },
+      "required": [
+        "shows",
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "shows": {
+          "const": "png"
+        },
+        "data": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "shows",
+        "data"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "shows": {
+          "const": "table"
+        },
+        "columns": {
+          "type": "array",
+          "maxItems": 50,
+          "items": {
+            "type": "string",
+            "maxLength": 2000
+          }
+        },
+        "rows": {
+          "type": "array",
+          "maxItems": 2000,
+          "items": {
+            "type": "array",
+            "maxItems": 50,
+            "items": {
+              "type": "string",
+              "maxLength": 2000
+            }
+          }
+        }
+      },
+      "required": [
+        "shows",
+        "columns",
+        "rows"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "shows": {
+          "const": "cannot"
+        },
+        "reason": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "access": {
+          "enum": [
+            "fullDisk",
+            "files"
+          ]
+        }
+      },
+      "required": [
+        "shows",
+        "reason"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

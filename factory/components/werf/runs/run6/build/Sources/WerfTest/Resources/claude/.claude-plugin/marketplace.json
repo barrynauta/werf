@@ -1,0 +1,8 @@
+{
+  "name": "werf",
+  "owner": { "name": "Werf" },
+  "description": "Werf, the file manager on this Mac",
+  "plugins": [
+    { "name": "werf", "source": "./werf", "description": "Lets Claude see what you see in Werf, after your yes, and propose changes" }
+  ]
+}
