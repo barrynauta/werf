@@ -14,7 +14,7 @@ How to install Werf and take the first steps. For the keys, the settings and whe
 There is no public download yet: someone gives you a zip, or you [build Werf yourself](../README.md#build-it). A Werf that you built yourself opens at once, so skip step 3.
 
 1. Double-click the zip, and drag **Werf** to your Applications folder.
-2. Open Werf. macOS says **"Werf" Not Opened**, because the app is not checked by Apple. Click **Done**, not Move to Bin.
+2. Open Werf. macOS says **"Werf" Not Opened**, because the app is not checked by Apple. Click **Done**, not Move to Trash (or Bin).
 3. Only do this when you trust the person who gave you the zip:
    1. Open **System Settings**, then **Privacy & Security**, and scroll down to Security.
    2. Next to "Werf was blocked to protect your Mac", click **Open Anyway**.
