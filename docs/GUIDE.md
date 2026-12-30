@@ -39,6 +39,7 @@ Without **Full Disk Access** Werf cannot show the Trash and Finder's favorites. 
 | Find a file, go to a folder, or run a command | Cmd-K |
 | Collect files from several folders | drag them onto the boat, at the bottom of the sidebar |
 | Open a terminal in this folder | Cmd-J |
+| Keep a project together | menu Go, Save as Workspace; Ctrl-Cmd-1 opens the first one again |
 
 ## When something goes wrong
 

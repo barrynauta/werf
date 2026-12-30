@@ -667,3 +667,96 @@ def us56_ready_in_view():
         s.status("idle")
         until(lambda: tabs(w)[0]["state"] == "turn", "not its turn")
         equal(calls(w), [(None, None)])
+
+
+# US-62
+
+
+def ws(w):
+    return (w.config("workspaces") or {"entries": []})["entries"]
+
+
+def save_workspace(w, name, number=1):
+    w.do('click "side.newWorkspace.aria"', "wait ws.name", f'type "{name}"')
+    w.key("return")
+    w.do(f"wait sidebar:workspaces:{number}")
+
+
+def close_tabs(w):
+    for _ in range(9):
+        if not lower(w)["shown"] or not tabs(w):
+            return
+        w.do('click "lower:left:tab:1:close"')
+        time.sleep(0.3)
+        if "low.end.go" in w.ids("low.end.go"):
+            w.do("press low.end.go")
+        time.sleep(0.3)
+
+
+def us62_a_project_with_its_tabs():
+    with Claude({"Boat/a.txt": "", "Van/v.txt": ""}) as w:
+        w.do('double "left:row:Boat"', "wait left:row:a.txt")
+        w.key("cmd+j")
+        only_terminal(w)
+        shell(w)
+        w.claude()
+        until(lambda: tabs(w)[-1]["state"] == "turn", "not its turn")
+        rename(w, "Rig", 2)
+        w.key("return")
+        until(lambda: names(w)[1] == "Rig", "no name")
+        save_workspace(w, "Boat")  # AC1
+        w.says("ws.savedOne.tabs" if not w.pane("right")["shown"] else "ws.saved.tabs", name="Boat", left="Boat", right="Downloads", n="2")
+        items = ws(w)[0]["items"]
+        equal([i["tab"] for i in items], ["terminal", "claude"])
+        talk = items[1]["conversation"]
+        w.do('click "sidebar:workspaces:1:fold"', 'expect "sidebar:workspaces:1:item:2" "Rig"')
+        # AC3: open tabs only come to the front.
+        w.do('click "lower:left:tab:1"')
+        pids = [t["pid"] for t in tabs(w)]
+        w.key("ctrl+cmd+1")
+        time.sleep(0.6)
+        equal([t["pid"] for t in tabs(w)], pids)
+        # AC2: after they were closed, both come back, and the session goes on when it is seen.
+        close_tabs(w)
+        w.do('click "places:1"', "wait left:row:Van", 'double "left:row:Van"', "wait left:row:v.txt")
+        w.key("ctrl+cmd+1")  # AC5
+        w.do("wait left:row:a.txt")
+        until(lambda: names(w)[-1:] == ["Rig"] and len(tabs(w)) == 2, f"not both: {lower(w)}")
+        shell(w)
+        pwd(w, w.path("Boat"))
+        w.do('click "sidebar:workspaces:1:item:2"')
+        until(lambda: tabs(w)[1]["state"] == "turn" and tabs(w)[1]["front"], "the session does not go on")
+        equal(ws(w)[0]["items"][1]["conversation"], talk)
+        assert any(talk in p.read_text() for p in (w.folder / "claude").rglob("*") if p.is_file()), "another conversation"
+        # AC4: kept or not, from the menu of the tab.
+        w.do('menu "lower:left:tab:1"', "press context:low.keepIn:1")
+        until(lambda: [i["tab"] for i in ws(w)[0]["items"]] == ["claude"], "still kept")
+        equal(len(tabs(w)), 2)
+        w.do('menu "lower:left:tab:1"', "press context:low.keepIn:1")
+        until(lambda: [i["tab"] for i in ws(w)[0]["items"]] == ["claude", "terminal"], "not kept")
+
+
+def us62_name_folder_and_keys():
+    with Werf({"Boat/a.txt": "", "Van/v.txt": ""}) as w:
+        w.do('double "left:row:Boat"', "wait left:row:a.txt")
+        w.key("cmd+j")
+        only_terminal(w)
+        shell(w)
+        save_workspace(w, "Boat")
+        rename(w, "Tides", 1)  # AC6: a new name goes along
+        w.key("return")
+        until(lambda: ws(w)[0]["items"][0].get("name") == "Tides", "the old name")
+        w.do('click "places:1"', "wait left:row:Van", 'double "left:row:Van"', "wait left:row:v.txt")
+        time.sleep(0.8)
+        equal(ws(w)[0]["items"][0]["folder"], str(w.path("Boat")))  # the terminal went along, the workspace did not
+        save_workspace(w, "Van", 2)
+        w.key("ctrl+cmd+1")
+        w.do("wait left:row:a.txt")
+        w.key("ctrl+cmd+2")
+        w.do("wait left:row:v.txt")
+        w.key("ctrl+cmd+3")  # nothing there
+        w.do("press menu:cmd.workspace1", "wait left:row:a.txt")
+        w.quit()  # AC7: the folder of a tab went away
+        w.path("Boat").rename(w.path("Boat2"))
+        w.start()
+        w.do('click "sidebar:workspaces:1:fold"', 'expect "sidebar:workspaces:1:item:1" "missing"')

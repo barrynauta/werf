@@ -273,6 +273,45 @@ struct ThemeRules {
 
 @Suite("Workspaces (US-34)")
 struct WorkspaceRules {
+    @Test("US-62: a tab comes back from the file as it was, and other text in it is no conversation")
+    func tabs() throws {
+        let id = "11111111-2222-4333-8444-555555555555"
+        let claude = try #require(PinnedItem(LowerTab(id: "c", kind: .claude, folder: at("/a"), conversation: id, name: "Boat", hasEnded: true), half: 1, note: "n"))
+        let shell = try #require(PinnedItem(LowerTab(id: "t", kind: .terminal, folder: at("/a/b"), stays: true), half: 0))
+        #expect(PinnedItem(LowerTab(kind: .preview), half: 0) == nil)
+        #expect(claude.name == "Boat" && shell.name == "b" && claude.tab?.hasEnded == false)
+        var document = DataDocument(.workspaces)
+        let boat = Workspace(id: "w", name: "Boat", left: at("/a"), right: nil, items: [claude, shell])
+        document.set(boat, now: now)
+        #expect(document.workspaces == [boat])
+        // Another program writes a word for the shell, a part that is not there and a tab without a program.
+        var entry = try #require(document["w"])
+        entry["items"] = .array([
+            .object(["id": .string("c"), "tab": .string("claude"), "folder": .string("/a"), "conversation": .string("x; rm -rf /"), "half": .int(77)]),
+            .object(["id": .string("p"), "tab": .string("preview"), "folder": .string("/a")]),
+        ])
+        document.set(entry, now: now)
+        let read = document.workspaces[0].items
+        #expect(read.count == 1 && read[0].tab?.conversation == nil)
+        #expect(read[0].target == .tab(LowerTab(id: "c", kind: .claude, folder: at("/a")), half: 0))
+        // What the user kept is known again; another conversation or folder is not.
+        var access = AccessMemory()
+        access.add([claude])
+        var other = claude
+        other.target = .tab(LowerTab(id: "c", kind: .claude, folder: at("/a"), conversation: UUID().uuidString), half: 1)
+        #expect(access.isOwn(claude) && !access.isOwn(other) && !access.isOwn(shell))
+    }
+
+    @Test("US-62/AC1: the tabs that go along with a new workspace", arguments: [
+        ("/u/sam/boat", true), ("/u/sam/boat/x", true), ("/u/sam", true), ("/u/sam/van", false), ("/u/sam/boat2", false),
+    ])
+    func goesAlong(_ folder: String, _ does: Bool) {
+        // The home folder at the right takes only what is in the folder itself.
+        let boat = Workspace(name: "Boat", left: at("/u/sam/boat"), right: at("/u/sam"))
+        #expect(boat.takesAlong(LowerTab(kind: .terminal, folder: at(folder)), home: at("/u/sam")) == does)
+        #expect(!boat.takesAlong(LowerTab(kind: .info, folder: at(folder)), home: at("/u/sam")))
+    }
+
     private let now = Date(timeIntervalSince1970: 1_800_000_000)
 
     @Test("AC15: only addresses of the web")

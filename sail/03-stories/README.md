@@ -355,7 +355,7 @@ Approved by Barry (product owner), 29 Dec 2026. From the [security review of 29 
 
 ## Names of tabs, and pasting
 
-Asked for by Barry (product owner), 29 and 30 Dec 2026 (D36, D37, D39, D40, D45, D48), and built by hand in runs 5e, 5f, 5h, 5j, 6e and 6i. The rules for main and corner criteria are those of phase 1.
+Asked for by Barry (product owner), 29 and 30 Dec 2026 (D36, D37, D39, D40, D45, D48, D49), and built by hand in runs 5e, 5f, 5h, 5j, 6e, 6i and 6j. The rules for main and corner criteria are those of phase 1.
 
 | Story | Group | Title | Priority | Main | Corner |
 |---|---|---|---|---|---|
@@ -367,11 +367,14 @@ Asked for by Barry (product owner), 29 and 30 Dec 2026 (D36, D37, D39, D40, D45,
 | [US-59](US-59.md) | Terminal and Claude | Keep the list of sessions short | P2 | 5 | 2 |
 | [US-60](US-60.md) | Terminal and Claude | A third pane at the bottom | P2 | 5 | 2 |
 | [US-61](US-61.md) | Browsing and the window | A first start that needs no explanation | P2 | 5 | 1 |
-| 8 stories | | | | 38 | 10 |
+| [US-62](US-62.md) | Terminal and Claude | A workspace brings my terminals and sessions back | P2 | 6 | 2 |
+| 9 stories | | | | 44 | 12 |
 
 | Requirement | Criteria |
 |---|---|
-| WRF-R36 | US-54 (AC6); US-60 (AC3) |
+| WRF-R36 | US-54 (AC6); US-60 (AC3); US-62 (AC5) |
+| WRF-R52 | US-62 (AC8) |
+| WRF-R125 | US-62 (AC1, AC2, AC3, AC4, AC5, AC6, AC7, AC8) |
 | WRF-R54 | US-61 (AC1, AC4) |
 | WRF-R124 | US-61 (AC1, AC2, AC3, AC4, AC5, AC6) |
 | WRF-R37 | US-54 (AC3) |
@@ -382,7 +385,7 @@ Asked for by Barry (product owner), 29 and 30 Dec 2026 (D36, D37, D39, D40, D45,
 | WRF-R89 | US-55 (AC2, AC4) |
 | WRF-R118 | US-54 (AC1, AC2, AC3, AC4, AC5, AC6, AC7) |
 | WRF-R119 | US-55 (AC1, AC2, AC3, AC4, AC5) |
-| WRF-R88 | US-57 (AC1, AC2, AC3, AC4, AC5) |
+| WRF-R88 | US-57 (AC1, AC2, AC3, AC4, AC5); US-62 (AC2) |
 | WRF-R120 | US-56 (AC1, AC2, AC3, AC4, AC5) |
 | WRF-R121 | US-58 (AC1, AC2, AC3, AC4, AC5, AC6) |
 | WRF-R122 | US-41 (AC16) |

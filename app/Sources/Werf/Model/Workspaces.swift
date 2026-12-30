@@ -25,6 +25,8 @@ extension AppModel {
                 case .address(let address): if WebAddress(address) == nil { gone.insert(item.id) }
                 case .item(let path):
                     if isOnMissingDisk(path) { gone.insert(item.id) } else if asked.mayTouch(path) { places.append((item.id, path)) }
+                case .tab(let tab, _):
+                    if isOnMissingDisk(tab.folder) { gone.insert(item.id) } else if asked.mayTouch(tab.folder) { places.append((item.id, tab.folder)) }
                 }
             }
             return await offMain { [gone, places] in gone.union(places.filter { !files.exists($0.1) }.map(\.0)) }
@@ -71,9 +73,15 @@ extension AppModel {
             guard let self else { return }
             window.hiddenSections.remove(SideSection.workspaces.rawValue)
             window.folded.remove(SideSection.workspaces.rawValue)
-            write(Workspace(name: name, left: left, right: right))
+            var workspace = Workspace(name: name, left: left, right: right)
+            workspace.items = pins { workspace.takesAlong($0, home: self.home) }
+            own(workspace.items)
+            write(workspace)
             windowChanged()
-            say(right == nil ? "ws.savedOne" : "ws.saved", folderNames(name, left, right))
+            let count = workspace.items.count
+            var values = folderNames(name, left, right)
+            values["n"] = texts.number(count)
+            say((right == nil ? "ws.savedOne" : "ws.saved") + (count == 0 ? "" : ".tabs"), values)
         }
     }
 
@@ -144,13 +152,14 @@ extension AppModel {
                 if place != folder { notice("ws.folderGone", ["folder": name(of: folder)], about: "gone-\(folder.text)") }
                 go(to: place, in: side)
             }
+            openPins(workspace.items.filter { $0.tab != nil }, of: workspace)
         }
     }
 
     /// A click: the item is shown, and only a web page opens.
     func show(_ pin: PinnedItem, of workspace: Workspace) {
         switch pin.target {
-        case .address: openPins([pin], of: workspace)
+        case .address, .tab: openPins([pin], of: workspace)
         case .item(let path):
             let files = files
             Task {
@@ -204,15 +213,53 @@ extension AppModel {
     private func open(_ items: [PinnedItem]) {
         let files = files
         let side = active
+        openTabs(items.compactMap { if case .tab(let tab, let half) = $0.target { (tab, half) } else { nil } })
         for item in items {
             switch item.target {
             case .address(let address): if let web = WebAddress(address) { world.open(web) }
+            case .tab: break
             case .item(let path):
                 Task {
                     let isFolder = await offMain { files.isFolder(path) }
                     isFolder && !Self.isApp(path) ? openTab(path, in: side) : openFile(path)
                 }
             }
+        }
+    }
+
+    // MARK: Tabs of the lower area (US-62)
+
+    /// The tabs that are open now, as pinned items.
+    private func pins(_ isWanted: (LowerTab) -> Bool) -> [PinnedItem] {
+        lower.halves.enumerated().flatMap { number, half in half.tabs.map(\.saved).filter(isWanted).compactMap { PinnedItem($0, half: number) } }
+    }
+
+    func isKept(_ tab: TermTab, in workspace: Workspace) -> Bool { workspace.items.contains { $0.id == tab.id } }
+
+    func keep(_ tab: TermTab, in workspace: Workspace) { pin(pins { $0.id == tab.id }, to: workspace, what: name(of: tab)) }
+
+    func letGo(_ tab: TermTab, from workspace: Workspace) {
+        guard let pin = workspace.items.first(where: { $0.id == tab.id }) else { return }
+        unpin(pin, from: workspace)
+    }
+
+    /// A session gets another conversation after /clear, and a tab another name or place: its workspace goes along.
+    /// The folder stays the one that the user kept. What another program wrote does not become the user's this way.
+    func keepPinnedTabs() {
+        for workspace in workspaces {
+            var new = workspace.items
+            for (index, item) in new.enumerated() {
+                guard let old = item.tab, claude.access.isOwn(item), var now = pins({ $0.id == old.id }).first, var tab = now.tab,
+                    case .tab(_, let half) = now.target
+                else { continue }
+                (tab.folder, tab.stays) = (old.folder, old.stays)
+                now.target = .tab(tab, half: half)
+                now.note = item.note
+                new[index] = now
+            }
+            guard new != workspace.items else { continue }
+            own(new.filter { $0.tab != nil && !workspace.items.contains($0) })
+            edit(workspace.id) { $0.items = new }
         }
     }
 
@@ -236,8 +283,8 @@ extension AppModel {
 
     private func pin(_ items: [PinnedItem], to workspace: Workspace, what: String, count: Int = 1) {
         guard let current = workspaces.first(where: { $0.id == workspace.id }) else { return }
-        let there = Set(current.items.map(\.target))
-        let new = items.filter { !there.contains($0.target) }
+        let (there, ids) = (Set(current.items.map(\.target)), Set(current.items.map(\.id)))
+        let new = items.filter { !there.contains($0.target) && !ids.contains($0.id) }
         own(items)
         guard !new.isEmpty else { return say(texts.key("ws.already", count), ["what": what, "name": current.name]) }
         edit(current.id) { $0.items += new }

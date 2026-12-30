@@ -1,0 +1,707 @@
+diff --git a/BUILD-LOG.md b/BUILD-LOG.md
+index 3dd94b6..4eb88ca 100644
+--- a/BUILD-LOG.md
++++ b/BUILD-LOG.md
+@@ -1,5 +1,18 @@
+ # Build log
+ 
++## Run 6j, a workspace brings terminals and sessions back, by hand (30 December 2026)
++
++A copy of run 6i (D49, US-62).
++
++- A terminal or Claude tab is one more kind of pinned item, `.tab`, under the id of the tab itself. So the sidebar, the notes, the order, "Open All" and the question about items of another program work for it as for a file.
++- "Save as Workspace" takes the tabs along that are in one of its folders; of the home folder only those in the folder itself. "Keep in ..." on a tab does it by hand.
++- Opening a workspace opens its tabs or brings them to the front, and closes nothing. Sessions behind another tab wait until they are seen, as after a restart.
++- A new conversation, name or place of a kept tab goes along to the workspace; its folder stays.
++- A conversation from the file must be a UUID, and it is quoted in the command, because any program can write in that file.
++- Ctrl-Cmd-1 to 9 open the first nine workspaces.
++
++605 unit tests, 258 app scenarios on the stage and 454 command line scenarios passed (the 3 known faults of the suite remain). In a clean virtual Mac 62 screen scenarios of US-14, US-24, US-34 and US-62 passed; five are left out by their own tags. One stage scenario, about the Quick Look panel of macOS, needs an unlocked screen, and the screen was locked: it fails in the same way on run 6i, and its story passed in the virtual Mac. The 85 reference pictures are the same. After that only the picture of a session in the sidebar changed, and the scenarios about workspaces and the pictures were run again.
++
+ ## Run 6i, a first start that needs no explanation, by hand (30 December 2026)
+ 
+ A copy of run 6h, after an install test on a clean Mac (D48, US-61).
+diff --git a/Sources/Werf/Model/Actions.swift b/Sources/Werf/Model/Actions.swift
+index c0bda3c..4c14813 100644
+--- a/Sources/Werf/Model/Actions.swift
++++ b/Sources/Werf/Model/Actions.swift
+@@ -96,6 +96,7 @@ extension AppModel {
+             return tab.selection.isEmpty ? Message("msg.selectFirst") : nil
+         case .saveWorkspace, .openAll, .useFolders, .addUrl, .pinSelected, .renameWorkspace, .removeWorkspace, .editNote, .unpin:
+             return workspaceObstacle(command)
++        case _ where command.workspace != nil: return workspaces.indices.contains(command.workspace!) ? nil : none
+         default: return nil
+         }
+     }
+@@ -114,6 +115,7 @@ extension AppModel {
+         case .eject:
+             texts["cmd.eject", ["disk": diskToEject?.name ?? ""]].trimmingCharacters(in: .whitespaces)
+         case .openIn: texts["cmd.openIn", ["app": preferences.terminalApp]]
++        case _ where command.workspace.map(workspaces.indices.contains) == true: ItemName.visible(workspaces[command.workspace!].name)
+         default: texts[command.textKey]
+         }
+     }
+@@ -165,7 +167,8 @@ extension AppModel {
+ 
+     func commands(matching text: String) -> [BarCommand] {
+         var all: [BarCommand] = []
+-        for command in Command.allCases where !command.isSecondKey {
++        // A workspace has a line of its own in the bar.
++        for command in Command.allCases where !command.isSecondKey && command.workspace == nil {
+             func add(_ title: String, _ part: BarCommand.Part?) {
+                 guard WordMatch.matches(text, title) else { return }
+                 let reason = obstacle(command)
+@@ -321,6 +324,8 @@ extension AppModel {
+         case .newInfoTab: openLowerTab(.info, takesKeyboard: true)
+         case .saveWorkspace: saveWorkspace()
+         case .openAll: if let one = workspaceInHand { openAll(one) }
++        case .workspace1, .workspace2, .workspace3, .workspace4, .workspace5, .workspace6, .workspace7, .workspace8, .workspace9:
++            if let place = command.workspace, workspaces.indices.contains(place) { open(workspaces[place]) }
+         case .useFolders: if let one = workspaceInHand { useFolders(one) }
+         case .addUrl: if let one = workspaceInHand { addUrl(to: one) }
+         case .pinSelected: if let one = workspaceInHand { pin(tab.selectedPaths, to: one) }
+diff --git a/Sources/Werf/Model/AppModel.swift b/Sources/Werf/Model/AppModel.swift
+index 076dac3..8705878 100644
+--- a/Sources/Werf/Model/AppModel.swift
++++ b/Sources/Werf/Model/AppModel.swift
+@@ -364,6 +364,7 @@ final class AppModel {
+     }
+ 
+     func saveWindow() {
++        keepPinnedTabs()
+         saving?.cancel()
+         for side in Side.allCases {
+             let pane = panes[side]!
+diff --git a/Sources/Werf/Model/Lower.swift b/Sources/Werf/Model/Lower.swift
+index 6f919a7..665bdb2 100644
+--- a/Sources/Werf/Model/Lower.swift
++++ b/Sources/Werf/Model/Lower.swift
+@@ -232,6 +232,34 @@ extension AppModel {
+         windowChanged()
+     }
+ 
++    /// The tabs of a workspace (US-62). One that is open comes to the front, and nothing closes. The first in each
++    /// part is in view; a Claude session behind it goes on when the user opens it, as after a restart.
++    func openTabs(_ wanted: [(tab: LowerTab, half: Int)]) {
++        guard !wanted.isEmpty else { return }
++        if !lower.area.wasUsed, lower.tabs.isEmpty {
++            lower.area.wasUsed = true
++            lower.halves = [LowerHalf(), LowerHalf([TermTab(LowerTab(kind: .preview)), TermTab(LowerTab(kind: .info))])]
++        }
++        var fronts: Set<Int> = []
++        for (saved, half) in wanted {
++            if let there = lower.tabs.first(where: { $0.id == saved.id }), let place = lower.place(of: there) {
++                if fronts.insert(place.half).inserted { lower.halves[place.half].front = place.index }
++                continue
++            }
++            let tab = TermTab(saved)
++            // A terminal of another folder than the pane shows must not go along with the pane at once.
++            if tab.kind == .terminal, tab.folder != self.tab.holder { tab.stays = true }
++            let number = min(half, lower.halves.count - 1)
++            let place = lower.halves[number]
++            place.tabs.append(tab)
++            if fronts.insert(number).inserted { place.front = place.tabs.count - 1 }
++            noteUse(tab)
++        }
++        lower.area.isShown = true
++        startShells()
++        windowChanged()
++    }
++
+     /// Terminals that came back from the last time have no shell yet.
+     func startShells() {
+         guard lower.area.isShown else { return }
+@@ -361,7 +389,7 @@ extension AppModel {
+         tab.hasEnded = false
+         tab.lines = []
+         let plugin = world.resources.appending(path: "claude/werf").path
+-        let words = ["exec", PathText.quoted(program), isOld ? "--resume" : "--session-id", conversation, "--plugin-dir", PathText.quoted(plugin)]
++        let words = ["exec", PathText.quoted(program), isOld ? "--resume" : "--session-id", PathText.quoted(conversation), "--plugin-dir", PathText.quoted(plugin)]
+         run([world.shell, "-l", "-i", "-c", words.joined(separator: " ")], world.environment, in: tab)
+         offerSession(tab)
+         windowChanged()
+@@ -604,6 +632,7 @@ extension AppModel {
+ 
+     private func remove(_ tab: TermTab) {
+         guard let place = lower.place(of: tab) else { return }
++        keepPinnedTabs()
+         let half = lower.halves[place.half]
+         half.tabs.remove(at: place.index)
+         if place.index < half.front || half.front == half.tabs.count { half.front = max(half.front - 1, 0) }
+diff --git a/Sources/Werf/Model/Places.swift b/Sources/Werf/Model/Places.swift
+index 462b171..18e8014 100644
+--- a/Sources/Werf/Model/Places.swift
++++ b/Sources/Werf/Model/Places.swift
+@@ -293,6 +293,7 @@ extension AppModel {
+     }
+ 
+     private static func icon(of pin: PinnedItem) -> Theme.Icon {
++        if let tab = pin.tab { return tab.kind == .claude ? .conversation : .terminal }
+         guard case .item(let path) = pin.target else { return .webPage }
+         return path.name.lowercased().hasSuffix(".app") ? .app : .file
+     }
+diff --git a/Sources/Werf/Model/Workspaces.swift b/Sources/Werf/Model/Workspaces.swift
+index 011ba7d..26a8270 100644
+--- a/Sources/Werf/Model/Workspaces.swift
++++ b/Sources/Werf/Model/Workspaces.swift
+@@ -25,6 +25,8 @@ extension AppModel {
+                 case .address(let address): if WebAddress(address) == nil { gone.insert(item.id) }
+                 case .item(let path):
+                     if isOnMissingDisk(path) { gone.insert(item.id) } else if asked.mayTouch(path) { places.append((item.id, path)) }
++                case .tab(let tab, _):
++                    if isOnMissingDisk(tab.folder) { gone.insert(item.id) } else if asked.mayTouch(tab.folder) { places.append((item.id, tab.folder)) }
+                 }
+             }
+             return await offMain { [gone, places] in gone.union(places.filter { !files.exists($0.1) }.map(\.0)) }
+@@ -71,9 +73,15 @@ extension AppModel {
+             guard let self else { return }
+             window.hiddenSections.remove(SideSection.workspaces.rawValue)
+             window.folded.remove(SideSection.workspaces.rawValue)
+-            write(Workspace(name: name, left: left, right: right))
++            var workspace = Workspace(name: name, left: left, right: right)
++            workspace.items = pins { workspace.takesAlong($0, home: self.home) }
++            own(workspace.items)
++            write(workspace)
+             windowChanged()
+-            say(right == nil ? "ws.savedOne" : "ws.saved", folderNames(name, left, right))
++            let count = workspace.items.count
++            var values = folderNames(name, left, right)
++            values["n"] = texts.number(count)
++            say((right == nil ? "ws.savedOne" : "ws.saved") + (count == 0 ? "" : ".tabs"), values)
+         }
+     }
+ 
+@@ -144,13 +152,14 @@ extension AppModel {
+                 if place != folder { notice("ws.folderGone", ["folder": name(of: folder)], about: "gone-\(folder.text)") }
+                 go(to: place, in: side)
+             }
++            openPins(workspace.items.filter { $0.tab != nil }, of: workspace)
+         }
+     }
+ 
+     /// A click: the item is shown, and only a web page opens.
+     func show(_ pin: PinnedItem, of workspace: Workspace) {
+         switch pin.target {
+-        case .address: openPins([pin], of: workspace)
++        case .address, .tab: openPins([pin], of: workspace)
+         case .item(let path):
+             let files = files
+             Task {
+@@ -204,9 +213,11 @@ extension AppModel {
+     private func open(_ items: [PinnedItem]) {
+         let files = files
+         let side = active
++        openTabs(items.compactMap { if case .tab(let tab, let half) = $0.target { (tab, half) } else { nil } })
+         for item in items {
+             switch item.target {
+             case .address(let address): if let web = WebAddress(address) { world.open(web) }
++            case .tab: break
+             case .item(let path):
+                 Task {
+                     let isFolder = await offMain { files.isFolder(path) }
+@@ -216,6 +227,42 @@ extension AppModel {
+         }
+     }
+ 
++    // MARK: Tabs of the lower area (US-62)
++
++    /// The tabs that are open now, as pinned items.
++    private func pins(_ isWanted: (LowerTab) -> Bool) -> [PinnedItem] {
++        lower.halves.enumerated().flatMap { number, half in half.tabs.map(\.saved).filter(isWanted).compactMap { PinnedItem($0, half: number) } }
++    }
++
++    func isKept(_ tab: TermTab, in workspace: Workspace) -> Bool { workspace.items.contains { $0.id == tab.id } }
++
++    func keep(_ tab: TermTab, in workspace: Workspace) { pin(pins { $0.id == tab.id }, to: workspace, what: name(of: tab)) }
++
++    func letGo(_ tab: TermTab, from workspace: Workspace) {
++        guard let pin = workspace.items.first(where: { $0.id == tab.id }) else { return }
++        unpin(pin, from: workspace)
++    }
++
++    /// A session gets another conversation after /clear, and a tab another name or place: its workspace goes along.
++    /// The folder stays the one that the user kept. What another program wrote does not become the user's this way.
++    func keepPinnedTabs() {
++        for workspace in workspaces {
++            var new = workspace.items
++            for (index, item) in new.enumerated() {
++                guard let old = item.tab, claude.access.isOwn(item), var now = pins({ $0.id == old.id }).first, var tab = now.tab,
++                    case .tab(_, let half) = now.target
++                else { continue }
++                (tab.folder, tab.stays) = (old.folder, old.stays)
++                now.target = .tab(tab, half: half)
++                now.note = item.note
++                new[index] = now
++            }
++            guard new != workspace.items else { continue }
++            own(new.filter { $0.tab != nil && !workspace.items.contains($0) })
++            edit(workspace.id) { $0.items = new }
++        }
++    }
++
+     // MARK: Pinned items
+ 
+     /// The user added these, so they open without a question.
+@@ -236,8 +283,8 @@ extension AppModel {
+ 
+     private func pin(_ items: [PinnedItem], to workspace: Workspace, what: String, count: Int = 1) {
+         guard let current = workspaces.first(where: { $0.id == workspace.id }) else { return }
+-        let there = Set(current.items.map(\.target))
+-        let new = items.filter { !there.contains($0.target) }
++        let (there, ids) = (Set(current.items.map(\.target)), Set(current.items.map(\.id)))
++        let new = items.filter { !there.contains($0.target) && !ids.contains($0.id) }
+         own(items)
+         guard !new.isEmpty else { return say(texts.key("ws.already", count), ["what": what, "name": current.name]) }
+         edit(current.id) { $0.items += new }
+diff --git a/Sources/Werf/Resources/texts.json b/Sources/Werf/Resources/texts.json
+index 80982d6..e30af65 100644
+--- a/Sources/Werf/Resources/texts.json
++++ b/Sources/Werf/Resources/texts.json
+@@ -66,6 +66,15 @@
+   "cmd.nextTab": "Next Tab",
+   "cmd.previousTab": "Previous Tab",
+   "cmd.settings": "Settings…",
++  "cmd.workspace1": "Workspace 1",
++  "cmd.workspace2": "Workspace 2",
++  "cmd.workspace3": "Workspace 3",
++  "cmd.workspace4": "Workspace 4",
++  "cmd.workspace5": "Workspace 5",
++  "cmd.workspace6": "Workspace 6",
++  "cmd.workspace7": "Workspace 7",
++  "cmd.workspace8": "Workspace 8",
++  "cmd.workspace9": "Workspace 9",
+   "cmd.guide": "Werf Guide",
+   "cmd.shareLog": "Share Log…",
+   "cmd.remove.place": "Remove from Places",
+@@ -804,6 +813,9 @@
+   "ws.save": "Save",
+   "ws.nameTaken": "There is already a workspace called {name}.",
+   "ws.saved": "{name} is saved: {left} and {right}.",
++  "ws.saved.tabs": "{name} is saved: {left} and {right}. Tabs kept with it: {n}.",
++  "ws.savedOne.tabs": "{name} is saved: {left}. Tabs kept with it: {n}.",
++  "low.keepIn": "Keep in {name}",
+   "ws.savedOne": "{name} is saved: {left}.",
+   "ws.pinned": "{what} is pinned in {name}. The original stays where it is.",
+   "ws.pinned.many": "{what} are pinned in {name}. The originals stay where they are.",
+diff --git a/Sources/Werf/Theme.swift b/Sources/Werf/Theme.swift
+index 918cbb9..704ed23 100644
+--- a/Sources/Werf/Theme.swift
++++ b/Sources/Werf/Theme.swift
+@@ -240,6 +240,8 @@ enum Theme {
+         case tag
+         case workspace = "square.stack.3d.up"
+         case webPage = "globe"
++        case terminal
++        case conversation = "text.bubble"
+         case app = "app"
+         case file = "doc"
+         case unfolded = "chevron.down"
+diff --git a/Sources/Werf/Views/LowerView.swift b/Sources/Werf/Views/LowerView.swift
+index 5078553..76a03bd 100644
+--- a/Sources/Werf/Views/LowerView.swift
++++ b/Sources/Werf/Views/LowerView.swift
+@@ -276,6 +276,15 @@ final class HalfView: NSView, NSDraggingSource {
+         if tab.kind == .terminal {
+             menu.add(app.title(.stayHere), "context:cmd.stayHere") { app.toggleStay(tab) }.state = tab.stays ? .on : .off
+         }
++        if tab.kind.hasProgram, !app.workspaces.isEmpty {
++            menu.addLine()
++            for (index, workspace) in app.workspaces.enumerated() {
++                let isKept = app.isKept(tab, in: workspace)
++                menu.add(app.texts["low.keepIn", ["name": ItemName.visible(workspace.name)]], "context:low.keepIn:\(index + 1)") {
++                    isKept ? app.letGo(tab, from: workspace) : app.keep(tab, in: workspace)
++                }.state = isKept ? .on : .off
++            }
++        }
+         return menu
+     }
+ 
+diff --git a/Sources/Werf/Views/Menus.swift b/Sources/Werf/Views/Menus.swift
+index 7336a82..09c3669 100644
+--- a/Sources/Werf/Views/Menus.swift
++++ b/Sources/Werf/Views/Menus.swift
+@@ -411,7 +411,7 @@ final class MainMenu: NSObject, NSMenuDelegate {
+         [.back, .forward, .up], [.goToFolder, .goTrash, .recentMoves, .changes],
+         [.switchPane, .nextArea, .previousArea, .nextTab, .previousTab],
+         [.removePlace, .removeFavorite, .earlier, .later],
+-        [.saveWorkspace, .openAll, .pinSelected, .addUrl, .useFolders, .renameWorkspace, .removeWorkspace], [.editNote, .unpin],
++        Command.toWorkspace, [.saveWorkspace, .openAll, .pinSelected, .addUrl, .useFolders, .renameWorkspace, .removeWorkspace], [.editNote, .unpin],
+     ]
+ 
+     private static let terminal: [[Command]] = [
+@@ -499,6 +499,7 @@ final class MainMenu: NSObject, NSMenuDelegate {
+             Menus.dress(line, command, app)
+             if Command.ofText.contains(command), app.isEditingText { line.isEnabled = true }
+             if app.isInPreview, [.copy, .selectAll].contains(command) { line.isEnabled = true }
++            if command.workspace != nil { line.isHidden = app.obstacle(command) != nil }
+             if command == .trash { line.isHidden = !app.selectionHasTrash }
+         }
+         fill(columns, Menus.columns(app, app.active), "menu")
+diff --git a/Sources/Werf/Views/SidebarView.swift b/Sources/Werf/Views/SidebarView.swift
+index 61e3db1..b8db90b 100644
+--- a/Sources/Werf/Views/SidebarView.swift
++++ b/Sources/Werf/Views/SidebarView.swift
+@@ -290,7 +290,7 @@ private final class SideList: NSView, NSDraggingSource {
+             return addFold(button, line, isFolded: !app.window.unfolded.contains(workspace.id)) { [app] in app.fold(workspace, $0) }
+         }
+         button.stateText = [line.isMissing ? app.texts["ws.missing"] : nil, pin.note.nonEmpty].compactMap { $0 }.joined(separator: ", ").nonEmpty
+-        button.toolTip = ItemName.visible(pin.target.text)
++        button.toolTip = ItemName.visible(pin.tab?.folder.absolute ?? pin.target.text)
+         button.missingText = app.texts["ws.missing"]
+         if case .item = pin.target, !line.isMissing { button.onDouble = { [app] in app.openPins([pin], of: workspace) } }
+     }
+diff --git a/Sources/WerfCore/Commands.swift b/Sources/WerfCore/Commands.swift
+index 8cde99a..4ce4d07 100644
+--- a/Sources/WerfCore/Commands.swift
++++ b/Sources/WerfCore/Commands.swift
+@@ -108,6 +108,7 @@ public enum Command: String, CaseIterable, Sendable {
+     case keepOffline, stopKeeping, removeDownload, tags
+     case newPreviewTab, newInfoTab
+     case saveWorkspace, openAll, useFolders, addUrl, pinSelected, renameWorkspace, removeWorkspace, editNote, unpin
++    case workspace1, workspace2, workspace3, workspace4, workspace5, workspace6, workspace7, workspace8, workspace9
+     // Compare, zip and lenses (build phase 4)
+     case compare, makeSame, zip, unzip, lensSize, lensAge, lensGit, boatZip
+ 
+@@ -129,6 +130,13 @@ public enum Command: String, CaseIterable, Sendable {
+         }
+     }
+ 
++    /// The workspaces that a key opens, in the order of the sidebar (US-62).
++    public static let toWorkspace: [Command] = [
++        .workspace1, .workspace2, .workspace3, .workspace4, .workspace5, .workspace6, .workspace7, .workspace8, .workspace9,
++    ]
++    /// The place in the list of the workspace that the command opens.
++    public var workspace: Int? { Self.toWorkspace.firstIndex(of: self) }
++
+     /// The second key of an action is a row in the settings, but not a line in a menu.
+     public var isSecondKey: Bool { self == .copyAcross2 || self == .moveAcross2 }
+ 
+@@ -157,6 +165,8 @@ public enum Command: String, CaseIterable, Sendable {
+         .secondPane: "cmd+\\", .sidebar: "opt+cmd+s", .hiddenFiles: "shift+cmd+.", .settings: "cmd+,", .putOnBoat: "cmd+b",
+         .lowerArea: "cmd+j", .newClaude: "opt+cmd+j", .thirdPart: "shift+cmd+p", .getInfo: "cmd+i", .viewIcons: "cmd+1",
+         .viewList: "cmd+2", .viewColumns: "cmd+3",
++        .workspace1: "ctrl+cmd+1", .workspace2: "ctrl+cmd+2", .workspace3: "ctrl+cmd+3", .workspace4: "ctrl+cmd+4", .workspace5: "ctrl+cmd+5",
++        .workspace6: "ctrl+cmd+6", .workspace7: "ctrl+cmd+7", .workspace8: "ctrl+cmd+8", .workspace9: "ctrl+cmd+9",
+     ].compactMapValues(Shortcut.init(text:))
+ }
+ 
+@@ -184,7 +194,7 @@ public struct KeyMap: Equatable, Sendable {
+         }
+     }
+ 
+-    private static let ofPhase3: Set<Command> = [.thirdPart, .getInfo, .viewIcons, .viewList, .viewColumns]
++    private static let ofPhase3 = Set<Command>([.thirdPart, .getInfo, .viewIcons, .viewList, .viewColumns] + Command.toWorkspace)
+ 
+     public subscript(command: Command) -> Shortcut? { keys[command] }
+     public subscript(key: Shortcut) -> Command? { commands[key] }
+diff --git a/Sources/WerfCore/LowerArea.swift b/Sources/WerfCore/LowerArea.swift
+index bcaf2a2..3a377d7 100644
+--- a/Sources/WerfCore/LowerArea.swift
++++ b/Sources/WerfCore/LowerArea.swift
+@@ -2,7 +2,7 @@ import Foundation
+ 
+ // The lower area with its parts and their tabs, as it comes back after a restart (US-16, SC11).
+ 
+-public struct LowerTab: Equatable, Sendable, Identifiable {
++public struct LowerTab: Hashable, Sendable, Identifiable {
+     public enum Kind: String, Sendable {
+         case terminal, claude, preview, info
+         /// Whether a program runs in it.
+diff --git a/Sources/WerfCore/Workspaces.swift b/Sources/WerfCore/Workspaces.swift
+index a2a4a8f..e4e191d 100644
+--- a/Sources/WerfCore/Workspaces.swift
++++ b/Sources/WerfCore/Workspaces.swift
+@@ -7,12 +7,15 @@ public struct PinnedItem: Equatable, Sendable, Identifiable {
+         case item(ItemPath)
+         /// The address as it is in the file. Only one of the web may be opened.
+         case address(String)
++        /// A terminal or a Claude session with its folder, and the part of the lower area that it stands in (US-62).
++        case tab(LowerTab, half: Int)
+ 
+         /// What the fingerprint of the item is made of (6.10).
+         public var text: String {
+             switch self {
+             case .item(let path): path.absolute
+             case .address(let address): address
++            case .tab(let tab, _): [tab.kind.rawValue, tab.conversation, tab.folder.absolute].compactMap { $0 }.joined(separator: " ")
+             }
+         }
+     }
+@@ -27,12 +30,37 @@ public struct PinnedItem: Equatable, Sendable, Identifiable {
+         self.note = note
+     }
+ 
++    /// A tab of the lower area, under its own id, so that Werf knows whether it is open.
++    public init?(_ tab: LowerTab, half: Int, note: String = "") {
++        guard tab.kind.hasProgram else { return nil }
++        var tab = tab
++        tab.hasEnded = false
++        self.init(id: tab.id, .tab(tab, half: half), note: note)
++    }
++
++    public var tab: LowerTab? { if case .tab(let tab, _) = target { tab } else { nil } }
++
++    private static func tab(_ id: String, _ fields: [String: JSONValue]) -> (LowerTab, Int)? {
++        guard let kind = fields["tab"]?.text.flatMap(LowerTab.Kind.init(rawValue:)), kind.hasProgram,
++            let folder = fields["folder"]?.text.flatMap(ItemPath.init(absolute:))
++        else { return nil }
++        // Any program can write in this file, and a conversation becomes a word of a command: only a UUID is one.
++        let conversation = fields["conversation"]?.text.flatMap { UUID(uuidString: $0) }?.uuidString.lowercased()
++        let tab = LowerTab(
++            id: id, kind: kind, folder: folder, stays: fields["stays"]?.bool ?? false, conversation: kind == .claude ? conversation : nil,
++            name: fields["name"]?.text.flatMap(LowerTab.cleaned), sessionName: fields["sessionName"]?.text.flatMap(LowerTab.cleaned))
++        let half = Int(fields["half"]?.int ?? 0)
++        return (tab, (0..<LowerArea.mostHalves).contains(half) ? half : 0)
++    }
++
+     init?(_ value: JSONValue) {
+         guard case .object(let fields) = value, let id = fields["id"]?.text else { return nil }
+         if let path = fields["path"]?.text.flatMap(ItemPath.init(absolute:)) {
+             self.init(id: id, .item(path), note: fields["note"]?.text ?? "")
+         } else if let address = fields["url"]?.text {
+             self.init(id: id, .address(address), note: fields["note"]?.text ?? "")
++        } else if let (tab, half) = Self.tab(id, fields) {
++            self.init(id: id, .tab(tab, half: half), note: fields["note"]?.text ?? "")
+         } else {
+             return nil
+         }
+@@ -42,6 +70,7 @@ public struct PinnedItem: Equatable, Sendable, Identifiable {
+         switch target {
+         case .item(let path): path.name
+         case .address(let address): WebAddress(address).map(\.short) ?? address
++        case .tab(let tab, _): tab.name ?? tab.sessionName ?? tab.folder.name
+         }
+     }
+ }
+@@ -90,6 +119,16 @@ public struct Workspace: Equatable, Sendable, Identifiable {
+     }
+ }
+ 
++extension Workspace {
++    /// Whether a tab goes along when the workspace is saved: its folder is one of the two or stands inside one.
++    /// Everything stands inside the home folder, so of that one only the tabs in the folder itself.
++    public func takesAlong(_ tab: LowerTab, home: ItemPath) -> Bool {
++        tab.kind.hasProgram && [left, right].compactMap { $0 }.contains { folder in
++            tab.folder == folder || folder != home && !home.isInside(folder) && tab.folder.isInside(folder)
++        }
++    }
++}
++
+ extension DataDocument {
+     public var workspaces: [Workspace] { entries.compactMap(Workspace.init) }
+ 
+@@ -110,6 +149,14 @@ extension DataDocument {
+                 switch item.target {
+                 case .item(let path): fields["path"] = .string(path.absolute)
+                 case .address(let address): fields["url"] = .string(address)
++                case .tab(let tab, let half):
++                    fields["tab"] = .string(tab.kind.rawValue)
++                    fields["folder"] = .string(tab.folder.absolute)
++                    fields["half"] = .int(Int64(half))
++                    fields["stays"] = .bool(tab.stays)
++                    fields["conversation"] = tab.conversation.map { .string($0) }
++                    fields["name"] = tab.name.map { .string($0) }
++                    fields["sessionName"] = tab.sessionName.map { .string($0) }
+                 }
+                 fields["note"] = .string(item.note)
+                 return .object(fields)
+diff --git a/Tests/WerfAppTests/PhaseThreeModelTests.swift b/Tests/WerfAppTests/PhaseThreeModelTests.swift
+index 5003fb5..fe6e342 100644
+--- a/Tests/WerfAppTests/PhaseThreeModelTests.swift
++++ b/Tests/WerfAppTests/PhaseThreeModelTests.swift
+@@ -118,4 +118,19 @@ struct PhaseThreeModelTests {
+         try await Task.sleep(for: .milliseconds(200))
+         #expect(!opened())
+     }
++
++    @Test("US-62/AC8: a tab that another program put in the file starts only after a yes")
++    func foreignTab() async throws {
++        let rig = try await Rig(["home/Downloads/", "home/a.txt"])
++        defer { rig.end() }
++        let app = rig.app
++        app.change(.workspaces) { document, now in
++            let tab = PinnedItem(LowerTab(id: "t", kind: .terminal, folder: rig.path("home")), half: 0)!
++            document.set(Workspace(id: "w", name: "Boat", left: rig.path("home"), right: nil, items: [tab]), now: now)
++        }
++        try await rig.wait("the workspace") { app.workspaces.count == 1 }
++        app.open(app.workspaces[0])
++        try await rig.wait("the question") { app.openAlert?.titleKey == "ws.notYours" }
++        #expect(!app.lower.tabs.contains { $0.id == "t" } && !app.lower.area.isShown)
++    }
+ }
+diff --git a/Tests/WerfCoreTests/PhaseThreeTests.swift b/Tests/WerfCoreTests/PhaseThreeTests.swift
+index ec810e5..1c41b57 100644
+--- a/Tests/WerfCoreTests/PhaseThreeTests.swift
++++ b/Tests/WerfCoreTests/PhaseThreeTests.swift
+@@ -273,6 +273,45 @@ struct ThemeRules {
+ 
+ @Suite("Workspaces (US-34)")
+ struct WorkspaceRules {
++    @Test("US-62: a tab comes back from the file as it was, and other text in it is no conversation")
++    func tabs() throws {
++        let id = "11111111-2222-4333-8444-555555555555"
++        let claude = try #require(PinnedItem(LowerTab(id: "c", kind: .claude, folder: at("/a"), conversation: id, name: "Boat", hasEnded: true), half: 1, note: "n"))
++        let shell = try #require(PinnedItem(LowerTab(id: "t", kind: .terminal, folder: at("/a/b"), stays: true), half: 0))
++        #expect(PinnedItem(LowerTab(kind: .preview), half: 0) == nil)
++        #expect(claude.name == "Boat" && shell.name == "b" && claude.tab?.hasEnded == false)
++        var document = DataDocument(.workspaces)
++        let boat = Workspace(id: "w", name: "Boat", left: at("/a"), right: nil, items: [claude, shell])
++        document.set(boat, now: now)
++        #expect(document.workspaces == [boat])
++        // Another program writes a word for the shell, a part that is not there and a tab without a program.
++        var entry = try #require(document["w"])
++        entry["items"] = .array([
++            .object(["id": .string("c"), "tab": .string("claude"), "folder": .string("/a"), "conversation": .string("x; rm -rf /"), "half": .int(77)]),
++            .object(["id": .string("p"), "tab": .string("preview"), "folder": .string("/a")]),
++        ])
++        document.set(entry, now: now)
++        let read = document.workspaces[0].items
++        #expect(read.count == 1 && read[0].tab?.conversation == nil)
++        #expect(read[0].target == .tab(LowerTab(id: "c", kind: .claude, folder: at("/a")), half: 0))
++        // What the user kept is known again; another conversation or folder is not.
++        var access = AccessMemory()
++        access.add([claude])
++        var other = claude
++        other.target = .tab(LowerTab(id: "c", kind: .claude, folder: at("/a"), conversation: UUID().uuidString), half: 1)
++        #expect(access.isOwn(claude) && !access.isOwn(other) && !access.isOwn(shell))
++    }
++
++    @Test("US-62/AC1: the tabs that go along with a new workspace", arguments: [
++        ("/u/sam/boat", true), ("/u/sam/boat/x", true), ("/u/sam", true), ("/u/sam/van", false), ("/u/sam/boat2", false),
++    ])
++    func goesAlong(_ folder: String, _ does: Bool) {
++        // The home folder at the right takes only what is in the folder itself.
++        let boat = Workspace(name: "Boat", left: at("/u/sam/boat"), right: at("/u/sam"))
++        #expect(boat.takesAlong(LowerTab(kind: .terminal, folder: at(folder)), home: at("/u/sam")) == does)
++        #expect(!boat.takesAlong(LowerTab(kind: .info, folder: at(folder)), home: at("/u/sam")))
++    }
++
+     private let now = Date(timeIntervalSince1970: 1_800_000_000)
+ 
+     @Test("AC15: only addresses of the web")
+diff --git a/Tests/app/lower.py b/Tests/app/lower.py
+index 95837fe..0c90485 100644
+--- a/Tests/app/lower.py
++++ b/Tests/app/lower.py
+@@ -667,3 +667,96 @@ def us56_ready_in_view():
+         s.status("idle")
+         until(lambda: tabs(w)[0]["state"] == "turn", "not its turn")
+         equal(calls(w), [(None, None)])
++
++
++# US-62
++
++
++def ws(w):
++    return (w.config("workspaces") or {"entries": []})["entries"]
++
++
++def save_workspace(w, name, number=1):
++    w.do('click "side.newWorkspace.aria"', "wait ws.name", f'type "{name}"')
++    w.key("return")
++    w.do(f"wait sidebar:workspaces:{number}")
++
++
++def close_tabs(w):
++    for _ in range(9):
++        if not lower(w)["shown"] or not tabs(w):
++            return
++        w.do('click "lower:left:tab:1:close"')
++        time.sleep(0.3)
++        if "low.end.go" in w.ids("low.end.go"):
++            w.do("press low.end.go")
++        time.sleep(0.3)
++
++
++def us62_a_project_with_its_tabs():
++    with Claude({"Boat/a.txt": "", "Van/v.txt": ""}) as w:
++        w.do('double "left:row:Boat"', "wait left:row:a.txt")
++        w.key("cmd+j")
++        only_terminal(w)
++        shell(w)
++        w.claude()
++        until(lambda: tabs(w)[-1]["state"] == "turn", "not its turn")
++        rename(w, "Rig", 2)
++        w.key("return")
++        until(lambda: names(w)[1] == "Rig", "no name")
++        save_workspace(w, "Boat")  # AC1
++        w.says("ws.savedOne.tabs" if not w.pane("right")["shown"] else "ws.saved.tabs", name="Boat", left="Boat", right="Downloads", n="2")
++        items = ws(w)[0]["items"]
++        equal([i["tab"] for i in items], ["terminal", "claude"])
++        talk = items[1]["conversation"]
++        w.do('click "sidebar:workspaces:1:fold"', 'expect "sidebar:workspaces:1:item:2" "Rig"')
++        # AC3: open tabs only come to the front.
++        w.do('click "lower:left:tab:1"')
++        pids = [t["pid"] for t in tabs(w)]
++        w.key("ctrl+cmd+1")
++        time.sleep(0.6)
++        equal([t["pid"] for t in tabs(w)], pids)
++        # AC2: after they were closed, both come back, and the session goes on when it is seen.
++        close_tabs(w)
++        w.do('click "places:1"', "wait left:row:Van", 'double "left:row:Van"', "wait left:row:v.txt")
++        w.key("ctrl+cmd+1")  # AC5
++        w.do("wait left:row:a.txt")
++        until(lambda: names(w)[-1:] == ["Rig"] and len(tabs(w)) == 2, f"not both: {lower(w)}")
++        shell(w)
++        pwd(w, w.path("Boat"))
++        w.do('click "sidebar:workspaces:1:item:2"')
++        until(lambda: tabs(w)[1]["state"] == "turn" and tabs(w)[1]["front"], "the session does not go on")
++        equal(ws(w)[0]["items"][1]["conversation"], talk)
++        assert any(talk in p.read_text() for p in (w.folder / "claude").rglob("*") if p.is_file()), "another conversation"
++        # AC4: kept or not, from the menu of the tab.
++        w.do('menu "lower:left:tab:1"', "press context:low.keepIn:1")
++        until(lambda: [i["tab"] for i in ws(w)[0]["items"]] == ["claude"], "still kept")
++        equal(len(tabs(w)), 2)
++        w.do('menu "lower:left:tab:1"', "press context:low.keepIn:1")
++        until(lambda: [i["tab"] for i in ws(w)[0]["items"]] == ["claude", "terminal"], "not kept")
++
++
++def us62_name_folder_and_keys():
++    with Werf({"Boat/a.txt": "", "Van/v.txt": ""}) as w:
++        w.do('double "left:row:Boat"', "wait left:row:a.txt")
++        w.key("cmd+j")
++        only_terminal(w)
++        shell(w)
++        save_workspace(w, "Boat")
++        rename(w, "Tides", 1)  # AC6: a new name goes along
++        w.key("return")
++        until(lambda: ws(w)[0]["items"][0].get("name") == "Tides", "the old name")
++        w.do('click "places:1"', "wait left:row:Van", 'double "left:row:Van"', "wait left:row:v.txt")
++        time.sleep(0.8)
++        equal(ws(w)[0]["items"][0]["folder"], str(w.path("Boat")))  # the terminal went along, the workspace did not
++        save_workspace(w, "Van", 2)
++        w.key("ctrl+cmd+1")
++        w.do("wait left:row:a.txt")
++        w.key("ctrl+cmd+2")
++        w.do("wait left:row:v.txt")
++        w.key("ctrl+cmd+3")  # nothing there
++        w.do("press menu:cmd.workspace1", "wait left:row:a.txt")
++        w.quit()  # AC7: the folder of a tab went away
++        w.path("Boat").rename(w.path("Boat2"))
++        w.start()
++        w.do('click "sidebar:workspaces:1:fold"', 'expect "sidebar:workspaces:1:item:1" "missing"')
+diff --git a/docs/FILES.md b/docs/FILES.md
+index 61e903e..200eaa8 100644
+--- a/docs/FILES.md
++++ b/docs/FILES.md
+@@ -79,7 +79,7 @@ In the log a call has the kind `plugin`, with `plugin` (the id) and `pluginKind`
+ | `favorites.json` | a favorite of the user's own | `name`, `folder`, `after`: the folder of the line before it, or `top` |
+ | `folders.json` | a folder, the last visited one at the end, at most 5,000 | `columns`, `sort`, `ascending`, `view`, `group`, `lastVisit`, and `visited` for older versions. `seen` is there instead of `lastVisit` for a folder that Werf opened itself. `own` lists what Werf changed since that time, each with `name` and `date`, so that it is not marked as news |
+ | `stack.json` | an item on the boat | `path`, `addedBy` (`user` or `claude`) |
+-| `workspaces.json` | a workspace | `name`, `left`, `right`, and `items`, each with `id`, `path` or `url`, and `note` |
++| `workspaces.json` | a workspace | `name`, `left`, `right`, and `items`, each with `id`, `path` or `url`, and `note`. A terminal or Claude session has `tab`, `folder`, `half`, `stays`, `conversation` and `name` in place of the path |
+ | `permissions.json` | a folder that is always allowed | `kind` (`alwaysFolder`), `folder` |
+ | `window.json` | a tab, or the entry `window` | tab: `pane`, `order`, `folder`, `front`, `columnsFrom`, `selected`. window: `leftShare`, `sidebarWidth`, `sidebar`, `places`, `secondPane`, `hiddenFiles`, `active`, `hiddenSections`, `showsTags`, `folded`, `unfolded`, `preview`, `previewWidth`, `width`, `height`. A tab of the lower area also has `kind`, `half`, `conversation`, `stays`; the entry `lower` has `shown`, `height`, `halves` |
+ 
+diff --git a/docs/README.md b/docs/README.md
+index 4d257e9..a512358 100644
+--- a/docs/README.md
++++ b/docs/README.md
+@@ -39,6 +39,7 @@ Werf opens with your home folder at the left and Downloads at the right. It asks
+ | ⌘I | the Info tab |
+ | ⌘↓ | open; a zip opens like a folder |
+ | ⌥1, ⌥2, ⌥3 held | the lenses Size, Age and Git |
++| ⌃⌘1 to ⌃⌘9 | open a workspace, with its folders, terminals and Claude sessions |
+ | ⌘J | the lower area with a terminal |
+ | ⌥⌘J | a new Claude tab |
+ | ⌥⌘Z | recent moves |

@@ -290,7 +290,7 @@ private final class SideList: NSView, NSDraggingSource {
             return addFold(button, line, isFolded: !app.window.unfolded.contains(workspace.id)) { [app] in app.fold(workspace, $0) }
         }
         button.stateText = [line.isMissing ? app.texts["ws.missing"] : nil, pin.note.nonEmpty].compactMap { $0 }.joined(separator: ", ").nonEmpty
-        button.toolTip = ItemName.visible(pin.target.text)
+        button.toolTip = ItemName.visible(pin.tab?.folder.absolute ?? pin.target.text)
         button.missingText = app.texts["ws.missing"]
         if case .item = pin.target, !line.isMissing { button.onDouble = { [app] in app.openPins([pin], of: workspace) } }
     }

@@ -278,3 +278,4 @@ One entry per event, newest last. Entries are never rewritten; a correction is a
 - 30 Dec 2026: a click on a Claude session in another app brings that app to the front, in Warp with the tab of the session (D46, US-18), built by hand in run 6g; it was a later idea until now.
 - 30 Dec 2026: in a large folder the Git repository that a command works in can be put back (D47, US-21), built by hand in run 6h; an install test on a clean Mac gives three points to repair (`docs/install-test-20261230.md`).
 - 30 Dec 2026: the first start needs no explanation (D48, US-61), built by hand in run 6i: folders open with a click and are remembered, About Werf, and a guide for friends in `docs/GUIDE.md`.
+- 30 Dec 2026: a workspace also brings back its terminals and Claude sessions, and a key opens it (D49, US-62), built by hand in run 6j. The story waits for the approval of the owner.

@@ -904,6 +904,15 @@ The same 1065 texts as [texts.json](texts.json), with the place where each one i
 | `cmd.tags` | Tags | File, right-click on an item |
 | `cmd.newPreviewTab` | New Preview Tab | plus of the lower area |
 | `cmd.newInfoTab` | New Info Tab | plus of the lower area |
+| `cmd.workspace1` | Workspace 1 | Settings, keys; in the menu Go the name of the workspace |
+| `cmd.workspace2` | Workspace 2 | Settings, keys; in the menu Go the name of the workspace |
+| `cmd.workspace3` | Workspace 3 | Settings, keys; in the menu Go the name of the workspace |
+| `cmd.workspace4` | Workspace 4 | Settings, keys; in the menu Go the name of the workspace |
+| `cmd.workspace5` | Workspace 5 | Settings, keys; in the menu Go the name of the workspace |
+| `cmd.workspace6` | Workspace 6 | Settings, keys; in the menu Go the name of the workspace |
+| `cmd.workspace7` | Workspace 7 | Settings, keys; in the menu Go the name of the workspace |
+| `cmd.workspace8` | Workspace 8 | Settings, keys; in the menu Go the name of the workspace |
+| `cmd.workspace9` | Workspace 9 | Settings, keys; in the menu Go the name of the workspace |
 | `cmd.saveWorkspace` | Save as Workspace… | File, plus on the title Workspaces |
 | `cmd.openAll` | Open All | right-click on a workspace |
 | `cmd.useFolders` | Use These Folders | right-click on a workspace |
@@ -1036,6 +1045,9 @@ The same 1065 texts as [texts.json](texts.json), with the place where each one i
 | `ws.nameTaken` | There is already a workspace called {name}. | D12 |
 | `ws.saved` | {name} is saved: {left} and {right}. | message |
 | `ws.savedOne` | {name} is saved: {left}. | message |
+| `ws.saved.tabs` | {name} is saved: {left} and {right}. Tabs kept with it: {n}. | message, with terminals or sessions |
+| `ws.savedOne.tabs` | {name} is saved: {left}. Tabs kept with it: {n}. | the same with one folder |
+| `low.keepIn` | Keep in {name} | right-click on a tab, one line per workspace, with a tick when it is kept |
 | `ws.pinned` | {what} is pinned in {name}. The original stays where it is. | message |
 | `ws.pinned.many` | {what} are pinned in {name}. The originals stay where they are. | message, more than one item |
 | `ws.already` | {what} is already in {name}. | message |

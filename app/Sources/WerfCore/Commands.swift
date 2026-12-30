@@ -108,6 +108,7 @@ public enum Command: String, CaseIterable, Sendable {
     case keepOffline, stopKeeping, removeDownload, tags
     case newPreviewTab, newInfoTab
     case saveWorkspace, openAll, useFolders, addUrl, pinSelected, renameWorkspace, removeWorkspace, editNote, unpin
+    case workspace1, workspace2, workspace3, workspace4, workspace5, workspace6, workspace7, workspace8, workspace9
     // Compare, zip and lenses (build phase 4)
     case compare, makeSame, zip, unzip, lensSize, lensAge, lensGit, boatZip
 
@@ -128,6 +129,13 @@ public enum Command: String, CaseIterable, Sendable {
         default: "cmd.\(rawValue)"
         }
     }
+
+    /// The workspaces that a key opens, in the order of the sidebar (US-62).
+    public static let toWorkspace: [Command] = [
+        .workspace1, .workspace2, .workspace3, .workspace4, .workspace5, .workspace6, .workspace7, .workspace8, .workspace9,
+    ]
+    /// The place in the list of the workspace that the command opens.
+    public var workspace: Int? { Self.toWorkspace.firstIndex(of: self) }
 
     /// The second key of an action is a row in the settings, but not a line in a menu.
     public var isSecondKey: Bool { self == .copyAcross2 || self == .moveAcross2 }
@@ -157,6 +165,8 @@ public enum Command: String, CaseIterable, Sendable {
         .secondPane: "cmd+\\", .sidebar: "opt+cmd+s", .hiddenFiles: "shift+cmd+.", .settings: "cmd+,", .putOnBoat: "cmd+b",
         .lowerArea: "cmd+j", .newClaude: "opt+cmd+j", .thirdPart: "shift+cmd+p", .getInfo: "cmd+i", .viewIcons: "cmd+1",
         .viewList: "cmd+2", .viewColumns: "cmd+3",
+        .workspace1: "ctrl+cmd+1", .workspace2: "ctrl+cmd+2", .workspace3: "ctrl+cmd+3", .workspace4: "ctrl+cmd+4", .workspace5: "ctrl+cmd+5",
+        .workspace6: "ctrl+cmd+6", .workspace7: "ctrl+cmd+7", .workspace8: "ctrl+cmd+8", .workspace9: "ctrl+cmd+9",
     ].compactMapValues(Shortcut.init(text:))
 }
 
@@ -184,7 +194,7 @@ public struct KeyMap: Equatable, Sendable {
         }
     }
 
-    private static let ofPhase3: Set<Command> = [.thirdPart, .getInfo, .viewIcons, .viewList, .viewColumns]
+    private static let ofPhase3 = Set<Command>([.thirdPart, .getInfo, .viewIcons, .viewList, .viewColumns] + Command.toWorkspace)
 
     public subscript(command: Command) -> Shortcut? { keys[command] }
     public subscript(key: Shortcut) -> Command? { commands[key] }

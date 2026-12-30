@@ -7,12 +7,15 @@ public struct PinnedItem: Equatable, Sendable, Identifiable {
         case item(ItemPath)
         /// The address as it is in the file. Only one of the web may be opened.
         case address(String)
+        /// A terminal or a Claude session with its folder, and the part of the lower area that it stands in (US-62).
+        case tab(LowerTab, half: Int)
 
         /// What the fingerprint of the item is made of (6.10).
         public var text: String {
             switch self {
             case .item(let path): path.absolute
             case .address(let address): address
+            case .tab(let tab, _): [tab.kind.rawValue, tab.conversation, tab.folder.absolute].compactMap { $0 }.joined(separator: " ")
             }
         }
     }
@@ -27,12 +30,37 @@ public struct PinnedItem: Equatable, Sendable, Identifiable {
         self.note = note
     }
 
+    /// A tab of the lower area, under its own id, so that Werf knows whether it is open.
+    public init?(_ tab: LowerTab, half: Int, note: String = "") {
+        guard tab.kind.hasProgram else { return nil }
+        var tab = tab
+        tab.hasEnded = false
+        self.init(id: tab.id, .tab(tab, half: half), note: note)
+    }
+
+    public var tab: LowerTab? { if case .tab(let tab, _) = target { tab } else { nil } }
+
+    private static func tab(_ id: String, _ fields: [String: JSONValue]) -> (LowerTab, Int)? {
+        guard let kind = fields["tab"]?.text.flatMap(LowerTab.Kind.init(rawValue:)), kind.hasProgram,
+            let folder = fields["folder"]?.text.flatMap(ItemPath.init(absolute:))
+        else { return nil }
+        // Any program can write in this file, and a conversation becomes a word of a command: only a UUID is one.
+        let conversation = fields["conversation"]?.text.flatMap { UUID(uuidString: $0) }?.uuidString.lowercased()
+        let tab = LowerTab(
+            id: id, kind: kind, folder: folder, stays: fields["stays"]?.bool ?? false, conversation: kind == .claude ? conversation : nil,
+            name: fields["name"]?.text.flatMap(LowerTab.cleaned), sessionName: fields["sessionName"]?.text.flatMap(LowerTab.cleaned))
+        let half = Int(fields["half"]?.int ?? 0)
+        return (tab, (0..<LowerArea.mostHalves).contains(half) ? half : 0)
+    }
+
     init?(_ value: JSONValue) {
         guard case .object(let fields) = value, let id = fields["id"]?.text else { return nil }
         if let path = fields["path"]?.text.flatMap(ItemPath.init(absolute:)) {
             self.init(id: id, .item(path), note: fields["note"]?.text ?? "")
         } else if let address = fields["url"]?.text {
             self.init(id: id, .address(address), note: fields["note"]?.text ?? "")
+        } else if let (tab, half) = Self.tab(id, fields) {
+            self.init(id: id, .tab(tab, half: half), note: fields["note"]?.text ?? "")
         } else {
             return nil
         }
@@ -42,6 +70,7 @@ public struct PinnedItem: Equatable, Sendable, Identifiable {
         switch target {
         case .item(let path): path.name
         case .address(let address): WebAddress(address).map(\.short) ?? address
+        case .tab(let tab, _): tab.name ?? tab.sessionName ?? tab.folder.name
         }
     }
 }
@@ -90,6 +119,16 @@ public struct Workspace: Equatable, Sendable, Identifiable {
     }
 }
 
+extension Workspace {
+    /// Whether a tab goes along when the workspace is saved: its folder is one of the two or stands inside one.
+    /// Everything stands inside the home folder, so of that one only the tabs in the folder itself.
+    public func takesAlong(_ tab: LowerTab, home: ItemPath) -> Bool {
+        tab.kind.hasProgram && [left, right].compactMap { $0 }.contains { folder in
+            tab.folder == folder || folder != home && !home.isInside(folder) && tab.folder.isInside(folder)
+        }
+    }
+}
+
 extension DataDocument {
     public var workspaces: [Workspace] { entries.compactMap(Workspace.init) }
 
@@ -110,6 +149,14 @@ extension DataDocument {
                 switch item.target {
                 case .item(let path): fields["path"] = .string(path.absolute)
                 case .address(let address): fields["url"] = .string(address)
+                case .tab(let tab, let half):
+                    fields["tab"] = .string(tab.kind.rawValue)
+                    fields["folder"] = .string(tab.folder.absolute)
+                    fields["half"] = .int(Int64(half))
+                    fields["stays"] = .bool(tab.stays)
+                    fields["conversation"] = tab.conversation.map { .string($0) }
+                    fields["name"] = tab.name.map { .string($0) }
+                    fields["sessionName"] = tab.sessionName.map { .string($0) }
                 }
                 fields["note"] = .string(item.note)
                 return .object(fields)

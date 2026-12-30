@@ -49,7 +49,7 @@ The files in these pictures are made up.
 - **Zip files** open like folders. **Git** states stand in a column; Werf only reads them.
 - **Finder tags**, groups, cloud files, and marks for what changed since your last visit.
 - **Plugins** for actions, columns, previews and the sidebar. Each runs in a sandbox and starts only after your yes. Four are in this repository: Rename by Pattern, PDF Merge and Split, Note Facts and qmd Search. See [app/plugins/](app/plugins/README.md).
-- **Workspaces**: a pair of folders with pinned files, apps and web pages, kept together for one job.
+- **Workspaces**: a pair of folders with pinned files, apps, web pages, terminals and Claude sessions, kept together for one job. One key brings them all back.
 
 Claude Code is optional. Without it the rest works the same.
 
