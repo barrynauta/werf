@@ -884,7 +884,7 @@ Ghost files, items that leave, a drop, a rename in place and the dimmed pane loo
 
 ### 8.4 SC15 Info
 
-The tab `info.tab`. Large at the top the size, then the rows `info.created` to `info.rights`, then `info.meta`, closed at the start. Pointing at a row, or reaching it with the keyboard, shows `info.copy.aria`. Tags can be set here too. Several items: `info.several`. While a folder is counted: `item.counting`.
+The tab `info.tab`. Large at the top the size, then the rows `info.created` to `info.rights`, then `info.meta`, closed at the start. Pointing at a row, or reaching it with the keyboard, shows `info.copy.aria`. A long value, such as a date in a narrow pane, takes up to six lines. Tags can be set here too. Several items: `info.several`. While a folder is counted: `item.counting`.
 
 ### 8.5 Tags and workspaces
 

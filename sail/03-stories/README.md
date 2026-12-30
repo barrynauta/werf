@@ -204,7 +204,7 @@ Approved by Barry (product owner), 26 Dec 2026, with D30: daily comfort (ARCHITE
 |---|---|---|---|---|---|
 | [US-24](US-24.md) | See your files | See a file next to my files | P1 | 18 | 9 |
 | [US-25](US-25.md) | See your files | Read Markdown and code | P1 | 8 | 7 |
-| [US-26](US-26.md) | See your files | Everything about a file in one panel | P1 | 11 | 2 |
+| [US-26](US-26.md) | See your files | Everything about a file in one panel | P1 | 11 | 3 |
 | [US-27](US-27.md) | See your files | Cloud files without surprises | P1 | 13 | 3 |
 | [US-28](US-28.md) | See your files | A sidebar and rows that suit me | P2 | 4 | 4 |
 | [US-29](US-29.md) | Arrange your files | Icons, list or columns | P1 | 18 | 3 |
@@ -213,7 +213,7 @@ Approved by Barry (product owner), 26 Dec 2026, with D30: daily comfort (ARCHITE
 | [US-32](US-32.md) | Arrange your files | Themes | P2 | 9 | 1 |
 | [US-33](US-33.md) | Quality | The new parts are as light, private and safe as the rest | P2 | 7 | 2 |
 | [US-34](US-34.md) | Arrange your files | Workspaces | P2 | 11 | 7 |
-| 11 stories | | | | 115 | 41 |
+| 11 stories | | | | 115 | 42 |
 
 | Requirement or flow | Criteria of phase 3 |
 |---|---|
@@ -258,7 +258,7 @@ Approved by Barry (product owner), 26 Dec 2026, with D30: daily comfort (ARCHITE
 | WRF-R66 | US-28 (AC1, AC2, AC3, AC4, AC6, AC7, AC8); US-31 (AC7, AC8) |
 | WRF-R67 | US-26 (AC6, AC7, AC8, AC9); US-31 (AC2) |
 | WRF-R68 | US-30 (AC1, AC2, AC3, AC4, AC5, AC6, AC7, AC8, AC9, AC10); US-31 (AC9) |
-| WRF-R69 | US-26 (AC1, AC2, AC3, AC4, AC5, AC6, AC8, AC10, AC11, AC12, AC13) |
+| WRF-R69 | US-26 (AC1, AC2, AC3, AC4, AC5, AC6, AC8, AC10, AC11, AC12, AC13, AC14) |
 | WRF-R71 | US-34 (AC9) |
 | WRF-R73 | US-29 (AC15) |
 | WRF-R79 | US-32 (AC1, AC2, AC3, AC4, AC5, AC6, AC7, AC8, AC9, AC10) |
@@ -268,7 +268,7 @@ Approved by Barry (product owner), 26 Dec 2026, with D30: daily comfort (ARCHITE
 | WRF-R85 | US-28 (AC7) |
 | WRF-R86 | US-31 (AC8) |
 | WRF-R91 | US-29 (AC16) |
-| WRF-R92 | US-24 (AC12) |
+| WRF-R92 | US-24 (AC12); US-26 (AC14) |
 
 Validation round: [03-r3](../validation/03-r3/VERIFIED.md).
 

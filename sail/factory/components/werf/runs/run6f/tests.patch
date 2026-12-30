@@ -1,0 +1,601 @@
+--- a/features/specified/US-24.feature
++++ b/features/specified/US-24.feature
+@@ -15,16 +15,16 @@
+   @ui
+   @AC_US-24_AC2 @main @WRF-R61
+   Scenario: US-24 AC2 (main)
+-    Given the preview area is open
++    Given the preview is in view
+     When the user hides the lower area, quits Werf and opens it again
+     Then there is no preview in the window
+ 
+   @ui
+   @AC_US-24_AC3 @main @WRF-R11 @FLOW.04
+   Scenario: US-24 AC3 (main)
+-    Given the preview area is open
++    Given the preview is in view
+     When the user selects a photo in the active pane
+-    Then the preview area shows that photo, as large as fits
++    Then the preview shows that photo, as large as fits
+ 
+   @ui
+   @AC_US-24_AC4 @main @WRF-R65
+@@ -37,7 +37,7 @@
+   @ui
+   @AC_US-24_AC5 @main @WRF-R11
+   Scenario: US-24 AC5 (main)
+-    Given the preview area is open
++    Given the preview is in view
+     When the user makes the other pane active, where another file is selected
+     Then the preview shows the file of that pane
+ 
+@@ -81,21 +81,21 @@
+   Scenario: US-24 AC11 (main)
+     Given a file that the Mac cannot preview
+     When the user selects it
+-    Then the preview shows its icon, name, size and date, and says that there is no preview
++    Then the Preview tab shows its icon, name, size and date, and says that there is no preview
+ 
+   @ui
+   @AC_US-24_AC12 @main @WRF-R92 @FLOW.02
+   Scenario: US-24 AC12 (main)
+-    Given the preview area is open
++    Given the preview is in view
+     When the user drags the edge at its left and starts Werf again
+     Then the preview has the new width
+ 
+   @ui
+   @AC_US-24_AC13 @main @WRF-R61
+   Scenario: US-24 AC13 (main)
+-    Given the preview area is open
+-    When the user quits Werf and opens it again
+-    Then the preview area is open
++    Given the preview is in view
++    When the user quits Werf, opens it again and selects a file
++    Then the preview is in view, and shows that file
+ 
+   @ui
+   @AC_US-24_AC14 @main @WRF-R45
+@@ -165,7 +165,7 @@
+   @AC_US-24_AC23 @corner @WRF-R11
+   Scenario: US-24 AC23 (corner)
+     Given a folder is selected, or nothing
+-    When the user looks at the preview
++    When the user looks at the Preview tab
+     Then for a folder it shows icon, name and number of items; for nothing it says so
+ 
+   @ui @NAT-16
+@@ -181,3 +181,10 @@
+     Given a damaged photo and a damaged PDF
+     When the user selects them
+     Then the preview says that it cannot show them, and Werf goes on working
++
++  @ui
++  @AC_US-24_AC26 @main @WRF-R61 @WRF-R65
++  Scenario: US-24 AC26 (main)
++    Given the preview is in view
++    When the user selects a photo, then a disk image, then a PDF
++    Then the preview stays in its place and says for the disk image that there is no preview, and the panes keep their width
+--- a/features/specified/US-26.feature
++++ b/features/specified/US-26.feature
+@@ -96,3 +96,10 @@
+     Given the Info tab shows a file
+     When another program changes the size of that file
+     Then the new size is shown within 2 seconds
++
++  @ui
++  @AC_US-26_AC14 @corner @WRF-R69 @WRF-R92
++  Scenario: US-26 AC14 (corner)
++    Given the Info tab stands in a pane of the smallest width
++    When the user selects a file with a long date
++    Then the whole date can be read, over more lines
+--- a/features/specified/US-33.feature
++++ b/features/specified/US-33.feature
+@@ -15,7 +15,7 @@
+   @ui @wip @manual
+   @AC_US-33_AC2 @main @WRF-R53
+   Scenario: US-33 AC2 (main)
+-    Given the preview area is open and a connection monitor watches Werf and the programs that draw its previews
++    Given the preview is in view and a connection monitor watches Werf and the programs that draw its previews
+     When an hour of browsing in local folders passes
+     Then the monitor counts 0 connections
+ 
+@@ -31,7 +31,7 @@
+   Scenario: US-33 AC4 (main)
+     Given a photo is selected in a pane
+     When the user uses only the keyboard
+-    Then the preview area, the filmstrip, the Info tab, the views and Arrange can all be reached and used
++    Then the preview, the filmstrip, the Info tab, the views and Arrange can all be reached and used
+ 
+   @ui
+   @AC_US-33_AC5 @main @WRF-R44
+@@ -58,7 +58,7 @@
+   @AC_US-33_AC8 @corner @WRF-R29
+   Scenario: US-33 AC8 (corner)
+     Given the preview was open while 2,000 photos went by
+-    When the user closes the preview area
++    When the user closes the lower area
+     Then within a minute the memory of Werf is at most 50 MB above what it was before
+ 
+   @ui @NAT-16
+--- a/features/specified/US-37.feature
++++ b/features/specified/US-37.feature
+@@ -30,7 +30,7 @@
+   @AC_US-37_AC4 @main @WRF-R41 @WRF-R11
+   Scenario: US-37 AC4 (main)
+     Given a photo in the zip is selected
+-    When the user looks at the preview area, or presses the space bar
++    When the user looks at the preview, or presses the space bar
+     Then the photo is shown, and the zip has not changed
+ 
+   @ui
+--- a/features/specified/US-60.feature
++++ b/features/specified/US-60.feature
+@@ -0,0 +1,55 @@
++# Generated from US-60.md by gherkin.py. Do not edit: change the story and run gherkin.py again.
++@US-60 @P2
++Feature: US-60 [macOS] A third pane at the bottom
++  As a user who works with a terminal or Claude at the bottom,
++  I want to open a third pane next to the two that are there,
++  so that I see the preview and the facts of a file at once, and nothing opens in the upper half.
++
++  @ui
++  @AC_US-60_AC1 @main @WRF-R61 @WRF-R63
++  Scenario: US-60 AC1 (main)
++    Given the lower area has a terminal in the first pane, and the tabs Preview and Info in the second
++    When the user clicks the button at the right end of the lower area
++    Then a third pane opens there with Info, Preview stays in the second, and the button shows that it is on
++
++  @ui
++  @AC_US-60_AC2 @main @WRF-R61 @WRF-R63
++  Scenario: US-60 AC2 (main)
++    Given the third pane is open
++    When the user clicks the button again
++    Then the third pane closes, its tabs stand behind those of the second pane, and the same tab as before is in front there
++
++  @ui
++  @AC_US-60_AC3 @main @WRF-R61 @WRF-R36
++  Scenario: US-60 AC3 (main)
++    Given the lower area is hidden
++    When the user presses Shift-Cmd-P
++    Then the lower area opens with three panes
++
++  @ui
++  @AC_US-60_AC4 @main @WRF-R63
++  Scenario: US-60 AC4 (main)
++    Given a program runs in a tab of the third pane
++    When the user closes that pane with the button
++    Then the program goes on, in a tab of the second pane
++
++  @ui
++  @AC_US-60_AC5 @main @WRF-R92
++  Scenario: US-60 AC5 (main)
++    Given the third pane is open
++    When the user drags its edge and starts Werf again
++    Then it has the new width, and a double click on the edge gives it a quarter of the width again
++
++  @ui
++  @AC_US-60_AC6 @corner @WRF-R61
++  Scenario: US-60 AC6 (corner)
++    Given the third pane is open
++    When the user quits Werf and opens it again
++    Then the three panes have the same tabs as before
++
++  @ui
++  @AC_US-60_AC7 @corner @WRF-R63
++  Scenario: US-60 AC7 (corner)
++    Given the lower area has three panes
++    When the user closes the first one, or the last tab of one
++    Then the others stay, and its tabs, if any, go to the pane next to it
+--- a/features/steps/zz_ui_run3_w1.py
++++ b/features/steps/zz_ui_run3_w1.py
+@@ -1182,7 +1182,7 @@
+         to_area(x, back=forward)
+ 
+ 
+-@app_step("the preview area, the filmstrip, the Info tab, the views and Arrange can all be reached and used")
++@app_step("the preview, the filmstrip, the Info tab, the views and Arrange can all be reached and used")
+ def us33_4c(context):
+     missing = {"preview", "filmstrip", "info", "views", "arrange"} - set(context.reached)
+     assert not missing, f"not reached with the keyboard: {sorted(missing)}"
+--- a/features/steps/zz_ui_run4_a.py
++++ b/features/steps/zz_ui_run4_a.py
+@@ -50,22 +50,54 @@
+     assert [x.pane(s)["width"] for s in ("left", "right")] == context.panes, "the panes changed"
+ 
+ 
+-@app_step("the preview area is open")
++@app_step("the preview is in view")
+ def s4(context):
+     x = context.ui
+     x.show(left=x.path("home/Documents"))
+     a.open_area(x)
+ 
+ 
+-@app_then("the preview area is open")
++@app_step("the user quits Werf, opens it again and selects a file")
++def s4_restart(context):
++    x = context.ui
++    x.write("home/Documents/note.txt", "one line\n")
++    x.restart()
++    x.click_row("left", "note.txt")
++
++
++@app_step("the preview is in view, and shows that file")
+ def s4_then(context):
+-    """US-24/AC13: after a restart. No key is pressed and nothing is started."""
++    """US-24/AC13: nothing opens the lower area here."""
+     x = context.ui
+     x.alive()
+-    eventually(lambda: a.pv(x).get("area"), "the preview area is open after the restart")
++    a.wait_pv(x, "note.txt")
+     x.get(ident="lower:right:preview")
+ 
+ 
++@app_step("the user selects a photo, then a disk image, then a PDF")
++def s26_when(context):
++    x = context.ui
++    x.write("home/Documents/p.png", a.png(400, 300))
++    x.write("home/Documents/q.dmg", os.urandom(4000))
++    shutil.copy(a.FIXTURES / "small.pdf", x.path("home/Documents/r.pdf")) if (a.FIXTURES / "small.pdf").exists() \
++        else x.write("home/Documents/r.pdf", b"%PDF-1.1\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj\n2 0 obj<</Type/Pages/Kids[3 0 R]"
++                     b"/Count 1>>endobj\n3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 200 200]>>endobj\ntrailer<</Root 1 0 R>>\n%%EOF\n")
++    context.seen = []
++    for name in ("p.png", "q.dmg", "r.pdf"):
++        a.pick(x, name)
++        time.sleep(1)
++        context.seen.append((x.frame(x.get(ident="lower:right:preview")), [x.pane(s)["width"] for s in ("left", "right")],
++                             any(T("look.none") in t for t in x.texts_of(x.get(ident="lower:right:preview")))))
++
++
++@app_step("the preview stays in its place and says for the disk image that there is no preview, and the panes keep their width")
++def s26_then(context):
++    places, panes, none = zip(*context.seen)
++    assert places[0] == places[1] == places[2], places
++    assert panes[0] == panes[1] == panes[2], panes
++    assert none[1] and not none[0], none
++
++
+ @app_step("the user hides the lower area, quits Werf and opens it again")
+ def s5(context):
+     x = context.ui
+@@ -90,7 +122,7 @@
+     x.click_row("left", "photo.png")
+ 
+ 
+-@app_step("the preview area shows that photo, as large as fits")
++@app_step("the preview shows that photo, as large as fits")
+ def s8(context):
+     x = context.ui
+     assert a.wait_pv(x, "photo.png")["shows"] == "picture"
+@@ -352,7 +384,7 @@
+     return table[name]
+ 
+ 
+-@app_step("the preview shows its icon, name, size and date, and says that there is no preview")
++@app_step("the Preview tab shows its icon, name, size and date, and says that there is no preview")
+ def s34(context):
+     x = context.ui
+     p = a.wait_pv(x, "odd.zzqx")
+@@ -645,6 +677,7 @@
+     x.wait_selected("left", ["a.txt", "b.txt", "c.txt"])
+ 
+ 
++@app_step("the user looks at the Preview tab")
+ @app_step("the user looks at the preview")
+ def s60(context):
+     x = context.ui
+--- a/features/steps/zz_ui_run4_c.py
++++ b/features/steps/zz_ui_run4_c.py
+@@ -957,7 +957,7 @@
+     time.sleep(1)
+ 
+ 
+-@app_step("the user closes the preview area")
++@app_step("the user closes the lower area")
+ def s8w(context):
+     x = context.ui
+     x.key("cmd+j")
+--- a/features/steps/zz_ui_run5_w3.py
++++ b/features/steps/zz_ui_run5_w3.py
+@@ -114,7 +114,7 @@
+     x.wait_selected("left", ["beach.png"])
+ 
+ 
+-@app_step("the user looks at the preview area, or presses the space bar")
++@app_step("the user looks at the preview, or presses the space bar")
+ def ac4w(context):
+     x = context.ui
+     x.key("cmd+shift+p")
+--- a/features/steps/zz_ui_run6f_third.py
++++ b/features/steps/zz_ui_run6f_third.py
+@@ -0,0 +1,222 @@
++"""US-60, a third pane at the bottom, and US-26/AC14 (run 6f). The real app, by mouse and keyboard."""
++import os
++import subprocess
++import time
++
++import ui3
++from AppKit import NSFont, NSFontAttributeName
++from Foundation import NSAttributedString
++from ui import eventually
++from uisteps import app_step
++
++TWO = [["terminal"], ["preview", "info"]]
++THREE = [["terminal"], ["preview"], ["info"]]
++
++
++def kinds(x):
++    return [[t["kind"] for t in h["tabs"]] for h in ui3.halves(x)]
++
++
++def fronts(x):
++    return [next((t["kind"] for t in h["tabs"] if t.get("front")), None) for h in ui3.halves(x)]
++
++
++def widths(x):
++    return [h["width"] for h in ui3.halves(x)]
++
++
++def are(x, want):
++    eventually(lambda: kinds(x) == want, f"the panes hold {want}", 6, 0.2)
++
++
++def button(x, half):
++    """The one button of the third pane, which stands in the last pane."""
++    node = x.get(ident=f"lower:{half}:tool.third")
++    assert len(x.all(ident=f"lower:{half}:tool.third")) == 1
++    others = [n.ident for n in x.walk() if n.ident.endswith("tool.third") and n.ident != node.ident]
++    assert not others, others
++    return node
++
++
++def open_three(context):
++    x = context.ui
++    x.write("home/Documents/a.txt", "words\n")
++    x.show(left=x.path("home/Documents"))
++    ui3.open_lower(x)
++    are(x, TWO)
++    x.click(button(x, "right"))
++    are(x, THREE)
++
++
++def running(marker):
++    return subprocess.run(["pgrep", "-f", marker], capture_output=True, text=True).stdout.split()
++
++
++def drag_third(x, by):
++    ex, ey, ew, eh = x.frame(x.get(ident="lower.thirdEdge"))
++    x.drag((ex + ew / 2, ey + eh / 2), (ex + ew / 2 + by, ey + eh / 2))
++
++
++@app_step("the lower area has a terminal in the first pane, and the tabs Preview and Info in the second")
++def g1(context):
++    x = context.ui
++    x.start()
++    ui3.open_lower(x)
++    are(x, TWO)
++
++
++@app_step("the user clicks the button at the right end of the lower area")
++def w1(context):
++    x = context.ui
++    node = button(x, "right")
++    context.off = x.texts_of(node)
++    bx, _, bw, _ = x.frame(node)
++    lx, _, lw, _ = x.frame(x.get(ident="lower"))
++    assert lx + lw - (bx + bw) < 30, "the button is not at the right end"
++    x.click(node)
++
++
++@app_step("a third pane opens there with Info, Preview stays in the second, and the button shows that it is on")
++def t1(context):
++    x = context.ui
++    are(x, THREE)
++    one, two, three = (x.frame(x.get(ident=f"lower:{h}:content")) for h in ("left", "right", "third"))
++    assert one[0] < two[0] < three[0] and abs(one[1] - three[1]) < 3, (one, two, three)
++    assert x.texts_of(button(x, "third")) != context.off, f"the button looks the same: {context.off}"
++
++
++@app_step("the third pane is open")
++def g2(context):
++    open_three(context)
++    context.front = fronts(context.ui)[1]
++
++
++@app_step("the user clicks the button again")
++def w2(context):
++    x = context.ui
++    x.click(button(x, "third"))
++
++
++@app_step("the third pane closes, its tabs stand behind those of the second pane, and the same tab as before is in front there")
++def t2(context):
++    x = context.ui
++    are(x, TWO)
++    assert fronts(x)[1] == context.front, fronts(x)
++
++
++@app_step("the lower area opens with three panes")
++def t3(context):
++    x = context.ui
++    eventually(lambda: ui3.lower_shown(x), "the lower area is in view")
++    are(x, THREE)
++
++
++@app_step("a program runs in a tab of the third pane")
++def g4(context):
++    x = context.ui
++    open_three(context)
++    x.press(ident="lower:third:new")
++    x.press(eventually(lambda: x.all(ident="context:cmd.newTerminal"), "the plus menu has a terminal")[0])
++    are(x, [["terminal"], ["preview"], ["info", "terminal"]])
++    ui3.wait_prompt(x, 2)
++    context.marker = f"sleep {7100 + os.getpid() % 800}"
++    x.extra.append(lambda: subprocess.run(["pkill", "-f", context.marker]))
++    ui3.run_in_terminal(x, context.marker, "third")
++    context.pids = eventually(lambda: running(context.marker), "the program runs")
++
++
++@app_step("the user closes that pane with the button")
++def w4(context):
++    x = context.ui
++    x.click(button(x, "third"))
++
++
++@app_step("the program goes on, in a tab of the second pane")
++def t4(context):
++    x = context.ui
++    are(x, [["terminal"], ["preview", "info", "terminal"]])
++    time.sleep(1)
++    assert running(context.marker) == context.pids, "the program ended or started again"
++    assert ui3.tabs(x, 1)[2].get("program") == "sleep", ui3.tabs(x, 1)[2]
++
++
++@app_step("the user drags its edge and starts Werf again")
++def w5(context):
++    x = context.ui
++    before = widths(x)[2]
++    drag_third(x, -120)
++    eventually(lambda: widths(x)[2] > before + 60, f"the third pane is wider than {before}")
++    context.widths = widths(x)
++    x.restart()
++
++
++@app_step("it has the new width, and a double click on the edge gives it a quarter of the width again")
++def t5(context):
++    x = context.ui
++    eventually(lambda: len(widths(x)) == 3 and abs(widths(x)[2] - context.widths[2]) <= 2, f"the width {context.widths}")
++    x.click(x.get(ident="lower.thirdEdge"), count=2)
++    whole = x.frame(x.get(ident="lower"))[2]
++    eventually(lambda: abs(widths(x)[2] - max(whole / 4, 240)) <= 4, f"a quarter of {whole}")
++
++
++@app_step("the three panes have the same tabs as before")
++def t6(context):
++    are(context.ui, THREE)
++
++
++@app_step("the lower area has three panes")
++def g7(context):
++    open_three(context)
++
++
++@app_step("the user closes the first one, or the last tab of one")
++def w7(context):
++    x = context.ui
++    x.press(ident="lower:left:cmd.closeHalf")
++    context.first = eventually(lambda: kinds(x) if len(kinds(x)) == 2 else None, "two panes are left")
++    context.shell = ui3.tabs(x, 0)
++    x.press(ident="lower:right:tab:1:close")
++
++
++@app_step("the others stay, and its tabs, if any, go to the pane next to it")
++def t7(context):
++    x = context.ui
++    assert context.first == [["terminal", "preview"], ["info"]], context.first
++    are(x, [["terminal", "preview"]])
++    pid = lambda tabs: [t["pid"] for t in tabs if t["kind"] == "terminal"]
++    assert pid(ui3.tabs(x, 0)) == pid(context.shell) != [None], "another shell"
++
++
++@app_step("the Info tab stands in a pane of the smallest width")
++def g26(context):
++    x = context.ui
++    open_three(context)
++    drag_third(x, 600)
++    eventually(lambda: widths(x)[2] <= 242, "the smallest width")
++
++
++@app_step("the user selects a file with a long date")
++def w26(context):
++    x = context.ui
++    p = x.write("home/Documents/b.txt", "words\n") or x.path("home/Documents/b.txt")
++    when = time.mktime((2026, 9, 30, 11, 22, 33, 0, 0, -1))   # a Wednesday: the longest day and month
++    os.utime(x.path("home/Documents/b.txt"), (when, when))
++    x.click_row("left", "b.txt")
++    eventually(lambda: str(x.state()["info"].get("path")).endswith("/b.txt"), "Info shows b.txt")
++
++
++@app_step("the whole date can be read, over more lines")
++def t26(context):
++    """macOS gives the whole text also when it is cut on screen, so the room is measured."""
++    x = context.ui
++    node = eventually(lambda: [n for n in x.all(ident="info.value:changed") if any("September" in t for t in n.names)],
++                      "the date of the change")[0]
++    text = max(node.names, key=lambda t: ("September" in t, len(t)))
++    _, _, width, height = x.frame(node)
++    font = NSFont.preferredFontForTextStyle_options_("NSFontTextStyleBody", {})
++    whole = NSAttributedString.alloc().initWithString_attributes_(text, {NSFontAttributeName: font})
++    need = whole.boundingRectWithSize_options_context_((width, 1000), 1, None).size.height
++    line = whole.boundingRectWithSize_options_context_((10000, 1000), 1, None).size.height
++    context.measured = (text, width, height, need, line)
++    assert need > 2 * line, f"the date is not long enough for this check: {context.measured}"
++    assert height >= need - 2, f"the date is cut: {context.measured}"
+--- a/features/steps/zzz_placeholders_run4.py
++++ b/features/steps/zzz_placeholders_run4.py
+@@ -92,11 +92,11 @@
+     'the lower area is hidden, and a photo is selected',
+     'the user presses Shift-Cmd-P',
+     'the lower area opens with a preview of that photo, and nothing opens next to the panes',
+-    'the preview area is open',
++    'the preview is in view',
+     'the user hides the lower area, quits Werf and opens it again',
+     'there is no preview in the window',
+     'the user selects a photo in the active pane',
+-    'the preview area shows that photo, as large as fits',
++    'the preview shows that photo, as large as fits',
+     'the preview shows the first of 5 files',
+     'the user presses the down arrow',
+     'the preview shows the second file',
+@@ -119,7 +119,7 @@
+     'there is no filmstrip',
+     'a file that the Mac cannot preview',
+     'the user selects it',
+-    'the preview shows its icon, name, size and date, and says that there is no preview',
++    'the Preview tab shows its icon, name, size and date, and says that there is no preview',
+     'the user drags the edge at its left and starts Werf again',
+     'the preview has the new width',
+     'a local photo of 5 MB and a Markdown file of 100 KB, and Werf was just started',
+@@ -425,7 +425,7 @@
+     'the user picks it as the picture of the sidebar',
+     'the first is refused with the reason, the second is made smaller',
+     'two folders of 1,000 items and the preview of a photo are open, with no input and nothing running for 60 seconds',
+-    'the preview area is open and a connection monitor watches Werf and the programs that draw its previews',
++    'the preview is in view and a connection monitor watches Werf and the programs that draw its previews',
+     'an hour of browsing in local folders passes',
+     'the monitor counts 0 connections',
+     'the user goes through the preview, the Info tab, the views, the tags and the themes',
+@@ -435,7 +435,7 @@
+     'the event is in the log, without the name or the path',
+     'the person does each task of the stories US-24 to US-32 and US-34 once',
+     'the preview was open while 2,000 photos went by',
+-    'the user closes the preview area',
++    'the user closes the lower area',
+     'within a minute the memory of Werf is at most 50 MB above what it was before',
+     'settings and folder memory made by run 3b',
+     'all places, favorites, tabs and views are as they were',
+--- a/features/steps/zzz_placeholders_run5.py
++++ b/features/steps/zzz_placeholders_run5.py
+@@ -245,7 +245,7 @@
+     'the user goes one folder up',
+     'the pane shows the folder that holds Photos.zip, with the zip selected',
+     'a photo in the zip is selected',
+-    'the user looks at the preview area, or presses the space bar',
++    'the user looks at the preview, or presses the space bar',
+     'the photo is shown, and the zip has not changed',
+     'a file and a folder in the zip are selected',
+     'the user copies them to the other pane',
+--- a/lib/ui3.py
++++ b/lib/ui3.py
+@@ -45,8 +45,8 @@
+ 
+ 
+ def half_name(index, count=2):
+-    """`left` or `right`; with one half it is `left`."""
+-    return "left" if index == 0 else "right"
++    """`left`, `right` or `third`; with one half it is `left`."""
++    return ("left", "right", "third")[index]
+ 
+ 
+ def tabs(x, half=0):

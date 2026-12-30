@@ -273,3 +273,4 @@ One entry per event, newest last. Entries are never rewritten; a correction is a
 - 30 Dec 2026: the owner did the check of the contained level by a person (S32) on run 6d: 34 tries, 0 to look at, and he agrees with the profile (D44). Contained plugins may be used for real.
 - 30 Dec 2026: the button of the preview area went from the toolbar to the lower area, where it opens a third pane; the preview area at the right is gone (D45, US-60, US-24 changed), built by hand in run 6e.
 - 30 Dec 2026: everything about how the app is made moved into `sail/`, as in Quadrant (the owner's ask). The pictures of the main README stay in `docs/`; the proposals, later ideas and the security review went to `sail/docs/`. No specification changed. Paths in older entries, reviews and run records are the old ones.
+- 30 Dec 2026: the owner installed run 6e and checked the third pane. Run 6f shows whole dates in a narrow Info pane (US-26/AC14) and brings US-60 into the black-box suite.

@@ -1,0 +1,35 @@
+diff --git a/BUILD-LOG.md b/BUILD-LOG.md
+index 7ceb107..a7b5430 100644
+--- a/BUILD-LOG.md
++++ b/BUILD-LOG.md
+@@ -1,5 +1,17 @@
+ # Build log
+ 
++## Run 6f, whole dates in Info, by hand (30 December 2026)
++
++A copy of run 6e. A value in the Info tab takes up to six lines instead of two, so a long date is no longer cut in a narrow pane (US-26/AC14). One line of code changed.
++
++| Check | Result |
++|---|---|
++| `swift test`, the three targets next to each other | 599 tests passed |
++| 252 app scenarios on the stage, four parts at once | 252 passed |
++| 84 screen scenarios of US-24, US-26, US-33, US-37 and US-60 in a clean virtual Mac | passed. US-24/AC21, about speed, failed once while the other suites ran, and passed twice in a quiet moment |
++| The command line half of the black-box suite | 454 passed; the 3 known faults of the suite are still there |
++| `check-release.sh`, signature, 85 reference pictures | ok; one picture was made again |
++
+ ## Run 6e, a third pane at the bottom, by hand (30 December 2026)
+ 
+ A copy of run 6d. Claude Code changed the code itself, at the owner's ask (D45). No agent of the factory wrote.
+diff --git a/Sources/Werf/Views/InfoView.swift b/Sources/Werf/Views/InfoView.swift
+index 858063a..276a2d2 100644
+--- a/Sources/Werf/Views/InfoView.swift
++++ b/Sources/Werf/Views/InfoView.swift
+@@ -55,7 +55,7 @@ struct InfoView: View {
+         HStack(alignment: .firstTextBaseline, spacing: Theme.Space.normal) {
+             Line(row.label, isDim: true).lineLimit(1).frame(width: Theme.Size.infoLabel, alignment: .leading)
+             // An empty value stays there for VoiceOver.
+-            Line(row.value.isEmpty ? " " : row.value).lineLimit(row.field == "path" ? 4 : 2).truncationMode(.middle).frame(maxWidth: .infinity, alignment: .leading)
++            Line(row.value.isEmpty ? " " : row.value).lineLimit(6).truncationMode(.middle).frame(maxWidth: .infinity, alignment: .leading)
+                 .help(row.value).key("info.value:\(row.field)")
+             if row.field == "tags" {
+                 WButton(
