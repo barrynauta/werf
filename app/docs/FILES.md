@@ -43,6 +43,7 @@ Files that hold one value have a `version`. One without it counts as version 1. 
 | File in `state/` | Holds |
 |---|---|
 | `access.json` | what the user last chose with a real press: the guarded settings and the folders that are always allowed. A data file that gives more than this does not count |
+| `opened.json` | folders in your home folder that macOS let Werf in to, so that they open by themselves at the next start |
 | `sessions.json` | sessions that ended in the last 24 hours, and which conversation is the start of which |
 | `versions/changes.jsonl` | one line per change of a session: `version` (1), the item, `kind`, how sure it is, when, and in `copy` the earlier version. In lines from before the fix round of 26 December 2026 the earlier version is in `version`; they are read too. A line of a later version is set aside in `unread-<id>.jsonl` with the lines that are broken |
 | `versions/<id>/` | the copy from before a change. For a folder `.werf-inventory` lists what was in it: `version` (1) and `items`. The names are those of the user, so the folder is for the user only, as all of `state/` |

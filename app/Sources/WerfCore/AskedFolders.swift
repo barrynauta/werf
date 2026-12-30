@@ -74,6 +74,15 @@ public struct AskedFolders: Equatable, Sendable {
 
     public var openedFolders: Set<ItemPath> { opened }
 
+    /// The opened ones that Werf may know again at the next start (D48). Only those in the home folder: another
+    /// disk can get the name of one that the user allowed.
+    public func remembered(home: ItemPath) -> [ItemPath] {
+        opened.filter { $0.isInside(Self.key(home)) }.sorted { $0.text < $1.text }
+    }
+
+    /// macOS did not let Werf in after all.
+    public mutating func close(_ path: ItemPath) -> Bool { root(of: path).map { opened.remove($0) != nil } ?? false }
+
     /// Whether Werf may go to a path that a session gave, also through links on the way (C3). Each part is checked
     /// by name before anything of it is read, and only links are read, in folders that Werf may touch.
     /// `link` reads a link, and answers nothing for what is no link.

@@ -1,0 +1,239 @@
+diff --git a/features/specified/US-61.feature b/features/specified/US-61.feature
+new file mode 100644
+index 0000000..1c0cadc
+--- /dev/null
++++ b/features/specified/US-61.feature
+@@ -0,0 +1,48 @@
++# Generated from US-61.md by gherkin.py. Do not edit: change the story and run gherkin.py again.
++@US-61 @P2
++Feature: US-61 [macOS] A first start that needs no explanation
++  As a friend who gets Werf for the first time,
++  I want Werf to say what I can do with a folder that is still closed, and which version I have,
++  so that I can start without help, and tell the maker what goes wrong.
++
++  @ui
++  @AC_US-61_AC1 @main @WRF-R124 @WRF-R54
++  Scenario: US-61 AC1 (main)
++    Given Werf does not have Full Disk Access on this Mac yet
++    When Werf starts for the first time
++    Then the right pane says that Downloads is not opened yet and that a click opens it, and not that Werf cannot open it
++
++  @ui
++  @AC_US-61_AC2 @main @WRF-R124
++  Scenario: US-61 AC2 (main)
++    Given that pane with Downloads closed
++    When the user clicks in it
++    Then Downloads opens there
++
++  @ui
++  @AC_US-61_AC3 @main @WRF-R124
++  Scenario: US-61 AC3 (main)
++    Given the user opened Downloads in that way
++    When the user quits Werf and starts it again
++    Then Downloads is open without a click, and Documents is still left alone
++
++  @ui
++  @AC_US-61_AC4 @corner @WRF-R124 @WRF-R54
++  Scenario: US-61 AC4 (corner)
++    Given the user opened Downloads in that way, and took the permission away while Werf was closed
++    When the user opens Werf again
++    Then Werf says that it cannot open Downloads, with a button that opens the system setting
++
++  @ui
++  @AC_US-61_AC5 @main @WRF-R124
++  Scenario: US-61 AC5 (main)
++    Given Werf is started and in front
++    When the user picks "About Werf"
++    Then a window shows the name and the version
++
++  @ui
++  @AC_US-61_AC6 @main @WRF-R124
++  Scenario: US-61 AC6 (main)
++    Given Werf is started and in front
++    When the user picks "Werf Guide" in the menu Help
++    Then the guide opens in the browser
+diff --git a/features/steps/zz_ui_run6i_first.py b/features/steps/zz_ui_run6i_first.py
+new file mode 100644
+index 0000000..104df95
+--- /dev/null
++++ b/features/steps/zz_ui_run6i_first.py
+@@ -0,0 +1,132 @@
++"""US-61, the first start (run 6i). The real app, by mouse and keyboard."""
++import time
++
++import macax
++from ui import T, eventually
++from uisteps import app_step
++
++NOT_OPENED = "Werf has not opened Downloads yet"
++
++
++def first(context):
++    x = context.ui
++    x.write("home/Downloads/x.txt", "x")
++    x.write("home/Documents/d.txt", "d")
++    x.settings(asks=True)
++    return x
++
++
++def is_closed(x, text):
++    eventually(lambda: any(text in n for n in x.screen()), f"the pane says {text!r}", 8)
++    assert x.rows("right") == [], x.rows("right")
++
++
++def open_downloads(context):
++    x = first(context)
++    x.start()
++    is_closed(x, NOT_OPENED)
++    x.click(x.get(ident="right:list"))
++    x.wait_rows("right", lambda r: r == ["x.txt"], "Downloads is open")
++
++
++@app_step("Werf does not have Full Disk Access on this Mac yet")
++def g1(context):
++    first(context)
++
++
++@app_step("Werf starts for the first time")
++def w1(context):
++    context.ui.start()
++
++
++@app_step("the right pane says that Downloads is not opened yet and that a click opens it, and not that Werf cannot open it")
++def t1(context):
++    x = context.ui
++    is_closed(x, NOT_OPENED)
++    x.says(T("msg.notOpened", folder="Downloads"))
++    assert not any("cannot open Downloads" in n for n in x.screen())
++
++
++@app_step("that pane with Downloads closed")
++def g2(context):
++    x = first(context)
++    x.start()
++    is_closed(x, NOT_OPENED)
++
++
++@app_step("the user clicks in it")
++def w2(context):
++    context.ui.click(context.ui.get(ident="right:list"))
++
++
++@app_step("Downloads opens there")
++def t2(context):
++    context.ui.wait_rows("right", lambda r: r == ["x.txt"], "Downloads is open")
++
++
++@app_step("the user opened Downloads in that way")
++def g3(context):
++    open_downloads(context)
++
++
++@app_step("the user quits Werf and starts it again")
++def w3(context):
++    x = context.ui
++    x.key("cmd+q")
++    x.ended()
++    x.start()
++
++
++@app_step("Downloads is open without a click, and Documents is still left alone")
++def t3(context):
++    x = context.ui
++    x.wait_rows("right", lambda r: r == ["x.txt"], "Downloads is open by itself")
++    kept = (x.root / "state/opened.json").read_text().lower()
++    assert "downloads" in kept and "documents" not in kept, kept
++
++
++@app_step("the user opened Downloads in that way, and took the permission away while Werf was closed")
++def g4(context):
++    open_downloads(context)
++    x = context.ui
++    x.key("cmd+q")
++    x.ended()
++    x.settings(protected=[str(x.path("home/Downloads"))])
++
++
++@app_step("Werf says that it cannot open Downloads, with a button that opens the system setting")
++def t4(context):
++    x = context.ui
++    x.says(T("msg.noAccess", folder="Downloads"))
++    x.click(x.get(ident="common.openPrivacy"))
++    eventually(lambda: x.seen("systemSetting"), "the system setting opens")
++
++
++@app_step("Werf is started and in front")
++def g5(context):
++    context.ui.start()
++
++
++@app_step('the user picks "About Werf"')
++def w5(context):
++    x = context.ui
++    x.front()
++    item = x.all(text="About Werf", role="AXMenuItem", exact=True, menus=True)[0]
++    macax.AX.AXUIElementPerformAction(item.el, "AXPress")
++
++
++@app_step("a window shows the name and the version")
++def t5(context):
++    x = context.ui
++    eventually(lambda: any(n.startswith("Version 0.") for n in x.screen()), "the version is shown", 8)
++
++
++@app_step('the user picks "Werf Guide" in the menu Help')
++def w6(context):
++    context.ui.menu("cmd.guide")
++
++
++@app_step("the guide opens in the browser")
++def t6(context):
++    x = context.ui
++    eventually(lambda: any("/docs/GUIDE.md" in str(l) for l in x.seen()), "the address of the guide is opened")
+diff --git a/features/steps/zzz_placeholders_run3.py b/features/steps/zzz_placeholders_run3.py
+index f0e0e9f..38de532 100644
+--- a/features/steps/zzz_placeholders_run3.py
++++ b/features/steps/zzz_placeholders_run3.py
+@@ -402,6 +402,22 @@ STEPS = [
+     'within 1 hour the change and its earlier version are gone',
+     'a session in a folder of 20,000 items',
+     'the session runs 20 commands one after another',
++    'Werf does not have Full Disk Access on this Mac yet',
++    'Werf starts for the first time',
++    'the right pane says that Downloads is not opened yet and that a click opens it, and not that Werf cannot open it',
++    'that pane with Downloads closed',
++    'the user clicks in it',
++    'Downloads opens there',
++    'the user opened Downloads in that way',
++    'the user quits Werf and starts it again',
++    'Downloads is open without a click, and Documents is still left alone',
++    'the user opened Downloads in that way, and took the permission away while Werf was closed',
++    'Werf says that it cannot open Downloads, with a button that opens the system setting',
++    'Werf is started and in front',
++    'the user picks "About Werf"',
++    'a window shows the name and the version',
++    'the user picks "Werf Guide" in the menu Help',
++    'the guide opens in the browser',
+     'a session in a folder of more than 20,000 items with 2 Git repositories in it',
+     'the session goes to one of them with `cd` and deletes a file there, in one command',
+     'the file is listed once, and "Put back" brings it back with its content',
+diff --git a/lib/texts.json b/lib/texts.json
+index 1a546fd..8649a41 100644
+--- a/lib/texts.json
++++ b/lib/texts.json
+@@ -66,6 +66,7 @@
+   "cmd.nextTab": "Next Tab",
+   "cmd.previousTab": "Previous Tab",
+   "cmd.settings": "Settings…",
++  "cmd.guide": "Werf Guide",
+   "cmd.shareLog": "Share Log…",
+   "cmd.remove.place": "Remove from Places",
+   "cmd.remove.favorite": "Remove from Favorites",
+@@ -169,6 +170,7 @@
+   "status.paused": "Paused at {done} of {n}",
+   "status.waiting": "{n} more waiting",
+   "status.showQueue.aria": "Show copies and moves",
++  "msg.notOpened": "Werf has not opened {folder} yet. Click here to open it. macOS may ask you first.",
+   "msg.noAccess": "Werf cannot open {folder}, because macOS protects it. Give Werf Full Disk Access, then try again.",
+   "msg.noRights": "You have no access to {folder}. Ask its owner, or choose another folder.",
+   "msg.folderGone": "{folder} is gone. This is the nearest folder that still exists.",

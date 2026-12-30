@@ -1,5 +1,15 @@
 # Build log
 
+## Run 6i, a first start that needs no explanation, by hand (30 December 2026)
+
+A copy of run 6h, after an install test on a clean Mac (D48, US-61).
+
+- A folder that macOS would ask about says that Werf has not opened it yet and that a click opens it (`msg.notOpened`). It said "cannot open".
+- What the user allowed is kept in `opened.json` and is open at the next start. Only folders in the home folder: another disk can get the same name. When macOS refuses one, it is forgotten.
+- About Werf shows the version, now 0.7, and Werf Guide in the menu Help opens `docs/GUIDE.md` on GitHub.
+
+602 unit tests, 257 app scenarios on the stage and 454 command line scenarios passed (the 3 known faults of the suite remain). In a clean virtual Mac 39 screen scenarios of US-3, US-14 and US-61 passed; six are left out by their own tags. The 85 reference pictures are the same. On a second clean Mac the real app was started without Full Disk Access: the right half offers to open Downloads, macOS asks at the click, and after a restart it is open without a question.
+
 ## Run 6h, a repository in a large folder can be put back, by hand (30 December 2026)
 
 A copy of run 6g. In a folder above 20,000 items Werf kept nothing for the commands of a session. Now it keeps the Git repository that a command works in (D47, US-21/AC24 to AC26).

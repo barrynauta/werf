@@ -280,6 +280,7 @@ extension AppModel {
         case .earlier: moveInHand(-1)
         case .later: moveInHand(1)
         case .settings: mainWindow?.showSettings()
+        case .guide: world.openLink(URL(string: "https://github.com/barrynauta/werf/blob/main/docs/GUIDE.md")!)
         case .shareLog: mainWindow?.showShareLog()
         case .putOnBoat: putOnBoat(tab.selectedPaths)
         case .openIn: openInTerminal(tab.zip == nil ? selectedFolder ?? tab.folder : tab.holder)

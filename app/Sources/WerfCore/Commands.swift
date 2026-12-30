@@ -102,7 +102,7 @@ public enum Command: String, CaseIterable, Sendable {
     case removeFavorite = "remove.favorite"
     case earlier, later
     // Werf and Help
-    case settings, shareLog
+    case settings, guide, shareLog
     // Preview, views, cloud files, tags and workspaces (build phase 3)
     case thirdPart, getInfo, viewIcons, viewList, viewColumns, arrangeBy
     case keepOffline, stopKeeping, removeDownload, tags

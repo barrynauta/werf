@@ -483,6 +483,20 @@ struct AskedFoldersTests {
         AskedFolders(isAsking: true, home: home, mounts: [at("/private/var/usb")], clouds: [at("/Users/sam/Proton")])
     }
 
+    @Test("US-61/AC3, AC4: what is known again at the next start")
+    func remembered() throws {
+        var first = asked
+        for place in ["/Users/sam/Downloads/a", "/Volumes/usb/x", "/private/var/usb", "/Users/sam/Proton", "/Users/sam/mine"] { _ = first.open(at(place)) }
+        // Not another disk: one with the same name can come later.
+        let kept = first.remembered(home: home)
+        #expect(kept == [at("/users/sam/downloads"), at("/users/sam/proton")])
+        let text = try WerfJSON.encode(kept)
+        var next = AskedFolders(isAsking: true, home: home, mounts: [], clouds: [at("/Users/sam/Proton")], opened: Set(try WerfJSON.decode([ItemPath].self, from: text)))
+        #expect(next.mayTouch(at("/Users/sam/Downloads/b")) && !next.mayTouch(at("/Users/sam/Documents")) && !next.mayTouch(at("/Volumes/usb")))
+        #expect(next.close(at("/Users/sam/Downloads/b")) && !next.close(at("/Users/sam/Downloads")) && !next.close(at("/Users/sam/mine")))
+        #expect(!next.mayTouch(at("/Users/sam/Downloads")))
+    }
+
     @Test("Before the user opened one", arguments: [
         ("/", true), ("/Users/sam", true), ("/Users/sam/mine", true), ("/Users/sam/Documents2", true), ("/Applications", true), ("/Volumes", true),
         ("/Users/sam/Documents", false), ("/users/SAM/documents/x", false), ("/Users/sam/Downloads/a/b", false), ("/Users/sam/Library", false),

@@ -267,7 +267,7 @@ extension AppModel {
     func restore(_ side: Side) async {
         let tab = panes[side]!.tab
         guard asked.mayTouch(tab.folder) || isOnMissingDisk(tab.folder) else {
-            tab.state = .closed(Message("msg.noAccess", ["folder": name(of: tab.folder)]))
+            tab.state = .closed(Message("msg.notOpened", ["folder": name(of: tab.folder)]))
             return
         }
         await load(tab, in: side, step: .restore)
@@ -346,6 +346,7 @@ extension AppModel {
             if step == .back { _ = tab.history.goForward() }
             if step == .forward { _ = tab.history.goBack() }
             let isOwn = tab.folder == folder
+            if error.detail == .protected { didRefuse(folder) }
             let message = Message(error.detail == .protected ? "msg.noAccess" : "msg.noRights", ["folder": name])
             if tab.entries.isEmpty, isOwn { tab.state = .closed(message) } else { tab.state = .ready }
             notice(message, action: error.detail == .protected ? .openPrivacy : nil, about: "folder-\(folder.text)")
