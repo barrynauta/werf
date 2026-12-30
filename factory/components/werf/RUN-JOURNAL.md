@@ -312,3 +312,12 @@ Run 5g is the build to use.
 **To do in run 6:** apply the patches of runs 5d, 5e, 5f, 5g and 5h, in that order.
 
 Run 5h is the build to use.
+
+## 30 Dec 2026: run 5i, tests that close each other's Quick Look
+
+- Closes the open point of run 5h. macOS has one Quick Look window for all apps, so stages that ran next to each other closed each other's window. A stage now ignores the others; the app did not change. `runs/run5i/run5i.patch` goes after `run5h.patch` and holds the build log.
+- 12 of 12 passed with six stages at once. All 217 scenarios passed, `us14_release` after the release build was made.
+
+**To do in run 6:** apply the patches of runs 5d, 5e, 5f, 5g, 5h and 5i, in that order.
+
+Run 5h stays the build to use: the app of run 5i is the same.
