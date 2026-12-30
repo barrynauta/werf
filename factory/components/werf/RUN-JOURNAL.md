@@ -266,3 +266,13 @@ Run 5c is the build to use. Open: the low points LOW2 to LOW5 and F8, the brief 
 **To do in run 6:** it started from run 5c, before both changes, so its build has neither. Apply the patch to the build of run 6 before it is installed. Its black-box suite still expects the old preview: an open area for a folder, for a file without a preview and for nothing.
 
 Run 5d is the build to use.
+
+## 29 Dec 2026: run 5e, names of tabs, files and images can be pasted
+
+- The owner had two tabs that were both called "Claude: src". A Claude tab now shows the name of its session, terminal and Claude tabs can be renamed, and Cmd-V also pastes files and images into a session (D36, US-54, US-55).
+- A copy of run 5d, changed by hand. `runs/run5e/run5e.patch` is the whole difference; apply it after `run5d.patch`. It holds the build log.
+- 500 unit tests passed. Of 210 stage scenarios 208 passed; the other two failed on waiting times while run 6 was building, and passed later. No round in a test Mac, and no image in a real session yet.
+
+**To do in run 6:** apply this patch too, after the one of run 5d.
+
+Run 5e is the build to use.

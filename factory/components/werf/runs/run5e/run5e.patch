@@ -1,0 +1,634 @@
+diff --git a/BUILD-LOG.md b/BUILD-LOG.md
+index a9ba62a..0894cae 100644
+--- a/BUILD-LOG.md
++++ b/BUILD-LOG.md
+@@ -1,5 +1,24 @@
+ # Build log
+ 
++## Run 5e, names of tabs, files and images can be pasted, by hand (29 December 2026)
++
++A copy of run 5d. Claude Code changed the code itself, at the owner's ask (D36, US-54, US-55). No agent of the factory wrote.
++
++- **Names.** A Claude tab shows the name that Claude Code gave the session, in place of "Claude:" and the folder. The user can give a terminal or Claude tab a name of its own: double click, right-click, or `cmd.renameTab`. Both names stand in `window.json`. The right-click menu of a terminal tab also has "Stay in This Folder", which the texts of step 4 already promised.
++- **Pasting.** Cmd-V takes files first (as dropped paths, with the same rules), then text, then an image. For an image the tab gets Ctrl-V, the key with which Claude Code reads the clipboard itself.
++- **Changed for old habits.** Cmd-V with a copied file used to paste only its name; now it is the full path. While a program runs in a terminal the path is copied as text instead, so a second Cmd-V pastes it.
++- **Test driver.** Each tab in `state` also has `title`.
++
++| Check | Result |
++|---|---|
++| `swift test` | 500 tests passed, 2 of them new |
++| 210 app scenarios on the stage, six parts at once while run 6 was building | 208 passed, 2 failed on waiting times: `us33_every_control_has_a_name` and `us24_nothing_connects` |
++| The same 2 again, next to each other, 3 times | the first passed 3 of 3, the second 1 of 3 |
++| `us24_nothing_connects` 13 times more on run 5d and on run 5e, side by side | 13 of 13 on both, so the change is not the cause; it is unstable on a busy Mac |
++| The 4 new scenarios | passed |
++
++Not done: an image in a real session of Claude Code (the stand-in only shows that the key arrives), the black-box screen suite in a test Mac, and the engine's design review and scans.
++
+ ## Run 5d, sessions of programs left out of the list, by hand (29 December 2026)
+ 
+ A copy of run 5c. Claude Code changed the code itself, at the owner's ask (D34, US-18/AC13). No agent of the factory wrote.
+diff --git a/Sources/Werf/Model/Actions.swift b/Sources/Werf/Model/Actions.swift
+index d627f89..d0dccb8 100644
+--- a/Sources/Werf/Model/Actions.swift
++++ b/Sources/Werf/Model/Actions.swift
+@@ -75,6 +75,7 @@ extension AppModel {
+         case .split: return lower.halves.count > 1 ? none : nil
+         case .closeHalf: return lower.halves.count < 2 ? none : nil
+         case .stayHere: return terminalInHand == nil ? none : nil
++        case .renameTab: return lowerTabInHand?.kind.hasProgram == true ? nil : none
+         case .continueClaude: return claudeTab.map(\.isLive) == false ? nil : none
+         case .boatMove, .boatCopy, .boatZip:
+             if boat.items.isEmpty { return Message("boat.empty") }
+@@ -282,6 +283,7 @@ extension AppModel {
+         case .split: splitLower()
+         case .closeHalf: closeHalf(lower.activeHalf)
+         case .stayHere: if let one = terminalInHand { toggleStay(one) }
++        case .renameTab: if let one = lowerTabInHand { startRenaming(one) }
+         case .continueClaude: if let one = claudeTab { continueClaude(one) }
+         case .launch: mainWindow?.showMenu(command)
+         case .boatMove: launch(.move)
+@@ -630,6 +632,8 @@ enum Clipboard {
+         return urls.compactMap { ItemPath($0) }
+     }
+ 
++    static var hasImage: Bool { board.availableType(from: [.png, .tiff]) != nil }
++
+     @discardableResult
+     static func write(_ items: [ItemPath]) -> Int {
+         let board = board
+diff --git a/Sources/Werf/Model/Claude.swift b/Sources/Werf/Model/Claude.swift
+index a312048..655c3e2 100644
+--- a/Sources/Werf/Model/Claude.swift
++++ b/Sources/Werf/Model/Claude.swift
+@@ -180,6 +180,10 @@ extension AppModel {
+         for tab in lower.tabs {
+             guard let session = session(in: tab) else { continue }
+             tab.hadSession = true
++            if tab.kind == .claude, let name = session.name.flatMap(LowerTab.cleaned), tab.sessionName != name {
++                tab.sessionName = name
++                windowChanged()
++            }
+             if let new = session.conversation, tab.conversation != new {
+                 remember(new, after: session.conversations.first ?? tab.conversation)
+                 tab.conversation = new
+diff --git a/Sources/Werf/Model/Lower.swift b/Sources/Werf/Model/Lower.swift
+index 5b137bd..d687869 100644
+--- a/Sources/Werf/Model/Lower.swift
++++ b/Sources/Werf/Model/Lower.swift
+@@ -26,6 +26,12 @@ final class TermTab: Identifiable {
+     var folder: ItemPath
+     var stays: Bool
+     var conversation: String?
++    /// The user's own name for it, which goes before every other (US-54).
++    var name: String?
++    /// The last name that Claude Code gave the session, also while nothing runs.
++    var sessionName: String?
++    /// Its name is being typed.
++    var isRenaming = false
+     var life = Life.notStarted
+     /// The program in front of the shell.
+     var program: String?
+@@ -55,9 +61,11 @@ final class TermTab: Identifiable {
+         folder = tab.folder
+         stays = tab.stays
+         conversation = tab.conversation
++        name = tab.name
++        sessionName = tab.sessionName
+     }
+ 
+-    var saved: LowerTab { LowerTab(id: id, kind: kind, folder: folder, stays: stays, conversation: conversation) }
++    var saved: LowerTab { LowerTab(id: id, kind: kind, folder: folder, stays: stays, conversation: conversation, name: name, sessionName: sessionName) }
+     var isLive: Bool { life == .running }
+ 
+     /// The line that is shown now.
+@@ -338,10 +346,12 @@ extension AppModel {
+         return ([lower.half] + lower.halves).compactMap(\.tab).first { $0.kind == .claude }
+     }
+ 
+-    func name(of tab: TermTab) -> String { session(in: tab)?.title.nonEmpty ?? name(of: tab.folder) }
++    func name(of tab: TermTab) -> String { tab.name ?? session(in: tab)?.title.nonEmpty ?? tab.sessionName ?? name(of: tab.folder) }
+ 
+     func title(of tab: TermTab) -> String {
+         if !tab.kind.hasProgram { return texts[tab.kind == .preview ? "look.tab" : "info.tab"] }
++        if let name = tab.name { return name }
++        if tab.kind == .claude, let name = tab.sessionName { return name }
+         if tab.kind == .claude { return texts["low.claudeTab", ["folder": name(of: tab.folder)]] }
+         return tab.program ?? name(of: tab.folder)
+     }
+@@ -405,6 +415,23 @@ extension AppModel {
+         windowChanged()
+     }
+ 
++    // MARK: The name of a tab (US-54)
++
++    func startRenaming(_ tab: TermTab) {
++        guard tab.kind.hasProgram else { return }
++        for one in lower.tabs where one !== tab && one.isRenaming { one.isRenaming = false }
++        tab.isRenaming = true
++    }
++
++    /// Without a name the tab gets its automatic one back. A name that was only looked at does not become the user's own.
++    func rename(_ tab: TermTab, to typed: String) {
++        tab.isRenaming = false
++        let name = LowerTab.cleaned(typed)
++        guard name != tab.name, name == nil || name != title(of: tab) else { return }
++        tab.name = name
++        windowChanged()
++    }
++
+     // MARK: Halves and tabs
+ 
+     func splitLower() {
+@@ -532,6 +559,22 @@ extension AppModel {
+         return true
+     }
+ 
++    /// Cmd-V in a tab (US-55): files as paths, text as text, and an image by the key with which Claude Code
++    /// takes it from the clipboard itself. Werf does not read the image.
++    func paste(in tab: TermTab) {
++        guard let process = tab.process, let screen = tab.screen else { return }
++        let marksPaste = screen.getTerminal().bracketedPasteMode
++        let files = Clipboard.files()
++        if !files.isEmpty {
++            place(files, in: tab)
++        } else if let text = Clipboard.board.string(forType: .string), !text.isEmpty {
++            process.write(Data(PathText.pasted(text, isMarked: marksPaste).utf8))
++        } else if Clipboard.hasImage {
++            guard tab.kind == .claude || session(in: tab) != nil else { return say("low.imageOnlyClaude") }
++            process.write(Data(PathText.imageKey.utf8))
++        }
++    }
++
+     func copyInstead(_ items: [ItemPath], _ placement: Placement, _ session: String) {
+         Clipboard.write(text: PathText.quoted(items))
+         if let message = placement.message(texts, count: items.count, session: session) { notice(message, about: "placed") }
+diff --git a/Sources/Werf/Resources/texts.json b/Sources/Werf/Resources/texts.json
+index 8f0f20b..d22ed0d 100644
+--- a/Sources/Werf/Resources/texts.json
++++ b/Sources/Werf/Resources/texts.json
+@@ -469,6 +469,7 @@
+   "cmd.split": "Split the Lower Area",
+   "cmd.closeHalf": "Close This Half",
+   "cmd.stayHere": "Stay in This Folder",
++  "cmd.renameTab": "Rename Tab",
+   "cmd.changes": "What Claude Changed…",
+   "cmd.takeBackYes": "Take Back Permission",
+   "menu.terminal": "Terminal",
+@@ -527,6 +528,7 @@
+   "low.nameCopied.one": "{name} has a character that could act as a key press. Nothing is placed: the path is copied.",
+   "low.unsureCopied": "Werf cannot see if {session} is ready. {n} paths are copied.",
+   "low.unsureCopied.one": "Werf cannot see if {session} is ready. The path is copied.",
++  "low.imageOnlyClaude": "An image can be pasted only where Claude runs.",
+   "low.programCopied": "{program} runs here. {n} paths are copied.",
+   "low.programCopied.one": "{program} runs here. The path is copied.",
+   "low.ended": "This session has ended.",
+diff --git a/Sources/Werf/TestDriver.swift b/Sources/Werf/TestDriver.swift
+index 01cb889..968c4a3 100644
+--- a/Sources/Werf/TestDriver.swift
++++ b/Sources/Werf/TestDriver.swift
+@@ -430,7 +430,7 @@ final class TestDriver {
+         }
+         return [
+             "kind": tab.kind.rawValue, "folder": tab.folder.absolute, "follows": follows, "front": isFront,
+-            "program": tab.program ?? NSNull(), "pid": tab.process.map { Int($0.pid) } ?? NSNull(), "state": state ?? NSNull(),
++            "title": app.title(of: tab), "program": tab.program ?? NSNull(), "pid": tab.process.map { Int($0.pid) } ?? NSNull(), "state": state ?? NSNull(),
+             "screen": lines(tab.screen?.visibleText), "text": lines(tab.screen?.lastText(200)),
+         ]
+     }
+diff --git a/Sources/Werf/Views/LowerView.swift b/Sources/Werf/Views/LowerView.swift
+index b219766..bbfbd90 100644
+--- a/Sources/Werf/Views/LowerView.swift
++++ b/Sources/Werf/Views/LowerView.swift
+@@ -77,6 +77,7 @@ final class HalfView: NSView {
+     private var tabs: [LowerTabPress] = []
+     private var pins: [Int: TextPress] = [:]
+     private var closers: [TextPress] = []
++    private var nameField: TabNameField?
+     private let newTab = TextPress()
+     private let split = TextPress()
+     private let changes = TextPress()
+@@ -166,6 +167,8 @@ final class HalfView: NSView {
+             button.toolTip = tab.kind.hasProgram ? ItemName.visible(tab.folder.absolute) : nil
+             button.setAccessibilityIdentifier(id("tab:\(index + 1)"))
+             button.onPress = { [app] in app.showLowerTab(tab, takesKeyboard: true) }
++            button.onDouble = { [app] in app.startRenaming(tab) }
++            button.onMenu = tab.kind.hasProgram ? { [app] _ in Self.menu(of: tab, app) } : nil
+             button.needsDisplay = true
+             tabs.append(button)
+             if tab.kind == .terminal {
+@@ -193,6 +196,7 @@ final class HalfView: NSView {
+         partPool.finish()
+         // The marks of a tab stand on it.
+         for view in Array(pins.values) + closers { addSubview(view) }
++        updateNameField(half)
+         let isSplit = app.lower.halves.count > 1
+         closing.isNamed = isSplit
+         split.icon = isSplit ? .closeHalf : .secondPane
+@@ -212,6 +216,30 @@ final class HalfView: NSView {
+         needsDisplay = true
+     }
+ 
++    private static func menu(of tab: TermTab, _ app: AppModel) -> NSMenu {
++        let menu = NSMenu()
++        menu.add(app.title(.renameTab), "context:cmd.renameTab") { app.startRenaming(tab) }
++        if tab.kind == .terminal {
++            menu.add(app.title(.stayHere), "context:cmd.stayHere") { app.toggleStay(tab) }.state = tab.stays ? .on : .off
++        }
++        return menu
++    }
++
++    /// The field stands on the tab whose name is typed.
++    private func updateNameField(_ half: LowerHalf) {
++        let tab = half.tabs.first(where: \.isRenaming)
++        if nameField?.tab !== tab {
++            nameField?.close()
++            nameField = nil
++        }
++        guard let tab, nameField == nil else { return }
++        let field = TabNameField(tab, app)
++        nameField = field
++        addSubview(field)
++        layout()
++        field.start()
++    }
++
+     private func updateQuiet(_ tab: TermTab?) {
+         let line = tab?.line
+         quiet.isHidden = line == nil
+@@ -282,6 +310,9 @@ final class HalfView: NSView {
+             }
+             tab.room = max(end - x, 0)
+         }
++        if let field = nameField, let index = half?.tabs.firstIndex(where: { $0 === field.tab }), tabs.indices.contains(index) {
++            field.frame = tabs[index].frame.insetBy(dx: 2, dy: 1)
++        }
+         newTab.frame = NSRect(x: Theme.Space.small + CGFloat(tabs.count) * width + 2, y: 5, width: 24, height: line - 7)
+         var y = line + 2
+         if !quiet.isHidden {
+@@ -312,7 +343,7 @@ final class HalfView: NSView {
+ 
+     override func accessibilityChildren() -> [Any]? {
+         let marks = tabs.indices.flatMap { index in [tabs[index], pins[index], closers[index]].compactMap { $0 as NSView? } }
+-        return (marks + [newTab, changes, closing, quiet, continuing, quietClose, content]).filter { !$0.isHidden }
++        return (marks + [nameField].compactMap { $0 } + [newTab, changes, closing, quiet, continuing, quietClose, content]).filter { !$0.isHidden }
+     }
+ 
+     // MARK: Drops
+@@ -354,9 +385,16 @@ final class LowerTabPress: Press {
+     var isFront = false
+     var asks = false
+     var isTarget = false
++    var onDouble: () -> Void = {}
+     /// How much of the tab the title may use.
+     var room: CGFloat = 0
+ 
++    /// The first click showed the tab already.
++    override func mouseUp(with event: NSEvent) {
++        super.mouseUp(with: event)
++        if event.clickCount == 2, bounds.contains(convert(event.locationInWindow, from: nil)) { onDouble() }
++    }
++
+     override func draw(_ dirtyRect: NSRect) {
+         let shape = NSBezierPath(roundedRect: bounds, xRadius: Theme.Radius.row, yRadius: Theme.Radius.row)
+         if isFront || isUnderPointer {
+@@ -379,6 +417,62 @@ final class LowerTabPress: Press {
+     }
+ }
+ 
++/// The name of a tab while it is typed. Return and a click somewhere else keep it, Esc does not.
++final class TabNameField: NSTextField, NSTextFieldDelegate {
++    private(set) weak var tab: TermTab?
++    private let app: AppModel
++    private var isDone = false
++
++    init(_ tab: TermTab, _ app: AppModel) {
++        self.tab = tab
++        self.app = app
++        super.init(frame: .zero)
++        stringValue = app.title(of: tab)
++        font = Theme.body
++        textColor = Theme.text
++        backgroundColor = Theme.control
++        isBordered = false
++        drawsBackground = true
++        focusRingType = .none
++        usesSingleLineMode = true
++        cell?.isScrollable = true
++        delegate = self
++        wantsLayer = true
++        layer?.borderWidth = Theme.Outline.focus
++        layer?.borderColor = Theme.accent.cgColor
++        setAccessibilityIdentifier("lower.rename.field")
++        setAccessibilityLabel(app.texts["rename.field.aria", ["name": app.title(of: tab)]])
++    }
++
++    required init?(coder: NSCoder) { nil }
++
++    func start() {
++        window?.makeFirstResponder(self)
++        currentEditor()?.selectAll(nil)
++    }
++
++    func close() {
++        isDone = true
++        if currentEditor() != nil { window?.makeFirstResponder(nil) }
++        removeFromSuperview()
++        // The program of the tab has the keyboard again.
++        app.mainWindow?.settle()
++    }
++
++    func controlTextDidEndEditing(_ note: Notification) {
++        guard !isDone, let tab else { return }
++        isDone = true
++        app.rename(tab, to: stringValue)
++    }
++
++    func control(_ control: NSControl, textView: NSTextView, doCommandBy selector: Selector) -> Bool {
++        guard selector == #selector(cancelOperation(_:)) else { return false }
++        isDone = true
++        tab?.isRenaming = false
++        return true
++    }
++}
++
+ /// Around a button that has two names, such as "Continue", a part of the quiet line and of the tab.
+ private final class Wrap: NSView {
+     var button: TextPress? {
+diff --git a/Sources/Werf/Views/Menus.swift b/Sources/Werf/Views/Menus.swift
+index ea2b6db..a5f92dd 100644
+--- a/Sources/Werf/Views/Menus.swift
++++ b/Sources/Werf/Views/Menus.swift
+@@ -391,7 +391,7 @@ final class MainMenu: NSObject, NSMenuDelegate {
+     ]
+ 
+     private static let terminal: [[Command]] = [
+-        [.lowerArea], [.newTerminal, .newClaude, .newPreviewTab, .newInfoTab, .newSessionHere, .continueClaude], [.split, .closeHalf, .stayHere], [.openIn],
++        [.lowerArea], [.newTerminal, .newClaude, .newPreviewTab, .newInfoTab, .newSessionHere, .continueClaude], [.split, .closeHalf, .stayHere, .renameTab], [.openIn],
+     ]
+ 
+     init(_ app: AppModel) {
+diff --git a/Sources/Werf/Views/TerminalScreen.swift b/Sources/Werf/Views/TerminalScreen.swift
+index b4c8bdb..b655b7c 100644
+--- a/Sources/Werf/Views/TerminalScreen.swift
++++ b/Sources/Werf/Views/TerminalScreen.swift
+@@ -42,8 +42,7 @@ final class TerminalScreen: TerminalView {
+     override func copy(_ sender: Any) { copyText() }
+ 
+     override func paste(_ sender: Any) {
+-        guard let text = Clipboard.board.string(forType: .string), !text.isEmpty else { return }
+-        owner?.process?.write(Data(PathText.pasted(text, isMarked: getTerminal().bracketedPasteMode).utf8))
++        if let owner { app?.paste(in: owner) }
+     }
+ 
+     override func acceptsFirstMouse(for event: NSEvent?) -> Bool { true }
+diff --git a/Sources/WerfCore/Commands.swift b/Sources/WerfCore/Commands.swift
+index b749574..0a70f26 100644
+--- a/Sources/WerfCore/Commands.swift
++++ b/Sources/WerfCore/Commands.swift
+@@ -90,7 +90,7 @@ public enum Command: String, CaseIterable, Sendable {
+     case hiddenFiles, folderSizes, columns, sortBy, reverseSort
+     case sidebar, sections, placesRow, secondPane, equalPanes, widerPane, narrowerPane, queue
+     // Terminal
+-    case lowerArea, newTerminal, newClaude, split, closeHalf, stayHere
++    case lowerArea, newTerminal, newClaude, split, closeHalf, stayHere, renameTab
+     case continueClaude = "continue"
+     case newSessionHere
+     // The boat
+diff --git a/Sources/WerfCore/LowerArea.swift b/Sources/WerfCore/LowerArea.swift
+index 12d3526..368731e 100644
+--- a/Sources/WerfCore/LowerArea.swift
++++ b/Sources/WerfCore/LowerArea.swift
+@@ -15,15 +15,29 @@ public struct LowerTab: Equatable, Sendable, Identifiable {
+     public var stays: Bool
+     /// The latest conversation of a Claude tab, for "Continue".
+     public var conversation: String?
++    /// The user's own name for it (US-54).
++    public var name: String?
++    /// What Claude Code called the session the last time that it ran here.
++    public var sessionName: String?
+ 
+     public init(
+-        id: String = UUID().uuidString.lowercased(), kind: Kind, folder: ItemPath = .root, stays: Bool = false, conversation: String? = nil
++        id: String = UUID().uuidString.lowercased(), kind: Kind, folder: ItemPath = .root, stays: Bool = false, conversation: String? = nil,
++        name: String? = nil, sessionName: String? = nil
+     ) {
+         self.id = id
+         self.kind = kind
+         self.folder = folder
+         self.stays = stays
+         self.conversation = conversation
++        self.name = name
++        self.sessionName = sessionName
++    }
++
++    /// A typed name as it is kept: one line, without spaces around it. Nothing gives the tab its automatic name back.
++    public static func cleaned(_ typed: String) -> String? {
++        let line = typed.components(separatedBy: .controlCharacters.union(.newlines)).joined(separator: " ")
++        let name = String(line.trimmingCharacters(in: .whitespaces).prefix(80)).trimmingCharacters(in: .whitespaces)
++        return name.isEmpty ? nil : ItemName.visible(name)
+     }
+ }
+ 
+@@ -94,7 +108,8 @@ public struct LowerArea: Equatable, Sendable {
+                     let folder = kind.hasProgram ? tab["folder"]?.text.flatMap(ItemPath.init(absolute:)) : .root
+                 else { return nil }
+                 let read = LowerTab(
+-                    id: tab.id, kind: kind, folder: folder, stays: tab["stays"]?.bool ?? false, conversation: tab["conversation"]?.text)
++                    id: tab.id, kind: kind, folder: folder, stays: tab["stays"]?.bool ?? false, conversation: tab["conversation"]?.text,
++                    name: tab["name"]?.text.flatMap(LowerTab.cleaned), sessionName: tab["sessionName"]?.text.flatMap(LowerTab.cleaned))
+                 return (read, tab["front"]?.bool ?? false)
+             }
+             return Half(tabs: read.map(\.0), front: read.firstIndex { $0.1 } ?? 0)
+@@ -117,6 +132,8 @@ public struct LowerArea: Equatable, Sendable {
+                 entry["stays"] = .bool(tab.stays)
+                 entry["front"] = .bool(order == half.front)
+                 entry["conversation"] = tab.conversation.map { .string($0) }
++                entry["name"] = tab.name.map { .string($0) }
++                entry["sessionName"] = tab.sessionName.map { .string($0) }
+                 document.set(entry, now: now)
+                 kept.insert(tab.id)
+             }
+diff --git a/Sources/WerfCore/PathPlacing.swift b/Sources/WerfCore/PathPlacing.swift
+index 551b19d..44d3749 100644
+--- a/Sources/WerfCore/PathPlacing.swift
++++ b/Sources/WerfCore/PathPlacing.swift
+@@ -29,6 +29,9 @@ public enum PathText {
+         return isMarked ? markedPaste(lines) : harmless(lines)
+     }
+ 
++    /// Ctrl-V. Claude Code then takes the image from the clipboard itself; nothing is sent.
++    public static let imageKey = "\u{16}"
++
+     /// Without control characters, for those act as keys (NAT-18). Tabs and line ends stay.
+     private static func harmless(_ text: String) -> String {
+         var kept = String.UnicodeScalarView()
+diff --git a/Tests/WerfCoreTests/LowerTests.swift b/Tests/WerfCoreTests/LowerTests.swift
+index 8bf11fc..07c6822 100644
+--- a/Tests/WerfCoreTests/LowerTests.swift
++++ b/Tests/WerfCoreTests/LowerTests.swift
+@@ -112,6 +112,27 @@ struct LowerAreaTests {
+         #expect(!area.isShown)
+     }
+ 
++    @Test("US-54/AC3: the own name and the last session name of a tab come back, and go when they are taken away")
++    func names() {
++        var file = DataDocument(.window)
++        var area = LowerArea()
++        area.isShown = true
++        area.halves = [.init(tabs: [LowerTab(id: "1", kind: .claude, folder: path("a"), name: "Kade", sessionName: "Status"), LowerTab(id: "2", kind: .terminal, folder: path("b"))])]
++        area.write(to: &file, now: now)
++        var back = LowerArea()
++        back.read(file)
++        #expect(back.halves[0].tabs.map(\.name) == ["Kade", nil] && back.halves[0].tabs.map(\.sessionName) == ["Status", nil])
++        back.halves[0].tabs[0].name = nil
++        back.write(to: &file, now: now)
++        area.read(file)
++        #expect(area.halves[0].tabs[0].name == nil && area.halves[0].tabs[0].sessionName == "Status")
++    }
++
++    @Test("US-54/AC4, AC7: a name is one line without control characters, and spaces alone are no name", arguments: [
++        ("  Kade ", "Kade"), ("", nil), (" \t\n", nil), ("a\nb", "a b"), ("a\u{1B}b", "a b"), (String(repeating: "x", count: 90), String(repeating: "x", count: 80)),
++    ] as [(String, String?)])
++    func cleaned(_ typed: String, _ name: String?) { #expect(LowerTab.cleaned(typed) == name) }
++
+     @Test("Odd values in the file")
+     func odd() {
+         var area = LowerArea()
+diff --git a/Tests/app/lower.py b/Tests/app/lower.py
+index 53dcade..4033ce1 100644
+--- a/Tests/app/lower.py
++++ b/Tests/app/lower.py
+@@ -1,6 +1,6 @@
+ """US-16 and US-17: terminals and Claude in the lower area."""
+-import os, time
+-from werf import Werf, Failed, equal, until
++import json, os, subprocess, time
++from werf import IS_STAGE, Werf, Failed, equal, until
+ from claude import Claude, Session
+ 
+ 
+@@ -343,3 +343,124 @@ def us17_not_installed():
+         w.key("cmd+opt+j")
+         w.says("low.noClaudeCode")
+         equal(lower(w)["shown"], False)
++
++
++def clip(w, script):
++    """Fills the clipboard of the stage, never that of the Mac."""
++    if not IS_STAGE:
++        raise Failed("only on the stage: elsewhere this would use the clipboard of the Mac")
++    code = f'''ObjC.import("AppKit"); const b = $.NSPasteboard.pasteboardWithName("werf-stage-{w.app.pid}"); b.clearContents; {script}; b.types.count'''
++    done = subprocess.run(["osascript", "-l", "JavaScript", "-e", code], capture_output=True, text=True)
++    assert done.returncode == 0 and int(done.stdout) > 0, done.stderr or "nothing on the clipboard"
++
++
++IMAGE = '''const i = $.NSImage.imageNamed("NSFolder"); b.setDataForType(i.TIFFRepresentation, "public.tiff")'''
++
++
++def files(*paths):
++    return "b.writeObjects($(" + json.dumps([str(p) for p in paths]) + ".map(p => $.NSURL.fileURLWithPath(p))))"
++
++
++def titles(w):
++    return [t.get("title") for t in tabs(w)]
++
++
++def rename(w, name, tab=1):
++    w.do(f'double "lower:left:tab:{tab}"', 'wait "lower.rename.field"', "key cmd+a", "key delete")
++    if name:
++        w.do(f"type {name}")
++
++
++def us54_rename_a_tab():
++    with Claude({"A/a.txt": ""}) as w:
++        s = w.claude()
++        until(lambda: tabs(w)[0]["state"] == "turn", "not its turn")
++        equal(titles(w), ["Claude: Home"])
++        s.status("idle", name="Status of the project")  # AC1
++        until(lambda: titles(w) == ["Status of the project"], "no session name")
++        before = s.typed
++        rename(w, "Kade")  # AC2
++        w.key("return")
++        until(lambda: titles(w) == ["Kade"], f"not renamed: {titles(w)}")
++        w.missing("lower.rename.field")
++        s.status("idle", name="Another name")
++        time.sleep(1)
++        equal(titles(w), ["Kade"])
++        equal(s.typed, before)
++        w.do("type x")  # the session has the keyboard again
++        until(lambda: s.typed == before + "x", f"no keyboard: {s.typed!r}")
++        rename(w, "Wrong")  # AC5
++        w.key("esc")
++        w.missing("lower.rename.field")
++        equal(titles(w), ["Kade"])
++        w.quit()  # AC3
++        w.start()
++        equal(titles(w), ["Kade"])
++        rename(w, "")  # AC4
++        w.key("return")
++        until(lambda: titles(w) == ["Another name"], f"not automatic: {titles(w)}")
++
++
++def us54_other_ways():
++    with Werf({"A/a.txt": ""}) as w:
++        w.key("cmd+j")
++        shell(w)
++        only_terminal(w)
++        rename(w, "Server")  # a click somewhere else keeps the name
++        w.do('click "left:row:A"')
++        until(lambda: titles(w) == ["Server"], f"not renamed: {titles(w)}")
++        w.do('double "left:row:A"')
++        pwd(w, w.path("A"))
++        equal(titles(w), ["Server"])
++        # AC6: from the right-click menu.
++        w.do('menu "lower:left:tab:1"', 'press "context:cmd.renameTab"', 'wait "lower.rename.field"')
++        w.key("return")
++        w.missing("lower.rename.field")
++        equal(titles(w), ["Server"])
++        # From the keyboard alone, with the one bar.
++        w.do('click "lower:left:content"')
++        w.key("cmd+k")
++        w.do('type ">Rename Tab"', 'expect "bar.line:1" "Rename Tab"')
++        w.key("return")
++        w.do('wait "lower.rename.field"')
++        w.key("esc")
++
++
++def us55_paste_in_claude():
++    with Claude({"A/a b.txt": "", "A/c.png": ""}) as w:
++        s = w.claude()
++        until(lambda: tabs(w)[0]["state"] == "turn", "not its turn")
++        w.do('click "lower:left:content"')
++        clip(w, IMAGE)  # AC1
++        w.key("cmd+v")
++        until(lambda: s.typed == "\x16", f"no image key: {s.typed!r}")
++        clip(w, files(w.path("A/a b.txt"), w.path("A/c.png")))  # AC2
++        w.key("cmd+v")
++        until(lambda: "c.png'" in s.typed, f"no paths: {s.typed!r}")
++        assert s.typed.startswith("\x16\x1b[200~'") and str(w.path("A/a b.txt")) in s.typed and "\r" not in s.typed, s.typed
++        before = s.typed
++        clip(w, '''b.setStringForType("plain words", "public.utf8-plain-text"); const i = $.NSImage.imageNamed("NSFolder"); b.setDataForType(i.TIFFRepresentation, "public.tiff")''')
++        w.key("cmd+v")  # AC3: text goes before a picture of it
++        until(lambda: s.typed == before + "\x1b[200~plain words\x1b[201~", f"no text: {s.typed!r}")
++        before = s.typed
++        s.status("waiting", waitingFor="permission prompt")  # AC4
++        until(lambda: tabs(w)[0]["state"] == "asks", "does not ask")
++        clip(w, files(w.path("A/a b.txt")))
++        w.key("cmd+v")
++        w.says("low.asksCopied.one")
++        equal(s.typed, before)
++
++
++def us55_paste_in_a_terminal():
++    with Werf({"A/a b.txt": ""}) as w:
++        w.key("cmd+j")
++        shell(w)
++        w.do('click "lower:left:content"')
++        before = screen(w)
++        clip(w, IMAGE)  # AC5
++        w.key("cmd+v")
++        w.says("low.imageOnlyClaude")
++        equal(screen(w), before)
++        clip(w, files(w.path("A/a b.txt")))  # AC2
++        w.key("cmd+v")
++        until(lambda: "a b.txt'" in screen(w).replace("\n", ""), "no path")
