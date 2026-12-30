@@ -1,0 +1,706 @@
+--- a/features/specified/US-24.feature
++++ b/features/specified/US-24.feature
+@@ -8,16 +8,16 @@
+   @ui
+   @AC_US-24_AC1 @main @WRF-R61
+   Scenario: US-24 AC1 (main)
+-    Given the preview area is hidden
+-    When the user clicks its button in the toolbar
+-    Then the preview area opens on the right, and the button shows that it is on
++    Given the lower area is hidden, and a photo is selected
++    When the user presses Shift-Cmd-P
++    Then the lower area opens with a preview of that photo, and nothing opens next to the panes
+ 
+   @ui
+   @AC_US-24_AC2 @main @WRF-R61
+   Scenario: US-24 AC2 (main)
+     Given the preview area is open
+-    When the user clicks its button, quits Werf and opens it again
+-    Then the area is hidden, and the button shows that it is off
++    When the user hides the lower area, quits Werf and opens it again
++    Then there is no preview in the window
+ 
+   @ui
+   @AC_US-24_AC3 @main @WRF-R11 @FLOW.04
+@@ -51,7 +51,7 @@
+   @ui
+   @AC_US-24_AC7 @main @WRF-R11 @WRF-R61
+   Scenario: US-24 AC7 (main)
+-    Given the preview area and the Preview tab are both open
++    Given Preview and Info stand next to each other in the lower area
+     When the user selects another file
+     Then both show that file
+ 
+@@ -87,8 +87,8 @@
+   @AC_US-24_AC12 @main @WRF-R92 @FLOW.02
+   Scenario: US-24 AC12 (main)
+     Given the preview area is open
+-    When the user drags its edge and starts Werf again
+-    Then the area has the new width, and neither pane is narrower than 280 points
++    When the user drags the edge at its left and starts Werf again
++    Then the preview has the new width
+ 
+   @ui
+   @AC_US-24_AC13 @main @WRF-R61
+--- a/features/steps/zz_ui_run3_w1.py
++++ b/features/steps/zz_ui_run3_w1.py
+@@ -1157,16 +1157,16 @@
+     x.key("return")
+     x.wait_state(lambda s: s["panes"]["left"].get("group") == "kind", "arranged by kind")
+     done["arrange"] = True
+-    # the preview area, and in it the filmstrip: two areas after the left pane
++    # the preview area, and in it the filmstrip: three areas after the left pane
+     x.key("shift+cmd+p")
+     x.wait_state(lambda s: (s.get("preview") or {}).get("area"), "the preview area is shown")
+     done["preview"] = True
+     before = x.state()["preview"]["path"]
+-    to_area(x, forward=2)
++    to_area(x, forward=3)
+     x.key("right")
+     x.wait_state(lambda s: s["preview"]["path"] != before, "Right goes through the filmstrip")
+     done["filmstrip"] = True
+-    to_area(x, back=2)
++    to_area(x, back=3)
+     # the Info tab: Cmd-I, then the keyboard goes there and Enter copies a value
+     x.key("cmd+i")
+     x.wait_state(lambda s: (s.get("info") or {}).get("path"), "the Info tab shows the file")
+--- a/features/steps/zz_ui_run3_w3.py
++++ b/features/steps/zz_ui_run3_w3.py
+@@ -609,7 +609,7 @@
+ def us18_4b(context):
+     x = context.ui
+     if "US-27" in context.scenario.feature.tags:  # AC4: the download button in the preview
+-        x.press(x.get(ident="preview:look.download"))
++        x.press(x.get(ident="lower:right:preview:look.download"))
+         return
+     x.click(session_row(x, context.session_name)[1])
+ 
+--- a/features/steps/zz_ui_run4_a.py
++++ b/features/steps/zz_ui_run4_a.py
+@@ -22,27 +22,32 @@
+ 
+ 
+ # ---------------------------------------------------------------- the area and its button
+-@app_step("the preview area is hidden")
++@app_step("the lower area is hidden, and a photo is selected")
+ def s1(context):
+     x = context.ui
+     x.show(left=x.path("home/Documents"))
+-    assert not a.pv(x).get("area"), "the area is already open at the first start"
+-    assert not x.all(ident="preview")
+-    assert a.button_on(x) == "off"
++    x.write("home/Documents/photo.png", a.png(2000, 1500))
++    x.row("left", "photo.png")
++    x.click_row("left", "photo.png")
++    assert not a.pv(x).get("area"), "a preview is already in view at the first start"
++    assert not x.all(ident="lower:right:preview")
++    assert not x.all(ident="toolbar:tool.preview"), "the old button is still in the toolbar"
++    context.panes = [x.pane(s)["width"] for s in ("left", "right")]
+ 
+ 
+-@app_step("the user clicks its button in the toolbar")
++@app_step("the user presses Shift-Cmd-P")
+ def s2(context):
+-    x = context.ui
+-    x.click(x.get(ident="toolbar:tool.preview"))
++    context.ui.key("cmd+shift+p")
+ 
+ 
+-@app_step("the preview area opens on the right, and the button shows that it is on")
++@app_step("the lower area opens with a preview of that photo, and nothing opens next to the panes")
+ def s3(context):
+     x = context.ui
+-    area = x.get(ident="preview")
+-    assert x.frame(area)[0] > x.frame(x.get(ident="right:list"))[0], "the area is not on the right"
+-    eventually(lambda: a.button_on(x) == "on", "the button shows on")
++    area = x.get(ident="lower:right:preview")
++    a.wait_pv(x, "photo.png")
++    pane = x.frame(x.get(ident="right:list"))
++    assert x.frame(area)[1] >= pane[1] + pane[3] - 1, "the preview is not below the panes"
++    assert [x.pane(s)["width"] for s in ("left", "right")] == context.panes, "the panes changed"
+ 
+ 
+ @app_step("the preview area is open")
+@@ -58,25 +63,23 @@
+     x = context.ui
+     x.alive()
+     eventually(lambda: a.pv(x).get("area"), "the preview area is open after the restart")
+-    x.get(ident="preview")
+-    eventually(lambda: a.button_on(x) == "on", "the button shows on")
++    x.get(ident="lower:right:preview")
+ 
+ 
+-@app_step("the user clicks its button, quits Werf and opens it again")
++@app_step("the user hides the lower area, quits Werf and opens it again")
+ def s5(context):
+     x = context.ui
+-    x.click(x.get(ident="toolbar:tool.preview"))
+-    x.gone(ident="preview")
++    x.key("cmd+j")
++    x.gone(ident="lower:right:preview")
+     x.restart()
+ 
+ 
+-@app_step("the area is hidden, and the button shows that it is off")
++@app_step("there is no preview in the window")
+ def s6(context):
+     x = context.ui
+     time.sleep(1)
+-    assert not x.all(ident="preview")
++    assert not x.all(ident="lower:right:preview")
+     assert not a.pv(x).get("area")
+-    assert a.button_on(x) == "off"
+ 
+ 
+ @app_step("the user selects a photo in the active pane")
+@@ -91,8 +94,8 @@
+ def s8(context):
+     x = context.ui
+     assert a.wait_pv(x, "photo.png")["shows"] == "picture"
+-    _, _, aw, ah = x.frame(x.get(ident="preview"))
+-    _, _, cw, ch = x.frame(x.get(ident="preview.content"))
++    _, _, aw, ah = x.frame(x.get(ident="lower:right:preview"))
++    _, _, cw, ch = x.frame(x.get(ident="lower:right:preview.content"))
+     # the photo (4 to 3) is larger than the area: it fills the width or the height
+     drawn = min(cw, ch * 4 / 3)
+     assert drawn >= aw * 0.85 or ch >= ah * 0.6, f"area {aw}x{ah}, picture {cw}x{ch}"
+@@ -167,13 +170,12 @@
+     x.get(ident="lower:right:tab:2")
+ 
+ 
+-@app_step("the preview area and the Preview tab are both open")
++@app_step("Preview and Info stand next to each other in the lower area")
+ def s17(context):
+     a.folder(context, {"one.txt": "first words", "two.txt": "second words"})
+     x = context.ui
+     a.pick(x, "one.txt")
+-    x.key("cmd+j")
+-    eventually(lambda: any(t["kind"] == "preview" for h in _halves(x) for t in h["tabs"]), "the Preview tab")
++    eventually(lambda: [t["kind"] for h in _halves(x)[1:] for t in h["tabs"] if t["front"]] == ["preview", "info"], "both in view")
+     x.make_active("left")
+     a.pick(x, "one.txt")
+ 
+@@ -193,6 +195,7 @@
+         assert str(t.get("path")).endswith("/two.txt"), t
+         return True
+     eventually(tab, "the Preview tab shows two.txt")
++    eventually(lambda: str(x.state()["info"].get("path")).endswith("/two.txt"), "Info shows two.txt")
+ 
+ 
+ @app_step("the user used the lower area in the version before this one, with a terminal in one half")
+@@ -275,8 +278,8 @@
+     want = [f"img{i:02d}.png" for i in range(1, 7)]
+     eventually(lambda: _film(x).get("names") == want and _film(x).get("marked") == "img03.png",
+                "a filmstrip of the 6 images with img03 marked")
+-    thumbs = [x.get(ident=f"preview.film:{n}") for n in want]
+-    cx, cy, cw, ch = x.frame(x.get(ident="preview.content"))
++    thumbs = [x.get(ident=f"lower:right:preview.film:{n}") for n in want]
++    cx, cy, cw, ch = x.frame(x.get(ident="lower:right:preview.content"))
+     assert all(x.frame(t)[1] >= cy + ch - 2 for t in thumbs), "the strip is not under the photo"
+ 
+ 
+@@ -285,13 +288,13 @@
+     x = context.ui
+     a.folder(context, _images(6, 1))
+     a.pick(x, "img02.png")
+-    x.get(ident="preview.film:img05.png")
++    x.get(ident="lower:right:preview.film:img05.png")
+ 
+ 
+ @app_step("the user clicks another thumbnail in it")
+ def s27(context):
+     x = context.ui
+-    x.click(x.get(ident="preview.film:img05.png"))
++    x.click(x.get(ident="lower:right:preview.film:img05.png"))
+ 
+ 
+ @app_step("that file is selected in the pane, and the preview shows it")
+@@ -320,7 +323,7 @@
+         x.go("left", x.path(f"home/{folder}"))
+         a.pick(x, "img02.png")
+         time.sleep(1.5)
+-        context.strips.append((folder, a.pv(x).get("filmstrip"), len(x.all(prefix="preview.film:"))))
++        context.strips.append((folder, a.pv(x).get("filmstrip"), len(x.all(prefix="lower:right:preview.film:"))))
+ 
+ 
+ @app_step("there is no filmstrip")
+@@ -355,31 +358,29 @@
+     p = a.wait_pv(x, "odd.zzqx")
+     x.says(T("look.none"))
+     assert p["shows"] in ("none", "facts"), p
+-    words = " ".join(x.texts_of(x.get(ident="preview")))
++    words = " ".join(x.texts_of(x.get(ident="lower:right:preview")))
+     assert "odd.zzqx" in words and "KB" in words, words
+     assert "Today" in words or "2026" in words, words
+-    x.get(ident="preview.content")
++    x.get(ident="lower:right:preview.content")
+ 
+ 
+-@app_step("the user drags its edge and starts Werf again")
++@app_step("the user drags the edge at its left and starts Werf again")
+ def s35(context):
+     x = context.ui
+     before = a.pv(x)["width"]
+-    ex, ey, ew, eh = x.frame(x.get(ident="preview.edge"))
++    ex, ey, ew, eh = x.frame(x.get(ident="lower.divider"))
+     x.drag((ex + ew / 2, ey + eh / 2), (ex + ew / 2 - 120, ey + eh / 2))
+     context.width = eventually(lambda: a.pv(x)["width"] if a.pv(x)["width"] > before + 40 else None,
+                                f"the area is wider than {before}")
+     x.restart()
+ 
+ 
+-@app_step("the area has the new width, and neither pane is narrower than 280 points")
++@app_step("the preview has the new width")
+ def s36(context):
+     x = context.ui
+ 
+     def check():
+         assert abs(a.pv(x)["width"] - context.width) <= 2, f"{a.pv(x)['width']} and was {context.width}"
+-        panes = x.state()["panes"]
+-        assert panes["left"]["width"] >= 279 and panes["right"]["width"] >= 279, panes
+         return True
+     eventually(check, "the new width")
+ 
+@@ -439,7 +440,7 @@
+         p = a.pick(x, name)
+         time.sleep(1.0)
+         p = a.pv(x)
+-        words = x.texts_of(x.get(ident="preview"))
++        words = x.texts_of(x.get(ident="lower:right:preview"))
+         x.key("space")
+         q = a.wait_pv(x, name, get=a.ql)
+         time.sleep(1.0)
+@@ -647,12 +648,12 @@
+ @app_step("the user looks at the preview")
+ def s60(context):
+     x = context.ui
+-    x.get(ident="preview")
++    x.get(ident="lower:right:preview")
+     time.sleep(0.7)
+     if context.scenario.name.startswith("US-24 AC23"):
+         x.click_row("left", "Box")
+         a.wait_pv(x, "Box")
+-        context.folder_view = a.pv(x), x.texts_of(x.get(ident="preview"))
++        context.folder_view = a.pv(x), x.texts_of(x.get(ident="lower:right:preview"))
+         x.click_row("left", "Box", mods=("cmd",))
+         x.wait_selected("left", [])
+ 
+@@ -697,7 +698,7 @@
+     for name in ("bad.jpg", "bad.pdf"):
+         a.pick(x, name)
+         time.sleep(1.5)
+-        context.bad[name] = a.pv(x), x.texts_of(x.get(ident="preview"))
++        context.bad[name] = a.pv(x), x.texts_of(x.get(ident="lower:right:preview"))
+ 
+ 
+ @app_step("the preview says that it cannot show them, and Werf goes on working")
+@@ -744,7 +745,7 @@
+     for name in names:
+         a.pick(x, name)
+         time.sleep(1.5)
+-        context.each[name] = a.pv(x), x.texts_of(x.get(ident="preview"))
++        context.each[name] = a.pv(x), x.texts_of(x.get(ident="lower:right:preview"))
+ 
+ 
+ @app_step("its keywords, texts and comments have different colours")
+@@ -755,7 +756,7 @@
+ 
+ 
+ def _plain_button(x):
+-    return x.get(ident="preview:look.plain")
++    return x.get(ident="lower:right:preview:look.plain")
+ 
+ 
+ @app_step("a Markdown file is shown as a page in the preview")
+@@ -769,7 +770,7 @@
+     x = context.ui
+     b = _plain_button(x)
+     assert T("look.plain") in b.names, b.names
+-    assert x.frame(b)[1] < x.frame(x.get(ident="preview.content"))[1], "the button is not above the page"
++    assert x.frame(b)[1] < x.frame(x.get(ident="lower:right:preview.content"))[1], "the button is not above the page"
+     x.click(b)
+ 
+ 
+@@ -830,7 +831,7 @@
+     x = context.ui
+     time.sleep(0.7)
+     assert not [l for l in x.seen() if l.get("seen") in ("openedUrl", "opened", "started")], "opened before the click"
+-    a.click_text(x, "preview.content", "the far page" if "AC6" in context.scenario.name else "the tool")
++    a.click_text(x, "lower:right:preview.content", "the far page" if "AC6" in context.scenario.name else "the tool")
+ 
+ 
+ @app_step("the browser opens that page; nothing opened before the click")
+@@ -861,7 +862,7 @@
+     a.folder(context, {"copy.txt": "copy these words"})
+     a.pick(x, "copy.txt")
+     subprocess_clear()
+-    x.click(x.get(ident="preview.content"))
++    x.click(x.get(ident="lower:right:preview.content"))
+     x.key("cmd+a")
+ 
+ 
+--- a/features/steps/zz_ui_run4_c.py
++++ b/features/steps/zz_ui_run4_c.py
+@@ -776,7 +776,7 @@
+ def named(x, where, bad):
+     bad += [f"{where}: {b}" for b in x.app.unlabelled_controls()]
+     for n in x.walk():
+-        if n.role in CONTROLS and n.ident.startswith(("preview", "info", "left:view", "left:arrange",
++        if n.role in CONTROLS and n.ident.startswith(("lower:right:preview", "info", "left:view", "left:arrange",
+                                                       "left:iconSize", "tags", "settings:")):
+             names = [t for t in n.names if t != n.ident]
+             if not names or all(t.lower() in GENERIC for t in names):
+@@ -793,8 +793,8 @@
+     x.key("cmd+2")          # a folder of pictures opens as icons the first time
+     x.click_row("left", "pic0.png")
+     x.key("shift+cmd+p")
+-    x.get(ident="preview")
+-    x.get(ident="preview.film:pic1.png")
++    x.get(ident="lower:right:preview")
++    x.get(ident="lower:right:preview.film:pic1.png")
+     named(x, "preview and filmstrip", bad)
+     x.click_row("left", "pic0.png")
+     x.key("cmd+i")
+@@ -898,7 +898,7 @@
+     x.show(left=x.path("home/qzfolder"))
+     x.key("shift+cmd+p")
+     x.click_row("left", name)
+-    x.get(ident="preview")
++    x.get(ident="lower:right:preview")
+     eventually(lambda: x.state()["preview"].get("path") and x.state()["preview"].get("shows") in ("cannot", "none"),
+                f"the preview fails: {x.state()['preview']}", 8)
+     context.private = ["qzodd", "qzfolder", "quill", "ünï", str(x.root), x.root.name]
+@@ -960,7 +960,7 @@
+ @app_step("the user closes the preview area")
+ def s8w(context):
+     x = context.ui
+-    x.key("shift+cmd+p")
++    x.key("cmd+j")
+     x.wait_state(lambda s: not (s.get("preview") or {}).get("area"), "the preview area is closed")
+ 
+ 
+--- a/features/steps/zz_ui_run4_d.py
++++ b/features/steps/zz_ui_run4_d.py
+@@ -60,7 +60,7 @@
+ 
+ 
+ def preview_texts(x):
+-    return " | ".join(t for n in x.all(ident="preview") for t in x.texts_of(n))
++    return " | ".join(t for n in x.all(ident="lower:right:preview") for t in x.texts_of(n))
+ 
+ 
+ def preview_shows(x, part, timeout=5):
+@@ -155,7 +155,7 @@
+ @app_step("the preview shows name, size and date and a button to download it; nothing is downloaded before a click")
+ def c3_then(context):
+     x = context.ui
+-    x.get(ident="preview:look.download")
++    x.get(ident="lower:right:preview:look.download")
+     eventually(lambda: re.search(T("look.download", size="50") .replace(" 50", r" 50([.,]0)?\s*MB"),
+                                  preview_texts(x)) or (_ for _ in ()).throw(AssertionError(preview_texts(x)[:400])),
+                "the button names the size")
+@@ -171,7 +171,7 @@
+     x = context.ui
+     c3_given(context)
+     pick_file(x, "big.txt")
+-    x.get(ident="preview:look.download")
++    x.get(ident="lower:right:preview:look.download")
+     assert not x.seen("download")
+     # the shared step "the user clicks it" (run 3) also looks at these two
+     context.plan_from, context.plan_to = x.path("home/Cloud/big.txt"), x.path("home/never")
+@@ -199,7 +199,7 @@
+             x.key("down")
+             x.wait_selected("left", [name])
+         wait_download(x, name)
+-    assert not x.all(ident="preview:look.askMore.yes"), "asked before 100 MB were downloaded"
++    assert not x.all(ident="lower:right:preview:look.askMore.yes"), "asked before 100 MB were downloaded"
+ 
+ 
+ def stay_on(x, name):
+@@ -221,15 +221,15 @@
+ @app_step("Werf asks once if it may go on; after a no it downloads nothing more for previews in that folder")
+ def c5_then(context):
+     x = context.ui
+-    x.get(ident="preview:look.askMore.yes")
++    x.get(ident="lower:right:preview:look.askMore.yes")
+     preview_shows(x, fixed("look.askMore"))
+     assert not downloads(x, "g.txt"), "downloaded without the answer"
+-    x.press(x.get(ident="preview:look.askMore.no"))
+-    x.gone(ident="preview:look.askMore.yes")
++    x.press(x.get(ident="lower:right:preview:look.askMore.no"))
++    x.gone(ident="lower:right:preview:look.askMore.yes")
+     for name in ("h.txt", "i.txt"):
+         stay_on(x, name)
+         time.sleep(LIMIT_WAIT)
+-        assert not x.all(ident="preview:look.askMore.yes"), f"asked again at {name}"
++        assert not x.all(ident="lower:right:preview:look.askMore.yes"), f"asked again at {name}"
+         assert not downloads(x, name) and not downloads(x, "g.txt"), x.seen("download")[-3:]
+     online_mark(x, "h.txt")
+ 
+@@ -239,7 +239,7 @@
+     x = context.ui
+     hundred_mb(context)
+     stay_on(x, "g.txt")
+-    x.press(x.get(ident="preview:look.askMore.yes"))
++    x.press(x.get(ident="lower:right:preview:look.askMore.yes"))
+     wait_download(x, "g.txt")
+ 
+ 
+@@ -249,9 +249,9 @@
+     context.asked = []
+     for name in ("h.txt", "i.txt"):
+         stay_on(x, name)
+-        eventually(lambda: downloads(x, name, "done") or x.all(ident="preview:look.askMore.yes"),
++        eventually(lambda: downloads(x, name, "done") or x.all(ident="lower:right:preview:look.askMore.yes"),
+                    f"{name} is downloaded or a question comes")
+-        context.asked += [name] if x.all(ident="preview:look.askMore.yes") else []
++        context.asked += [name] if x.all(ident="lower:right:preview:look.askMore.yes") else []
+     x.quit()
+ 
+ 
+@@ -310,7 +310,7 @@
+ @app_step("the button is there, and nothing is downloaded")
+ def c8_then(context):
+     x = context.ui
+-    x.get(ident="preview:look.download")
++    x.get(ident="lower:right:preview:look.download")
+     no_download(x)
+     online_mark(x, "two.txt")
+ 
+--- a/features/steps/zz_ui_run4_e.py
++++ b/features/steps/zz_ui_run4_e.py
+@@ -113,14 +113,14 @@
+     x.key("cmd+c")
+     x.click_row("left", "a.txt")
+     eventually(lambda: str(u4.preview(x).get("path", "")).endswith("a.txt"), "the preview shows a.txt")
+-    x.click(x.get(ident="preview.content"))
+-    eventually(lambda: u4.focused_in(x, "preview"), "the keyboard is in the preview")
++    x.click(x.get(ident="lower:right:preview.content"))
++    eventually(lambda: u4.focused_in(x, "lower:right:preview"), "the keyboard is in the preview")
+     context.snap = snapshot(context)
+ 
+ 
+ def press_in_preview(context, combo):
+     x = context.ui
+-    assert u4.focused_in(x, "preview"), "the keyboard is not in the preview"
++    assert u4.focused_in(x, "lower:right:preview"), "the keyboard is not in the preview"
+     x.key(combo)
+     time.sleep(1.2)
+ 
+@@ -145,7 +145,7 @@
+     assert not boat, f"put on the boat: {boat}"
+     assert not x.all(ident="ghost.go"), "a plan of a copy or move is shown"
+     assert not x.all(ident="dialog"), f"a dialog is shown: {u4.dialog_text(x)}"
+-    assert u4.focused_in(x, "preview"), "the keyboard left the preview"
++    assert u4.focused_in(x, "lower:right:preview"), "the keyboard left the preview"
+ 
+ 
+ # ------------------------------------------------------------------ no Trash
+@@ -755,7 +755,7 @@
+     x.show(left=x.path("home/Documents"))
+     u4.open_preview(x)
+     x.click_row("left", "a.md")
+-    x.get(ident="preview.content")
++    x.get(ident="lower:right:preview.content")
+ 
+ 
+ @app_step('the phase 3 view "filmstrip" is open')
+@@ -764,7 +764,7 @@
+     folder_of_pictures(x)
+     u4.open_preview(x)
+     u4.click_item(x, "left", "p1.png")
+-    eventually(lambda: x.all(prefix="preview.film:"), "the filmstrip is shown", 8)
++    eventually(lambda: x.all(prefix="lower:right:preview.film:"), "the filmstrip is shown", 8)
+ 
+ 
+ @app_step('the phase 3 view "Info tab" is open')
+--- a/features/steps/zz_ui_run5_w3.py
++++ b/features/steps/zz_ui_run5_w3.py
+@@ -122,7 +122,7 @@
+     context.area = ui4_a.wait_pv(x, "beach.png", 8)
+     eventually(lambda: ui4_a.pv(x).get("shows") in ("picture", "quickLook"), "the preview shows the picture")
+     context.area = ui4_a.pv(x)
+-    x.key("cmd+shift+p")
++    x.key("cmd+j")
+     eventually(lambda: not ui4_a.pv(x).get("area"), "the preview area is closed")
+     x.click_row("left", "beach.png")
+     x.key("space")
+--- a/features/steps/zz_ui_run6_safety.py
++++ b/features/steps/zz_ui_run6_safety.py
+@@ -735,7 +735,7 @@
+ def f9w(context):
+     x = context.ui
+     x.key("cmd+shift+p")
+-    x.get(ident="preview")
++    x.get(ident="lower:right:preview")
+     x.click_row("left", "notes.txt")
+     x.key("space")
+     time.sleep(1.0)
+--- a/features/steps/zz_ui_run6_views.py
++++ b/features/steps/zz_ui_run6_views.py
+@@ -291,7 +291,7 @@
+ 
+ 
+ def shown_by_plugin(x):
+-    by = x.get(ident="preview.by", timeout=10)
++    by = x.get(ident="lower:right:preview.by", timeout=10)
+     text = " ".join(x.texts_of(by))
+     assert T("plug.preview.by", name=NAME) in text, text
+ 
+@@ -371,7 +371,7 @@
+     a.wait_pv(x, "note.md")
+     drawn(x, "Own heading")
+     time.sleep(1.0)
+-    context.md = (x.all(ident="preview.by"), U.calls(x, "madeup"))
++    context.md = (x.all(ident="lower:right:preview.by"), U.calls(x, "madeup"))
+     x.click_row("left", "doc.pdf")
+     a.wait_pv(x, "doc.pdf")
+ 
+--- a/features/steps/zzz_placeholders_run4.py
++++ b/features/steps/zzz_placeholders_run4.py
+@@ -89,12 +89,12 @@
+     'another program changes one of the sources before Enter',
+     'that ghost file is marked as changed',
+     'Enter copies the other 10 files and lists the changed one as skipped',
+-    'the preview area is hidden',
+-    'the user clicks its button in the toolbar',
+-    'the preview area opens on the right, and the button shows that it is on',
++    'the lower area is hidden, and a photo is selected',
++    'the user presses Shift-Cmd-P',
++    'the lower area opens with a preview of that photo, and nothing opens next to the panes',
+     'the preview area is open',
+-    'the user clicks its button, quits Werf and opens it again',
+-    'the area is hidden, and the button shows that it is off',
++    'the user hides the lower area, quits Werf and opens it again',
++    'there is no preview in the window',
+     'the user selects a photo in the active pane',
+     'the preview area shows that photo, as large as fits',
+     'the preview shows the first of 5 files',
+@@ -105,7 +105,7 @@
+     'the preview shows the file of that pane',
+     'the lower area was never opened',
+     'the terminal is in the left half, and the tabs Preview and Info are in the right half',
+-    'the preview area and the Preview tab are both open',
++    'Preview and Info stand next to each other in the lower area',
+     'the user selects another file',
+     'both show that file',
+     'a folder with 10 files, of which 6 are images',
+@@ -120,8 +120,8 @@
+     'a file that the Mac cannot preview',
+     'the user selects it',
+     'the preview shows its icon, name, size and date, and says that there is no preview',
+-    'the user drags its edge and starts Werf again',
+-    'the area has the new width, and neither pane is narrower than 280 points',
++    'the user drags the edge at its left and starts Werf again',
++    'the preview has the new width',
+     'a local photo of 5 MB and a Markdown file of 100 KB, and Werf was just started',
+     'each is selected 20 times, the first one right after the start',
+     'in 19 of 20 times the preview is there within 500 ms',
+--- a/lib/texts.json
++++ b/lib/texts.json
+@@ -467,7 +467,7 @@
+   "cmd.newTerminal": "New Terminal Tab",
+   "cmd.newClaude": "New Claude Tab",
+   "cmd.split": "Split the Lower Area",
+-  "cmd.closeHalf": "Close This Half",
++  "cmd.closeHalf": "Close This Lower Pane",
+   "cmd.stayHere": "Stay in This Folder",
+   "cmd.changes": "What Claude Changed…",
+   "cmd.takeBackYes": "Take Back Permission",
+@@ -504,8 +504,8 @@
+   "boat.check.copy": "Copy {n}",
+   "boat.check.send": "Send {n} to Claude",
+   "boat.check.airDrop": "AirDrop {n}",
+-  "low.left.aria": "Lower area, left half",
+-  "low.right.aria": "Lower area, right half",
++  "low.left.aria": "Lower area, first pane",
++  "low.right.aria": "Lower area, second pane",
+   "low.edge.aria": "Top edge of the lower area",
+   "low.divider.aria": "Divider of the lower area",
+   "low.new.aria": "New tab",
+@@ -556,7 +556,7 @@
+   "sess.finished": "finished",
+   "sess.unknown": "unknown",
+   "sess.row.aria": "{session}, {state}, folder {folder}, in {app}",
+-  "sess.none": "No session in the last 24 hours",
++  "sess.none": "No sessions",
+   "sess.unreadable": "Claude's sessions cannot be read. The rest of Werf works.",
+   "sess.copied": "Path copied. Paste it in {session} in {app}.",
+   "sess.copied.many": "{n} paths copied. Paste them in {session} in {app}.",
+@@ -687,7 +687,6 @@
+   "quit.explainAfter": "When the copies are done, the programs and sessions stop too.",
+   "data.kind.stack": "boat",
+   "data.kind.permissions": "permissions",
+-  "cmd.previewArea": "Show or Hide Preview Area",
+   "cmd.getInfo": "Get Info",
+   "cmd.viewIcons": "as Icons",
+   "cmd.viewList": "as List",
+@@ -708,12 +707,10 @@
+   "cmd.removeWorkspace": "Remove Workspace",
+   "cmd.editNote": "Edit Note…",
+   "cmd.unpin": "Take Off",
+-  "tool.preview.aria": "Preview area",
+   "tool.view.aria": "View of the active pane",
+   "tool.arrange.aria": "Arrange",
+   "tool.iconSize.aria": "Size of the thumbnails",
+   "look.tab": "Preview",
+-  "look.edge.aria": "Edge of the preview area",
+   "look.film.aria": "Pictures in this folder",
+   "look.nothing": "Select a file to see it here.",
+   "look.severalShown": "{n} selected, this is {name}",
+@@ -1054,5 +1051,20 @@
+   "qmd.about": "Searches your qmd index and lists the notes it finds.",
+   "qmd.title": "qmd",
+   "qmd.label": "Search",
+-  "qmd.missing": "qmd is not installed"
++  "qmd.missing": "qmd is not installed",
++  "cmd.renameTab": "Rename Tab",
++  "low.third.aria": "Lower area, third pane",
++  "low.thirdEdge.aria": "Edge of the third lower pane",
++  "low.imageOnlyClaude": "An image can be pasted only where Claude runs.",
++  "low.claudeTab.ready.aria": "Claude: {folder}, your turn",
++  "sess.finishedCount": "Finished ({n})",
++  "sess.cleared": "{n} finished sessions removed from the list. Claude Code keeps the conversations.",
++  "sess.cleared.one": "The session is removed from the list. Claude Code keeps the conversation.",
++  "cmd.removeSession": "Remove from List",
++  "cmd.clearFinished": "Clear Finished",
++  "cmd.thirdPart": "Show or Hide Third Lower Pane",
++  "tool.third.aria": "Third lower pane",
++  "mark.changed.help": "Changed since your last visit",
++  "mark.now.help": "Changing now",
++  "plug.unread": "Werf cannot read its list of plugins: {reason}. No approval and no data of a plugin is removed."
+ }
+\ No newline at end of file
+--- a/lib/ui4_a.py
++++ b/lib/ui4_a.py
+@@ -92,17 +92,9 @@
+ def open_area(x):
+     x.start()
+     # Since D35 (run 5d) the area itself is there only for a file that has a preview; the button says that it is on.
+-    if button_on(x) == "off":
++    if not pv(x).get("area"):
+         x.key("cmd+shift+p")
+-    eventually(lambda: button_on(x) == "on", "the preview is on")
+-
+-
+-def button_on(x):
+-    """'on' or 'off' as the toolbar button says it."""
+-    names = x.get(ident="toolbar:tool.preview").names
+-    hits = [n for n in names if n in ("on", "off")]
+-    assert hits, names
+-    return hits[0]
++    eventually(lambda: pv(x).get("area"), "the preview is in view")
+ 
+ 
+ def wait_pv(x, name, timeout=5.0, get=pv):
+--- a/lib/ui4_d.py
++++ b/lib/ui4_d.py
+@@ -3,7 +3,7 @@
+ import ui
+ 
+ PHASE3 = {
+-    "cmd.previewArea": "Show or Hide Preview Area",
++    "cmd.thirdPart": "Show or Hide Third Lower Pane",
+     "cmd.getInfo": "Get Info",
+     "cmd.viewIcons": "as Icons",
+     "cmd.viewList": "as List",

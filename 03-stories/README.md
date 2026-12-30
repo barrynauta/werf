@@ -104,7 +104,7 @@ Every requirement of phase 1 has at least one criterion.
 | WRF-R53 | what is sent to Claude or with AirDrop | 2 to 5 |
 | WRF-R56 | light and dark in the System theme, and the other themes | 3 |
 | WRF-R60 | the columns for tags and git status | 3, 4 |
-| WRF-R61, WRF-R92 | the lower area and the preview area | 2, 3 |
+| WRF-R61, WRF-R92 | the lower area | 2, 3 |
 | WRF-R66 | Claude sessions, the stack and tags | 2, 3 |
 | WRF-R67 | Open in the terminal, Add to Stack, Get Info, Tags, Zip, Ask Claude | 2 to 5 |
 | WRF-R71, WRF-R86 | `?` and "Ask Claude" | 5 |
@@ -355,7 +355,7 @@ Approved by Barry (product owner), 29 Dec 2026. From the [security review of 29 
 
 ## Names of tabs, and pasting
 
-Asked for by Barry (product owner), 29 and 30 Dec 2026 (D36, D37, D39, D40), and built by hand in runs 5e, 5f, 5h and 5j. The rules for main and corner criteria are those of phase 1.
+Asked for by Barry (product owner), 29 and 30 Dec 2026 (D36, D37, D39, D40, D45), and built by hand in runs 5e, 5f, 5h, 5j and 6e. The rules for main and corner criteria are those of phase 1.
 
 | Story | Group | Title | Priority | Main | Corner |
 |---|---|---|---|---|---|
@@ -365,13 +365,17 @@ Asked for by Barry (product owner), 29 and 30 Dec 2026 (D36, D37, D39, D40), and
 | [US-57](US-57.md) | Terminal and Claude | Go on with my sessions after a restart | P2 | 3 | 2 |
 | [US-58](US-58.md) | Terminal and Claude | Put my tabs in order | P2 | 4 | 2 |
 | [US-59](US-59.md) | Terminal and Claude | Keep the list of sessions short | P2 | 5 | 2 |
-| 6 stories | | | | 28 | 7 |
+| [US-60](US-60.md) | Terminal and Claude | A third pane at the bottom | P2 | 5 | 2 |
+| 7 stories | | | | 33 | 9 |
 
 | Requirement | Criteria |
 |---|---|
-| WRF-R36 | US-54 (AC6) |
+| WRF-R36 | US-54 (AC6); US-60 (AC3) |
 | WRF-R37 | US-54 (AC3) |
 | WRF-R53 | US-55 (AC1) |
+| WRF-R61 | US-60 (AC1, AC2, AC3, AC6) |
+| WRF-R63 | US-60 (AC1, AC2, AC4, AC7) |
+| WRF-R92 | US-60 (AC5) |
 | WRF-R89 | US-55 (AC2, AC4) |
 | WRF-R118 | US-54 (AC1, AC2, AC3, AC4, AC5, AC6, AC7) |
 | WRF-R119 | US-55 (AC1, AC2, AC3, AC4, AC5) |

@@ -1,0 +1,1592 @@
+diff --git a/BUILD-LOG.md b/BUILD-LOG.md
+index 8eeff29..7ceb107 100644
+--- a/BUILD-LOG.md
++++ b/BUILD-LOG.md
+@@ -1,5 +1,21 @@
+ # Build log
+ 
++## Run 6e, a third pane at the bottom, by hand (30 December 2026)
++
++A copy of run 6d. Claude Code changed the code itself, at the owner's ask (D45). No agent of the factory wrote.
++
++- **The button went from the toolbar to the right end of the lower area.** It opens and closes a third pane there; Shift-Cmd-P does the same. The tab that stood behind another one, such as Info behind Preview, comes out into it, and goes back when it closes. What runs in it goes on.
++- **The preview area at the right of the panes is gone**, with its edge, its place in the window file and the part of D35 that let it come and go. A preview in the window is only in the lower area. The old fields `preview` and `previewWidth` stay in the file and are not read.
++- **With the keyboard:** who walks from the left pane past the right one and a terminal to the preview keeps the selection that it shows. The first screen part ran on a build from before this change, so US-33 was run again on the last one.
++
++| Check | Result |
++|---|---|
++| `swift test`, the three targets next to each other | 599 tests passed |
++| 252 app scenarios on the stage, three of them new, six parts at once | 249 passed at once on a very busy Mac, two more by themselves. `us41_many` (at most 100 ms between two frames) missed its limit by 4 to 17 ms in part of the rounds; run in turns with run 6d, both passed 3 of 5, so it is the Mac and not this change |
++| Screen scenarios in a clean virtual Mac | 276 screen scenarios in clean virtual Macs passed: US-14, US-16, US-24 to US-27, US-33, US-37, US-45, US-46, US-49, US-50, US-51 and the corner files of runs 4 and 5. Eleven failed at first on old names or texts in the suite, and passed after the suite was corrected. US-25 and US-27 ran on the build from just before the last change of the keyboard walk |
++| The command line half of the black-box suite | 454 passed; the 3 known faults of the suite are still there |
++| `check-release.sh`, signature, 85 reference pictures | ok. 64 pictures were made again: most differ only in the button that left the toolbar, those with a preview show it at the bottom. `terminal-beside-preview` is gone, `lower-three-panes` is new |
++
+ ## Run 6d, the approval screen names the folder of the runtime, by hand (30 December 2026)
+ 
+ A copy of run 6c. Claude Code changed the code itself, at the owner's ask (D43). No agent of the factory wrote.
+diff --git a/Sources/Werf/Model/Actions.swift b/Sources/Werf/Model/Actions.swift
+index 02826f5..a638539 100644
+--- a/Sources/Werf/Model/Actions.swift
++++ b/Sources/Werf/Model/Actions.swift
+@@ -127,7 +127,7 @@ extension AppModel {
+         case .secondPane: window.showsSecondPane
+         case .lowerArea: lower.area.isShown
+         case .stayHere: terminalInHand?.stays ?? false
+-        case .previewArea: window.showsPreview
++        case .thirdPart: lower.area.isShown && lower.halves.count == LowerArea.mostHalves
+         case .viewIcons: tab.view == .icons
+         case .viewList: tab.view == .list
+         case .viewColumns: tab.view == .columns
+@@ -306,7 +306,7 @@ extension AppModel {
+         case .boatAirDrop: launch(.airDrop)
+         case .boatUnload: emptyBoat()
+         case .changes: if panel == .changes { closePanel() } else { openChanges() }
+-        case .previewArea: togglePreview()
++        case .thirdPart: toggleThird()
+         case .getInfo: getInfo()
+         case .viewIcons: setView(.icons, of: tab)
+         case .viewList: setView(.list, of: tab)
+diff --git a/Sources/Werf/Model/AppModel.swift b/Sources/Werf/Model/AppModel.swift
+index f6f17b7..c97a90b 100644
+--- a/Sources/Werf/Model/AppModel.swift
++++ b/Sources/Werf/Model/AppModel.swift
+@@ -14,7 +14,7 @@ enum Side: String, CaseIterable {
+ 
+ /// The parts of the window that can have the keyboard, in their order (NAVIGATION 2).
+ enum Area: CaseIterable {
+-    case toolbar, places, sidebar, boat, trash, left, compare, right, preview, lowerLeft, lowerRight, notices, status, panel
++    case toolbar, places, sidebar, boat, trash, left, compare, right, lowerLeft, lowerRight, lowerThird, notices, status, panel
+ 
+     var side: Side? { self == .left ? .left : self == .right ? .right : nil }
+     init(_ side: Side) { self = side == .left ? .left : .right }
+@@ -141,10 +141,6 @@ final class AppModel {
+     // The preview, the cloud files, the tags and the workspaces.
+     @ObservationIgnored private(set) lazy var preview = PreviewModel(self, .pane)
+     let info = InfoModel()
+-    /// Whether the window is wide enough for the preview area.
+-    var previewHasPlace = true
+-    /// Whether the preview area is in the window now: it is on, there is a place, and there is something to show.
+-    var previewIsDrawn = false
+     /// The active pane before a walk through the areas came past the other one.
+     @ObservationIgnored var walkedFrom: Side?
+     /// The new and the old file of "Compare".
+diff --git a/Sources/Werf/Model/Keyboard.swift b/Sources/Werf/Model/Keyboard.swift
+index 9d108ae..c547013 100644
+--- a/Sources/Werf/Model/Keyboard.swift
++++ b/Sources/Werf/Model/Keyboard.swift
+@@ -68,9 +68,9 @@ extension AppModel {
+         case .sidebar, .boat, .trash: window.showsSidebar
+         case .lowerLeft: lower.area.isShown
+         case .lowerRight: lower.area.isShown && lower.halves.count > 1
++        case .lowerThird: lower.area.isShown && lower.halves.count > 2
+         case .right: window.showsSecondPane
+         case .compare: comparing?.marks.isEmpty == false
+-        case .preview: previewIsDrawn
+         case .notices: !notices.isEmpty
+         case .panel: panel != nil || ghosts != nil && ghostsAreInView
+         }
+@@ -81,18 +81,20 @@ extension AppModel {
+         let here = areas.firstIndex(of: area) ?? areas.firstIndex(of: Area(active)) ?? 0
+         let next = areas[(here + distance + areas.count) % areas.count]
+         hand = 0
+-        // The right pane stands between the left one and the preview. Who only walks past it keeps the
++        // The right pane and a terminal stand between the left one and the preview. Who only walks past it keeps the
+         // selection that the preview shows (US-33).
+         let walked = walkedFrom
+         let from = area.isPane ? active : nil
+         walkedFrom = nil
+-        if let walked, walked != active, next == .preview || next.half.map({ lower.halves[$0].tab?.kind.hasProgram == false }) == true {
++        if let walked, walked != active, next.half.map({ lower.halves[$0].tab?.kind.hasProgram == false }) == true {
+             activate(walked)
+         }
+         if let side = next.side {
+             activate(side)
+             walkedFrom = from
+         } else if let half = next.half {
++            // Who walks past a terminal on the way to the preview still keeps the selection.
++            if lower.halves[half].tab?.kind.hasProgram == true { walkedFrom = walked ?? from }
+             // A program has the keyboard there, and no control.
+             return takeLower(half)
+         } else {
+@@ -311,7 +313,6 @@ extension AppModel {
+     }
+ 
+     private func takeInArea(_ key: Shortcut) -> Bool {
+-        if area == .preview { return takeInPreview(key) ?? false }
+         if area == .compare { return takeInCompare(key) }
+         if area == .sidebar, key.modifiers.isEmpty, key.key == "left" || key.key == "right", foldInHand(key.key == "left") { return true }
+         let isList = area == .panel && (panel == .moves || panel == .changes)
+diff --git a/Sources/Werf/Model/Lower.swift b/Sources/Werf/Model/Lower.swift
+index 844c01a..6f919a7 100644
+--- a/Sources/Werf/Model/Lower.swift
++++ b/Sources/Werf/Model/Lower.swift
+@@ -137,8 +137,11 @@ final class LowerModel {
+ }
+ 
+ extension Area {
+-    var half: Int? { self == .lowerLeft ? 0 : self == .lowerRight ? 1 : nil }
+-    init(half: Int) { self = half == 0 ? .lowerLeft : .lowerRight }
++    static let halves: [Area] = [.lowerLeft, .lowerRight, .lowerThird]
++    /// How the parts of the lower area are called in identifiers.
++    static let halfNames = ["left", "right", "third"]
++    var half: Int? { Self.halves.firstIndex(of: self) }
++    init(half: Int) { self = Self.halves[half] }
+ }
+ 
+ extension AppModel {
+@@ -474,17 +477,42 @@ extension AppModel {
+         newTerminal()
+     }
+ 
+-    /// The tabs of a half go to the other one, so nothing stops.
+-    func closeHalf(_ half: Int) {
+-        guard lower.halves.count == 2, lower.halves.indices.contains(half) else { return }
++    /// The button at the right end of the lower area (D45). What stands behind another tab next to it comes out
++    /// first, so the preview and the facts are in view together; and it goes back there.
++    func toggleThird() {
++        guard lower.halves.count < LowerArea.mostHalves || !lower.area.isShown else { return closeHalf(LowerArea.mostHalves - 1, keepsFront: true) }
++        if !lower.area.isShown { showLower() }
++        guard lower.halves.count < LowerArea.mostHalves else { return }
++        let last = lower.halves[lower.halves.count - 1]
++        let isWithProgram = area.half.map { lower.halves[$0].tab?.kind.hasProgram == true } ?? false
++        let third: TermTab
++        if let hidden = last.tabs.first(where: { !$0.kind.hasProgram && $0 !== last.tab }) {
++            let front = last.tab
++            last.tabs.removeAll { $0 === hidden }
++            last.front = last.tabs.firstIndex { $0 === front } ?? 0
++            third = hidden
++        } else {
++            third = TermTab(LowerTab(kind: lower.tabs.contains { $0.kind == .preview } ? .info : .preview))
++        }
++        lower.halves.append(LowerHalf([third]))
++        // A terminal keeps the keyboard.
++        if area.half != nil, !isWithProgram { takeLower(lower.halves.count - 1) }
++        windowChanged()
++    }
++
++    /// The tabs of a part go to the one next to it, so nothing stops.
++    func closeHalf(_ half: Int, keepsFront: Bool = false) {
++        guard lower.halves.count > 1, lower.halves.indices.contains(half) else { return }
++        let hand = area.half
+         let going = lower.halves[half]
+-        let staying = lower.halves[1 - half]
+-        let front = going.tab ?? staying.tab
++        let staying = lower.halves[half == 0 ? 1 : half - 1]
++        let front = keepsFront ? staying.tab : going.tab ?? staying.tab
+         staying.tabs = half == 0 ? going.tabs + staying.tabs : staying.tabs + going.tabs
+         staying.front = staying.tabs.firstIndex { $0 === front } ?? 0
+-        lower.halves = [staying]
+-        lower.activeHalf = 0
+-        if area.half != nil { area = .lowerLeft }
++        lower.halves.remove(at: half)
++        let active = lower.halves.firstIndex { $0 === staying } ?? 0
++        lower.activeHalf = hand.map { $0 == half ? active : $0 > half ? $0 - 1 : $0 } ?? active
++        if hand != nil { area = Area(half: lower.activeHalf) }
+         windowChanged()
+         continueInView()
+     }
+@@ -508,7 +536,7 @@ extension AppModel {
+         let index = min(max(gap, 0), to.tabs.count)
+         to.tabs.insert(tab, at: index)
+         to.front = index
+-        if from.tabs.isEmpty { lower.halves = [to] }
++        if from.tabs.isEmpty { lower.halves.removeAll { $0 === from } }
+         takeLower(lower.halves.firstIndex { $0 === to } ?? 0)
+         windowChanged()
+         continueInView()
+@@ -579,10 +607,10 @@ extension AppModel {
+         let half = lower.halves[place.half]
+         half.tabs.remove(at: place.index)
+         if place.index < half.front || half.front == half.tabs.count { half.front = max(half.front - 1, 0) }
+-        if half.tabs.isEmpty, lower.halves.count == 2 {
++        if half.tabs.isEmpty, lower.halves.count > 1 {
+             lower.halves.remove(at: place.half)
+-            lower.activeHalf = 0
+-            if area.half != nil { area = .lowerLeft }
++            lower.activeHalf = max(place.half - 1, 0)
++            if area.half != nil { area = Area(half: lower.activeHalf) }
+         }
+         if lower.tabs.isEmpty {
+             lower.area.isShown = false
+diff --git a/Sources/Werf/Model/Preview.swift b/Sources/Werf/Model/Preview.swift
+index 933d9cd..3f85595 100644
+--- a/Sources/Werf/Model/Preview.swift
++++ b/Sources/Werf/Model/Preview.swift
+@@ -3,8 +3,8 @@ import AVFoundation
+ import Observation
+ import WerfCore
+ 
+-// What the preview shows, and when (US-24, US-25, US-27). The area at the right and the tab in the lower
+-// area share one model; the floating window and "compare" have their own.
++// What the preview shows, and when (US-24, US-25, US-27). The tabs in the lower area
++// share one model; the floating window and "compare" have their own.
+ 
+ /// The picture, page or text of one file at a time.
+ @Observable
+@@ -64,8 +64,6 @@ final class PreviewModel {
+     private(set) var film: [FolderEntry] = []
+     private(set) var player: AVPlayer?
+     private(set) var isPlaying = false
+-    /// Whether the selected file has something to show; the area at the right is there only then (D35).
+-    private(set) var showsSomething = false
+ 
+     /// What is asked for now; it is shown once it is read.
+     @ObservationIgnored private(set) var wanted: Subject?
+@@ -73,7 +71,6 @@ final class PreviewModel {
+     @ObservationIgnored private var waiting: Task<Void, Never>?
+     @ObservationIgnored private var settling: Task<Void, Never>?
+     @ObservationIgnored private var fading: Task<Void, Never>?
+-    @ObservationIgnored private var opening: Task<Void, Never>?
+     @ObservationIgnored private var asking: Task<Void, Never>?
+     @ObservationIgnored private var watching: NSKeyValueObservation?
+     @ObservationIgnored private var ending: (any NSObjectProtocol)?
+@@ -134,26 +131,6 @@ final class PreviewModel {
+         if colours != nil { colours = nil }
+         if !film.isEmpty { film = [] }
+         if isPlain { isPlain = false }
+-        makeRoom(false)
+-    }
+-
+-    /// Opens or closes the area at the right. Not at once: with a held arrow key it would flap, and between the
+-    /// two clicks of a double click the items would move away under the pointer.
+-    private func makeRoom(_ isNeeded: Bool) {
+-        guard role == .pane else { return }
+-        opening?.cancel()
+-        guard isNeeded != showsSomething else { return }
+-        opening = Task { [weak self] in
+-            repeat {
+-                do { try await Task.sleep(for: .milliseconds(100)) } catch { return }
+-            } while Self.isClicking
+-            self?.showsSomething = isNeeded
+-        }
+-    }
+-
+-    private static var isClicking: Bool {
+-        NSEvent.pressedMouseButtons != 0
+-            || CGEventSource.secondsSinceLastEventType(.combinedSessionState, eventType: .leftMouseDown) < NSEvent.doubleClickInterval
+     }
+ 
+     func read() {
+@@ -217,17 +194,11 @@ final class PreviewModel {
+         if case .gone = content {
+             shown = nil
+             download = nil
+-            makeRoom(false)
+             return
+         }
+         if shown?.subject.path != subject.path || player != nil { stopFilm() }
+         shown = Shown(subject: wanted ?? subject, content: content, number: number, file: file, by: plugin)
+         switch content {
+-        case .none, .folder: makeRoom(false)
+-        case .online, .tooLarge: makeRoom(PreviewReader.mayShow(subject.path.name))
+-        default: makeRoom(true)
+-        }
+-        switch content {
+         case .online: decide(subject)
+         case .film(let url): prepare(url)
+         case .code(let text, let language, isTooLarge: false):
+@@ -374,8 +345,8 @@ final class PreviewModel {
+ extension AppModel {
+     // MARK: Following the selection
+ 
+-    /// Whether the user sees a preview, or would when there is one: the area, or the tab in front of a half.
+-    var showsAPreview: Bool { window.showsPreview && previewHasPlace || lowerShows(.preview) }
++    /// Whether the user sees a preview, or would when there is one: in the tab in front of a part of the lower area.
++    var showsAPreview: Bool { lowerShows(.preview) }
+ 
+     func lowerShows(_ kind: LowerTab.Kind) -> Bool { lower.area.isShown && lower.halves.contains { $0.tab?.kind == kind } }
+ 
+@@ -434,12 +405,6 @@ extension AppModel {
+         if next != index { selectInFilm(film[next]) }
+     }
+ 
+-    func togglePreview() {
+-        window.showsPreview.toggle()
+-        if !window.showsPreview, area == .preview { area = Area(active) }
+-        windowChanged()
+-    }
+-
+     // MARK: Downloads for a preview
+ 
+     /// One at a time for each file. It goes on when the user selects another file, for it was asked for.
+diff --git a/Sources/Werf/Resources/texts.json b/Sources/Werf/Resources/texts.json
+index 04a0d31..2332bfd 100644
+--- a/Sources/Werf/Resources/texts.json
++++ b/Sources/Werf/Resources/texts.json
+@@ -467,7 +467,7 @@
+   "cmd.newTerminal": "New Terminal Tab",
+   "cmd.newClaude": "New Claude Tab",
+   "cmd.split": "Split the Lower Area",
+-  "cmd.closeHalf": "Close This Half",
++  "cmd.closeHalf": "Close This Lower Pane",
+   "cmd.stayHere": "Stay in This Folder",
+   "cmd.renameTab": "Rename Tab",
+   "cmd.changes": "What Claude Changed…",
+@@ -505,8 +505,10 @@
+   "boat.check.copy": "Copy {n}",
+   "boat.check.send": "Send {n} to Claude",
+   "boat.check.airDrop": "AirDrop {n}",
+-  "low.left.aria": "Lower area, left half",
+-  "low.right.aria": "Lower area, right half",
++  "low.left.aria": "Lower area, first pane",
++  "low.right.aria": "Lower area, second pane",
++  "low.third.aria": "Lower area, third pane",
++  "low.thirdEdge.aria": "Edge of the third lower pane",
+   "low.edge.aria": "Top edge of the lower area",
+   "low.divider.aria": "Divider of the lower area",
+   "low.new.aria": "New tab",
+@@ -695,7 +697,7 @@
+   "quit.explainAfter": "When the copies are done, the programs and sessions stop too.",
+   "data.kind.stack": "boat",
+   "data.kind.permissions": "permissions",
+-  "cmd.previewArea": "Show or Hide Preview Area",
++  "cmd.thirdPart": "Show or Hide Third Lower Pane",
+   "cmd.getInfo": "Get Info",
+   "cmd.viewIcons": "as Icons",
+   "cmd.viewList": "as List",
+@@ -716,12 +718,11 @@
+   "cmd.removeWorkspace": "Remove Workspace",
+   "cmd.editNote": "Edit Note…",
+   "cmd.unpin": "Take Off",
+-  "tool.preview.aria": "Preview area",
++  "tool.third.aria": "Third lower pane",
+   "tool.view.aria": "View of the active pane",
+   "tool.arrange.aria": "Arrange",
+   "tool.iconSize.aria": "Size of the thumbnails",
+   "look.tab": "Preview",
+-  "look.edge.aria": "Edge of the preview area",
+   "look.film.aria": "Pictures in this folder",
+   "look.nothing": "Select a file to see it here.",
+   "look.severalShown": "{n} selected, this is {name}",
+diff --git a/Sources/Werf/TestDriver.swift b/Sources/Werf/TestDriver.swift
+index 75ee6d7..33d4e32 100644
+--- a/Sources/Werf/TestDriver.swift
++++ b/Sources/Werf/TestDriver.swift
+@@ -368,8 +368,9 @@ final class TestDriver {
+     // MARK: Previews and the theme
+ 
+     private var preview: [String: Any] {
+-        let root = app.mainWindow?.root
+-        let width = root?.previewWidth
++        // The part of the lower area with the preview in front.
++        let half = app.lower.area.isShown ? app.lower.halves.firstIndex { $0.tab?.kind == .preview } : nil
++        let width = half.flatMap { app.mainWindow?.root.lowerSizes.widths[$0] }
+         var state = look(app.preview, isShown: width != nil)
+         state["area"] = width != nil
+         state["width"] = Int(width ?? 0)
+diff --git a/Sources/Werf/Theme.swift b/Sources/Werf/Theme.swift
+index b821585..918cbb9 100644
+--- a/Sources/Werf/Theme.swift
++++ b/Sources/Werf/Theme.swift
+@@ -207,6 +207,7 @@ enum Theme {
+         case secondPane = "rectangle.split.2x1"
+         case lowerArea = "rectangle.bottomthird.inset.filled"
+         case closeHalf = "rectangle"
++        case third = "rectangle.inset.bottomright.filled"
+         case pin
+         case pinned = "pin.fill"
+         case claude = "circle.fill"
+diff --git a/Sources/Werf/Views/LowerView.swift b/Sources/Werf/Views/LowerView.swift
+index d89c4c0..5078553 100644
+--- a/Sources/Werf/Views/LowerView.swift
++++ b/Sources/Werf/Views/LowerView.swift
+@@ -2,15 +2,16 @@ import AppKit
+ import SwiftUI
+ import WerfCore
+ 
+-/// The lower area with its one or two halves (SC11).
++/// The lower area with its one, two or three parts (SC11).
+ final class LowerView: NSView {
+     private let app: AppModel
+     private let halves: [HalfView]
+     private let divider = Edge()
++    private let thirdEdge = Edge()
+ 
+     init(_ app: AppModel) {
+         self.app = app
+-        halves = [HalfView(app, 0), HalfView(app, 1)]
++        halves = (0..<LowerArea.mostHalves).map { HalfView(app, $0) }
+         super.init(frame: .zero)
+         clipsToBounds = true
+         divider.name = app.texts["low.divider.aria"]
+@@ -24,8 +25,20 @@ final class LowerView: NSView {
+             guard let self else { return }
+             drag(to: halves[0].frame.width + $0 * bounds.width)
+         }
++        thirdEdge.name = app.texts["low.thirdEdge.aria"]
++        thirdEdge.setAccessibilityIdentifier("lower.thirdEdge")
++        thirdEdge.onDrag = { [weak self] in self?.drag(third: $0 + 3) }
++        thirdEdge.onReset = {
++            app.lower.area.thirdShare = LowerArea.thirdAtStart
++            app.windowChanged()
++        }
++        thirdEdge.onStep = { [weak self] in
++            guard let self else { return }
++            drag(third: halves[2].frame.minX + $0 * bounds.width)
++        }
+         for half in halves { addSubview(half) }
+         addSubview(divider)
++        addSubview(thirdEdge)
+         setAccessibilityElement(true)
+         setAccessibilityRole(.group)
+         setAccessibilityIdentifier("lower")
+@@ -37,10 +50,11 @@ final class LowerView: NSView {
+     override var isFlipped: Bool { true }
+ 
+     private func update() {
+-        _ = app.lower.area.leftShare
+-        let isSplit = app.lower.halves.count > 1
+-        halves[1].isHidden = !isSplit
+-        divider.isHidden = !isSplit
++        _ = (app.lower.area.leftShare, app.lower.area.thirdShare)
++        let count = app.lower.halves.count
++        for (number, half) in halves.enumerated() { half.isHidden = number >= count }
++        divider.isHidden = count < 2
++        thirdEdge.isHidden = count < 3
+         needsLayout = true
+     }
+ 
+@@ -50,10 +64,17 @@ final class LowerView: NSView {
+     private static let line = 1.0
+ 
+     private func drag(to x: CGFloat) {
++        app.lower.area.halves = app.lower.halves.map { _ in .init() }
+         app.lower.area.drag(divider: x, in: bounds.width, divider: Self.line)
+         app.windowChanged()
+     }
+ 
++    private func drag(third x: CGFloat) {
++        app.lower.area.halves = app.lower.halves.map { _ in .init() }
++        app.lower.area.drag(third: x, in: bounds.width, divider: Self.line)
++        app.windowChanged()
++    }
++
+     override func layout() {
+         super.layout()
+         var area = app.lower.area
+@@ -61,9 +82,15 @@ final class LowerView: NSView {
+         let left = area.leftWidth(in: bounds.width, divider: Self.line)
+         halves[0].frame = NSRect(x: 0, y: 0, width: left, height: bounds.height)
+         guard app.lower.halves.count > 1 else { return }
+-        halves[1].frame = NSRect(x: left + Self.line, y: 0, width: max(bounds.width - left - Self.line, 0), height: bounds.height)
++        let third = area.thirdWidth(in: bounds.width, divider: Self.line)
++        let end = third > 0 ? bounds.width - third - Self.line : bounds.width
++        halves[1].frame = NSRect(x: left + Self.line, y: 0, width: max(end - left - Self.line, 0), height: bounds.height)
+         divider.frame = NSRect(x: left - 3, y: 0, width: 7, height: bounds.height)
+         divider.share = area.leftShare
++        guard app.lower.halves.count > 2 else { return }
++        halves[2].frame = NSRect(x: end + Self.line, y: 0, width: third, height: bounds.height)
++        thirdEdge.frame = NSRect(x: end - 3, y: 0, width: 7, height: bounds.height)
++        thirdEdge.share = 1 - area.thirdShare
+     }
+ 
+     override func accessibilityChildren() -> [Any]? { subviews.filter { !$0.isHidden } }
+@@ -84,6 +111,8 @@ final class HalfView: NSView, NSDraggingSource {
+     private var tabGap: Int? { didSet { if tabGap != oldValue { needsDisplay = true } } }
+     private let newTab = TextPress()
+     private let split = TextPress()
++    /// The button of the third part, at the right end of the last one (D45).
++    private let third = TextPress()
+     private let changes = TextPress()
+     private let quiet = NSTextField(labelWithString: "")
+     private let quietButton = TextPress()
+@@ -107,6 +136,8 @@ final class HalfView: NSView, NSDraggingSource {
+         set(newTab, "new", .add) { [weak self] in self?.showNewMenu() }
+         newTab.name = texts["low.new.aria"]
+         set(split, "split") { app.lower.halves.count > 1 ? app.closeHalf(number) : app.splitLower() }
++        set(third, "tool.third", .third) { app.run(.thirdPart) }
++        third.name = texts["tool.third.aria"]
+         set(changes, "changes") { [weak self] in if let tab = self?.half?.tab { app.openChanges(of: tab) } }
+         changes.name = texts["low.changes"]
+         set(quietButton, "quiet:button") { [weak self] in if let tab = self?.half?.tab { app.pressQuietLine(tab) } }
+@@ -123,19 +154,19 @@ final class HalfView: NSView, NSDraggingSource {
+         closing.setAccessibilityIdentifier(id("cmd.closeHalf"))
+         closing.setAccessibilityLabel(texts["cmd.closeHalf"])
+         closing.button = split
+-        for view in [content, newTab, closing, changes, quiet, continuing, quietClose] { addSubview(view) }
++        for view in [content, newTab, closing, third, changes, quiet, continuing, quietClose] { addSubview(view) }
+         registerForDraggedTypes(DropReader.types + [DropReader.lowerTab])
+         setAccessibilityElement(true)
+         setAccessibilityRole(.group)
+         setAccessibilityIdentifier("lower:\(side)")
+-        setAccessibilityLabel(texts[number == 0 ? "low.left.aria" : "low.right.aria"])
++        setAccessibilityLabel(texts["low.\(side).aria"])
+         follow { [weak self] in self?.update() }
+     }
+ 
+     required init?(coder: NSCoder) { nil }
+     override var isFlipped: Bool { true }
+ 
+-    private var side: String { number == 0 ? "left" : "right" }
++    private var side: String { Area.halfNames[number] }
+     private func id(_ part: String) -> String { "lower:\(side):\(part)" }
+     private var half: LowerHalf? { app.lower.halves.indices.contains(number) ? app.lower.halves[number] : nil }
+     private var isActive: Bool { app.area == Area(half: number) }
+@@ -218,6 +249,14 @@ final class HalfView: NSView, NSDraggingSource {
+         split.name = texts[isSplit ? "cmd.closeHalf" : "low.split.aria"]
+         split.toolTip = texts[isSplit ? "cmd.closeHalf" : "cmd.split"]
+         split.needsDisplay = true
++        let count = app.lower.halves.count
++        let isOpen = count == LowerArea.mostHalves
++        third.isHidden = count < 2 || number != count - 1
++        third.back = isOpen ? Theme.accent : nil
++        third.iconColor = isOpen ? Theme.onAccent : Theme.text
++        third.stateText = texts[isOpen ? "state.on" : "state.off"]
++        third.toolTip = [third.name, app.keys[.thirdPart]?.symbols].compactMap(\.self).joined(separator: " ")
++        third.needsDisplay = true
+         let front = half.tab
+         changes.isHidden = front?.kind != .claude
+         updateQuiet(front)
+@@ -225,7 +264,7 @@ final class HalfView: NSView, NSDraggingSource {
+         // The preview and the facts tell their own.
+         if front?.kind.hasProgram != false, app.controls[Area(half: number)] != controls { app.controls[Area(half: number)] = controls }
+         let hand = front?.kind.hasProgram != false && isActive && app.showsHand && controls.indices.contains(app.hand) ? controls[app.hand].id : nil
+-        for button in [quietButton, changes, newTab, split] { button.isInHand = button.accessibilityIdentifier() == hand }
++        for button in [quietButton, changes, newTab, split, third] { button.isInHand = button.accessibilityIdentifier() == hand }
+         content.show(front)
+         needsLayout = true
+         needsDisplay = true
+@@ -273,7 +312,7 @@ final class HalfView: NSView, NSDraggingSource {
+     /// While nothing runs, Tab goes over the controls. A program has all keys for itself.
+     private func shownControls(_ tab: TermTab?) -> [ControlRef] {
+         guard let tab, !tab.isLive else { return [] }
+-        return [quietButton, changes, newTab, split].filter { !($0 === quietButton ? continuing : $0).isHidden }.map { button in
++        return [quietButton, changes, newTab, split, third].filter { !($0 === quietButton ? continuing : $0).isHidden }.map { button in
+             ControlRef(id: button.accessibilityIdentifier(), press: { [weak button] in button?.onPress() })
+         }
+     }
+@@ -299,6 +338,10 @@ final class HalfView: NSView, NSDraggingSource {
+         super.layout()
+         let line = Self.line
+         var right = bounds.width - Theme.Space.small
++        if !third.isHidden {
++            third.frame = NSRect(x: right - 28, y: 4, width: 28, height: line - 6)
++            right -= 34
++        }
+         closing.frame = NSRect(x: right - 26, y: 4, width: 24, height: line - 6)
+         right -= 32
+         if !changes.isHidden {
+@@ -363,7 +406,7 @@ final class HalfView: NSView, NSDraggingSource {
+ 
+     override func accessibilityChildren() -> [Any]? {
+         let marks = tabs.indices.flatMap { index in [tabs[index], pins[index], closers[index]].compactMap { $0 as NSView? } }
+-        return (marks + [nameField].compactMap { $0 } + [newTab, changes, closing, quiet, continuing, quietClose, content]).filter { !$0.isHidden }
++        return (marks + [nameField].compactMap { $0 } + [newTab, changes, closing, third, quiet, continuing, quietClose, content]).filter { !$0.isHidden }
+     }
+ 
+     // MARK: Drops
+@@ -621,7 +664,7 @@ final class LowerContent: NSView {
+         self.number = number
+         super.init(frame: .zero)
+         clipsToBounds = true
+-        setAccessibilityIdentifier("lower:\(number == 0 ? "left" : "right"):content")
++        setAccessibilityIdentifier("lower:\(Area.halfNames[number]):content")
+     }
+ 
+     required init?(coder: NSCoder) { nil }
+@@ -646,7 +689,7 @@ final class LowerContent: NSView {
+     private func make(_ kind: LowerTab.Kind) -> NSView {
+         let area = Area(half: number)
+         if kind == .preview {
+-            return PreviewView(app, app.preview, prefix: "lower:\(number == 0 ? "left" : "right"):") { [app] in app.lower.area.isShown } area: { area }
++            return PreviewView(app, app.preview, prefix: "lower:\(Area.halfNames[number]):") { [app] in app.lower.area.isShown } area: { area }
+         }
+         let host = NSHostingView(rootView: InfoView(app: app, area: area))
+         host.sizingOptions = []
+diff --git a/Sources/Werf/Views/MainWindow.swift b/Sources/Werf/Views/MainWindow.swift
+index 50d36d1..f3204d3 100644
+--- a/Sources/Werf/Views/MainWindow.swift
++++ b/Sources/Werf/Views/MainWindow.swift
+@@ -276,8 +276,6 @@ final class RootView: NSView {
+     private let sideEdge = Edge()
+     private let lower: LowerView
+     private let lowerEdge = Edge(isLevel: true)
+-    private let preview: PreviewView
+-    private let previewEdge = Edge()
+     private var bottomHeight = Theme.Size.status
+ 
+     init(_ app: AppModel) {
+@@ -288,7 +286,6 @@ final class RootView: NSView {
+         sidebar = SidebarView(app)
+         bar = BarView(app)
+         lower = LowerView(app)
+-        preview = PreviewView(app, app.preview, isOn: { app.previewIsDrawn }) { .preview }
+         toolbar = NSHostingView(rootView: ToolbarView(app: app))
+         bottom = NSHostingView(rootView: BottomView(app: app) { _ in })
+         toast = PassingHost(rootView: ToastView(app: app))
+@@ -311,7 +308,7 @@ final class RootView: NSView {
+         divider.onReset = { app.run(.equalPanes) }
+         divider.onStep = { [weak self] step in
+             guard let self else { return }
+-            dragDivider(to: panes[.left]!.frame.maxX + step * (room - sidebarWidth - dividerWidth))
++            dragDivider(to: panes[.left]!.frame.maxX + step * (bounds.width - sidebarWidth - dividerWidth))
+         }
+         sideEdge.name = texts["side.edge.aria"]
+         sideEdge.setAccessibilityIdentifier("sidebar.edge")
+@@ -332,13 +329,8 @@ final class RootView: NSView {
+             guard let self else { return }
+             dragLower(to: lower.frame.minY - $0 * lowerRoom)
+         }
+-        previewEdge.name = texts["look.edge.aria"]
+-        previewEdge.setAccessibilityIdentifier("preview.edge")
+-        previewEdge.onDrag = { [weak self] in if let self { dragPreview(to: bounds.width - $0 - 3) } }
+-        previewEdge.onReset = { [weak self] in self?.dragPreview(to: WindowLayout.previewAtStart) }
+-        previewEdge.onStep = { [weak self] in if let self { dragPreview(to: preview.frame.width - $0 * bounds.width) } }
+         for view in [
+-            toolbar, places, sidebar, panes[.left]!, panes[.right]!, divider, compare, preview, previewEdge, sideEdge, lower, lowerEdge, bottom, toast, panel, bar,
++            toolbar, places, sidebar, panes[.left]!, panes[.right]!, divider, compare, sideEdge, lower, lowerEdge, bottom, toast, panel, bar,
+         ] as [NSView] {
+             addSubview(view)
+         }
+@@ -359,9 +351,6 @@ final class RootView: NSView {
+         places.isHidden = !app.window.showsPlaces
+         panes[.right]!.isHidden = !app.window.showsSecondPane
+         divider.isHidden = !app.window.showsSecondPane
+-        preview.isHidden = !app.previewIsDrawn
+-        previewEdge.isHidden = !app.previewIsDrawn
+-        _ = (app.window.showsPreview, app.preview.showsSomething)
+         toast.isHidden = app.toast == nil
+         panel.isHidden = app.panel == nil
+         needsLayout = true
+@@ -395,20 +384,8 @@ final class RootView: NSView {
+         super.layout()
+         placeLights()
+         let state = app.window
+-        // In a window that is too narrow for all, the preview waits until there is room.
+-        let place = state.showsPreview
+-            ? state.layout.previewWidth(
+-                total: bounds.width, divider: dividerWidth, showsSidebar: state.showsSidebar, showsBoth: state.showsSecondPane) : nil
+-        if state.showsPreview, app.previewHasPlace != (place != nil) { app.previewHasPlace = place != nil }
+-        // It comes and goes with the selection (D35).
+-        let looking = app.preview.showsSomething ? place : nil
+-        if app.previewIsDrawn != (looking != nil) {
+-            app.previewIsDrawn = looking != nil
+-            if looking == nil, app.area == .preview { app.area = Area(app.active) }
+-        }
+-        room = bounds.width - (looking ?? 0)
+         let widths = state.layout.widths(
+-            total: room, divider: dividerWidth, showsSidebar: state.showsSidebar, showsBoth: state.showsSecondPane)
++            total: bounds.width, divider: dividerWidth, showsSidebar: state.showsSidebar, showsBoth: state.showsSecondPane)
+         let side = widths.sidebar
+         let rest = bounds.width - side
+         sidebar.frame = NSRect(x: 0, y: 0, width: side, height: bounds.height)
+@@ -432,13 +409,8 @@ final class RootView: NSView {
+         panes[.left]!.frame = NSRect(x: side, y: top, width: widths.left, height: end - top)
+         divider.frame = NSRect(x: side + widths.left, y: top, width: dividerWidth, height: end - top)
+         panes[.right]!.frame = NSRect(x: divider.frame.maxX, y: top, width: widths.right, height: end - top)
+-        compare.frame = NSRect(x: side, y: top, width: room - side, height: end - top)
++        compare.frame = NSRect(x: side, y: top, width: bounds.width - side, height: end - top)
+         compare.strip = NSRect(x: widths.left, y: 0, width: dividerWidth, height: end - top)
+-        if let looking {
+-            preview.frame = NSRect(x: room, y: top, width: looking, height: end - top)
+-            previewEdge.frame = NSRect(x: room - 3, y: top, width: 6, height: end - top)
+-            previewEdge.share = bounds.width > 0 ? looking / bounds.width : 0
+-        }
+         // The bottom may grow, so it has room above it that lets clicks through.
+         bottom.frame = NSRect(x: side, y: bounds.height - bottomHeight, width: rest, height: bottomHeight)
+         let over = NSRect(x: side, y: Theme.Size.toolbar, width: rest, height: floor - Theme.Size.toolbar)
+@@ -466,22 +438,11 @@ final class RootView: NSView {
+     }
+ 
+     private func dragDivider(to x: CGFloat) {
+-        let both = room - sidebarWidth - dividerWidth
++        let both = bounds.width - sidebarWidth - dividerWidth
+         app.window.layout.dragDivider(toLeftWidth: x - sidebarWidth, both: both)
+         app.windowChanged()
+     }
+ 
+-    /// The width without the preview.
+-    private var room: CGFloat = 0
+-    /// The width of the preview; nothing while it is not drawn.
+-    var previewWidth: CGFloat? { app.previewIsDrawn ? preview.frame.width : nil }
+-
+-    private func dragPreview(to width: CGFloat) {
+-        app.window.layout.dragPreview(
+-            to: width, total: bounds.width, divider: dividerWidth, showsSidebar: app.window.showsSidebar, showsBoth: app.window.showsSecondPane)
+-        app.windowChanged()
+-    }
+-
+     private var lowerRoom: CGFloat = 0
+     /// The height of the lower area, and the width of each half.
+     var lowerGlows: [[Bool?]] { lower.glows }
+@@ -494,7 +455,7 @@ final class RootView: NSView {
+ 
+     private func dragSidebar(to width: CGFloat) {
+         app.window.layout.dragSidebar(
+-            to: width, total: room, divider: dividerWidth, showsBoth: app.window.showsSecondPane)
++            to: width, total: bounds.width, divider: dividerWidth, showsBoth: app.window.showsSecondPane)
+         app.windowChanged()
+     }
+ 
+diff --git a/Sources/Werf/Views/Menus.swift b/Sources/Werf/Views/Menus.swift
+index 7dde834..aaa8563 100644
+--- a/Sources/Werf/Views/Menus.swift
++++ b/Sources/Werf/Views/Menus.swift
+@@ -405,7 +405,7 @@ final class MainMenu: NSObject, NSMenuDelegate {
+         [.viewIcons, .viewList, .viewColumns],
+         [.compare, .makeSame], [.lensSize, .lensAge, .lensGit],
+         [.hiddenFiles, .folderSizes, .columns, .sortBy, .reverseSort, .arrangeBy],
+-        [.sidebar, .sections, .placesRow, .secondPane, .previewArea, .equalPanes, .widerPane, .narrowerPane], [.queue],
++        [.sidebar, .sections, .placesRow, .secondPane, .thirdPart, .equalPanes, .widerPane, .narrowerPane], [.queue],
+     ]
+     private static let go: [[Command]] = [
+         [.back, .forward, .up], [.goToFolder, .goTrash, .recentMoves, .changes],
+@@ -554,7 +554,7 @@ extension AppModel {
+     }
+ 
+     /// Whether the keyboard is in a preview, so that copying is for its text.
+-    var isInPreview: Bool { area == .preview || area.half.map { lower.halves[$0].tab?.kind == .preview } == true }
++    var isInPreview: Bool { area.half.map { lower.halves[$0].tab?.kind == .preview } == true }
+ 
+     /// A line of the menu bar was chosen.
+     func choose(_ command: Command) {
+diff --git a/Sources/Werf/Views/PreviewView.swift b/Sources/Werf/Views/PreviewView.swift
+index b5e8851..38c3b7f 100644
+--- a/Sources/Werf/Views/PreviewView.swift
++++ b/Sources/Werf/Views/PreviewView.swift
+@@ -370,9 +370,6 @@ final class PreviewView: NSView {
+     override func draw(_ dirtyRect: NSRect) {
+         Theme.window.setFill()
+         dirtyRect.fill()
+-        guard let area = area(), app.area == area, area == .preview else { return }
+-        Theme.accent.setFill()
+-        NSRect(x: 0, y: 0, width: bounds.width, height: Theme.Outline.focus).fill()
+     }
+ 
+     /// A click gives the keyboard to the preview.
+diff --git a/Sources/Werf/Views/ToolbarView.swift b/Sources/Werf/Views/ToolbarView.swift
+index 9125723..af2f23d 100644
+--- a/Sources/Werf/Views/ToolbarView.swift
++++ b/Sources/Werf/Views/ToolbarView.swift
+@@ -23,7 +23,6 @@ struct ToolbarView: View {
+             toggle(.placesRow, .places, "tool.places", app.window.showsPlaces)
+             toggle(.lowerArea, .lowerArea, "tool.lower", app.lower.area.isShown)
+             toggle(.secondPane, .secondPane, "tool.secondPane", app.window.showsSecondPane)
+-            toggle(.previewArea, .preview, "tool.preview", app.window.showsPreview)
+         }
+         .padding(.leading, app.window.showsSidebar ? Theme.Space.edge : Theme.Size.lights)
+         .padding(.trailing, Theme.Space.edge)
+diff --git a/Sources/WerfCore/Browsing.swift b/Sources/WerfCore/Browsing.swift
+index 4834964..19eef3e 100644
+--- a/Sources/WerfCore/Browsing.swift
++++ b/Sources/WerfCore/Browsing.swift
+@@ -262,36 +262,13 @@ public struct WindowLayout: Equatable, Sendable {
+     public static let sidebarRange = 160.0...360.0
+     public static let sidebarAtStart = 212.0
+ 
+-    public static let previewMinimum = 220.0
+-    public static let previewAtStart = 320.0
+-
+     /// The part of both panes that the left one has.
+     public var leftShare = 0.5
+     public var sidebar = sidebarAtStart
+-    /// The width that the user gave the preview area.
+-    public var preview = previewAtStart
+ 
+-    public init(leftShare: Double = 0.5, sidebar: Double = sidebarAtStart, preview: Double = previewAtStart) {
++    public init(leftShare: Double = 0.5, sidebar: Double = sidebarAtStart) {
+         self.leftShare = min(max(leftShare, 0.05), 0.95)
+         self.sidebar = min(max(sidebar, Self.sidebarRange.lowerBound), Self.sidebarRange.upperBound)
+-        self.preview = max(preview, Self.previewMinimum)
+-    }
+-
+-    /// The width that the panes and a sidebar need at least.
+-    private static func needed(divider: Double, showsSidebar: Bool, showsBoth: Bool) -> Double {
+-        (showsBoth ? 2 * paneMinimum + divider : paneMinimum) + (showsSidebar ? sidebarRange.lowerBound : 0)
+-    }
+-
+-    /// The width of the preview area in a window; nothing when the panes would get too narrow (8.2).
+-    public func previewWidth(total: Double, divider: Double, showsSidebar: Bool, showsBoth: Bool) -> Double? {
+-        let room = total - Self.needed(divider: divider, showsSidebar: showsSidebar, showsBoth: showsBoth)
+-        guard room >= Self.previewMinimum else { return nil }
+-        return max(min(preview, room, (total / 2).rounded(.down)), Self.previewMinimum)
+-    }
+-
+-    public mutating func dragPreview(to width: Double, total: Double, divider: Double, showsSidebar: Bool, showsBoth: Bool) {
+-        let room = total - Self.needed(divider: divider, showsSidebar: showsSidebar, showsBoth: showsBoth)
+-        preview = max(min(width, room, (total / 2).rounded(.down)), Self.previewMinimum)
+     }
+ 
+     /// The sidebar gives way first, then the panes, each down to its smallest width.
+diff --git a/Sources/WerfCore/Commands.swift b/Sources/WerfCore/Commands.swift
+index fe639dc..6a9b309 100644
+--- a/Sources/WerfCore/Commands.swift
++++ b/Sources/WerfCore/Commands.swift
+@@ -104,7 +104,7 @@ public enum Command: String, CaseIterable, Sendable {
+     // Werf and Help
+     case settings, shareLog
+     // Preview, views, cloud files, tags and workspaces (build phase 3)
+-    case previewArea, getInfo, viewIcons, viewList, viewColumns, arrangeBy
++    case thirdPart, getInfo, viewIcons, viewList, viewColumns, arrangeBy
+     case keepOffline, stopKeeping, removeDownload, tags
+     case newPreviewTab, newInfoTab
+     case saveWorkspace, openAll, useFolders, addUrl, pinSelected, renameWorkspace, removeWorkspace, editNote, unpin
+@@ -155,7 +155,7 @@ public enum Command: String, CaseIterable, Sendable {
+         .newFolder: "shift+cmd+n", .addFavorite: "ctrl+cmd+t", .eject: "cmd+e", .up: "cmd+up", .back: "cmd+[",
+         .forward: "cmd+]", .newTab: "cmd+t", .closeTab: "cmd+w", .nextTab: "ctrl+tab", .previousTab: "ctrl+shift+tab",
+         .secondPane: "cmd+\\", .sidebar: "opt+cmd+s", .hiddenFiles: "shift+cmd+.", .settings: "cmd+,", .putOnBoat: "cmd+b",
+-        .lowerArea: "cmd+j", .newClaude: "opt+cmd+j", .previewArea: "shift+cmd+p", .getInfo: "cmd+i", .viewIcons: "cmd+1",
++        .lowerArea: "cmd+j", .newClaude: "opt+cmd+j", .thirdPart: "shift+cmd+p", .getInfo: "cmd+i", .viewIcons: "cmd+1",
+         .viewList: "cmd+2", .viewColumns: "cmd+3",
+     ].compactMapValues(Shortcut.init(text:))
+ }
+@@ -184,7 +184,7 @@ public struct KeyMap: Equatable, Sendable {
+         }
+     }
+ 
+-    private static let ofPhase3: Set<Command> = [.previewArea, .getInfo, .viewIcons, .viewList, .viewColumns]
++    private static let ofPhase3: Set<Command> = [.thirdPart, .getInfo, .viewIcons, .viewList, .viewColumns]
+ 
+     public subscript(command: Command) -> Shortcut? { keys[command] }
+     public subscript(key: Shortcut) -> Command? { commands[key] }
+diff --git a/Sources/WerfCore/LowerArea.swift b/Sources/WerfCore/LowerArea.swift
+index ba14cf4..bcaf2a2 100644
+--- a/Sources/WerfCore/LowerArea.swift
++++ b/Sources/WerfCore/LowerArea.swift
+@@ -1,6 +1,6 @@
+ import Foundation
+ 
+-// The lower area with its two halves and their tabs, as it comes back after a restart (US-16, SC11).
++// The lower area with its parts and their tabs, as it comes back after a restart (US-16, SC11).
+ 
+ public struct LowerTab: Equatable, Sendable, Identifiable {
+     public enum Kind: String, Sendable {
+@@ -57,14 +57,19 @@ public struct LowerArea: Equatable, Sendable {
+     public static let leastHeight = 120.0
+     public static let leastWidth = 240.0
+     public static let leastPanes = 160.0
++    public static let mostHalves = 3
++    public static let thirdAtStart = 0.25
+ 
+     public var isShown = false
+     /// It was open once, so the user's own tabs count and not those of the first time.
+     public var wasUsed = false
+     /// Nothing means a third of the height, as at the first start.
+     public var height: Double?
++    /// Of the room that the third part leaves.
+     public var leftShare = 0.5
+-    /// One or two halves.
++    /// The third part at the right, of the whole width.
++    public var thirdShare = Self.thirdAtStart
++    /// One, two or three parts.
+     public var halves = [Half()]
+ 
+     public init() {}
+@@ -80,9 +85,20 @@ public struct LowerArea: Equatable, Sendable {
+         return min(max(height ?? (room / 3).rounded(), Self.leastHeight), most)
+     }
+ 
++    /// The width of the third part, and nothing without one.
++    public func thirdWidth(in width: Double, divider: Double) -> Double {
++        guard halves.count > 2 else { return 0 }
++        return min(max((width * thirdShare).rounded(), Self.leastWidth), max(width - 2 * (Self.leastWidth + divider), 0))
++    }
++
++    /// What the first two parts have together.
++    private func room(in width: Double, divider: Double) -> Double {
++        halves.count > 2 ? width - thirdWidth(in: width, divider: divider) - divider : width
++    }
++
+     public func leftWidth(in width: Double, divider: Double) -> Double {
+         guard halves.count > 1 else { return width }
+-        let both = width - divider
++        let both = room(in: width, divider: divider) - divider
+         return min(max((both * leftShare).rounded(), Self.leastWidth), max(both - Self.leastWidth, Self.leastWidth))
+     }
+ 
+@@ -91,10 +107,15 @@ public struct LowerArea: Equatable, Sendable {
+     }
+ 
+     public mutating func drag(divider x: Double, in width: Double, divider: Double) {
+-        let both = max(width - divider, 1)
++        let both = max(room(in: width, divider: divider) - divider, 1)
+         leftShare = min(max(x, Self.leastWidth), max(both - Self.leastWidth, Self.leastWidth)) / both
+     }
+ 
++    /// The edge of the third part, to a place from the left.
++    public mutating func drag(third x: Double, in width: Double, divider: Double) {
++        thirdShare = min(max(width - x, Self.leastWidth), max(width - 2 * (Self.leastWidth + divider), Self.leastWidth)) / max(width, 1)
++    }
++
+     static let entry = "lower"
+ 
+     /// Takes what `window.json` knows.
+@@ -103,7 +124,8 @@ public struct LowerArea: Equatable, Sendable {
+         isShown = entry["shown"]?.bool ?? false
+         height = entry["height"]?.double.flatMap { $0 >= Self.leastHeight ? $0 : nil }
+         leftShare = entry["leftShare"]?.double.flatMap { (0.05...0.95).contains($0) ? $0 : nil } ?? 0.5
+-        let count = entry["halves"]?.int == 2 ? 2 : 1
++        thirdShare = entry["thirdShare"]?.double.flatMap { (0.05...0.95).contains($0) ? $0 : nil } ?? Self.thirdAtStart
++        let count = min(max(Int(entry["halves"]?.int ?? 1), 1), Self.mostHalves)
+         halves = (0..<count).map { half in
+             let tabs = document.entries.filter { $0["half"]?.int == half }.sorted { ($0["order"]?.int ?? 0) < ($1["order"]?.int ?? 0) }
+             let read: [(LowerTab, Bool)] = tabs.compactMap { tab in
+@@ -118,7 +140,8 @@ public struct LowerArea: Equatable, Sendable {
+             }
+             return Half(tabs: read.map(\.0), front: read.firstIndex { $0.1 } ?? 0)
+         }
+-        if halves.count == 2, let empty = halves.firstIndex(where: \.tabs.isEmpty) { halves.remove(at: empty) }
++        halves.removeAll { $0.tabs.isEmpty }
++        if halves.isEmpty { halves = [Half()] }
+         if halves.allSatisfy(\.tabs.isEmpty) { isShown = false }
+         // A version before this one did not write it down, but its tabs and height show it.
+         wasUsed = entry["used"]?.bool ?? (height != nil || !halves.allSatisfy(\.tabs.isEmpty))
+@@ -149,6 +172,7 @@ public struct LowerArea: Equatable, Sendable {
+         entry["used"] = .bool(wasUsed)
+         entry["height"] = height.map { .number($0) }
+         entry["leftShare"] = .number(leftShare)
++        entry["thirdShare"] = .number(thirdShare)
+         entry["halves"] = .int(Int64(halves.count))
+         document.set(entry, now: now)
+     }
+diff --git a/Sources/WerfCore/Preferences.swift b/Sources/WerfCore/Preferences.swift
+index 2c2a37d..d8cfe27 100644
+--- a/Sources/WerfCore/Preferences.swift
++++ b/Sources/WerfCore/Preferences.swift
+@@ -451,7 +451,6 @@ public struct WindowState: Equatable, Sendable {
+     public var showsHidden = false
+     public var isRightActive = false
+     public var hiddenSections: Set<String> = [tags]
+-    public var showsPreview = false
+     /// Sections of the sidebar of which only the title shows.
+     public var folded: Set<String> = []
+     /// The workspaces whose pinned items show.
+@@ -468,7 +467,7 @@ public struct WindowState: Equatable, Sendable {
+             && one.showsSidebar == other.showsSidebar && one.showsPlaces == other.showsPlaces
+             && one.showsSecondPane == other.showsSecondPane && one.showsHidden == other.showsHidden
+             && one.isRightActive == other.isRightActive && one.hiddenSections == other.hiddenSections
+-            && one.size == other.size && one.showsPreview == other.showsPreview && one.folded == other.folded
++            && one.size == other.size && one.folded == other.folded
+             && one.unfolded == other.unfolded
+     }
+ 
+@@ -492,9 +491,7 @@ public struct WindowState: Equatable, Sendable {
+         }
+         guard let entry = document[Self.window] else { return }
+         layout = WindowLayout(
+-            leftShare: entry["leftShare"]?.double ?? layout.leftShare, sidebar: entry["sidebarWidth"]?.double ?? layout.sidebar,
+-            preview: entry["previewWidth"]?.double ?? layout.preview)
+-        showsPreview = entry["preview"]?.bool ?? showsPreview
++            leftShare: entry["leftShare"]?.double ?? layout.leftShare, sidebar: entry["sidebarWidth"]?.double ?? layout.sidebar)
+         folded = Set(entry["folded"]?.list?.compactMap(\.text) ?? [])
+         unfolded = Set(entry["unfolded"]?.list?.compactMap(\.text) ?? [])
+         showsSidebar = entry["sidebar"]?.bool ?? showsSidebar
+@@ -535,8 +532,6 @@ public struct WindowState: Equatable, Sendable {
+         entry["active"] = .string(isRightActive ? "right" : "left")
+         entry["hiddenSections"] = .array(hiddenSections.subtracting([Self.tags]).sorted().map { .string($0) })
+         entry["showsTags"] = .bool(!hiddenSections.contains(Self.tags))
+-        entry["preview"] = .bool(showsPreview)
+-        entry["previewWidth"] = .number(layout.preview)
+         entry["folded"] = .array(folded.sorted().map { .string($0) })
+         entry["unfolded"] = .array(unfolded.sorted().map { .string($0) })
+         entry["width"] = .number(size.width)
+diff --git a/Tests/WerfAppTests/RepairTests.swift b/Tests/WerfAppTests/RepairTests.swift
+index eb69e01..e072a4d 100644
+--- a/Tests/WerfAppTests/RepairTests.swift
++++ b/Tests/WerfAppTests/RepairTests.swift
+@@ -72,7 +72,7 @@ final class RepairTests {
+         if left == "home" {
+             // Phase 3: a folder that is only selected stays closed, also for the preview, Info and its tags.
+             #expect(rig.app.tab.entries.first { $0.name == "Desktop" }?.tags == [])
+-            rig.app.togglePreview()
++            rig.app.openLowerTab(.preview, takesKeyboard: false)
+             try await rig.select("Desktop")
+             rig.app.getInfo()
+             try await rig.wait("Info") { rig.app.info.name == "Desktop" && !rig.app.info.rows.isEmpty }
+diff --git a/Tests/WerfCoreTests/DataTests.swift b/Tests/WerfCoreTests/DataTests.swift
+index 70f9105..dd2f3db 100644
+--- a/Tests/WerfCoreTests/DataTests.swift
++++ b/Tests/WerfCoreTests/DataTests.swift
+@@ -325,7 +325,7 @@ struct PreferencesTests {
+         let start = WindowState(left: path("home"), right: path("Downloads"))
+         let changes: [(inout WindowState) -> Void] = [
+             { $0.showsSidebar.toggle() }, { $0.showsPlaces.toggle() }, { $0.showsSecondPane.toggle() }, { $0.showsHidden.toggle() },
+-            { $0.isRightActive.toggle() }, { $0.hiddenSections = [] }, { $0.showsPreview.toggle() }, { $0.folded = ["devices"] },
++            { $0.isRightActive.toggle() }, { $0.hiddenSections = [] }, { $0.folded = ["devices"] },
+             { $0.unfolded = ["w"] }, { $0.size = (900, 700) }, { $0.layout.leftShare = 0.7 },
+             { $0.right = .init(tabs: [.init(folder: path("x"))]) }, { $0.left = .init(tabs: [.init(folder: path("x"))]) },
+         ]
+diff --git a/Tests/WerfCoreTests/LowerTests.swift b/Tests/WerfCoreTests/LowerTests.swift
+index d128817..8a537c7 100644
+--- a/Tests/WerfCoreTests/LowerTests.swift
++++ b/Tests/WerfCoreTests/LowerTests.swift
+@@ -178,6 +178,29 @@ struct LowerAreaTests {
+         #expect(area.leftWidth(in: 1005, divider: 5) == LowerArea.leastWidth)
+     }
+ 
++    @Test("US-60/AC5: the third part keeps its width, and none gets too narrow")
++    func thirdPart() {
++        var area = LowerArea()
++        area.isShown = true
++        area.halves = ["1", "2", "3"].map { .init(tabs: [LowerTab(id: $0, kind: .info)]) }
++        #expect(area.thirdWidth(in: 1602, divider: 1) == 401 && area.leftWidth(in: 1602, divider: 1) == 600)
++        area.drag(third: 1102, in: 1602, divider: 1)
++        #expect(area.thirdWidth(in: 1602, divider: 1) == 500)
++        area.drag(divider: 700, in: 1602, divider: 1)
++        #expect(area.leftWidth(in: 1602, divider: 1) == 700 && area.thirdWidth(in: 1602, divider: 1) == 500)
++        area.drag(third: 0, in: 1602, divider: 1)
++        #expect(area.thirdWidth(in: 1602, divider: 1) == 1120 && area.leftWidth(in: 1602, divider: 1) == LowerArea.leastWidth)
++        area.drag(third: 5000, in: 1602, divider: 1)
++        #expect(area.thirdWidth(in: 1602, divider: 1) == LowerArea.leastWidth)
++        var file = DataDocument(.window)
++        area.write(to: &file, now: now)
++        var back = LowerArea()
++        back.read(file)
++        #expect(back == area)
++        back.halves.removeLast()
++        #expect(back.thirdWidth(in: 1602, divider: 1) == 0)
++    }
++
+     @Test("AC3, AC6, AC18: only an unpinned terminal with zsh goes along, and never to the Trash")
+     func following() {
+         let tab = LowerTab(kind: .terminal, folder: path("a"))
+diff --git a/Tests/app/measure.py b/Tests/app/measure.py
+index 9a2f2a2..3e0ae40 100644
+--- a/Tests/app/measure.py
++++ b/Tests/app/measure.py
+@@ -181,7 +181,7 @@ def processor(w, seconds):
+ 
+ def idle():
+     with Werf({"a.md": "# a"}) as w:
+-        w.key("shift+cmd+p", "cmd+j")
++        w.key("shift+cmd+p")
+         time.sleep(4)
+         line("Processor when idle for 40 seconds, with a terminal and a preview", [processor(w, 40)], 1, "%")
+         line("Memory then", [memory(w)], 300, "MB")
+diff --git a/Tests/app/pictures.py b/Tests/app/pictures.py
+index 25565b3..124c796 100644
+--- a/Tests/app/pictures.py
++++ b/Tests/app/pictures.py
+@@ -190,10 +190,10 @@ def plugged():
+         for id in ("knots", "charts"):
+             w.do(f'press "sidebar:plugin:{id}.found:title"')
+         w.do('wait "sidebar:plugin:knots.found:1"')
+-        w.key("shift+cmd+p")
+-        w.do("press left:row:facts.xyz", "wait preview.by")
++        w.key("cmd+j")
++        w.do("press left:row:facts.xyz", "wait lower:right:preview.by")
+         shot(w, "plugins-parts")
+-        w.key("shift+cmd+p")
++        w.key("cmd+j")
+         plugins.pick(w, "letter.txt", "sails.txt", id="knots")
+         w.do("wait bar.input")
+         shot(w, "plugins-line")
+@@ -248,6 +248,9 @@ def lower():
+         until(lambda: w.lower_tabs()[0]["pid"], "no shell")
+         time.sleep(1)
+         shot(w, "lower-two-halves") if len(w.state()["lower"]["halves"]) == 2 else bad.append("lower: one half")
++        w.do("click lower:right:tool.third", "wait lower:third:tool.third")
++        shot(w, "lower-three-panes")
++        w.do("click lower:third:tool.third")
+         w.do('press "lower:right:cmd.closeHalf"')
+         until(lambda: len(w.state()["lower"]["halves"]) == 1, "two halves")
+         w.claude()
+@@ -339,18 +342,14 @@ def previews():
+         for number in range(1, 9):
+             png(w.path(f"Pictures of the quay/view {number}.png"), 300, 200, slope(20 * number, 90, 25 * number))
+         still(w)
+-        w.key("shift+cmd+p")
++        w.key("cmd+j")
+         shot(w, "preview-empty")
+         for name, wait in (("plan.md", "content"), ("berth.swift", "content"), ("blob.qqq", ":look.none")):
+-            w.do(f'click "left:row:{name}"', f"wait preview{wait if wait[0] == ':' else '.' + wait}")
++            w.do(f'click "left:row:{name}"', f"wait lower:right:preview{wait if wait[0] == ':' else '.' + wait}")
+             shot(w, f"preview-{name.split('.')[1]}")
+-        w.do('double "left:row:Pictures of the quay"', 'click "left:item:view 3.png"', 'wait "preview.film:view 3.png"')
++        w.do('double "left:row:Pictures of the quay"', 'click "left:item:view 3.png"', 'wait "lower:right:preview.film:view 3.png"')
+         time.sleep(1)
+         shot(w, "icons-and-filmstrip")
+-        w.key("cmd+j")
+-        until(lambda: w.lower_tabs()[0]["pid"], "no shell")
+-        time.sleep(1)
+-        shot(w, "terminal-beside-preview")
+         w.do('click "places:1"', 'click "left:row:plan.md"')
+         w.key("cmd+i")
+         w.do("wait info.value:changed")
+@@ -361,16 +360,16 @@ def noted():
+     text = "---\ntitle: The quay\ndate: 2026-12-30\ntags: [harbour, wood]\n---\n\n# The quay\n\nTwo boats lie here.\n"
+     with Quiet("noted", Claude, files={"note.md": text}) as w:
+         still(w)
+-        w.key("shift+cmd+p")
+-        w.do('click "left:row:note.md"', "wait preview.content")
++        w.key("cmd+j")
++        w.do('click "left:row:note.md"', "wait lower:right:preview.content")
+         shot(w, "note-with-properties")
+ 
+ 
+ def downloaded():
+     with Quiet("downloaded", files={"Cloud/chart.txt": "c", "Cloud/log.txt": "l" * 400}) as w:
+         w.world(cloud=[{"name": "Drive", "folder": str(w.path("Cloud")), "available": True, "onlineOnly": [{"path": str(w.path("Cloud/chart.txt")), "bytes": 50_000_000}]}])
+-        w.key("shift+cmd+p")
+-        w.do('double "left:row:Cloud"', 'click "left:row:chart.txt"', "wait preview:look.download")
++        w.key("cmd+j")
++        w.do('double "left:row:Cloud"', 'click "left:row:chart.txt"', "wait lower:right:preview:look.download")
+         shot(w, "preview-online")
+ 
+ 
+@@ -411,8 +410,8 @@ def themes():
+     for name in ("drydock", "system", "night"):
+         with Quiet(f"theme-{name}", files={"plan.md": "# Plan\n\nSome **bold** words.\n"}, config={"settings": [{"id": "theme", "value": name}]}, **look) as w:
+             w.do('click "left:row:plan.md"')
+-            w.key("shift+cmd+p")
+-            w.do("wait preview.content")
++            w.key("cmd+j")
++            w.do("wait lower:right:preview.content")
+             shot(w, f"theme-{name}")
+             w.key("cmd+,")
+             w.do("press set.tab.look")
+@@ -486,7 +485,7 @@ def zipped():
+         subprocess.run(["/usr/bin/ditto", "-ck", "--norsrc", "--noextattr", str(w.path("Photos")), str(w.path("Photos.zip"))], check=True)
+         still(w)
+         w.do('double "left:row:Photos.zip"', 'wait "left:row:dory.png"')
+-        w.key("shift+cmd+p")
++        w.key("cmd+j")
+         w.do('click "left:row:dory.png"')
+         until(lambda: w.state()["preview"]["shows"] == "picture", "no picture")
+         time.sleep(0.5)
+diff --git a/Tests/app/plugins.py b/Tests/app/plugins.py
+index 1cb15cd..1f1a32d 100644
+--- a/Tests/app/plugins.py
++++ b/Tests/app/plugins.py
+@@ -632,23 +632,23 @@ def us49_previews():
+         w.do("wait left:row:m.xyz", "press left:row:m.xyz")
+         look = lambda: w.state()["preview"]
+         until(lambda: look()["shows"] == "page", look())
+-        w.expect("preview.by", "Preview by Made Up")
++        w.expect("lower:right:preview.by", "Preview by Made Up")
+         assert "<b>bold</b>" in look()["text"], look()["text"]
+         w.do("press left:row:a.md")
+         until(lambda: "Own" in look().get("text", ""), look())
+-        w.missing("preview.by", 1)
++        w.missing("lower:right:preview.by", 1)
+         w.do("press left:row:p.pdf")
+         until(lambda: look().get("text") == "by the plugin", look())
+-        w.do("wait preview.by")
++        w.do("wait lower:right:preview.by")
+         for name in ("k.tbl", "p.pix", "b.bad"):
+             w.write(name, "x")
+         w.do("wait left:row:k.tbl", "press left:row:k.tbl")
+         until(lambda: "Bowline" in look().get("text", "") and "Uses" in look()["text"], look)
+-        w.do("wait preview.by", "press left:row:p.pix")
++        w.do("wait lower:right:preview.by", "press left:row:p.pix")
+         until(lambda: look()["shows"] == "picture", look)
+-        w.do("wait preview.by", "press left:row:b.bad")
++        w.do("wait lower:right:preview.by", "press left:row:b.bad")
+         w.says("plug.cannot", name="Made Up", reason="too old")
+-        w.missing("preview.by", 1)
++        w.missing("lower:right:preview.by", 1)
+         equal(info(w)["faults"], 0)
+         equal(server.count, 0)
+ 
+diff --git a/Tests/app/preview.py b/Tests/app/preview.py
+index e7221a7..933024f 100644
+--- a/Tests/app/preview.py
++++ b/Tests/app/preview.py
+@@ -48,70 +48,40 @@ let x = 1
+ """
+ 
+ 
+-def us24_area_and_button():
+-    with Werf({"a.txt": "one", "b.txt": "two", "Downloads/c.txt": "three"}) as w:
++def us24_follows():
++    """The Preview tab at the bottom, the only place of a preview in the window (D45)."""
++    with Werf({"a.txt": "one", "b.txt": "two", "disk.dmg": "\0\1", "F/1": "", "Downloads/c.txt": "three"}) as w:
+         equal(look(w)["area"], False)
+-        w.expect("toolbar:tool.preview", "off")
+-        w.do('press "toolbar:tool.preview"')
+-        w.expect("toolbar:tool.preview", "on")
+-        time.sleep(0.5)
+-        equal((look(w)["area"], look(w)["path"], look(w)["shows"]), (False, None, "none"))  # AC23
++        w.missing("toolbar:tool.preview", 0)
++        w.key("shift+cmd+p")  # AC1
++        until(lambda: look(w)["area"], "no preview")
++        equal((look(w)["path"], look(w)["shows"]), (None, "none"))  # AC23
++        w.do("wait lower:right:preview:look.nothing")
+         w.select("a.txt")
+         shows(w, "a.txt", "text")
+-        until(lambda: look(w)["area"], "the area does not open")  # AC1
+-        equal(look(w)["width"], 320)
+         w.key("down")  # AC4
+         equal(shows(w, "b.txt", "text")["text"], "two")
+         w.key("up")
+         shows(w, "a.txt")
+         w.select("c.txt", side="right")  # AC5
+         shows(w, "Downloads/c.txt")
+-        w.do('click "left:row:b.txt"')
+-        shows(w, "b.txt")
++        wide = {side: w.pane(side)["width"] for side in ("left", "right")}
++        for name in ("disk.dmg", "F", "b.txt"):  # AC26
++            w.do(f'click "left:row:{name}"')
++            shows(w, name)
++            equal((look(w)["area"], {side: w.pane(side)["width"] for side in wide}), (True, wide))
+         w.write("b.txt", "new words")  # AC19
+         until(lambda: look(w).get("text") == "new words", "the old text stays", 2)
+         w.path("b.txt").unlink()  # AC20
+         shows(w, None, seconds=3)
+-        until(lambda: not look(w)["area"], "the area stays")
+         w.quit()  # AC13
+         w.start()
+-        w.expect("toolbar:tool.preview", "on")
+         w.select("a.txt")
+-        until(lambda: look(w)["area"], "the area is not there")
+-        w.key("shift+cmd+p")  # AC2
++        shows(w, "a.txt", "text")
++        w.key("cmd+j")  # AC2
+         until(lambda: not look(w)["area"], "still there")
+         w.quit()
+         w.start()
+-        w.expect("toolbar:tool.preview", "off")
+-        equal(look(w)["area"], False)
+-
+-
+-def us24_comes_and_goes():
+-    """AC26: the area is there for a file with a preview, and away for one without."""
+-    with Werf({"a.txt": "one", "disk.dmg": "\0\1", "pack.zip": "\0\1", "F/1": ""}, start=False) as w:
+-        png(w.path("p.png"))
+-        w.start()
+-        w.select("p.png")
+-        time.sleep(0.5)
+-        equal(look(w)["area"], False)  # the button is off
+-        w.key("shift+cmd+p")
+-        until(lambda: look(w)["area"], "not there for a picture")
+-        narrow = w.pane("left")["width"]
+-        for name in ("disk.dmg", "pack.zip", "F"):
+-            w.select(name)
+-            until(lambda: not look(w)["area"], f"it stays for {name}")
+-            until(lambda: w.pane("left")["width"] > narrow, "the panes do not take the room")
+-            w.expect("toolbar:tool.preview", "on")
+-            w.select("a.txt")
+-            until(lambda: look(w)["area"], f"not back after {name}")
+-        w.select("p.png")  # from one preview to the next it never goes
+-        for _ in range(8):
+-            equal(look(w)["area"], True)
+-            time.sleep(0.05)
+-        w.key("shift+cmd+p")
+-        until(lambda: not look(w)["area"], "still there")
+-        w.select("a.txt")
+-        time.sleep(0.5)
+         equal(look(w)["area"], False)
+ 
+ 
+@@ -130,11 +100,11 @@ def us24_photos_and_strip():
+         strip = shows(w, "Mix/p2.png", "picture")["filmstrip"]  # AC3, AC8
+         equal((strip["names"], strip["marked"]), ([f"p{n}.png" for n in range(6)], "p2.png"))
+         until(lambda: look(w)["filmstrip"]["drawn"].count("thumbnail") >= 4, "no thumbnails")
+-        w.do('click "preview.film:p3.png"')  # AC9
++        w.do('click "lower:right:preview.film:p3.png"')  # AC9
+         equal(shows(w, "Mix/p3.png", "picture")["filmstrip"]["marked"], "p3.png")
+         equal(w.pane("left")["selected"], ["p3.png"])
+         # US-33/AC4: the strip with the keys.
+-        w.key("ctrl+cmd+down", "ctrl+cmd+down", "right")
++        w.key("ctrl+cmd+down", "ctrl+cmd+down", "ctrl+cmd+down", "right")
+         shows(w, "Mix/p4.png")
+         w.key("left", "left")
+         shows(w, "Mix/p2.png")
+@@ -156,32 +126,32 @@ def us24_kinds():
+         w.select("words.qqq")
+         until(lambda: look(w)["area"], "no area")
+         w.select("x.qqq")
+-        until(lambda: not look(w)["area"], "the area is there for nothing")  # AC26
++        shows(w, "x.qqq", "none")  # AC11
+         w.select("words.qqq")  # an ending that nobody knows, but text
+         shows(w, "words.qqq", "text")
+         for name in ("bad.jpg", "d.pdf"):  # AC25
+             w.select(name)
+             shows(w, name, "cannot")
+-            w.do("wait preview:look.cannot")
++            w.do("wait lower:right:preview:look.cannot")
+         w.select("F")  # AC23
+-        until(lambda: not look(w)["area"], "the area is there for a folder")
++        shows(w, "F")
+         w.select("s.wav")  # AC16
+         shows(w, "s.wav", "quickLook")
+         time.sleep(0.6)
+         equal(look(w)["playing"], False)
+-        w.do("press preview:look.play")
++        w.do("press lower:right:preview:look.play")
+         until(lambda: look(w)["playing"], "it does not play")
+-        w.do("press preview:look.play")
++        w.do("press lower:right:preview:look.play")
+         until(lambda: not look(w)["playing"], "it does not stop")
+         w.select("F", "words.qqq")  # AC22
+         shows(w, "words.qqq")
+-        w.do("wait preview")
+-        w.expect("preview.name", "2 selected", "words.qqq")
++        w.do("wait lower:right:preview")
++        w.expect("lower:right:preview.name", "2 selected", "words.qqq")
+ 
+ 
+-def us24_edge_and_tab():
++def us24_first_tabs():
+     with Werf({"a.txt": "one", "b.txt": "two"}) as w:
+-        w.key("shift+cmd+p", "cmd+j")
++        w.key("cmd+j")
+         until(lambda: len(w.state()["lower"]["halves"]) == 2, "one half")  # AC6
+         halves = w.state()["lower"]["halves"]
+         equal([[t["kind"] for t in h["tabs"]] for h in halves], [["terminal"], ["preview", "info"]])
+@@ -192,17 +162,6 @@ def us24_edge_and_tab():
+             tab = w.state()["lower"]["halves"][1]["tabs"][0]
+             equal((tab["path"], tab["shows"]), (str(w.path(name)), "text"))
+         w.do("wait lower:right:preview", "wait lower:right:preview.content")
+-        for _ in range(30):  # AC12
+-            w.do("less preview.edge")
+-        wide = look(w)["width"]
+-        assert wide != 320, wide
+-        assert min(w.pane(s)["width"] for s in ("left", "right")) >= 280, w.state()["panes"]
+-        w.quit()
+-        w.start()
+-        w.select("a.txt")
+-        until(lambda: look(w)["width"] == wide, "another width")
+-        w.do('double "preview.edge"')
+-        until(lambda: look(w)["width"] == 320, "not the first width")
+ 
+ 
+ def us24_quick_from_file_to_file():
+@@ -267,7 +226,7 @@ def us24_nothing_connects():
+             seen = shows(w, f"Web/{name}", kind)
+             if name in ("page.html", "mail.eml"):
+                 assert "Dear" in seen["text"], seen
+-                w.do("wait preview:look.asText")
++                w.do("wait lower:right:preview:look.asText")
+             if name == "page.md":
+                 assert "the far mast" in seen["text"] and "<script" in seen["text"], seen["text"]
+                 equal(seen["pictures"], [{"name": "x.png", "drawn": False}])
+@@ -320,11 +279,11 @@ def us25_markdown():
+         page = shows(w, "a.md", "page")  # AC1
+         equal(set(page["blocks"]), {"heading", "bold", "list", "table", "taskList", "code"})
+         assert not any(sign in page["text"] for sign in ("**", "# ", "|", "```", "[x]")), page["text"]
+-        w.do('click "preview:look.plain"')  # AC3
++        w.do('click "lower:right:preview:look.plain"')  # AC3
+         until(lambda: (p := look(w))["plain"] and "**bold**" in p["text"], "not plain")
+-        w.do('click "preview:look.plain"')
++        w.do('click "lower:right:preview:look.plain"')
+         until(lambda: not look(w)["plain"], "still plain")
+-        w.do('click "preview:look.plain"')
++        w.do('click "lower:right:preview:look.plain"')
+         w.select("b.md")
+         equal(shows(w, "b.md", "page")["plain"], False)
+         w.do('double "left:row:Web"', 'click "left:row:p.md"')  # AC5, AC12, AC13
+@@ -350,7 +309,7 @@ def us25_code():
+         w.select("big.swift")  # AC7
+         shows(w, "big.swift", "text")
+         equal(look(w)["colours"], None)
+-        w.do("wait preview:look.tooLargeForColour")
++        w.do("wait lower:right:preview:look.tooLargeForColour")
+         w.key("space")  # AC9
+         big = floats(w, "big.swift", "text")
+         equal((big["cut"], len(big["text"])), (False, 17 * 180_000))
+@@ -359,11 +318,10 @@ def us25_code():
+         assert "Zeeën en café" in shows(w, "latin.txt", "text")["text"]
+         w.select("README")
+         equal(shows(w, "README", "text")["text"], "Read this first")
+-        w.do('click "preview.content"')  # AC8
++        w.do('click "lower:right:preview.content"')  # AC8
+         w.key("cmd+a", "cmd+c")
+         w.do('click "left:row:d.txt"')
+-        w.key("cmd+j")
+-        w.do("wait lower:left:content")
++        w.do('click "lower:left:content"')
+         time.sleep(1.2)
+         w.key("cmd+v")
+         until(lambda: "Read this first" in "".join(w.state()["lower"]["halves"][0]["tabs"][0]["text"]), "not on the clipboard")
+@@ -393,10 +351,10 @@ def us27_small_and_large():
+         equal(shows(w, "Cloud/a.txt", "text")["text"], "small")  # AC1
+         w.key("down", "down")  # AC2
+         shows(w, "Cloud/c.txt", "facts")  # AC3
+-        w.do("wait preview:look.isOnline", 'expect preview:look.download "50"')
++        w.do("wait lower:right:preview:look.isOnline", 'expect lower:right:preview:look.download "50"')
+         time.sleep(1.5)
+         equal(downloads(w), ["a.txt"])
+-        w.do("click preview:look.download")  # AC4
++        w.do("click lower:right:preview:look.download")  # AC4
+         equal(shows(w, "Cloud/c.txt", "text")["text"], "big")
+         equal(downloads(w), ["a.txt", "c.txt"])
+         w.key("cmd+,")  # AC8
+@@ -407,7 +365,7 @@ def us27_small_and_large():
+         w.key("return")
+         until(lambda: any(e.get("value") == 1 for e in (w.config("settings") or {"entries": []})["entries"] if e["id"] == "previewLimitMB"), "not saved")
+         w.key("cmd+w")
+-        w.do('click "left:row:d.txt"', "wait preview:look.download")
++        w.do('click "left:row:d.txt"', "wait lower:right:preview:look.download")
+         time.sleep(1.5)
+         equal(downloads(w), ["a.txt", "c.txt"])
+ 
+@@ -424,10 +382,10 @@ def us27_asks_after_a_hundred():
+         for name in "ab":
+             w.do(f'click "left:row:{name}.txt"')
+             shows(w, f"Cloud/{name}.txt", "text")
+-        w.do('click "left:row:c.txt"', 'expect preview:look.askMore "12"')  # AC5
++        w.do('click "left:row:c.txt"', 'expect lower:right:preview:look.askMore "12"')  # AC5
+         time.sleep(1.2)
+         equal(downloads(w), ["a.txt", "b.txt"])
+-        w.do("click preview:look.askMore.yes")  # AC6
++        w.do("click lower:right:preview:look.askMore.yes")  # AC6
+         for name in "cd":
+             w.do(f'click "left:row:{name}.txt"')
+             shows(w, f"Cloud/{name}.txt", "text")
+@@ -437,8 +395,8 @@ def us27_asks_after_a_hundred():
+         for name in "ab":
+             w.do(f'click "left:row:{name}.txt"')
+             shows(w, f"Cloud/{name}.txt", "text")
+-        w.do('click "left:row:e.txt"', "wait preview:look.askMore", "click preview:look.askMore.no", "wait preview:look.stopped")
+-        w.do('click "left:row:f.txt"', "wait preview:look.stopped")
++        w.do('click "left:row:e.txt"', "wait lower:right:preview:look.askMore", "click lower:right:preview:look.askMore.no", "wait lower:right:preview:look.stopped")
++        w.do('click "left:row:f.txt"', "wait lower:right:preview:look.stopped")
+         time.sleep(1.5)
+         assert "e.txt" not in downloads(w) and "f.txt" not in downloads(w), downloads(w)
+ 
+@@ -474,7 +432,7 @@ def us27_keep_and_remove():
+         w.do("wait left:row:c.txt")
+         # AC12
+         w.key("shift+cmd+p")
+-        w.do('click "left:row:b.txt"', "wait preview:look.downloadFailed")
++        w.do('click "left:row:b.txt"', "wait lower:right:preview:look.downloadFailed")
+         shows(w, "Cloud/b.txt", "facts")
+         # AC15
+         w.select("a.txt", "b.txt", "c.txt")
+@@ -482,7 +440,7 @@ def us27_keep_and_remove():
+         w.key("esc")
+         # AC13, AC16
+         w.world(**drive(w, ("Cloud/a.txt", 100), ("Cloud/b.txt", 100)), network="offline")
+-        w.do('click "left:row:b.txt"', "wait preview:look.noNetwork")
++        w.do('click "left:row:b.txt"', "wait lower:right:preview:look.noNetwork")
+         count = len(downloads(w))
+         w.do('menu "left:row:b.txt"', "press context:cmd.keepOffline")
+         time.sleep(0.5)
+@@ -507,11 +465,11 @@ def us25_links():
+         w.key("shift+cmd+p")
+         w.do('click "left:row:n.md"')
+         shows(w, "n.md", "page")
+-        w.do('click "preview.content" 0.3')
++        w.do('click "lower:right:preview.content" 0.3')
+         until(lambda: [l["url"] for l in w.seen("openedUrl")] == ["https://example.org/a"], "no browser")
+         w.do('click "left:row:p.md"')
+         shows(w, "p.md", "page")
+-        w.do('click "preview.content" 0.3')
++        w.do('click "lower:right:preview.content" 0.3')
+         until(lambda: w.pane("left")["selected"] == ["run.command"], "not shown")
+         time.sleep(0.4)
+         equal(w.seen("opened"), [])
+diff --git a/Tests/app/run.py b/Tests/app/run.py
+index 64647a7..2a08f6c 100644
+--- a/Tests/app/run.py
++++ b/Tests/app/run.py
+@@ -5,8 +5,8 @@ that nobody uses, they do not wait until nobody has touched it. WERF_PART=2/4 ru
+ so that parts can run on the stage next to each other."""
+ import os, pathlib, subprocess, sys, time, traceback
+ sys.path.insert(0, str(pathlib.Path(__file__).parent))
+-import boat, browse, bundled, changes, compare, lenses, lower, plugins, preview, rest, scenarios, sessions, views, work, zips
+-MODULES = [scenarios, browse, work, rest, lower, boat, sessions, changes, preview, views, compare, zips, lenses, plugins, bundled]
++import boat, browse, bundled, changes, compare, lenses, lower, plugins, preview, rest, scenarios, sessions, third, views, work, zips
++MODULES = [scenarios, browse, work, rest, lower, third, boat, sessions, changes, preview, views, compare, zips, lenses, plugins, bundled]
+ from werf import Failed, IS_STAGE
+ 
+ 
+diff --git a/Tests/app/third.py b/Tests/app/third.py
+new file mode 100644
+index 0000000..6499fd0
+--- /dev/null
++++ b/Tests/app/third.py
+@@ -0,0 +1,89 @@
++"""US-60: a third pane at the bottom."""
++import json, time
++from werf import Werf, equal, until
++
++
++def halves(w):
++    return [[t["kind"] for t in h["tabs"]] for h in w.state()["lower"]["halves"]]
++
++
++def widths(w):
++    return [h["width"] for h in w.state()["lower"]["halves"]]
++
++
++def are(w, *kinds):
++    until(lambda: halves(w) == [list(k) for k in kinds], f"other tabs: {halves(w)}")
++
++
++TWO, THREE = (["terminal"], ["preview", "info"]), (["terminal"], ["preview"], ["info"])
++
++
++def us60_button_and_key():
++    """AC1, AC2, AC3, AC6."""
++    with Werf({"a.txt": "hello"}) as w:
++        w.missing("toolbar:tool.preview", 0)
++        w.key("cmd+j")
++        are(w, *TWO)
++        w.expect("lower:right:tool.third", "off")
++        w.missing("lower:left:tool.third", 0)
++        w.do("click lower:right:tool.third")
++        are(w, *THREE)
++        w.expect("lower:third:tool.third", "on")
++        w.missing("lower:right:tool.third", 0)
++        w.select("a.txt")
++        w.do("wait lower:right:preview.content")
++        until(lambda: w.state()["info"]["path"] == str(w.path("a.txt")), "Info does not follow")
++        w.quit()
++        w.start()
++        are(w, *THREE)
++        w.do("click lower:third:tool.third")
++        are(w, *TWO)
++        equal([t["front"] for t in w.state()["lower"]["halves"][1]["tabs"]], [True, False])
++        w.key("shift+cmd+p")
++        are(w, *THREE)
++        w.key("shift+cmd+p")
++        are(w, *TWO)
++        w.key("cmd+j", "shift+cmd+p")  # it opens the lower area too
++        until(lambda: w.state()["lower"]["shown"], "no lower area")
++        are(w, *THREE)
++
++
++def us60_programs_and_tabs():
++    """AC4, AC7: what runs in the third pane goes on, and any of the three can go."""
++    with Werf() as w:
++        w.key("shift+cmd+p")
++        are(w, *THREE)
++        w.do("click lower:third:new", 'press "context:cmd.newTerminal"')
++        are(w, ["terminal"], ["preview"], ["info", "terminal"])
++        shell = lambda: [t["pid"] for h in w.state()["lower"]["halves"] for t in h["tabs"] if t["kind"] == "terminal"]
++        until(lambda: all(shell()), "no shell")
++        before = shell()
++        w.do("click lower:third:tool.third")
++        are(w, ["terminal"], ["preview", "info", "terminal"])
++        equal(shell(), before)
++        w.do("click lower:right:tool.third")
++        are(w, ["terminal"], ["preview", "terminal"], ["info"])
++        w.do('press "lower:left:cmd.closeHalf"')
++        are(w, ["terminal", "preview", "terminal"], ["info"])
++        equal(shell(), before)
++        w.do('press "lower:right:tab:1:close"')
++        until(lambda: len(halves(w)) == 1, "the empty pane stays")
++        w.key("shift+cmd+p")
++        until(lambda: len(halves(w)) == 2, "no second pane")
++
++
++def us60_edge():
++    """AC5: the third pane has its own width."""
++    with Werf() as w:
++        w.key("shift+cmd+p")
++        are(w, *THREE)
++        first = widths(w)
++        for _ in range(3):
++            w.do("less lower.thirdEdge")
++        until(lambda: widths(w)[2] > first[2] + 20, f"not wider: {widths(w)}")
++        wide = widths(w)
++        w.quit()
++        w.start()
++        until(lambda: widths(w) == wide, "another width")
++        w.do('double "lower.thirdEdge"')
++        until(lambda: widths(w) == first, "not the first width")
+diff --git a/Tests/app/views.py b/Tests/app/views.py
+index 9ce4e9f..434c895 100644
+--- a/Tests/app/views.py
++++ b/Tests/app/views.py
+@@ -612,7 +612,7 @@ def us33_keyboard_only():
+             w.key("down")
+         until(lambda: w.state()["preview"]["area"], "no preview area")
+         w.key("cmd+1", "cmd+3", "cmd+2", "shift+cmd+p", "cmd+j")
+-        until(lambda: not w.state()["preview"]["area"] and view(w) == "list", "not back")
++        until(lambda: not w.state()["lower"]["shown"] and view(w) == "list", "not back")
+         w.key("cmd+k")
+         w.do("type Arrange", "wait bar.line:1")
+         w.key("esc")

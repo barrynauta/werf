@@ -63,7 +63,7 @@ A warning has no colour of its own: a warning mark in `color.accent` and a text.
 |---|---|
 | `icon.back`, `icon.forward` | chevron.left, chevron.right |
 | `icon.quickLook`, `icon.hidden` | eye, square.dashed |
-| `icon.sidebar`, `icon.places`, `icon.secondPane` | sidebar.left, rectangle.topthird.inset.filled, rectangle.split.2x1 |
+| `icon.sidebar`, `icon.places`, `icon.secondPane`, `icon.third` | sidebar.left, rectangle.topthird.inset.filled, rectangle.split.2x1, rectangle.inset.bottomright.filled |
 | `icon.onlineOnly`, `icon.noAccess`, `icon.warning` | icloud.and.arrow.down, lock.fill, exclamationmark.triangle.fill |
 | `icon.eject`, `icon.trash`, `icon.recentMoves` | eject.fill, trash, clock.arrow.circlepath |
 | `icon.pause`, `icon.goOn`, `icon.close`, `icon.add` | pause.fill, play.fill, xmark, plus |
