@@ -10,11 +10,79 @@ The source code is in [app/](app/docs/README.md) and the acceptance tests are in
 
 *Werf* is Dutch for shipyard, the place where boats are built. Say it like "wurf", which rhymes with "surf". It sits next to [Paddle](https://github.com/barrynauta/paddle), [Quack](https://github.com/barrynauta/quack) and SAIL: Nauta is Latin for sailor.
 
+## Screenshots
+
+The files in these pictures are made up.
+
+<img src="app/Tests/pictures/icons-and-filmstrip.png" alt="Werf: a sidebar with a wooden boat and a barrel for the Trash, a pane with pictures as icons, a pane with a list, and below them a terminal and a preview with a filmstrip" width="900">
+
+<table>
+  <tr>
+    <td width="50%"><img src="app/Tests/pictures/plan-of-a-session.png" alt="A Claude session proposes to move three files: they are struck through at the left and stand as ghost files at the right, with the button Make it real"></td>
+    <td width="50%"><img src="app/Tests/pictures/compare.png" alt="Two folders compared: marks on the divider show what is only on one side and what differs"></td>
+  </tr>
+  <tr>
+    <td><b>Claude proposes, you decide</b>: a plan stands as ghost files until you make it real.</td>
+    <td><b>Compare</b>: marks between two folders show what is missing or different.</td>
+  </tr>
+  <tr>
+    <td><img src="app/Tests/pictures/lower-three-panes.png" alt="Three panes at the bottom: a terminal, a preview and the information of a folder"></td>
+    <td><img src="app/Tests/pictures/theme-night.png" alt="The theme Night Shift, in black and orange, with a Markdown file in the preview"></td>
+  </tr>
+  <tr>
+    <td><b>The lower area</b>: up to three panes for terminals, Claude, the preview and the facts of a file.</td>
+    <td><b>Themes</b>: Harbour, System, Night Shift (here) and Drydock.</td>
+  </tr>
+</table>
+
+## What it does
+
+<img src="docs/workspaces.png" alt="Workspaces icon: a wooden desk with a lamp, a plant, a desk pad and a letter tray, on a sandy base" width="110" align="right">
+
+- **Two panes** with tabs, a sidebar, folder sizes, and a view as icons, list or columns. One bar filters, goes to a folder or runs a command.
+- **The boat**: collect files from several folders on it, then move or copy them together.
+- **Safe changes**: copying, moving, renaming and the Trash can be undone, and Werf picks up unfinished work after a crash.
+- **Previews** of pictures, PDF, Markdown, code, web pages and mail. A preview never loads anything from the internet.
+- **A terminal** below the panes, in the folder you are in.
+- **Claude Code next to your files**: a session can look at what you see and propose a plan. Only you can make it real. What a session changed itself can be put back.
+- **Two folders** compared, and made the same after you have seen the plan.
+- **Zip files** open like folders. **Git** states stand in a column; Werf only reads them.
+- **Finder tags**, groups, cloud files, and marks for what changed since your last visit.
+- **Plugins** for actions, columns, previews and the sidebar. Each runs in a sandbox and starts only after your yes. Four are in this repository: Rename by Pattern, PDF Merge and Split, Note Facts and qmd Search. See [app/plugins/](app/plugins/README.md).
+- **Workspaces**: a pair of folders with pinned files, apps and web pages, kept together for one job.
+
+Claude Code is optional. Without it the rest works the same.
+
+## Build it
+
+There is no download yet. You need macOS 27, Xcode 27.3 and a code signing certificate in your Keychain.
+
+```sh
+cd app
+./stack.sh up          # about three minutes the first time
+open build/Werf.app
+```
+
+`stack.sh` signs with a certificate named "Barry Local Code Signing", which is mine. To use your own, change `identity` at the top of `stack.sh`. I have not tried a build with another certificate.
+
+Werf runs outside Apple's App Sandbox, because a file manager must reach your files ([why](sail/adr/ADR-001-run-werf-outside-the-sandbox.md)). It works without Full Disk Access, but then shows less. **It moves and deletes real files and is young: keep a backup.**
+
+The keys, the settings and where Werf keeps its data are in [app/docs/](app/docs/README.md).
+
+## Known issues
+
+- One old scenario about very large selections measures time and is not steady on a busy Mac.
+- The third pane at the bottom has no scenarios in the acceptance suite yet, only in the app's own tests.
+- The plugin qmd Search is tested with a stand-in, not yet with the real qmd.
+- A named pipe or socket that is made while its folder is open shows only after the next change there.
+
+More is in [DEVIATIONS.md](app/DEVIATIONS.md).
+
 ## Why
 
-[Path Finder](https://cocoatech.io/) has more features than I use, and after about two days of running it stops responding. It has a memory leak: its memory grows while I use it and hardly comes down again. That is the most likely cause.
+[Path Finder](https://cocoatech.io/) has more features than I use, and after about two days of running it stops responding. Its memory grows while I use it and hardly comes down again, which looks like a memory leak. That is the most likely cause.
 
-Measured with the version I use, 26.1.10 (build 2669), on macOS 27.2.1: one run without a restart, a reading every 10 minutes.
+Measured with the version I used, 26.1.10 (build 2669), on macOS 27.2.1: one run without a restart, a reading every 10 minutes, 22 to 25 Dec 2026.
 
 | Running for | Memory |
 |---|---|
@@ -23,52 +91,16 @@ Measured with the version I use, 26.1.10 (build 2669), on macOS 27.2.1: one run 
 | 12 hours | 666 MB |
 | 21 hours, after a quiet night | 724 MB |
 | 27 hours | 1,653 MB |
-| 31 hours | 2,013 MB |
+| 36 hours | 2,396 MB |
+| 73 hours, the end | 2,194 MB |
 
-This is one Mac and one way of working, so your numbers can differ. "Memory" is the memory footprint that macOS reports. The measurement runs until 25 Dec 2026.
-
-ForkLift is the other candidate; Werf only makes sense for what neither does well.
-
-## First wish list (27 Nov 2026)
-
-It has grown into the [requirements](sail/01-requirements/REQUIREMENTS.md).
-
-- Two panes side by side
-- A drop stack: a place to collect files from several folders before moving or copying them
-- Close integration with Warp (open a folder there, run a command on the selection)
-- A list view that shows folder sizes
-- Quick preview, with Markdown rendered
+After a day and a half it stayed between about 2.2 and 2.4 GB. This is one Mac and one way of working, so your numbers can differ. "Memory" is the memory footprint that macOS reports.
 
 ## Ground rules
 
 - Path Finder and ForkLift are studied by how they behave only: no decompiling, and none of their code, assets or names.
 - The command-line tool `werf` already exists (a Kubernetes delivery tool, CNCF). Werf the app gets no command-line tool of that name.
 
-## Status
+## How it was made
 
-29 Dec 2026: four parts of the app are built and tested. The last one, with comparing folders, zip files and git, waits for the owner's own check. There is no download yet.
-
-- The requirements, the architecture, the stories and the screens of the first version are approved, see [README-steps.md](sail/README-steps.md).
-- The file manager is built: two panes, tabs, the sidebar, search, and copying, moving, renaming, the Trash, undo and recovery after a crash.
-- The second part is built as well: a boat to collect files on, a terminal below the panes, and Claude Code sessions next to your files. A session can propose a plan that you see as ghost files before anything moves, and what a session changed can be put back. The tests use a stand-in for Claude Code; the owner uses it with real sessions.
-- The third part adds a preview with a filmstrip, Markdown and code in colour, an Info tab, icons and columns, groups, Finder tags, cloud files that you can keep or remove, workspaces, and four themes.
-- The fourth part compares two folders and can make them the same, opens zip files as folders, shows git states and words, and marks what changed since your last visit.
-- Together they pass 705 of the 710 criteria in the test suite. One test fails, because it expects a wrong name; two criteria are for a person after all, and one is measured by the build itself. With those two, 24 criteria are for a person to check. See the [run journal](sail/factory/components/werf/RUN-JOURNAL.md).
-- The code is in [app/](app/docs/README.md). Building it still needs the owner's own signing certificate. That changes with [Werf Practice](sail/docs/proposal-werf-practice.md), a version to try without risk for your files.
-- Two weak spots of the first build are repaired: the undo of a copy or move no longer gets lost when the start disk is full, and Werf no longer quits without a question while it empties the Trash.
-- A security review of 29 Dec 2026 found two medium weak spots in the connection to Claude Code: a session could claim a folder that you allowed for good, and another program could listen in when Werf is closed. Both are repaired in run 5c, with most of the low points; see the [review](sail/docs/security-review-2026-12-29.md).
-- Next: the owner decides. Werf Practice is parked.
-
-Still open: what the ForkLift trial shows to be missing.
-
-## What it will look like
-
-The clickable mock-up, as it was on 23 Dec 2026. All folders and files in it are made up; the first version of the app has fewer parts than this picture.
-
-<img src="docs/mockup.png" alt="Mock-up of Werf: a sidebar with favorites, recent folders, cloud drives and Claude sessions, a wooden boat to drop files on, and two panes side by side with a project folder and its backup" width="900">
-
-## Workspaces
-
-<img src="docs/workspaces.png" alt="Workspaces icon: a wooden desk with a lamp, a plant, a desk pad and a letter tray, on a sandy base" width="160" align="right">
-
-Built in the third part: a workspace keeps a pair of folders with pinned files, apps and web pages. Later it could also hold a terminal and a Claude tab. Apps such as [DockStacks](https://dockstacks.app) do a part of this on their own. In Werf it would sit next to the files.
+Werf was specified first and then built from the specifications by AI agents, in phases; later small changes were made by hand with Claude Code. I decide every open question. The specifications, the decisions, the reviews and the build runs are in [sail/](sail/README.md), with [ideas for later](sail/docs/later-ideas.md) and the [security review](sail/docs/security-review-2026-12-29.md).
