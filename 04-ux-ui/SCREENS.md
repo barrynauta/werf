@@ -659,13 +659,16 @@ VoiceOver names the halves `low.left.aria` and `low.right.aria`, and a cross `lo
 | Element | Text key | Notes |
 |---|---|---|
 | Row | the name of the session, else its folder; `sess.working`, `sess.turn`, `sess.asks`, `sess.finished`, `sess.unknown`; `sess.row.aria` | who needs the user stands first. "asks you" is a yellow label, the other states are plain words. The folder stands dimmed behind a name that differs from it. Pointing shows the whole path and the app |
+| Line of the finished ones | `sess.finishedCount` | under the others, only when there are any; an arrow where the rows have their dot; folded at first, and as the user left it after a restart (D40) |
 | Empty; not readable | `sess.none`; `sess.unreadable` | |
 
 | Action | Next |
 |---|---|
 | Click | its folder in the active pane; a session in a Werf tab also brings that tab to the front. For one elsewhere, when nothing is connected, once: `sess.offer` with `sess.offerGo` (D11) |
 | Drop items on a row | a Werf tab: as in SC11, and the tab comes to the front. Elsewhere: `sess.copied` |
-| Right-click | `cmd.changes`; when it is allowed `cmd.takeBackYes`, then `allow.takenBack` |
+| Right-click | `cmd.changes`; when it is allowed `cmd.takeBackYes`, then `allow.takenBack`; on a finished one `cmd.removeSession`, then `sess.cleared.one` |
+| Click on the line of the finished ones | opens or folds it |
+| Right-click on that line | `cmd.clearFinished`, then `sess.cleared` |
 
 #### SC13 What Claude changed
 
