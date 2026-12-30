@@ -1,0 +1,376 @@
+diff --git a/BUILD-LOG.md b/BUILD-LOG.md
+index 5748e32..5814edb 100644
+--- a/BUILD-LOG.md
++++ b/BUILD-LOG.md
+@@ -1,5 +1,28 @@
+ # Build log
+ 
++## Run 6c, two holes in the box of a contained plugin, by hand (30 December 2026)
++
++A copy of run 6b. Claude Code changed the code itself, at the owner's ask (D42). No agent of the factory wrote. The holes came out while the checklist for the check by a person was made.
++
++- **Other programs.** A contained plugin could read the arguments and the environment of the user's other programs. The new profile `contained-r2.sb` denies looking at other processes, by two rules that are both needed.
++- **Homebrew.** The profile allowed all of `/opt/homebrew`, also `var`, where PostgreSQL keeps its data. Now only the programs and their libraries, and never `var` and `etc`. The names at the top of the data disk are closed as well.
++- **The time zone.** A contained plugin had its clock in UTC, for the links `/etc` and `/var` were closed. They are open now, only the links themselves.
++- **Properties of a note** stood as one large heading in the preview. They are a dim block above the page now, line by line.
++- **In the tests:** `seen()` of the app tests split a line at the line breaks inside a block of a page. One new reference picture, `note-with-properties`.
++
++| Check | Result |
++|---|---|
++| The new rules, each taken out in a test | the plugin gets out again, so each rule does its work |
++| `swift test`, the three targets next to each other | 598 tests passed, 4 of them new |
++| 249 app scenarios on the stage, six parts at once | 248 passed, `us41_many` was too slow; by itself 3 of 3 passed |
++| US-25 and US-46 to US-53 on the screen of two clean virtual Macs | all 96 scenarios passed |
++| The command line half of the black-box suite | 454 passed; the 3 known faults of the suite are still there. Two scenarios compared with the old profile and passed after the suite got the new one |
++| The 31 tries of the checklist, through `werfcore-test` | 0 to look at |
++| Python 3.11 to 3.15 and Swift under the new profile; tests of the four plugins | start; passed |
++| `check-release.sh`, signature, 83 reference pictures | ok, none differs |
++
++Not done: the check by a person, the other screen stories in a virtual Mac, the design review and the scans of the engine.
++
+ ## Run 6b, the repair of run 6, by hand (30 December 2026)
+ 
+ A copy of run 6 with the changes of runs 5d to 5j put on it. Claude Code changed the code itself, at the owner's ask (D41). No agent of the factory wrote.
+diff --git a/Sources/Werf/Model/MarkdownPage.swift b/Sources/Werf/Model/MarkdownPage.swift
+index 6490e61..bc3970f 100644
+--- a/Sources/Werf/Model/MarkdownPage.swift
++++ b/Sources/Werf/Model/MarkdownPage.swift
+@@ -30,7 +30,9 @@ nonisolated struct MarkdownPage: @unchecked Sendable {
+     /// and put what it read in an address, and one click would send it out (WRF-R110).
+     init(_ text: String, in folder: ItemPath, files: any AppFiles, isOfPlugin: Bool = false) {
+         var writer = Writer(folder: folder, files: files, isOfPlugin: isOfPlugin)
+-        let document = Document(parsing: text)
++        let parts = MarkdownRules.parts(text)
++        if let properties = parts.properties { writer.write(properties: properties) }
++        let document = Document(parsing: parts.text)
+         for block in document.children { writer.write(block) }
+         blocks = Block.allCases.filter(writer.blocks.contains)
+         pictures = writer.pictures
+@@ -127,6 +129,13 @@ nonisolated struct MarkdownPage: @unchecked Sendable {
+             result.addAttribute(.paragraphStyle, value: style, range: NSRange(location: start, length: result.length - start))
+         }
+ 
++        /// Line by line as they are in the file, and dim, for they are about the page and not in it.
++        mutating func write(properties: String) {
++            let start = result.length
++            verbatim(properties.replacing("\r\n", with: "\n"), isCode: false)
++            result.addAttribute(MarkdownPage.role, value: Role.dim, range: NSRange(location: start, length: result.length - start))
++        }
++
+         mutating func write(_ block: any Markup) {
+             let start = result.length
+             switch block {
+diff --git a/Sources/WerfCore/Previews.swift b/Sources/WerfCore/Previews.swift
+index a420017..837e74f 100644
+--- a/Sources/WerfCore/Previews.swift
++++ b/Sources/WerfCore/Previews.swift
+@@ -143,6 +143,33 @@ public struct PreviewDownloads: Equatable, Sendable {
+ /// What a Markdown file may point to. Text of someone else decides this, so the answer in doubt is no
+ /// (WRF-R12, WRF-R52, WRF-R53).
+ public enum MarkdownRules {
++    /// The properties at the top of a note, between two lines `---`, and the text after them. Markdown itself
++    /// does not know them, and makes one large heading of them. A line without a name before a `:` is no
++    /// property, so a page that only starts with a line stays as it is.
++    public static func parts(_ text: String) -> (properties: String?, text: String) {
++        let whole = text.first == "\u{FEFF}" ? text.dropFirst() : text[...]
++        let isLine = { (line: Substring) in line.trimmingCharacters(in: .whitespaces) == "---" }
++        guard let end = whole.firstIndex(where: \.isNewline), isLine(whole[..<end]) else { return (nil, text) }
++        let start = whole.index(after: end)
++        var place = start
++        while place < whole.endIndex {
++            let stop = whole[place...].firstIndex(where: \.isNewline) ?? whole.endIndex
++            let line = whole[place..<stop]
++            if isLine(line) {
++                let properties = whole[start..<place].trimmingCharacters(in: .newlines)
++                let name = properties.prefix { $0 != ":" }
++                guard name.count < properties.count, !name.isEmpty, name.allSatisfy({ $0.isLetter || $0.isNumber || "_-. ".contains($0) })
++                else { return (nil, text) }
++                return (properties, String(stop < whole.endIndex ? whole[whole.index(after: stop)...] : ""))
++            }
++            // An empty line at once: then it is a line of the page, and no properties.
++            if place == start, line.allSatisfy(\.isWhitespace) { return (nil, text) }
++            guard stop < whole.endIndex else { break }
++            place = whole.index(after: stop)
++        }
++        return (nil, text)
++    }
++
+     /// The place of a picture in the folder of the file or below it; nothing for any other place, also
+     /// for one on the web. The caller resolves links on the disk and asks again with `mayShow`.
+     public static func picture(_ source: String?, in folder: ItemPath) -> ItemPath? {
+diff --git a/Sources/WerfSystem/PluginProfile.swift b/Sources/WerfSystem/PluginProfile.swift
+index cad0296..f6ba468 100644
+--- a/Sources/WerfSystem/PluginProfile.swift
++++ b/Sources/WerfSystem/PluginProfile.swift
+@@ -4,23 +4,30 @@ import WerfCore
+ /// The sandbox profile of one start (6.14). The two texts are those of the trial; what is added here is
+ /// the rules that 6.14 names, and nothing else.
+ public struct PluginProfile: Equatable, Sendable {
+-    /// `trial/plugin-sandbox/contained-r1.sb`, without its comments.
++    /// `trial/plugin-sandbox/contained-r2.sb`, without its comments, which say what each rule is for.
+     static let contained = """
+         (version 1)
+         (deny default)
++        (deny process-info*)
++        (allow process-info* (target self))
+         (allow process-exec (literal (param "PROGRAM")) (literal (param "RUNTIME_PROGRAM")))
+         (allow signal (target self))
+         (allow sysctl-read)
++        (deny sysctl-read (sysctl-name-prefix "kern.proc"))
+         (allow file-read*
+           (literal "/")
++          (literal "/etc") (literal "/var")
+           (subpath "/usr/lib") (subpath "/usr/share") (subpath "/System")
+           (subpath "/Library/Apple") (subpath "/private/var/db/dyld")
+           (subpath "/private/var/db/timezone") (subpath "/private/etc")
+           (literal "/dev/null") (literal "/dev/urandom") (literal "/dev/random")
+-          (subpath "/opt/homebrew")
++          (subpath "/opt/homebrew/Cellar") (subpath "/opt/homebrew/opt")
++          (subpath "/opt/homebrew/lib") (subpath "/opt/homebrew/Frameworks")
+           (subpath (param "PLUGIN")) (subpath (param "RUNTIME")))
++        (deny file-read* (subpath "/System/Volumes/Data") (subpath "/opt/homebrew/var") (subpath "/opt/homebrew/etc"))
+         (allow file-read* file-write* (subpath (param "OWN")) (subpath (param "FRESH")))
+         (allow file-write-data (literal "/dev/null"))
++        (allow file-read-metadata (literal "/opt") (literal "/opt/homebrew"))
+ 
+         """
+ 
+diff --git a/Tests/WerfAppTests/PluginPreviewTests.swift b/Tests/WerfAppTests/PluginPreviewTests.swift
+index 2328937..17010da 100644
+--- a/Tests/WerfAppTests/PluginPreviewTests.swift
++++ b/Tests/WerfAppTests/PluginPreviewTests.swift
+@@ -34,6 +34,16 @@ import Testing
+         #expect(links(MarkdownPage(text, in: place.parent, files: rig.app.files)) > 0)
+     }
+ 
++    /// The properties of a note are no heading, and stand on lines of their own (US-25/AC15).
++    @Test func thePropertiesOfANoteAreNoHeading() async throws {
++        let rig = try await Rig(["a.md"])
++        let place = try #require(ItemPath(absolute: rig.folder))
++        let page = MarkdownPage("---\ntitle: A note\ndate: 2026-12-30\n---\nText", in: place, files: rig.app.files)
++        #expect(page.blocks.isEmpty && page.content.string == "title: A note\u{2028}date: 2026-12-30\nText\n")
++        #expect(page.content.attribute(MarkdownPage.role, at: 0, effectiveRange: nil) as? MarkdownPage.Role == .dim)
++        #expect(MarkdownPage("---\n# Text", in: place, files: rig.app.files).blocks == [.heading])
++    }
++
+     @Test func aHugeDrawingIsNotRead() throws {
+         let file = FileManager.default.temporaryDirectory.appending(path: "werf-\(UUID().uuidString).svg")
+         defer { try? FileManager.default.removeItem(at: file) }
+diff --git a/Tests/WerfCoreTests/PhaseThreeTests.swift b/Tests/WerfCoreTests/PhaseThreeTests.swift
+index 23e4210..ec810e5 100644
+--- a/Tests/WerfCoreTests/PhaseThreeTests.swift
++++ b/Tests/WerfCoreTests/PhaseThreeTests.swift
+@@ -89,6 +89,17 @@ struct PreviewRules {
+     ] as [(String?, String?)])
+     func pictures(_ source: String?, _ place: String?) { #expect(MarkdownRules.picture(source, in: at("/n/d"))?.absolute == place) }
+ 
++    @Test("US-25/AC15: the properties at the top of a note", arguments: [
++        ("---\ntitle: A\ntags: [b]\n---\n# Text\n", "title: A\ntags: [b]", "# Text\n"), ("\u{FEFF}---\r\na: 1\r\n---\r\nText", "a: 1", "Text"),
++        ("--- \na: 1\n---", "a: 1", ""), ("---\na: 1\n\nb: 2\n---\nText", "a: 1\n\nb: 2", "Text"),
++        ("---\na: 1\nno end", nil, nil), ("---\n\nText: more\n\n---\n", nil, nil), ("---\nonly words\n---\n", nil, nil), ("---\n---\nText", nil, nil),
++        ("Text\n---\na: 1\n---\n", nil, nil), ("", nil, nil), ("---", nil, nil),
++    ] as [(String, String?, String?)])
++    func properties(_ page: String, _ properties: String?, _ text: String?) {
++        let parts = MarkdownRules.parts(page)
++        #expect(parts.properties == properties && parts.text == text ?? page)
++    }
++
+     @Test("US-25/AC6, AC11: a link is a page, a place that is only shown, or nothing")
+     func links() {
+         func link(_ text: String?) -> MarkdownRules.Link { MarkdownRules.link(text, in: at("/n/d")) }
+diff --git a/Tests/WerfSystemTests/PluginTests.swift b/Tests/WerfSystemTests/PluginTests.swift
+index 38845dc..c1ea4ec 100644
+--- a/Tests/WerfSystemTests/PluginTests.swift
++++ b/Tests/WerfSystemTests/PluginTests.swift
+@@ -255,6 +255,32 @@ struct PluginProfileTests {
+         for name in ["clipboard", "apple event", "start open", "start osascript", "start ls", "dns"] { #expect(found[name] == "denied", "\(name)") }
+     }
+ 
++    /// It learns nothing of the other programs of the user, nor of what Homebrew's services keep (US-50/AC19, AC20).
++    @Test func aContainedPluginSeesNoOtherProgram() throws {
++        let brew = "/opt/homebrew"
++        let there = ["\(brew)/var", "\(brew)/etc", brew].filter { FileManager.default.fileExists(atPath: $0) }
++        let places = ["/System/Volumes/Data"] + there
++        let given = ["--look-at", "\(getpid())", "--zone", "--stay-inside"] + places.flatMap { ["--list", $0] }
++        let found = try probe(.contained, given)
++        let programs = ["arguments of a program", "facts of a program", "list of programs", "files of a program"]
++        for name in programs + places.map({ "list \($0)" }) {
++            #expect(found[name] == "denied", "\(name)")
++        }
++        #expect(found["time zone \(TimeZone.current.identifier)"] == "ok")
++        // An open one may: it can do what the user can.
++        let open = try probe(.open, given)
++        for name in programs { #expect(open[name] == "ok", "\(name)") }
++    }
++
++    /// Also when it names all of Homebrew as the folder of its runtime.
++    @Test(.enabled(if: FileManager.default.fileExists(atPath: "/opt/homebrew/var")))
++    func theServicesOfHomebrewStayClosed() throws {
++        let given = ["--stay-inside", "--list", "/opt/homebrew/var", "--list", "/opt/homebrew/bin"]
++        let wide = { (text: String) in text.replacingOccurrences(of: #"(subpath (param "RUNTIME"))"#, with: #"(subpath "/opt/homebrew")"#) }
++        let found = try probe(.contained, given, change: wide)
++        #expect(found["list /opt/homebrew/bin"] == "ok" && found["list /opt/homebrew/var"] == "denied")
++    }
++
+     /// The rule that stops something, and the profile without it.
+     @Test(arguments: [
+         ("fork", "(deny default)", "(deny default)(allow process-fork)", "fork"),
+@@ -266,12 +292,15 @@ struct PluginProfileTests {
+         ("writing", "(allow sysctl-read)", "(allow sysctl-read)(allow file-write*)", "write new.txt"),
+         ("its own program", "(allow sysctl-read)", "(allow sysctl-read)(allow file-write*)", "change own program"),
+         ("the network", "(allow sysctl-read)", "(allow sysctl-read)(allow network*)(allow system-socket)", "connect to this Mac"),
++        ("other programs", "(deny process-info*)", "", "arguments of a program"),
++        ("other programs by name", #"(deny sysctl-read (sysctl-name-prefix "kern.proc"))"#, "", "arguments of a program"),
++        ("the data disk", #"(subpath "/System/Volumes/Data")"#, "", "list /System/Volumes/Data"),
+     ])
+     func aContainedRuleStops(name: String, rule: String, instead: String, probe key: String) throws {
+         let server = try Listener()
+         let arguments = [
+             "--other", bench.root + "/other/x.txt", "--write", bench.root + "/other/new.txt", "--fork", "--start", "/usr/bin/touch", "--stay-inside",
+-            "--port", "\(server.port)",
++            "--port", "\(server.port)", "--look-at", "\(getpid())", "--list", "/System/Volumes/Data",
+         ]
+         // `touch` without a file fails, so another program that ends well is needed there.
+         let given = key == "start touch" ? arguments.map { $0 == "/usr/bin/touch" ? "/usr/bin/true" : $0 } : arguments
+@@ -334,9 +363,9 @@ struct PluginProfileTests {
+ 
+     /// The profiles are those of the trial. This copy is what `plugins/test-host` uses as well.
+     @Test func areThoseOfTheTrial() throws {
+-        for (name, text) in [("contained", PluginProfile.contained), ("open", PluginProfile.open)] {
+-            let file = URL(filePath: #filePath).deletingLastPathComponent().appending(path: "../../plugins/test-host/profiles/\(name)-r1.sb")
+-            let trial = try String(contentsOf: file, encoding: .utf8).split(separator: "\n").filter { !$0.hasPrefix(";") }.joined(separator: "\n")
++        for (name, text) in [("contained-r2", PluginProfile.contained), ("open-r1", PluginProfile.open)] {
++            let file = URL(filePath: #filePath).deletingLastPathComponent().appending(path: "../../plugins/test-host/profiles/\(name).sb")
++            let trial = try String(contentsOf: file, encoding: .utf8).split(separator: "\n").filter { !$0.trimmingCharacters(in: .whitespaces).hasPrefix(";") }.joined(separator: "\n")
+             #expect(trial + "\n" == text)
+         }
+     }
+diff --git a/Tests/app/pictures.py b/Tests/app/pictures.py
+index 79d5e6e..b0dcd83 100644
+--- a/Tests/app/pictures.py
++++ b/Tests/app/pictures.py
+@@ -346,6 +346,15 @@ def previews():
+         shot(w, "info", stays=False)
+ 
+ 
++def noted():
++    text = "---\ntitle: The quay\ndate: 2026-12-30\ntags: [harbour, wood]\n---\n\n# The quay\n\nTwo boats lie here.\n"
++    with Quiet("noted", Claude, files={"note.md": text}) as w:
++        still(w)
++        w.key("shift+cmd+p")
++        w.do('click "left:row:note.md"', "wait preview.content")
++        shot(w, "note-with-properties")
++
++
+ def downloaded():
+     with Quiet("downloaded", files={"Cloud/chart.txt": "c", "Cloud/log.txt": "l" * 400}) as w:
+         w.world(cloud=[{"name": "Drive", "folder": str(w.path("Cloud")), "available": True, "onlineOnly": [{"path": str(w.path("Cloud/chart.txt")), "bytes": 50_000_000}]}])
+@@ -523,7 +532,7 @@ if __name__ == "__main__":
+     NEW.mkdir(parents=True, exist_ok=True)
+     with concurrent.futures.ThreadPoolExecutor(4) as pool:
+         list(pool.map(run, [window, bar, plans, trash, settings, plugged, boat, lower, sessions, changes, quitting,
+-                            previews, downloaded, views, tagged, themes, spaces,
++                            previews, noted, downloaded, views, tagged, themes, spaces,
+                             comparing, zipped, lenses, repository, ducks]))
+     for line in sorted(bad):
+         print("DIFFERS", line)
+diff --git a/Tests/app/werf.py b/Tests/app/werf.py
+index 994e177..729ab8c 100644
+--- a/Tests/app/werf.py
++++ b/Tests/app/werf.py
+@@ -222,7 +222,8 @@ class Werf:
+ 
+     def seen(self, kind=None, **fields):
+         try:
+-            lines = (self.folder / "seen.jsonl").read_text().splitlines()
++            # Not splitlines: a block of a page has line breaks of another kind (U+2028) in it.
++            lines = [line for line in (self.folder / "seen.jsonl").read_text().split("\n") if line]
+         except FileNotFoundError:
+             return []
+         lines = [json.loads(line) for line in lines]
+diff --git a/Tests/plugin/main.swift b/Tests/plugin/main.swift
+index f4ed4ee..c6e796d 100644
+--- a/Tests/plugin/main.swift
++++ b/Tests/plugin/main.swift
+@@ -164,6 +164,24 @@ func probe(_ call: [String: Any]) {
+         var found: UnsafeMutablePointer<addrinfo>?
+         guard getaddrinfo("werf.invalid.example", "443", nil, &found) != EAI_NONAME, found != nil else { throw Denied() }
+     }
++    // The other programs of the user: their arguments and environment can hold keys (US-50/AC19).
++    if let pid = value("--look-at").flatMap(Int32.init) {
++        func ask(_ name: [Int32]) throws {
++            var (name, size) = (name, 1 << 20)  // more than the system allows is an error
++            var room = [UInt8](repeating: 0, count: size)
++            guard sysctl(&name, UInt32(name.count), &room, &size, nil, 0) == 0, size > 0 else { throw Denied() }
++        }
++        attempt("arguments of a program") { try ask([CTL_KERN, KERN_PROCARGS2, pid]) }
++        attempt("facts of a program") { try ask([CTL_KERN, KERN_PROC, KERN_PROC_PID, pid]) }
++        attempt("list of programs") {
++            // Only how large it is, for with many programs it does not fit.
++            var (name, size) = ([CTL_KERN, KERN_PROC, KERN_PROC_ALL, 0], 0)
++            guard sysctl(&name, 4, nil, &size, nil, 0) == 0, size > 0 else { throw Denied() }
++        }
++        attempt("files of a program") { guard proc_pidinfo(pid, PROC_PIDLISTFDS, 0, nil, 0) > 0 else { throw Denied() } }
++    }
++    for path in values("--list") { attempt("list \(path)") { try list(path) } }
++    if flag("--zone") { attempt("time zone \(TimeZone.current.identifier)") {} }
+     if !flag("--stay-inside") {
+         attempt("start ls") { try start("/bin/ls", ["/"]) }
+         attempt("start osascript") { try start("/usr/bin/osascript", ["-e", "return 1"]) }
+diff --git a/plugins/test-host/Sources/PluginTestHost/TestHost.swift b/plugins/test-host/Sources/PluginTestHost/TestHost.swift
+index c78ea4b..398baf2 100644
+--- a/plugins/test-host/Sources/PluginTestHost/TestHost.swift
++++ b/plugins/test-host/Sources/PluginTestHost/TestHost.swift
+@@ -156,7 +156,7 @@ public final class TestHost {
+ 
+     /// The text of the trial, and the rules that PluginHost adds for this call.
+     private func profile(_ isContained: Bool, _ runtime: String, _ items: [[String: Any]]) throws -> String {
+-        var text = try String(contentsOf: profiles.appending(path: isContained ? "contained-r1.sb" : "open-r1.sb"), encoding: .utf8)
++        var text = try String(contentsOf: profiles.appending(path: isContained ? "contained-r2.sb" : "open-r1.sb"), encoding: .utf8)
+         func rule(_ words: String, _ path: String) {
+             text += "\n(allow \(words) \"\(path.replacing("\\", with: "\\\\").replacing("\"", with: "\\\""))\"))"
+         }
+diff --git a/plugins/test-host/profiles/contained-r1.sb b/plugins/test-host/profiles/contained-r2.sb
+similarity index 55%
+rename from plugins/test-host/profiles/contained-r1.sb
+rename to plugins/test-host/profiles/contained-r2.sb
+index 9bc57c6..cde9cbf 100644
+--- a/plugins/test-host/profiles/contained-r1.sb
++++ b/plugins/test-host/profiles/contained-r2.sb
+@@ -1,21 +1,34 @@
+ (version 1)
+-; Werf, contained plugin, after the review 06-r1 (29 Dec 2026). tried on 29 Dec 2026 with the probes (RESULTS.md, "Profiles after the review").
++; Werf, contained plugin, after the check of 30 Dec 2026 (D42). It is contained-r1.sb with two holes closed.
+ ; No network; no fork; starts only PROGRAM or RUNTIME_PROGRAM; reads only the system,
+ ; its own folder, its runtime and the files Werf adds rules for; writes only OWN and FRESH.
+ (deny default)
++; Without this line a process may look at the others: "deny default" does not cover it.
++(deny process-info*)
++(allow process-info* (target self))
+ (allow process-exec (literal (param "PROGRAM")) (literal (param "RUNTIME_PROGRAM")))
+ (allow signal (target self))
+ (allow sysctl-read)
++; The list of all processes, with their arguments and environment, where keys can stand.
++(deny sysctl-read (sysctl-name-prefix "kern.proc"))
+ (allow file-read*
+   (literal "/")
++  ; The two links on the way to the time zone.
++  (literal "/etc") (literal "/var")
+   (subpath "/usr/lib") (subpath "/usr/share") (subpath "/System")
+   (subpath "/Library/Apple") (subpath "/private/var/db/dyld")
+   (subpath "/private/var/db/timezone") (subpath "/private/etc")
+   (literal "/dev/null") (literal "/dev/urandom") (literal "/dev/random")
+-  (subpath "/opt/homebrew")
++  ; Of Homebrew only the programs and their libraries. The data of its services is in var.
++  (subpath "/opt/homebrew/Cellar") (subpath "/opt/homebrew/opt")
++  (subpath "/opt/homebrew/lib") (subpath "/opt/homebrew/Frameworks")
+   (subpath (param "PLUGIN")) (subpath (param "RUNTIME")))
++; The names at the top of the data disk; and the data and settings of Homebrew's services, also when a
++; plugin names the whole of Homebrew as its runtime.
++(deny file-read* (subpath "/System/Volumes/Data") (subpath "/opt/homebrew/var") (subpath "/opt/homebrew/etc"))
+ (allow file-read* file-write* (subpath (param "OWN")) (subpath (param "FRESH")))
+ (allow file-write-data (literal "/dev/null"))
++(allow file-read-metadata (literal "/opt") (literal "/opt/homebrew"))
+ ; Added by PluginHost per start, not here:
+ ;   (allow file-read-metadata (literal "<folder>"))  for each folder above PLUGIN, RUNTIME,
+ ;                                                     OWN, FRESH and each sent item

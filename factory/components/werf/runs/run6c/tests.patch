@@ -1,0 +1,12 @@
+--- a/lib/plugins.py
++++ b/lib/plugins.py
+@@ -332,7 +332,8 @@
+ 
+ 
+ def trial(level):
+-    return forms((TRIAL / f"{level}-r1.sb").read_text())
++    # The contained profile was closed further after the check of 30 Dec 2026 (D42).
++    return forms((TRIAL / f"{level}-{'r2' if level == 'contained' else 'r1'}.sb").read_text())
+ 
+ 
+ def profile_text(res, path=None):
