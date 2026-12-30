@@ -21,6 +21,8 @@ One step was not done as a friend would: "Open Anyway" asks for the administrato
 
 ## What to do
 
+I2 and I3 are repaired in run 6i, and the guide of I1 is `docs/GUIDE.md` (D48). Notarization is still open.
+
 | Id | Problem | Proposal |
 |---|---|---|
 | I1 | macOS stops the app | Notarization by Apple takes the whole step away and needs a paid developer account. Until then a short guide next to the download: Done, System Settings, Privacy & Security, Open Anyway |

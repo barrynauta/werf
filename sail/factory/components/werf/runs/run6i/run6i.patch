@@ -1,0 +1,303 @@
+diff --git a/BUILD-LOG.md b/BUILD-LOG.md
+index 8a0b366..3dd94b6 100644
+--- a/BUILD-LOG.md
++++ b/BUILD-LOG.md
+@@ -1,5 +1,15 @@
+ # Build log
+ 
++## Run 6i, a first start that needs no explanation, by hand (30 December 2026)
++
++A copy of run 6h, after an install test on a clean Mac (D48, US-61).
++
++- A folder that macOS would ask about says that Werf has not opened it yet and that a click opens it (`msg.notOpened`). It said "cannot open".
++- What the user allowed is kept in `opened.json` and is open at the next start. Only folders in the home folder: another disk can get the same name. When macOS refuses one, it is forgotten.
++- About Werf shows the version, now 0.7, and Werf Guide in the menu Help opens `docs/GUIDE.md` on GitHub.
++
++602 unit tests, 257 app scenarios on the stage and 454 command line scenarios passed (the 3 known faults of the suite remain). In a clean virtual Mac 39 screen scenarios of US-3, US-14 and US-61 passed; six are left out by their own tags. The 85 reference pictures are the same. On a second clean Mac the real app was started without Full Disk Access: the right half offers to open Downloads, macOS asks at the click, and after a restart it is open without a question.
++
+ ## Run 6h, a repository in a large folder can be put back, by hand (30 December 2026)
+ 
+ A copy of run 6g. In a folder above 20,000 items Werf kept nothing for the commands of a session. Now it keeps the Git repository that a command works in (D47, US-21/AC24 to AC26).
+diff --git a/Sources/Werf/Model/Actions.swift b/Sources/Werf/Model/Actions.swift
+index a638539..c0bda3c 100644
+--- a/Sources/Werf/Model/Actions.swift
++++ b/Sources/Werf/Model/Actions.swift
+@@ -280,6 +280,7 @@ extension AppModel {
+         case .earlier: moveInHand(-1)
+         case .later: moveInHand(1)
+         case .settings: mainWindow?.showSettings()
++        case .guide: world.openLink(URL(string: "https://github.com/barrynauta/werf/blob/main/docs/GUIDE.md")!)
+         case .shareLog: mainWindow?.showShareLog()
+         case .putOnBoat: putOnBoat(tab.selectedPaths)
+         case .openIn: openInTerminal(tab.zip == nil ? selectedFolder ?? tab.folder : tab.holder)
+diff --git a/Sources/Werf/Model/AppModel.swift b/Sources/Werf/Model/AppModel.swift
+index c97a90b..076dac3 100644
+--- a/Sources/Werf/Model/AppModel.swift
++++ b/Sources/Werf/Model/AppModel.swift
+@@ -90,7 +90,7 @@ final class AppModel {
+     @ObservationIgnored let lanes = Lanes()
+     /// Ends when the runs that a crash stopped are settled. No change starts before that.
+     @ObservationIgnored var recovery: Task<Void, Never>?
+-    /// The folders that macOS asks about and that the user opened, since the start.
++    /// The folders that macOS asks about and that the user opened, now or before the last quit (D48).
+     @ObservationIgnored var openedFolders: Set<ItemPath> = [] { didSet { files.use(asked) } }
+     /// The cloud drives get a place when they are found after the first start.
+     @ObservationIgnored var makesCloudPlaces = false
+@@ -268,6 +268,7 @@ final class AppModel {
+         #endif
+         texts.timeZone = world.timeZone
+         hasFullAccess = world.hasFullAccess
++        openedFolders = Set(store.read(OpenedFolders.self, OpenedFolders.file)?.folders ?? [])
+         preferences = Preferences(data[.settings])
+         keys = KeyMap(changes: preferences.keys)
+         let isFirst = !data[.window].exists && !data[.places].exists
+@@ -494,12 +495,25 @@ final class AppModel {
+     func didOpen(_ folders: [ItemPath]) {
+         var asked = asked
+         guard asked.isAsking, folders.map({ asked.open($0) }).contains(true) else { return }
+-        openedFolders = asked.openedFolders
++        remember(asked)
+         refreshDiskFacts()
+         checkPlaces()
+         watch()
+     }
+ 
++    /// macOS keeps a folder closed that was open to Werf before, for the user changed that in System Settings.
++    func didRefuse(_ folder: ItemPath) {
++        var asked = asked
++        if asked.isAsking, asked.close(folder) { remember(asked) }
++    }
++
++    private func remember(_ asked: AskedFolders) {
++        let old = self.asked.remembered(home: home)
++        openedFolders = asked.openedFolders
++        let new = asked.remembered(home: home)
++        if new != old { store.write(OpenedFolders(folders: new), OpenedFolders.file) }
++    }
++
+     /// Which folders macOS must tell about: those that are open, the data folder and the Trash.
+     /// Nothing here asks a disk on the main thread, and nothing asks about a folder that the user did
+     /// not open and that macOS would ask about.
+@@ -761,3 +775,9 @@ extension ItemPath {
+     /// The Trash of all disks as one list. No item can have this name (WRF-R28).
+     nonisolated static let trashList = ItemPath.root.appending("\u{1}Trash")
+ }
++
++/// The folders that macOS let Werf in to, for the next start (D48).
++nonisolated private struct OpenedFolders: Codable {
++    static let file = "opened.json"
++    var folders: [ItemPath]
++}
+diff --git a/Sources/Werf/Model/Panes.swift b/Sources/Werf/Model/Panes.swift
+index cc53a56..ce50e30 100644
+--- a/Sources/Werf/Model/Panes.swift
++++ b/Sources/Werf/Model/Panes.swift
+@@ -267,7 +267,7 @@ extension AppModel {
+     func restore(_ side: Side) async {
+         let tab = panes[side]!.tab
+         guard asked.mayTouch(tab.folder) || isOnMissingDisk(tab.folder) else {
+-            tab.state = .closed(Message("msg.noAccess", ["folder": name(of: tab.folder)]))
++            tab.state = .closed(Message("msg.notOpened", ["folder": name(of: tab.folder)]))
+             return
+         }
+         await load(tab, in: side, step: .restore)
+@@ -346,6 +346,7 @@ extension AppModel {
+             if step == .back { _ = tab.history.goForward() }
+             if step == .forward { _ = tab.history.goBack() }
+             let isOwn = tab.folder == folder
++            if error.detail == .protected { didRefuse(folder) }
+             let message = Message(error.detail == .protected ? "msg.noAccess" : "msg.noRights", ["folder": name])
+             if tab.entries.isEmpty, isOwn { tab.state = .closed(message) } else { tab.state = .ready }
+             notice(message, action: error.detail == .protected ? .openPrivacy : nil, about: "folder-\(folder.text)")
+diff --git a/Sources/Werf/Resources/texts.json b/Sources/Werf/Resources/texts.json
+index d7ec164..80982d6 100644
+--- a/Sources/Werf/Resources/texts.json
++++ b/Sources/Werf/Resources/texts.json
+@@ -66,6 +66,7 @@
+   "cmd.nextTab": "Next Tab",
+   "cmd.previousTab": "Previous Tab",
+   "cmd.settings": "Settings…",
++  "cmd.guide": "Werf Guide",
+   "cmd.shareLog": "Share Log…",
+   "cmd.remove.place": "Remove from Places",
+   "cmd.remove.favorite": "Remove from Favorites",
+@@ -169,6 +170,7 @@
+   "status.paused": "Paused at {done} of {n}",
+   "status.waiting": "{n} more waiting",
+   "status.showQueue.aria": "Show copies and moves",
++  "msg.notOpened": "Werf has not opened {folder} yet. Click here to open it. macOS may ask you first.",
+   "msg.noAccess": "Werf cannot open {folder}, because macOS protects it. Give Werf Full Disk Access, then try again.",
+   "msg.noRights": "You have no access to {folder}. Ask its owner, or choose another folder.",
+   "msg.folderGone": "{folder} is gone. This is the nearest folder that still exists.",
+diff --git a/Sources/Werf/Views/Menus.swift b/Sources/Werf/Views/Menus.swift
+index aaa8563..7336a82 100644
+--- a/Sources/Werf/Views/Menus.swift
++++ b/Sources/Werf/Views/Menus.swift
+@@ -424,6 +424,8 @@ final class MainMenu: NSObject, NSMenuDelegate {
+         let bar = Bar()
+         // The titles that every Mac app has; they are no part of the texts of Werf.
+         add("Werf", to: bar) { menu in
++            system("About Werf", #selector(NSApplication.orderFrontStandardAboutPanel(_:)), "", menu)
++            menu.addLine()
+             command(.settings, menu)
+             menu.addLine()
+             system("Hide Werf", #selector(NSApplication.hide(_:)), "h", menu)
+@@ -448,6 +450,8 @@ final class MainMenu: NSObject, NSMenuDelegate {
+             NSApp.windowsMenu = menu
+         }
+         add("Help", to: bar) { menu in
++            command(.guide, menu)
++            menu.addLine()
+             command(.shareLog, menu)
+             NSApp.helpMenu = menu
+         }
+diff --git a/Sources/WerfCore/AskedFolders.swift b/Sources/WerfCore/AskedFolders.swift
+index 666122e..4677247 100644
+--- a/Sources/WerfCore/AskedFolders.swift
++++ b/Sources/WerfCore/AskedFolders.swift
+@@ -74,6 +74,15 @@ public struct AskedFolders: Equatable, Sendable {
+ 
+     public var openedFolders: Set<ItemPath> { opened }
+ 
++    /// The opened ones that Werf may know again at the next start (D48). Only those in the home folder: another
++    /// disk can get the name of one that the user allowed.
++    public func remembered(home: ItemPath) -> [ItemPath] {
++        opened.filter { $0.isInside(Self.key(home)) }.sorted { $0.text < $1.text }
++    }
++
++    /// macOS did not let Werf in after all.
++    public mutating func close(_ path: ItemPath) -> Bool { root(of: path).map { opened.remove($0) != nil } ?? false }
++
+     /// Whether Werf may go to a path that a session gave, also through links on the way (C3). Each part is checked
+     /// by name before anything of it is read, and only links are read, in folders that Werf may touch.
+     /// `link` reads a link, and answers nothing for what is no link.
+diff --git a/Sources/WerfCore/Commands.swift b/Sources/WerfCore/Commands.swift
+index 6a9b309..8cde99a 100644
+--- a/Sources/WerfCore/Commands.swift
++++ b/Sources/WerfCore/Commands.swift
+@@ -102,7 +102,7 @@ public enum Command: String, CaseIterable, Sendable {
+     case removeFavorite = "remove.favorite"
+     case earlier, later
+     // Werf and Help
+-    case settings, shareLog
++    case settings, guide, shareLog
+     // Preview, views, cloud files, tags and workspaces (build phase 3)
+     case thirdPart, getInfo, viewIcons, viewList, viewColumns, arrangeBy
+     case keepOffline, stopKeeping, removeDownload, tags
+diff --git a/Tests/WerfAppTests/RepairTests.swift b/Tests/WerfAppTests/RepairTests.swift
+index e072a4d..accb152 100644
+--- a/Tests/WerfAppTests/RepairTests.swift
++++ b/Tests/WerfAppTests/RepairTests.swift
+@@ -67,7 +67,7 @@ final class RepairTests {
+             Issue.record("the right pane is open: \(right.state)")
+             return
+         }
+-        #expect(message.key == "msg.noAccess")
++        #expect(message.key == "msg.notOpened")
+         #expect(rig.app.missing.isEmpty == false || rig.app.places.count > 0)
+         if left == "home" {
+             // Phase 3: a folder that is only selected stays closed, also for the preview, Info and its tags.
+diff --git a/Tests/WerfCoreTests/ViewDataTests.swift b/Tests/WerfCoreTests/ViewDataTests.swift
+index 0ffe578..748c9b4 100644
+--- a/Tests/WerfCoreTests/ViewDataTests.swift
++++ b/Tests/WerfCoreTests/ViewDataTests.swift
+@@ -483,6 +483,20 @@ struct AskedFoldersTests {
+         AskedFolders(isAsking: true, home: home, mounts: [at("/private/var/usb")], clouds: [at("/Users/sam/Proton")])
+     }
+ 
++    @Test("US-61/AC3, AC4: what is known again at the next start")
++    func remembered() throws {
++        var first = asked
++        for place in ["/Users/sam/Downloads/a", "/Volumes/usb/x", "/private/var/usb", "/Users/sam/Proton", "/Users/sam/mine"] { _ = first.open(at(place)) }
++        // Not another disk: one with the same name can come later.
++        let kept = first.remembered(home: home)
++        #expect(kept == [at("/users/sam/downloads"), at("/users/sam/proton")])
++        let text = try WerfJSON.encode(kept)
++        var next = AskedFolders(isAsking: true, home: home, mounts: [], clouds: [at("/Users/sam/Proton")], opened: Set(try WerfJSON.decode([ItemPath].self, from: text)))
++        #expect(next.mayTouch(at("/Users/sam/Downloads/b")) && !next.mayTouch(at("/Users/sam/Documents")) && !next.mayTouch(at("/Volumes/usb")))
++        #expect(next.close(at("/Users/sam/Downloads/b")) && !next.close(at("/Users/sam/Downloads")) && !next.close(at("/Users/sam/mine")))
++        #expect(!next.mayTouch(at("/Users/sam/Downloads")))
++    }
++
+     @Test("Before the user opened one", arguments: [
+         ("/", true), ("/Users/sam", true), ("/Users/sam/mine", true), ("/Users/sam/Documents2", true), ("/Applications", true), ("/Volumes", true),
+         ("/Users/sam/Documents", false), ("/users/SAM/documents/x", false), ("/Users/sam/Downloads/a/b", false), ("/Users/sam/Library", false),
+diff --git a/Tests/app/first.py b/Tests/app/first.py
+new file mode 100644
+index 0000000..db41a13
+--- /dev/null
++++ b/Tests/app/first.py
+@@ -0,0 +1,31 @@
++"""US-61: the first start, without Full Disk Access."""
++import time
++from werf import Werf, equal, until
++
++
++def us61_first_start():
++    with Werf({"Downloads/x.txt": "", "Documents/d.txt": ""}, {"asks": True}) as w:
++        w.expect("msg.notOpened", "Werf has not opened Downloads yet")  # AC1
++        w.missing("msg.noAccess")
++        w.do('click "right:list"', "wait right:row:x.txt")  # AC2
++        w.quit()
++        w.start()
++        w.do("wait right:row:x.txt")  # AC3
++        w.quit()
++        w.facts = {**w.facts, "protected": [str(w.path("Downloads"))]}  # AC4: taken away while Werf was closed
++        w._facts()
++        w.start()
++        w.says("msg.noAccess", folder="Downloads")
++        w.do("press common.openPrivacy")
++        until(lambda: w.seen("systemSetting", which="fullDiskAccess"), "no setting")
++        w.quit()
++        w.facts = {"asks": True}
++        w._facts()
++        w.start()
++        w.expect("msg.notOpened", "Werf has not opened Downloads yet")  # what macOS refused is not tried by itself
++
++
++def us61_guide():
++    with Werf({}) as w:
++        w.do("press menu:cmd.guide")  # AC6
++        until(lambda: [l for l in w.seen() if "/docs/GUIDE.md" in str(l)], "no guide")
+diff --git a/Tests/app/run.py b/Tests/app/run.py
+index 2a08f6c..ac84140 100644
+--- a/Tests/app/run.py
++++ b/Tests/app/run.py
+@@ -5,8 +5,8 @@ that nobody uses, they do not wait until nobody has touched it. WERF_PART=2/4 ru
+ so that parts can run on the stage next to each other."""
+ import os, pathlib, subprocess, sys, time, traceback
+ sys.path.insert(0, str(pathlib.Path(__file__).parent))
+-import boat, browse, bundled, changes, compare, lenses, lower, plugins, preview, rest, scenarios, sessions, third, views, work, zips
+-MODULES = [scenarios, browse, work, rest, lower, third, boat, sessions, changes, preview, views, compare, zips, lenses, plugins, bundled]
++import boat, browse, bundled, changes, compare, first, lenses, lower, plugins, preview, rest, scenarios, sessions, third, views, work, zips
++MODULES = [scenarios, first, browse, work, rest, lower, third, boat, sessions, changes, preview, views, compare, zips, lenses, plugins, bundled]
+ from werf import Failed, IS_STAGE
+ 
+ 
+diff --git a/docs/FILES.md b/docs/FILES.md
+index 7a39bac..61e903e 100644
+--- a/docs/FILES.md
++++ b/docs/FILES.md
+@@ -43,6 +43,7 @@ Files that hold one value have a `version`. One without it counts as version 1.
+ | File in `state/` | Holds |
+ |---|---|
+ | `access.json` | what the user last chose with a real press: the guarded settings and the folders that are always allowed. A data file that gives more than this does not count |
++| `opened.json` | folders in your home folder that macOS let Werf in to, so that they open by themselves at the next start |
+ | `sessions.json` | sessions that ended in the last 24 hours, and which conversation is the start of which |
+ | `versions/changes.jsonl` | one line per change of a session: `version` (1), the item, `kind`, how sure it is, when, and in `copy` the earlier version. In lines from before the fix round of 26 December 2026 the earlier version is in `version`; they are read too. A line of a later version is set aside in `unread-<id>.jsonl` with the lines that are broken |
+ | `versions/<id>/` | the copy from before a change. For a folder `.werf-inventory` lists what was in it: `version` (1) and `items`. The names are those of the user, so the folder is for the user only, as all of `state/` |
+diff --git a/stack.sh b/stack.sh
+index 3d780ef..b7b5388 100755
+--- a/stack.sh
++++ b/stack.sh
+@@ -15,8 +15,8 @@ plist() { # name, bundle id
+     <key>CFBundleExecutable</key><string>$1</string>
+     <key>CFBundleIdentifier</key><string>$2</string>
+     <key>CFBundlePackageType</key><string>APPL</string>
+-    <key>CFBundleShortVersionString</key><string>0.6</string>
+-    <key>CFBundleVersion</key><string>6</string>
++    <key>CFBundleShortVersionString</key><string>0.7</string>
++    <key>CFBundleVersion</key><string>7</string>
+     <key>CFBundleIconFile</key><string>AppIcon</string>
+     <key>CFBundleDevelopmentRegion</key><string>en</string>
+     <key>LSMinimumSystemVersion</key><string>27.0</string>

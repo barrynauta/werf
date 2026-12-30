@@ -526,6 +526,7 @@ State folder, on this Mac only, not a part of a restore: `~/Library/Application 
 | `versions/` | earlier versions and `changes.jsonl` | 7 days and 1 GB, applied while Werf runs and at every start (WRF-R84) |
 | `moves.jsonl` | the list of recent moves (WRF-R90): time, kind, old and new place, fingerprint; written when a run ends, also when recovery ends it, and always before the journal of that run is removed | 30 days, a setting |
 | `sessions.json` | sessions seen, with end time | 24 hours after the end |
+| `opened.json` | the folders in the home folder that macOS let Werf in to, so that they open by themselves at the next start (D48). Not other disks: one with the same name can come later | when macOS refuses one |
 | `access.json` | what the user last chose for the values of 6.5 | always |
 | `log/werf.log`, then `werf.1.log` and up | one JSON line per event: `{"time":"2026-12-23T14:05:00Z","kind":"copy","result":"done","count":3,"code":null,"ms":120}`; no names, paths or contents. `kind` is a step kind of 3.1, `undo`, `putBack`, `search`, `start`, `quit`, `save`, `eject` or `security`; `result` is `done`, `skipped`, `failed`, `cancelled` or `refused`; `code` is a code of 4.10, and for `security` one of `callRefused`, `permissionGiven`, `permissionTakenBack`, `notRealRefused`, `contentsGiven` | 5 files of 1 MB |
 | `preview/` | items unpacked from a zip for a preview | emptied at start and at quit |

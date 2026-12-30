@@ -424,6 +424,8 @@ final class MainMenu: NSObject, NSMenuDelegate {
         let bar = Bar()
         // The titles that every Mac app has; they are no part of the texts of Werf.
         add("Werf", to: bar) { menu in
+            system("About Werf", #selector(NSApplication.orderFrontStandardAboutPanel(_:)), "", menu)
+            menu.addLine()
             command(.settings, menu)
             menu.addLine()
             system("Hide Werf", #selector(NSApplication.hide(_:)), "h", menu)
@@ -448,6 +450,8 @@ final class MainMenu: NSObject, NSMenuDelegate {
             NSApp.windowsMenu = menu
         }
         add("Help", to: bar) { menu in
+            command(.guide, menu)
+            menu.addLine()
             command(.shareLog, menu)
             NSApp.helpMenu = menu
         }

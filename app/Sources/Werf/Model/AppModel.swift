@@ -90,7 +90,7 @@ final class AppModel {
     @ObservationIgnored let lanes = Lanes()
     /// Ends when the runs that a crash stopped are settled. No change starts before that.
     @ObservationIgnored var recovery: Task<Void, Never>?
-    /// The folders that macOS asks about and that the user opened, since the start.
+    /// The folders that macOS asks about and that the user opened, now or before the last quit (D48).
     @ObservationIgnored var openedFolders: Set<ItemPath> = [] { didSet { files.use(asked) } }
     /// The cloud drives get a place when they are found after the first start.
     @ObservationIgnored var makesCloudPlaces = false
@@ -268,6 +268,7 @@ final class AppModel {
         #endif
         texts.timeZone = world.timeZone
         hasFullAccess = world.hasFullAccess
+        openedFolders = Set(store.read(OpenedFolders.self, OpenedFolders.file)?.folders ?? [])
         preferences = Preferences(data[.settings])
         keys = KeyMap(changes: preferences.keys)
         let isFirst = !data[.window].exists && !data[.places].exists
@@ -494,10 +495,23 @@ final class AppModel {
     func didOpen(_ folders: [ItemPath]) {
         var asked = asked
         guard asked.isAsking, folders.map({ asked.open($0) }).contains(true) else { return }
-        openedFolders = asked.openedFolders
+        remember(asked)
         refreshDiskFacts()
         checkPlaces()
         watch()
+    }
+
+    /// macOS keeps a folder closed that was open to Werf before, for the user changed that in System Settings.
+    func didRefuse(_ folder: ItemPath) {
+        var asked = asked
+        if asked.isAsking, asked.close(folder) { remember(asked) }
+    }
+
+    private func remember(_ asked: AskedFolders) {
+        let old = self.asked.remembered(home: home)
+        openedFolders = asked.openedFolders
+        let new = asked.remembered(home: home)
+        if new != old { store.write(OpenedFolders(folders: new), OpenedFolders.file) }
     }
 
     /// Which folders macOS must tell about: those that are open, the data folder and the Trash.
@@ -760,4 +774,10 @@ final class AppModel {
 extension ItemPath {
     /// The Trash of all disks as one list. No item can have this name (WRF-R28).
     nonisolated static let trashList = ItemPath.root.appending("\u{1}Trash")
+}
+
+/// The folders that macOS let Werf in to, for the next start (D48).
+nonisolated private struct OpenedFolders: Codable {
+    static let file = "opened.json"
+    var folders: [ItemPath]
 }

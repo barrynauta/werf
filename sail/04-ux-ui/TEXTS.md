@@ -84,6 +84,7 @@ The same 1065 texts as [texts.json](texts.json), with the place where each one i
 | `cmd.nextTab` | Next Tab | Window |
 | `cmd.previousTab` | Previous Tab | Window |
 | `cmd.settings` | Settings… | Werf |
+| `cmd.guide` | Werf Guide | Help |
 | `cmd.shareLog` | Share Log… | Help |
 | `cmd.remove.place` | Remove from Places | right-click on a place |
 | `cmd.remove.favorite` | Remove from Favorites | right-click on an own favorite |
@@ -227,6 +228,7 @@ The same 1065 texts as [texts.json](texts.json), with the place where each one i
 
 | Key | Text | Where |
 |---|---|---|
+| `msg.notOpened` | Werf has not opened {folder} yet. Click here to open it. macOS may ask you first. | in place of the list |
 | `msg.noAccess` | Werf cannot open {folder}, because macOS protects it. Give Werf Full Disk Access, then try again. | notice, with a button |
 | `msg.noRights` | You have no access to {folder}. Ask its owner, or choose another folder. | notice |
 | `msg.folderGone` | {folder} is gone. This is the nearest folder that still exists. | notice in the pane |

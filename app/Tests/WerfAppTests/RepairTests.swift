@@ -67,7 +67,7 @@ final class RepairTests {
             Issue.record("the right pane is open: \(right.state)")
             return
         }
-        #expect(message.key == "msg.noAccess")
+        #expect(message.key == "msg.notOpened")
         #expect(rig.app.missing.isEmpty == false || rig.app.places.count > 0)
         if left == "home" {
             // Phase 3: a folder that is only selected stays closed, also for the preview, Info and its tags.

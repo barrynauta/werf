@@ -109,6 +109,7 @@ The columns give way from the right: Created, Added, Kind, Changed, then Size. T
 | Empty | one line | `pane.empty`, `pane.hiddenOnly` |
 | Filter without a match | one line | `pane.noMatch` |
 | Active, inactive | yellow line and bold title; the other list at 70% strength | |
+| Folder that macOS asks about, at the start | one line in place of the list; a click in the pane opens the folder, and macOS asks then. What was allowed opens by itself at the next start (D48) | `msg.notOpened` |
 | Folder protected by macOS | the old folder stays; a notice with a button | `msg.noAccess`, `common.openPrivacy` |
 | No rights | the old folder stays | `msg.noRights` |
 | Folder deleted, or disk gone | the nearest folder that exists, else Home; also for Back, a tab at the start, and the second pane when it comes back | `msg.folderGone`, `msg.diskGone` |
@@ -301,7 +302,7 @@ Actions: a click selects the row and shows the item in the active pane behind th
 | Recording a key; no key | `set.keys.type`; `set.keys.none`, `set.keys.remove.aria` |
 | Key refused: the old key stays | `set.keys.taken`, `set.keys.macos`, `set.keys.letter` |
 
-Core call: `UserData` checks and saves (I2). F5, F6 and Tab can be changed too. **Share Log** (menu Help) opens the save panel of macOS with `log.about`; on failure `log.failed`.
+Core call: `UserData` checks and saves (I2). F5, F6 and Tab can be changed too. **Share Log** (menu Help) opens the save panel of macOS with `log.about`; on failure `log.failed`. **Werf Guide** (menu Help) opens the guide on GitHub in the browser, and **About Werf** (menu Werf) is the window of macOS with the version (D48).
 
 ## 4. Dialogs
 

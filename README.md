@@ -53,9 +53,13 @@ The files in these pictures are made up.
 
 Claude Code is optional. Without it the rest works the same.
 
+## Install it
+
+There is no download yet. When you have a Werf from someone, the [guide](docs/GUIDE.md) leads you through the first start, also past the warning of macOS.
+
 ## Build it
 
-There is no download yet. You need macOS 27, Xcode 27.3 and a code signing certificate in your Keychain.
+You need macOS 27, Xcode 27.3 and a code signing certificate in your Keychain.
 
 ```sh
 cd app

@@ -417,4 +417,14 @@ Run 6g is not the build to use: see run 6h.
 
 **Open:** the three points of the install test, and what run 6b left open.
 
-Run 6h is the build to use.
+Run 6h is not the build to use: see run 6i.
+
+## 30 Dec 2026: run 6i, a first start that needs no explanation
+
+- Built by hand at the owner's ask, after the install test (D48, US-61). `runs/run6i/run6i.patch` goes on run 6h and has the build log; `runs/run6i/tests.patch` goes on the suite of run 6h. `app/` and `tests/` hold run 6i.
+- 602 unit tests, 257 app scenarios on the stage and 454 command line scenarios passed (the 3 known faults of the suite remain). In a clean virtual Mac 39 screen scenarios of US-3, US-14 and US-61 passed; six are left out by their own tags. The 85 reference pictures are the same. On a second clean Mac the real app was started without Full Disk Access: the right half offers to open Downloads, macOS asks at the click, and after a restart it is open without a question.
+- `docs/GUIDE.md` leads a friend through the installation.
+
+**Open:** notarization, which needs a paid developer account; "Open Anyway" with a real password, tried by a person; and what run 6b left open.
+
+Run 6i is the build to use.
