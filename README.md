@@ -72,7 +72,6 @@ The keys, the settings and where Werf keeps its data are in [app/docs/](app/docs
 ## Known issues
 
 - One old scenario about very large selections measures time and is not steady on a busy Mac.
-- The third pane at the bottom has no scenarios in the acceptance suite yet, only in the app's own tests.
 - The plugin qmd Search is tested with a stand-in, not yet with the real qmd.
 - A named pipe or socket that is made while its folder is open shows only after the next change there.
 

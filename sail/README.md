@@ -36,7 +36,7 @@ Werf is built in phases. SAIL builds a phase in a numbered run (run 1 to run 6).
 
 - Phase 5, asking in plain words, is not built.
 - In run 6, 17 of the 21 failed scenarios came from the test setup. They passed in run 6b.
-- The current app is run 6e (30 Dec 2026).
+- The current app is run 6f (30 Dec 2026).
 - [Werf Practice](docs/proposal-werf-practice.md), a version to try without risk for your files, is parked.
 
 The first clickable mock-up, of 23 Dec 2026, with made-up files:
