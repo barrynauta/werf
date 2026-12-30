@@ -111,8 +111,8 @@ class Claude(Werf):
             return [t for half in self.state()["lower"]["halves"] for t in half["tabs"] if t["kind"] == "claude" and t["pid"] and t["pid"] not in old]
         return Session(self, until(new, "no Claude tab", 10)[0]["pid"])
 
-    def outside(self, folder="Documents", app="Warp", name=None):
-        env = {**os.environ, "HOME": str(self.home), "WERF_TEST_FOLDER": str(self.folder)}
+    def outside(self, folder="Documents", app="Warp", name=None, tab=None):
+        env = {**{k: v for k, v in os.environ.items() if k != "WARP_FOCUS_URL"}, **({"WARP_FOCUS_URL": tab} if tab else {}), "HOME": str(self.home), "WERF_TEST_FOLDER": str(self.folder)}
         if name:
             env["CLAUDE_TEST_NAME"] = name
         child = subprocess.Popen([self.folder / "bin/claude"], cwd=self.path(folder), env=env, stdin=subprocess.DEVNULL,

@@ -314,6 +314,9 @@ struct ProcessTests {
         #expect(!Processes.isAlive(ProcessKey(pid: own.pid, start: own.key.start - 1)) && Processes.facts(-1) == nil && Processes.facts(99_999_999) == nil)
         #expect(Processes.above(getpid()).first?.pid == getppid() && Processes.path(getpid()) != nil && !Processes.arguments(getpid()).isEmpty)
         #expect(Processes.folder(getpid())?.absolute == FileManager.default.currentDirectoryPath || Processes.folder(getpid()) != nil)
+        let path = try #require(ProcessInfo.processInfo.environment["PATH"])
+        #expect(Processes.value("PATH", of: getpid()) == path)
+        #expect(Processes.value("PAT", of: getpid()) == nil && Processes.value("PATH", of: -1) == nil)
     }
 
     @Test("6.4: a program without the signature of Anthropic is no Claude Code, whatever its name is")

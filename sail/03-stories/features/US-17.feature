@@ -47,7 +47,7 @@ Feature: US-17 [macOS] Claude in a tab, where my files are
   Scenario: US-17 AC7 (main)
     Given a Claude tab was open when Werf was quit
     When the user opens Werf again
-    Then the tab is there, stopped, with a button to continue
+    Then the tab is there, and the same conversation goes on in it as US-57 says (changed by D39)
 
   @AC_US-17_AC8 @main @WRF-R88
   Scenario: US-17 AC8 (main)

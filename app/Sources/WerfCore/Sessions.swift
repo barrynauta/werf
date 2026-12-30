@@ -46,6 +46,22 @@ public struct ProcessKey: Hashable, Codable, Sendable {
     }
 }
 
+/// The address that a terminal gives each of its tabs, so that another program can bring that tab to the front.
+public enum TabAddress {
+    /// The name of the value that Warp gives every program in a tab.
+    public static let warp = "WARP_FOCUS_URL"
+
+    /// The program in the tab could have changed the value, so only the exact form of Warp counts: it can bring
+    /// a tab to the front, and nothing else.
+    public static func inWarp(_ value: String?) -> URL? {
+        let start = "warp://session/"
+        guard let value, value.hasPrefix(start) else { return nil }
+        let id = value.dropFirst(start.count)
+        guard id.count == 32, id.allSatisfy({ $0.isASCII && $0.isHexDigit }) else { return nil }
+        return URL(string: value)
+    }
+}
+
 /// One file of Claude Code, `<pid>.json` (5.7). The format is not documented, so every field that is
 /// missing or odd makes the state unknown, and nothing else.
 public struct SessionFile: Equatable, Sendable {

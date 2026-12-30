@@ -835,6 +835,12 @@ final class TestWorld: World {
         return check
     }
     func airDrop(_ items: [ItemPath], from view: NSView?) { witness.note("airDrop", ["paths": items.map(\.absolute)]) }
+    func bringForward(_ session: ProcessKey) {
+        guard Processes.isAlive(session), let app = facts.sessionApps?[String(session.pid)] else { return }
+        let tab = app == "Warp" ? TabAddress.inWarp(Processes.value(TabAddress.warp, of: session.pid)) : nil
+        witness.note("broughtForward", ["app": app, "tab": tab?.absoluteString ?? ""])
+    }
+
     func openLink(_ url: URL) {
         witness.note("opened", ["path": url.absoluteString, "with": NSNull()])
         witness.note("openedUrl", ["url": url.absoluteString])

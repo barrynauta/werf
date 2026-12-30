@@ -665,7 +665,7 @@ VoiceOver names the panes `low.left.aria`, `low.right.aria` and `low.third.aria`
 
 | Action | Next |
 |---|---|
-| Click | its folder in the active pane; a session in a Werf tab also brings that tab to the front. For one elsewhere, when nothing is connected, once: `sess.offer` with `sess.offerGo` (D11) |
+| Click | its folder in the active pane; a session in a Werf tab also brings that tab to the front. For one elsewhere its app comes to the front, in Warp with the tab of the session (D46), and when nothing is connected, once: `sess.offer` with `sess.offerGo` (D11) |
 | Drop items on a row | a Werf tab: as in SC11, and the tab comes to the front. Elsewhere: `sess.copied` |
 | Right-click | `cmd.changes`; when it is allowed `cmd.takeBackYes`, then `allow.takenBack`; on a finished one `cmd.removeSession`, then `sess.cleared.one` |
 | Click on the line of the finished ones | opens or folds it |

@@ -7,21 +7,21 @@ Feature: US-24 [macOS] See a file next to my files
 
   @AC_US-24_AC1 @main @WRF-R61
   Scenario: US-24 AC1 (main)
-    Given the preview area is hidden
-    When the user clicks its button in the toolbar
-    Then the preview area opens on the right, and the button shows that it is on
+    Given the lower area is hidden, and a photo is selected
+    When the user presses Shift-Cmd-P
+    Then the lower area opens with a preview of that photo, and nothing opens next to the panes
 
   @AC_US-24_AC2 @main @WRF-R61
   Scenario: US-24 AC2 (main)
-    Given the preview area is open
-    When the user clicks its button, quits Werf and opens it again
-    Then the area is hidden, and the button shows that it is off
+    Given the preview is in view
+    When the user hides the lower area, quits Werf and opens it again
+    Then there is no preview in the window
 
   @AC_US-24_AC3 @main @WRF-R11 @FLOW.04
   Scenario: US-24 AC3 (main)
-    Given the preview area is open
+    Given the preview is in view
     When the user selects a photo in the active pane
-    Then the preview area shows that photo, as large as fits
+    Then the preview shows that photo, as large as fits
 
   @AC_US-24_AC4 @main @WRF-R65
   Scenario: US-24 AC4 (main)
@@ -32,7 +32,7 @@ Feature: US-24 [macOS] See a file next to my files
 
   @AC_US-24_AC5 @main @WRF-R11
   Scenario: US-24 AC5 (main)
-    Given the preview area is open
+    Given the preview is in view
     When the user makes the other pane active, where another file is selected
     Then the preview shows the file of that pane
 
@@ -44,7 +44,7 @@ Feature: US-24 [macOS] See a file next to my files
 
   @AC_US-24_AC7 @main @WRF-R11 @WRF-R61
   Scenario: US-24 AC7 (main)
-    Given the preview area and the Preview tab are both open
+    Given Preview and Info stand next to each other in the lower area
     When the user selects another file
     Then both show that file
 
@@ -70,19 +70,19 @@ Feature: US-24 [macOS] See a file next to my files
   Scenario: US-24 AC11 (main)
     Given a file that the Mac cannot preview
     When the user selects it
-    Then the preview shows its icon, name, size and date, and says that there is no preview
+    Then the Preview tab shows its icon, name, size and date, and says that there is no preview
 
   @AC_US-24_AC12 @main @WRF-R92 @FLOW.02
   Scenario: US-24 AC12 (main)
-    Given the preview area is open
-    When the user drags its edge and starts Werf again
-    Then the area has the new width, and neither pane is narrower than 280 points
+    Given the preview is in view
+    When the user drags the edge at its left and starts Werf again
+    Then the preview has the new width
 
   @AC_US-24_AC13 @main @WRF-R61
   Scenario: US-24 AC13 (main)
-    Given the preview area is open
-    When the user quits Werf and opens it again
-    Then the preview area is open
+    Given the preview is in view
+    When the user quits Werf, opens it again and selects a file
+    Then the preview is in view, and shows that file
 
   @AC_US-24_AC14 @main @WRF-R45
   Scenario: US-24 AC14 (main)
@@ -142,7 +142,7 @@ Feature: US-24 [macOS] See a file next to my files
   @AC_US-24_AC23 @corner @WRF-R11
   Scenario: US-24 AC23 (corner)
     Given a folder is selected, or nothing
-    When the user looks at the preview
+    When the user looks at the Preview tab
     Then for a folder it shows icon, name and number of items; for nothing it says so
 
   @AC_US-24_AC24 @corner @WRF-R61 @WRF-R63
@@ -156,3 +156,15 @@ Feature: US-24 [macOS] See a file next to my files
     Given a damaged photo and a damaged PDF
     When the user selects them
     Then the preview says that it cannot show them, and Werf goes on working
+
+  @AC_US-24_AC26 @main @WRF-R61 @WRF-R65
+  Scenario: US-24 AC26 (main)
+    Given the preview is in view
+    When the user selects a photo, then a disk image, then a PDF
+    Then the preview stays in its place and says for the disk image that there is no preview, and the panes keep their width
+
+  @AC_US-24_AC27 @corner @WRF-R11
+  Scenario: US-24 AC27 (corner)
+    Given the floating window shows a file that macOS draws, such as a Word file
+    When the user closes it with the space bar and opens it for the next file at once
+    Then the window shows the next file and stays open

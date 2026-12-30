@@ -1,0 +1,83 @@
+--- a/features/specified/US-18.feature
++++ b/features/specified/US-18.feature
+@@ -88,3 +88,17 @@
+     Given the section with the sessions is shown
+     When the user hides it
+     Then it is gone from the sidebar, also after a restart, and "Show Section" brings it back
++
++  @ui
++  @AC_US-18_AC14 @main @WRF-R85
++  Scenario: US-18 AC14 (main)
++    Given a session of the list runs in a tab of Warp, and its folder is already open
++    When the user clicks it
++    Then Warp comes to the front with the tab of that session
++
++  @ui
++  @AC_US-18_AC15 @corner @WRF-R85 @WRF-R52
++  Scenario: US-18 AC15 (corner)
++    Given a session in Warp whose address of its tab has another form than that of Warp
++    When the user clicks it
++    Then Warp comes to the front, and the address is not used
+--- a/features/steps/zz_ui_run3_w3.py
++++ b/features/steps/zz_ui_run3_w3.py
+@@ -779,3 +779,40 @@
+     x.right_click(x.get(ident="sidebar"), 0.5, 0.4)
+     x.press(x.get(text=T("cmd.showSection", section=T("side.sessions")), role="AXMenuItem", exact=True))
+     eventually(lambda: section_shown(x), "the section is back")
++
++
++# US-18/AC14 and AC15 (run 6g): a click on a session elsewhere brings its app to the front.
++WARP_TAB = "warp://session/" + "0123456789abcdef" * 2
++
++
++def brought(x):
++    return [(l["app"], l["tab"]) for l in x.seen() if l.get("seen") == "broughtForward"]
++
++
++@app_step("a session of the list runs in a tab of Warp, and its folder is already open")
++def g14(context):
++    warp_setup(context, tab=WARP_TAB)
++    x = context.ui
++    x.go("left", x.path(B))
++    x.wait_folder("left", x.path(B))
++    assert not brought(x)
++
++
++@app_step("Warp comes to the front with the tab of that session")
++def t14(context):
++    x = context.ui
++    eventually(lambda: brought(x) == [("Warp", WARP_TAB)], f"Warp with its tab: {brought(x)}")
++    x.wait_folder("left", x.path(B))
++
++
++@app_step("a session in Warp whose address of its tab has another form than that of Warp")
++def g15(context):
++    warp_setup(context, tab="warp://action/new_tab?path=/")
++
++
++@app_step("Warp comes to the front, and the address is not used")
++def t15(context):
++    x = context.ui
++    eventually(lambda: brought(x), "an app is brought to the front")
++    time.sleep(0.5)
++    assert brought(x) == [("Warp", "")], brought(x)
+--- a/lib/standin.py
++++ b/lib/standin.py
+@@ -279,7 +279,7 @@
+         return sess
+ 
+     # ----- start it outside Werf
+-    def start(self, name="standin", folder=None, app=None, sid=None, args=(), tty=False, wait=True, **config):
++    def start(self, name="standin", folder=None, app=None, sid=None, args=(), tty=False, wait=True, tab=None, **config):
+         """Starts a stand-in as a child of the test. `app` is told to Werf in `sessionApps` (for the session list)."""
+         self.count += 1
+         sid = sid or f"s-t{self.count}"
+@@ -289,6 +289,8 @@
+             self.write_config(name=name, **config)
+         env = {"HOME": str(self.root / "home"), "WERF_TEST_FOLDER": str(self.root), "WERF_STANDIN_ID": sid,
+                "WERF_STANDIN_NAME": name, "PATH": os.environ.get("PATH", "/usr/bin:/bin")}
++        if tab:
++            env["WARP_FOCUS_URL"] = tab
+         proc = subprocess.Popen([self.script, "--session-id", sid, *args], cwd=folder, env=env,
+                                 stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+         sess = Session(self, sid, proc.pid, proc, name, folder)

@@ -88,3 +88,17 @@ Feature: US-18 [macOS] See where my Claude sessions stand
     Given the section with the sessions is shown
     When the user hides it
     Then it is gone from the sidebar, also after a restart, and "Show Section" brings it back
+
+  @ui
+  @AC_US-18_AC14 @main @WRF-R85
+  Scenario: US-18 AC14 (main)
+    Given a session of the list runs in a tab of Warp, and its folder is already open
+    When the user clicks it
+    Then Warp comes to the front with the tab of that session
+
+  @ui
+  @AC_US-18_AC15 @corner @WRF-R85 @WRF-R52
+  Scenario: US-18 AC15 (corner)
+    Given a session in Warp whose address of its tab has another form than that of Warp
+    When the user clicks it
+    Then Warp comes to the front, and the address is not used

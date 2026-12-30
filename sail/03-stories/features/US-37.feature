@@ -26,7 +26,7 @@ Feature: US-37 [macOS] Look into a zip file
   @AC_US-37_AC4 @main @WRF-R41 @WRF-R11
   Scenario: US-37 AC4 (main)
     Given a photo in the zip is selected
-    When the user looks at the preview area, or presses the space bar
+    When the user looks at the preview, or presses the space bar
     Then the photo is shown, and the zip has not changed
 
   @AC_US-37_AC5 @main @WRF-R41

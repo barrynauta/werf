@@ -267,7 +267,9 @@ extension AppModel {
     func open(_ session: Session) {
         if let folder = session.folder { go(to: folder) }
         if let tab = tab(of: session) { return showLowerTab(tab, takesKeyboard: false) }
-        guard session.ended == nil, !data[.permissions].isConnected, !data[.permissions].wasOffered else { return }
+        guard session.ended == nil else { return }
+        world.bringForward(session.key)
+        guard !data[.permissions].isConnected, !data[.permissions].wasOffered else { return }
         change(.permissions) { $0.setOffered(now: $1) }
         notice(
             Message("sess.offer", ["session": session.title]), about: "offer",

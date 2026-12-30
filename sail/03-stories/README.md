@@ -140,12 +140,12 @@ Drafted by AI on 25 Dec 2026 from the approved steps 1 and 2, approved the same 
 | [US-15](US-15.md) | The boat and the terminal | Collect files on the boat and launch them | P1 | 14 | 6 |
 | [US-16](US-16.md) | The boat and the terminal | A terminal under the panes | P1 | 19 | 6 |
 | [US-17](US-17.md) | The boat and the terminal | Claude in a tab, where my files are | P1 | 12 | 4 |
-| [US-18](US-18.md) | The boat and the terminal | See where my Claude sessions stand | P1 | 10 | 2 |
+| [US-18](US-18.md) | The boat and the terminal | See where my Claude sessions stand | P1 | 11 | 3 |
 | [US-19](US-19.md) | Claude and my files | Claude sees what I see, after my yes | P1 | 18 | 2 |
 | [US-20](US-20.md) | Claude and my files | Claude proposes, I decide | P1 | 21 | 4 |
 | [US-21](US-21.md) | Claude and my files | See what Claude changed, and put it back | P1 | 18 | 5 |
 | [US-22](US-22.md) | Quality | The new parts are as light, private and safe as the rest | P2 | 10 | 2 |
-| 8 stories | | | | 84 | 40 |
+| 8 stories | | | | 85 | 41 |
 
 | Requirement or flow | Criteria of phase 2 |
 |---|---|
@@ -189,7 +189,7 @@ Drafted by AI on 25 Dec 2026 from the approved steps 1 and 2, approved the same 
 | WRF-R82 | US-19 (AC1, AC2, AC3, AC4, AC5, AC6, AC7, AC8, AC9, AC10, AC11, AC13, AC15, AC16, AC17, AC18, AC19) |
 | WRF-R83 | US-19 (AC20); US-20 (AC1, AC2, AC3, AC4, AC5, AC6, AC7, AC8, AC9, AC11, AC12, AC13, AC14, AC15, AC16, AC17, AC18, AC19, AC20, AC21, AC22, AC23, AC24, AC25) |
 | WRF-R84 | US-21 (AC1, AC2, AC3, AC4, AC5, AC6, AC7, AC8, AC9, AC10, AC11, AC12, AC13, AC14, AC15, AC16, AC17, AC18, AC19, AC20, AC21, AC22, AC23) |
-| WRF-R85 | US-18 (AC1, AC2, AC3, AC4, AC5, AC6, AC7, AC10, AC11, AC12) |
+| WRF-R85 | US-18 (AC1, AC2, AC3, AC4, AC5, AC6, AC7, AC10, AC11, AC12, AC14, AC15) |
 | WRF-R88 | US-15 (AC17); US-17 (AC2, AC7, AC8, AC11, AC13) |
 | WRF-R89 | US-15 (AC16); US-17 (AC5, AC6, AC12, AC14, AC16); US-18 (AC3, AC8, AC9) |
 | WRF-R92 | US-16 (AC20, AC21, AC22) |

@@ -31,7 +31,7 @@ Feature: US-46 [macOS] Install a plugin and say yes to it
 
   @AC_US-46_AC5 @main @WRF-R103 @WRF-R112
   Scenario: US-46 AC5 (main)
-    Given a contained plugin that asks for contents is waiting
+    Given a contained plugin that asks for contents and names no runtime is waiting (with a runtime: AC22, D43)
     When the user clicks Approve
     Then the approval screen also says that it reads the contents of the items you give it, and nothing else
 
@@ -124,3 +124,15 @@ Feature: US-46 [macOS] Install a plugin and say yes to it
     Given a waiting plugin, and another program writes a yes for it with the right fingerprints into the file of the yes
     When Werf needs the plugin
     Then nothing starts, and the plugin is still waiting for a yes, because Werf did not record that yes itself
+
+  @AC_US-46_AC21 @corner @WRF-R102 @WRF-R103
+  Scenario: US-46 AC21 (corner)
+    Given an approved plugin with data of its own, and the plugins folder or `plugins.json` cannot be read
+    When Werf reads the plugins folder, at its start or when the tab Plugins opens
+    Then a notice says so, no yes and no data is removed, and the plugin is on again once it can be read
+
+  @AC_US-46_AC22 @corner @WRF-R103 @WRF-R104
+  Scenario: US-46 AC22 (corner)
+    Given a waiting contained plugin whose manifest names a runtime, by a folder that is a link
+    When the user opens the approval screen
+    Then it says, next to the level, that the plugin can also read everything in that folder, by its real path; an open plugin has no such line, for it reads all files anyway
