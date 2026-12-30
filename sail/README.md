@@ -26,6 +26,23 @@ The status and the counts of each step are in [README-steps.md](README-steps.md)
 
 Werf is built in phases. SAIL builds a phase in a numbered run (run 1 to run 6). The runs with a letter are repairs and small changes on top of it, several of them made by hand. What each run did, cost and passed is in the [run journal](factory/components/werf/RUN-JOURNAL.md).
 
+| Phase | What it added | Run | Criteria met, of all phases so far |
+|---|---|---|---|
+| 1 | two panes, tabs, the sidebar, search, file changes with undo and recovery | 1 (core), 2 (app) | 254 of 255 (run 2b) |
+| 2 | the boat, the terminal and Claude sessions | 3 | 400 of 401 |
+| 3 | previews, icons and columns, tags, cloud files, workspaces and themes | 4 | 552 of 553 |
+| 4 | comparing folders, zip files, git, marks for changes | 5 | 705 of 710 |
+| 6 | plugins | 6 | 819 of 851 |
+
+- Phase 5, asking in plain words, is not built.
+- In run 6, 17 of the 21 failed scenarios came from the test setup. They passed in run 6b.
+- The current app is run 6f (30 Dec 2026).
+- [Werf Practice](docs/proposal-werf-practice.md), a version to try without risk for your files, is parked.
+
+The first clickable mock-up, of 23 Dec 2026, with made-up files:
+
+<img src="../docs/mockup.png" alt="Mock-up of Werf: a sidebar with favorites, recent folders, cloud drives and Claude sessions, a wooden boat to drop files on, and two panes side by side with a project folder and its backup" width="700">
+
 ## Where things are
 
 | What | Where |
