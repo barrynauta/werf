@@ -355,4 +355,14 @@ Run 5j is the build to use.
 
 **Open:** the 15 questions of the report of run 6; the check of the contained level by a person before the first real use (S32); US-53 with the real qmd; three faults of the suite; the other screen stories in a virtual Mac; a new design review and scans.
 
-Run 6b is the build to use.
+Run 6b is not the build to use: see run 6c.
+
+## 30 Dec 2026: run 6c, two holes in the box of a contained plugin
+
+- Found by the tries of the checklist for the check by a person (`trial/plugin-box-check/`), closed by hand (D42): a contained plugin could read the environment of the user's other programs, and the data of services in `/opt/homebrew/var`. The preview also shows the properties of a note in a block of their own.
+- `runs/run6c/run6c.patch` goes on run 6b, has the build log, and leaves out the new reference picture. `runs/run6c/tests.patch` lets the black-box suite compare with the new profile; it also needs `contained-r2.sb` in `support/fixtures/profiles`.
+- 598 unit tests, 248 of 249 stage scenarios (`us41_many` again, by itself 3 of 3), 96 screen scenarios in two virtual Macs and 454 command line scenarios passed.
+
+**Open:** the check of the contained level by a person (S32), now with a checklist; the approval screen does not say which folder a plugin may read as its runtime; and what run 6b left open.
+
+Run 6c is the build to use.

@@ -203,7 +203,7 @@ Approved by Barry (product owner), 26 Dec 2026, with D30: daily comfort (ARCHITE
 | Story | Group | Title | Priority | Main | Corner |
 |---|---|---|---|---|---|
 | [US-24](US-24.md) | See your files | See a file next to my files | P1 | 18 | 9 |
-| [US-25](US-25.md) | See your files | Read Markdown and code | P1 | 8 | 6 |
+| [US-25](US-25.md) | See your files | Read Markdown and code | P1 | 8 | 7 |
 | [US-26](US-26.md) | See your files | Everything about a file in one panel | P1 | 11 | 2 |
 | [US-27](US-27.md) | See your files | Cloud files without surprises | P1 | 13 | 3 |
 | [US-28](US-28.md) | See your files | A sidebar and rows that suit me | P2 | 4 | 4 |
@@ -213,7 +213,7 @@ Approved by Barry (product owner), 26 Dec 2026, with D30: daily comfort (ARCHITE
 | [US-32](US-32.md) | Arrange your files | Themes | P2 | 9 | 1 |
 | [US-33](US-33.md) | Quality | The new parts are as light, private and safe as the rest | P2 | 7 | 2 |
 | [US-34](US-34.md) | Arrange your files | Workspaces | P2 | 11 | 7 |
-| 11 stories | | | | 115 | 40 |
+| 11 stories | | | | 115 | 41 |
 
 | Requirement or flow | Criteria of phase 3 |
 |---|---|
@@ -227,7 +227,7 @@ Approved by Barry (product owner), 26 Dec 2026, with D30: daily comfort (ARCHITE
 | WRF-R06 | US-28 (AC6); US-34 (AC4) |
 | WRF-R09 | US-26 (AC5) |
 | WRF-R11 | US-24 (AC3, AC5, AC7, AC16, AC22, AC23, AC27); US-25 (AC9, AC10) |
-| WRF-R12 | US-25 (AC1, AC2, AC3, AC5, AC6, AC7, AC8, AC9, AC11, AC12, AC13, AC14) |
+| WRF-R12 | US-25 (AC1, AC2, AC3, AC5, AC6, AC7, AC8, AC9, AC11, AC12, AC13, AC14, AC15) |
 | WRF-R14 | US-29 (AC11) |
 | WRF-R19 | US-24 (AC17); US-25 (AC10, AC12); US-26 (AC11); US-27 (AC1, AC2, AC3, AC4, AC5, AC6, AC7, AC8); US-29 (AC13) |
 | WRF-R20 | US-27 (AC9, AC10, AC11, AC13, AC14, AC15) |
@@ -391,11 +391,11 @@ Approved by Barry (product owner), 29 Dec 2026, with D33: plugins (ARCHITECTURE.
 | [US-47](US-47.md) | Plugins | Switch plugins off, and stop one that goes wrong | P1 | 14 | 5 |
 | [US-48](US-48.md) | Plugins | An action of a plugin changes files only after my Enter | P1 | 15 | 5 |
 | [US-49](US-49.md) | Plugins | Columns, previews and sidebar sections from a plugin | P2 | 11 | 6 |
-| [US-50](US-50.md) | Security | A contained plugin stays in its box | P1 | 10 | 8 |
+| [US-50](US-50.md) | Security | A contained plugin stays in its box | P1 | 10 | 10 |
 | [US-51](US-51.md) | Quality | Plugins cost nothing while I do not use them | P2 | 10 | 0 |
 | [US-52](US-52.md) | First plugins | Rename by pattern, PDFs and facts of notes | P2 | 6 | 6 |
 | [US-53](US-53.md) | First plugins | Search with qmd from the sidebar | P3 | 6 | 1 |
-| 8 stories | | | | 84 | 40 |
+| 8 stories | | | | 84 | 42 |
 
 | Requirement or flow | Criteria of phase 6 |
 |---|---|
@@ -420,7 +420,7 @@ Approved by Barry (product owner), 29 Dec 2026, with D33: plugins (ARCHITECTURE.
 | WRF-R101 | US-46 (AC15) |
 | WRF-R102 | US-46 (AC1, AC2, AC11, AC12, AC15, AC19, AC21) |
 | WRF-R103 | US-46 (AC3, AC5, AC6, AC7, AC8, AC9, AC10, AC13, AC16, AC18, AC20, AC21); US-47 (AC4) |
-| WRF-R104 | US-46 (AC3, AC4, AC14, AC17, AC19); US-50 (AC1, AC2, AC3, AC4, AC5, AC6, AC8, AC9, AC10, AC11, AC12, AC14, AC15, AC16, AC17); US-52 (AC1); US-53 (AC1) |
+| WRF-R104 | US-46 (AC3, AC4, AC14, AC17, AC19); US-50 (AC1, AC2, AC3, AC4, AC5, AC6, AC8, AC9, AC10, AC11, AC12, AC14, AC15, AC16, AC17, AC19, AC20); US-52 (AC1); US-53 (AC1) |
 | WRF-R105 | US-47 (AC1, AC2, AC3, AC4, AC19); US-51 (AC4) |
 | WRF-R106 | US-48 (AC1, AC2, AC3, AC16, AC17, AC18, AC20); US-53 (AC2) |
 | WRF-R107 | US-48 (AC3, AC4, AC5, AC6, AC7, AC8, AC9, AC10, AC11, AC19); US-52 (AC2) |

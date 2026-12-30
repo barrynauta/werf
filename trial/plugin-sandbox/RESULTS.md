@@ -65,3 +65,19 @@ Until these have a result, contained and open plugins rest on a profile that is 
 - **The tightened contained profile holds**, also without the global metadata rule: only the folders on the way to the allowed paths can be seen.
 - **`sandbox-exec` becomes the plugin process.** The process id that Werf gets when it starts `sandbox-exec` is the plugin's own (60501 in both). So Werf watches and ends the right process (F16).
 - **The open profile** reads everything and uses the network, but writes only its own and fresh folders, so its changes still go through plans (S33).
+
+## Two holes, found and closed on 30 Dec 2026 (D42)
+
+Found with the tries of `../plugin-box-check`, on macOS 27.2.1. `contained-r1.sb` stays as the record; the build uses `contained-r2.sb`.
+
+| Try | contained-r1 | contained-r2 |
+|---|---|---|
+| arguments and environment of another program of the user (`sysctl kern.procargs2`), with a made-up key in it | **read, with the key** | denied |
+| list of all programs | **ok** | denied |
+| list `/opt/homebrew/var` and read a file of PostgreSQL in it; `/opt/homebrew/etc` | **ok** | denied |
+| list the top of the data disk (`/System/Volumes/Data`) | **ok** | denied |
+| the local time | in UTC | right |
+| Python 3.13 of pyenv; Python 3.11, 3.12, 3.14 and 3.15 of Homebrew, with ssl, sqlite3, lzma and hashlib; a Swift program with AppKit | start | start |
+
+- `(deny default)` does not cover `process-info*`. Only the deny of `process-info*` or only that of the `kern.proc` names is not enough: the environment could still be read. Both together stop it.
+- A program of macOS itself, such as `/bin/sleep`, showed no environment, also under `contained-r1.sb`.

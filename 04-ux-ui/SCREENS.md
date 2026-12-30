@@ -857,6 +857,7 @@ Status: approved by Barry (designer), 26 Dec 2026, on the sketches ("I like the 
 | Contents | none | as large as fits, never larger than the real size of a picture. A film or sound has a button (`look.play.aria`, `look.pause.aria`) and does not start by itself |
 | Name, size, date | none | under the contents, small; with several selected `look.severalShown` |
 | Filmstrip | `look.film.aria` | in a folder with mostly pictures (WRF-R59), one row, 56 points high, the selected one outlined. A click selects that file in the pane |
+| Properties of a note | the lines between the two lines `---`, dim, in a block above the page | only when the note starts with them (US-25/AC15) |
 | Switch above a page | `look.plain` | only for Markdown |
 | Edge | `look.edge.aria` | drag; double click gives 320. Between 220 and half the window; the panes keep 280 each. When the window is too narrow for all of them, the area is not drawn; its button stays on, and it comes back when there is room. In the state of 5.9 `area` is then false |
 
