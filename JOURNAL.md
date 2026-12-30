@@ -263,3 +263,4 @@ One entry per event, newest last. Entries are never rewritten; a correction is a
 - 29 Dec 2026: the preview area opens and closes with the selection (D35, US-24/AC26), also in run 5d.
 - 29 Dec 2026: terminal and Claude tabs can be renamed, and files and images can be pasted into a session (D36, WRF-R118, WRF-R119, US-54, US-55), built by hand in run 5e on top of run 5d. Run 6 needs this patch too.
 - 30 Dec 2026: a Claude tab glows slowly while Claude asks something, and has a white dot when Claude got ready out of view (D37, WRF-R120, US-56), built by hand in run 5f on top of run 5e. The owner tried run 5e: names and pasting work, also an image in a real session. Run 6 needs this patch too.
+- 30 Dec 2026: Quick Look no longer closes the next file when the user goes quickly from file to file (D38, US-24/AC27), repaired by hand in run 5g on top of run 5f. Run 6 needs this patch too.

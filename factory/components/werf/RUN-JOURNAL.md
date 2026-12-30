@@ -294,3 +294,12 @@ Run 5f is the build to use.
 **To do in run 6:** apply the patches of runs 5d, 5e and 5f, in that order.
 
 Run 5f is the build to use.
+
+## 30 Dec 2026: run 5g, Quick Look from file to file
+
+- The cause of the failing `us24_nothing_connects` was a fault in Werf: macOS tells the end of its Quick Look window up to 0.2 seconds late, and Werf closed the next file on it (D38, US-24/AC27). A copy of run 5f, changed by hand; `runs/run5g/run5g.patch` goes after `run5f.patch` and holds the build log.
+- 501 unit tests and all 213 stage scenarios passed. The new scenario fails without the repair.
+
+**To do in run 6:** apply the patches of runs 5d, 5e, 5f and 5g, in that order.
+
+Run 5g is the build to use.
