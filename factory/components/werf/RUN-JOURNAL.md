@@ -303,3 +303,12 @@ Run 5f is the build to use.
 **To do in run 6:** apply the patches of runs 5d, 5e, 5f and 5g, in that order.
 
 Run 5g is the build to use.
+
+## 30 Dec 2026: run 5h, tabs that go on and can be dragged
+
+- Five points of the owner after installing run 5f (D39): Claude tabs go on after a restart, tabs can be dragged, the icon of the Dropbox link, faster tooltips, and a tooltip for the dot of a change. A copy of run 5f with the patch of run 5g, changed by hand; `runs/run5h/run5h.patch` goes after `run5g.patch` and holds the build log.
+- 507 unit tests passed, and 215 of 217 stage scenarios. One failure was in a new test itself and is repaired. The other, `us24_quick_from_file_to_file` of run 5g, passes alone on runs 5g and 5h and fails on both, 5 of 6 times, when other copies of the stage run next to it. This is open.
+
+**To do in run 6:** apply the patches of runs 5d, 5e, 5f, 5g and 5h, in that order.
+
+Run 5h is the build to use.

@@ -1,0 +1,932 @@
+diff --git a/BUILD-LOG.md b/BUILD-LOG.md
+index fc39995..2a9e1ea 100644
+--- a/BUILD-LOG.md
++++ b/BUILD-LOG.md
+@@ -1,5 +1,24 @@
+ # Build log
+ 
++## Run 5h, tabs that go on and can be dragged, by hand (30 December 2026)
++
++A copy of run 5f with the patch of run 5g. Claude Code changed the code itself, at the owner's ask (D39, US-57, US-58, US-41/AC16). No agent of the factory wrote.
++
++- **Sessions go on.** After a restart the Claude tab in view resumes its conversation by itself, the others when they come in view. A session that had ended before the quit waits for its button; `window.json` has `ended` for that. Resuming sends no question.
++- **Dragging tabs.** Those of the lower area within and between the halves, those of a pane within the pane.
++- **Dropbox icon.** A link to a folder that macOS guards shows a folder with an arrow, without a look at that folder.
++- **Tooltips.** After 0.4 seconds in place of 1.5, through `NSInitialToolTipDelay`, a default of macOS that Apple does not document. Measured in a small program: the tooltip manager takes it over. The row of an item with a dot says what the dot means. Views no longer remove the tracking that macOS keeps for its tooltips.
++
++| Check | Result |
++|---|---|
++| `swift test`, the three targets next to each other | 507 tests passed, 6 of them new |
++| 217 app scenarios on the stage, 4 of them new, six parts at once | 215 passed; `us57_old_tabs_go_on_when_seen` had a fault in the test itself, repaired, then 4 of 4; `us24_quick_from_file_to_file` failed |
++| That last scenario again | alone it passes on run 5g and on run 5h; with other copies of the stage next to it, it fails on both, 5 of 6 times |
++
++**Open, older than this run.** After a restart, a click in the empty area of a stopped Claude tab does not give it the keyboard, so Return does not press Continue (also on run 5f). A click on the tab does.
++
++Not done: dragging with the real pointer, the tooltips in the real window, resuming a real session (the scenarios use a stand-in), the black-box screen suite in a test Mac, and the engine's design review and scans.
++
+ ## Run 5g, Quick Look from file to file, by hand (30 December 2026)
+ 
+ A copy of run 5f. Claude Code changed the code itself, at the owner's ask (D38, US-24/AC27). No agent of the factory wrote.
+diff --git a/Sources/Werf/Model/AppModel.swift b/Sources/Werf/Model/AppModel.swift
+index 7ff2047..1092659 100644
+--- a/Sources/Werf/Model/AppModel.swift
++++ b/Sources/Werf/Model/AppModel.swift
+@@ -322,6 +322,7 @@ final class AppModel {
+             }
+             lower.followed = tab.holder
+             isReady = true
++            continueInView()
+             follow { [weak self] in
+                 _ = self?.tab.holder
+                 Task { @MainActor in self?.activeFolderChanged() }
+diff --git a/Sources/Werf/Model/Lanes.swift b/Sources/Werf/Model/Lanes.swift
+index 85f696c..21b6583 100644
+--- a/Sources/Werf/Model/Lanes.swift
++++ b/Sources/Werf/Model/Lanes.swift
+@@ -48,9 +48,17 @@ extension AskedFolders {
+     /// Whether Werf may look at what a link leads to. Only the text of the link is read for that.
+     /// A link that leads to another link is judged by the first one.
+     nonisolated func mayFollow(_ link: ItemPath) -> Bool {
+-        guard isAsking else { return true }
+-        guard let text = try? FileManager.default.destinationOfSymbolicLink(atPath: link.absolute) else { return true }
++        guard isAsking, let target = Self.target(of: link) else { return true }
++        return target.path.map(mayTouch) ?? false
++    }
++
++    /// Whether a link leads straight to an asked folder, so that its icon is known without a look at the folder.
++    nonisolated func leadsToAsked(_ link: ItemPath) -> Bool { Self.target(of: link)?.path.map(isAsked) ?? false }
++
++    /// What stands in a link; nothing when it is no link. A text that is no path has none.
++    nonisolated private static func target(of link: ItemPath) -> (path: ItemPath?, text: String)? {
++        guard let text = try? FileManager.default.destinationOfSymbolicLink(atPath: link.absolute) else { return nil }
+         let whole = text.hasPrefix("/") ? text : link.parent.absolute + "/" + text
+-        return ItemPath(absolute: URL(fileURLWithPath: whole).standardized.path).map(mayTouch) ?? false
++        return (ItemPath(absolute: URL(fileURLWithPath: whole).standardized.path), text)
+     }
+ }
+diff --git a/Sources/Werf/Model/Lower.swift b/Sources/Werf/Model/Lower.swift
+index 8bde466..d4ca579 100644
+--- a/Sources/Werf/Model/Lower.swift
++++ b/Sources/Werf/Model/Lower.swift
+@@ -49,6 +49,8 @@ final class TermTab: Identifiable {
+     /// Claude Code wrote a session file or sent a report from this process.
+     @ObservationIgnored var hadSession = false
+     @ObservationIgnored var wasContinued = false
++    /// Claude ended here before Werf did, so only the button goes on with it.
++    @ObservationIgnored var hasEnded = false
+     /// The folder of which the user closed the offer of a new session.
+     @ObservationIgnored var closedOffer: ItemPath?
+     /// Paths for the first empty prompt, and until when they wait.
+@@ -65,14 +67,16 @@ final class TermTab: Identifiable {
+         conversation = tab.conversation
+         name = tab.name
+         sessionName = tab.sessionName
++        hasEnded = tab.hasEnded
+     }
+ 
+-    var saved: LowerTab { LowerTab(id: id, kind: kind, folder: folder, stays: stays, conversation: conversation, name: name, sessionName: sessionName) }
++    var saved: LowerTab { LowerTab(id: id, kind: kind, folder: folder, stays: stays, conversation: conversation, name: name, sessionName: sessionName, hasEnded: hasEnded) }
+     var isLive: Bool { life == .running }
+ 
+     /// The line that is shown now.
+     var line: QuietLine? {
+         switch life {
++        case .notStarted where kind == .claude && hasEnded: QuietLine(kind: .ended, message: Message("low.ended"), button: Message("low.continue"))
+         case .notStarted where kind == .claude: QuietLine(kind: .stopped, message: Message("low.stopped"), button: Message("low.continue"))
+         case .ended where kind == .claude: QuietLine(kind: .ended, message: Message("low.ended"), button: Message("low.continue"))
+         case .cannotContinue:
+@@ -229,6 +233,16 @@ extension AppModel {
+     func startShells() {
+         guard lower.area.isShown else { return }
+         for tab in lower.tabs where tab.kind == .terminal && tab.life == .notStarted { startShell(tab) }
++        continueInView()
++    }
++
++    /// Claude tabs of the last time go on by themselves once they are in view (US-57). Those behind another tab
++    /// wait, so that many old tabs do not start together.
++    func continueInView() {
++        guard isReady, !isEnding, lower.area.isShown else { return }
++        for tab in lower.halves.compactMap(\.tab) where tab.kind == .claude && tab.life == .notStarted && !tab.hasEnded && tab.conversation != nil {
++            continueClaude(tab, isAsked: false)
++        }
+     }
+ 
+     var shellName: String { (world.shell as NSString).lastPathComponent }
+@@ -293,6 +307,8 @@ extension AppModel {
+         guard tab.kind == .claude else { return remove(tab) }
+         // Claude Code that knows no such conversation ends at once, before it has a session.
+         tab.life = code != 0 && !tab.hadSession && tab.wasContinued ? .cannotContinue : .ended
++        tab.hasEnded = true
++        windowChanged()
+         if let pending = tab.pending {
+             tab.pending = nil
+             copyInstead(pending.paths, .copiedUnsure, name(of: tab))
+@@ -319,12 +335,15 @@ extension AppModel {
+         }
+     }
+ 
+-    /// The button of a tab that stopped: the same conversation goes on (WRF-R88).
+-    func continueClaude(_ tab: TermTab) {
++    /// The same conversation goes on, by the button of a tab that stopped or by itself (WRF-R88).
++    func continueClaude(_ tab: TermTab, isAsked: Bool = true) {
+         guard tab.kind == .claude, !tab.isLive else { return }
+         Task {
+-            guard let program = await world.claude() else { return notice("low.noClaudeCode", about: "claude") }
+-            guard !tab.isLive else { return }
++            guard let program = await world.claude() else {
++                if isAsked { notice("low.noClaudeCode", about: "claude") }
++                return
++            }
++            guard !tab.isLive, !isEnding, lower.place(of: tab) != nil else { return }
+             startClaude(tab, program, continues: true)
+         }
+     }
+@@ -335,6 +354,7 @@ extension AppModel {
+         tab.conversation = conversation
+         tab.wasContinued = isOld
+         tab.hadSession = false
++        tab.hasEnded = false
+         tab.lines = []
+         let plugin = world.resources.appending(path: "claude/werf").path
+         let words = ["exec", PathText.quoted(program), isOld ? "--resume" : "--session-id", conversation, "--plugin-dir", PathText.quoted(plugin)]
+@@ -465,6 +485,32 @@ extension AppModel {
+         lower.activeHalf = 0
+         if area.half != nil { area = .lowerLeft }
+         windowChanged()
++        continueInView()
++    }
++
++    /// Another place for a tab, by dragging (US-58): into a gap between the tabs of a half. What runs in it goes on.
++    func moveLowerTab(_ tab: TermTab, to half: Int, gap: Int) {
++        guard let old = lower.place(of: tab), lower.halves.indices.contains(half) else { return }
++        let (from, to) = (lower.halves[old.half], lower.halves[half])
++        if from === to {
++            guard let new = TabOrder.place(of: old.index, into: gap) else { return }
++            let front = from.tab
++            var tabs = from.tabs
++            tabs.insert(tabs.remove(at: old.index), at: min(new, tabs.count))
++            from.tabs = tabs
++            from.front = tabs.firstIndex { $0 === front } ?? 0
++            return windowChanged()
++        }
++        let front = from.tab
++        from.tabs.remove(at: old.index)
++        from.front = from.tabs.firstIndex { $0 === front } ?? max(min(old.index, from.tabs.count - 1), 0)
++        let index = min(max(gap, 0), to.tabs.count)
++        to.tabs.insert(tab, at: index)
++        to.front = index
++        if from.tabs.isEmpty { lower.halves = [to] }
++        takeLower(lower.halves.firstIndex { $0 === to } ?? 0)
++        windowChanged()
++        continueInView()
+     }
+ 
+     func showLowerTab(_ tab: TermTab, takesKeyboard: Bool) {
+@@ -483,6 +529,7 @@ extension AppModel {
+         lower.halves[half].front = (lower.halves[half].front + distance + count) % count
+         takeLower(half)
+         windowChanged()
++        continueInView()
+     }
+ 
+     /// What still runs in a tab, as it is now, in the words of the question about it.
+@@ -541,6 +588,11 @@ extension AppModel {
+             leaveLower()
+         }
+         windowChanged()
++        // Who closes several old tabs in a row does not start the ones between.
++        Task { [weak self] in
++            try? await Task.sleep(for: .milliseconds(700))
++            self?.continueInView()
++        }
+     }
+ 
+     // MARK: Paths at a prompt (6.7)
+diff --git a/Sources/Werf/Model/Panes.swift b/Sources/Werf/Model/Panes.swift
+index 87eeaf5..fccdfde 100644
+--- a/Sources/Werf/Model/Panes.swift
++++ b/Sources/Werf/Model/Panes.swift
+@@ -448,6 +448,18 @@ extension AppModel {
+         tabCameToFront(side, isChosen: true)
+     }
+ 
++    /// Another place in the row of its own pane, by dragging (US-58).
++    func moveTab(_ id: String, to gap: Int, in side: Side) {
++        let pane = panes[side]!
++        guard let old = pane.tabs.firstIndex(where: { $0.id == id }), let new = TabOrder.place(of: old, into: gap) else { return }
++        let front = pane.tab
++        var tabs = pane.tabs
++        tabs.insert(tabs.remove(at: old), at: min(new, tabs.count))
++        pane.tabs = tabs
++        pane.front = tabs.firstIndex { $0 === front } ?? 0
++        windowChanged()
++    }
++
+     /// The user does not see this tab any more.
+     private func goBehind(_ tab: TabModel) {
+         leave(tab)
+diff --git a/Sources/Werf/Resources/texts.json b/Sources/Werf/Resources/texts.json
+index fb8ec7b..3efbf59 100644
+--- a/Sources/Werf/Resources/texts.json
++++ b/Sources/Werf/Resources/texts.json
+@@ -946,6 +946,8 @@
+   "mark.count": "{n} items changed since your last visit",
+   "mark.now.aria": "is changing now",
+   "mark.claude": "Claude is writing",
++  "mark.changed.help": "Changed since your last visit",
++  "mark.now.help": "Changing now",
+   "set.compareButton": "Offer Compare when two folders look alike",
+   "set.changeMarks": "Mark what changed since my last visit",
+   "set.zipInWerf": "Open a zip in Werf"
+diff --git a/Sources/Werf/Views/Dragging.swift b/Sources/Werf/Views/Dragging.swift
+index 20a6569..c467bae 100644
+--- a/Sources/Werf/Views/Dragging.swift
++++ b/Sources/Werf/Views/Dragging.swift
+@@ -7,6 +7,9 @@ enum DropReader {
+     static let place = NSPasteboard.PasteboardType("be.nauta.werf.place")
+     static let favorite = NSPasteboard.PasteboardType("be.nauta.werf.favorite")
+     static let workspace = NSPasteboard.PasteboardType("be.nauta.werf.workspace")
++    /// A tab of the lower area, and one of a pane, on their way to another place in the row.
++    static let lowerTab = NSPasteboard.PasteboardType("be.nauta.werf.lowerTab")
++    static let paneTab = NSPasteboard.PasteboardType("be.nauta.werf.paneTab")
+     /// An item in a zip that is open in a pane. Only Werf understands it.
+     static let zip = NSPasteboard.PasteboardType("be.nauta.werf.zip.drag")
+     private static let finder = NSPasteboard.PasteboardType("com.apple.finder.node")
+@@ -21,6 +24,15 @@ enum DropReader {
+         return item
+     }
+ 
++    /// A tab that is dragged, with its own picture under the pointer.
++    static func tab(_ id: String, _ type: NSPasteboard.PasteboardType, _ button: Press) -> NSDraggingItem {
++        let writer = NSPasteboardItem()
++        writer.setString(id, forType: type)
++        let item = NSDraggingItem(pasteboardWriter: writer)
++        item.setDraggingFrame(button.frame, contents: button.picture)
++        return item
++    }
++
+     static func files(_ board: NSPasteboard) -> [ItemPath] {
+         let options: [NSPasteboard.ReadingOptionKey: Any] = [.urlReadingFileURLsOnly: true]
+         let urls = board.readObjects(forClasses: [NSURL.self], options: options) as? [URL] ?? []
+diff --git a/Sources/Werf/Views/ListView.swift b/Sources/Werf/Views/ListView.swift
+index 1a2eb89..d184c4a 100644
+--- a/Sources/Werf/Views/ListView.swift
++++ b/Sources/Werf/Views/ListView.swift
+@@ -583,6 +583,7 @@ final class ListView: NSView, NSDraggingSource {
+             timer?.invalidate()
+             timer = nil
+             ghostPhase = 1
++            updateTip()
+         } else if timer == nil {
+             let start = Date.now
+             let timer = Timer(timeInterval: 0.1, repeats: true) { [weak self] _ in
+@@ -599,6 +600,7 @@ final class ListView: NSView, NSDraggingSource {
+ 
+     /// Only what moves is drawn again, so a mark in a long list costs one row.
+     private func redrawMoving() {
++        updateTip()
+         if app.ghosts != nil { return needsDisplay = true }
+         for index in places.indices(in: visibleRect) where rows.indices.contains(index) {
+             let name = rows[index].entry.name
+@@ -609,7 +611,8 @@ final class ListView: NSView, NSDraggingSource {
+     // MARK: Pointer
+ 
+     override func updateTrackingAreas() {
+-        for area in trackingAreas { removeTrackingArea(area) }
++        // Only its own: macOS keeps one here for the tooltip.
++        for area in trackingAreas where area.owner === self { removeTrackingArea(area) }
+         let options: NSTrackingArea.Options = [.mouseMoved, .mouseEnteredAndExited, .activeInKeyWindow, .inVisibleRect]
+         addTrackingArea(NSTrackingArea(rect: .zero, options: options, owner: self))
+         super.updateTrackingAreas()
+@@ -622,11 +625,29 @@ final class ListView: NSView, NSDraggingSource {
+         guard index != pointerRow else { return }
+         for old in [pointerRow, index].compactMap({ $0 }) { setNeedsDisplay(rect(old)) }
+         pointerRow = index
+-        // The whole name, and the date with seconds (P9).
+-        guard let index, rows.indices.contains(index) else { return toolTip = nil }
++        updateTip()
++    }
++
++    /// The whole name, and the date with seconds (P9). For a row with a dot first what the dot means (US-41).
++    private func updateTip() {
++        let tip = tip
++        if toolTip != tip { toolTip = tip }
++    }
++
++    /// What the tooltip says of the row under the pointer.
++    var tip: String? {
++        guard let index = pointerRow, rows.indices.contains(index) else { return nil }
+         let entry = rows[index].entry
+         let tags = entry.tags.isEmpty ? nil : entry.tags.map(\.name).joined(separator: ", ")
+-        toolTip = [ItemName.visible(entry.name), entry.changed.map { app.texts.fullDate($0) }, tags].compactMap { $0 }.joined(separator: "\n")
++        return [markTip(entry), ItemName.visible(entry.name), entry.changed.map { app.texts.fullDate($0) }, tags].compactMap { $0 }.joined(separator: "\n")
++    }
++
++    private func markTip(_ entry: FolderEntry) -> String? {
++        let marks = tab.marks
++        if marks.isChanging(entry.name) {
++            return marks.byClaude ? "\(app.texts["mark.now.help"]), \(app.texts["mark.claude"])" : app.texts["mark.now.help"]
++        }
++        return marks.strength(entry.name, at: app.now, reducesMotion: true) > 0 ? app.texts["mark.changed.help"] : nil
+     }
+ 
+     override func mouseDown(with event: NSEvent) {
+diff --git a/Sources/Werf/Views/Look.swift b/Sources/Werf/Views/Look.swift
+index dedc49b..ec6aa90 100644
+--- a/Sources/Werf/Views/Look.swift
++++ b/Sources/Werf/Views/Look.swift
+@@ -243,6 +243,10 @@ final class Icons {
+         return icon
+     }
+ 
++    /// A folder with the arrow of a link, for a link into a folder that Werf may not look at. macOS has no name for
++    /// this icon, but `/etc` is such a link on every Mac.
++    nonisolated private static var linkToFolder: NSImage { NSWorkspace.shared.icon(forFile: "/etc") }
++
+     /// An image that was made on another thread and is only used here.
+     nonisolated private struct Loaded: @unchecked Sendable { var image: NSImage? }
+ 
+@@ -253,7 +257,8 @@ final class Icons {
+         let asked = rule()
+         Task {
+             let icon = await offMain {
+-                Loaded(image: asked?.mayFollow(path) == false ? nil : NSWorkspace.shared.icon(forFile: path.absolute))
++                guard asked?.mayFollow(path) == false else { return Loaded(image: NSWorkspace.shared.icon(forFile: path.absolute)) }
++                return Loaded(image: asked?.leadsToAsked(path) == true ? Self.linkToFolder : nil)
+             }
+             if let image = icon.image {
+                 known[key] = image
+diff --git a/Sources/Werf/Views/LowerView.swift b/Sources/Werf/Views/LowerView.swift
+index ec4b4dc..d89c4c0 100644
+--- a/Sources/Werf/Views/LowerView.swift
++++ b/Sources/Werf/Views/LowerView.swift
+@@ -70,7 +70,7 @@ final class LowerView: NSView {
+ }
+ 
+ /// One half: its tabs, the quiet line, and the screen of the tab in front.
+-final class HalfView: NSView {
++final class HalfView: NSView, NSDraggingSource {
+     private let app: AppModel
+     private let number: Int
+     private let content: LowerContent
+@@ -80,6 +80,8 @@ final class HalfView: NSView {
+     private var pins: [Int: TextPress] = [:]
+     private var closers: [TextPress] = []
+     private var nameField: TabNameField?
++    /// Where a dragged tab would land.
++    private var tabGap: Int? { didSet { if tabGap != oldValue { needsDisplay = true } } }
+     private let newTab = TextPress()
+     private let split = TextPress()
+     private let changes = TextPress()
+@@ -122,7 +124,7 @@ final class HalfView: NSView {
+         closing.setAccessibilityLabel(texts["cmd.closeHalf"])
+         closing.button = split
+         for view in [content, newTab, closing, changes, quiet, continuing, quietClose] { addSubview(view) }
+-        registerForDraggedTypes(DropReader.types)
++        registerForDraggedTypes(DropReader.types + [DropReader.lowerTab])
+         setAccessibilityElement(true)
+         setAccessibilityRole(.group)
+         setAccessibilityIdentifier("lower:\(side)")
+@@ -177,6 +179,10 @@ final class HalfView: NSView {
+             button.setAccessibilityIdentifier(id("tab:\(index + 1)"))
+             button.onPress = { [app] in app.showLowerTab(tab, takesKeyboard: true) }
+             button.onDouble = { [app] in app.startRenaming(tab) }
++            button.onDrag = { [weak self, weak button] event in
++                guard let self, let button else { return }
++                beginDraggingSession(with: [DropReader.tab(tab.id, DropReader.lowerTab, button)], event: event, source: self)
++            }
+             button.onMenu = tab.kind.hasProgram ? { [app] _ in Self.menu(of: tab, app) } : nil
+             button.needsDisplay = true
+             tabs.append(button)
+@@ -346,6 +352,11 @@ final class HalfView: NSView {
+         dirtyRect.fill()
+         (isActive ? Theme.accent : Theme.line).setFill()
+         NSRect(x: 0, y: 0, width: bounds.width, height: isActive ? 2 : 1).fill()
++        if let tabGap {
++            let x = tabs.indices.contains(tabGap) ? tabs[tabGap].frame.minX - 2 : tabs.last?.frame.maxX ?? Theme.Space.small
++            Theme.accent.setFill()
++            NSRect(x: x, y: 4, width: 2, height: Self.line - 5).fill()
++        }
+     }
+ 
+     override func mouseDown(with event: NSEvent) { app.takeLower(number) }
+@@ -366,7 +377,27 @@ final class HalfView: NSView {
+ 
+     override func draggingEntered(_ drag: any NSDraggingInfo) -> NSDragOperation { draggingUpdated(drag) }
+ 
++    func draggingSession(_ session: NSDraggingSession, sourceOperationMaskFor context: NSDraggingContext) -> NSDragOperation {
++        context == .withinApplication ? .move : []
++    }
++
++    /// The tab that is dragged, when it is one.
++    private func moving(_ drag: any NSDraggingInfo) -> TermTab? {
++        guard drag.draggingSource is HalfView, let id = drag.draggingPasteboard.string(forType: DropReader.lowerTab) else { return nil }
++        return app.lower.tabs.first { $0.id == id }
++    }
++
++    /// Below the tabs it lands behind the last one.
++    private func gap(_ drag: any NSDraggingInfo) -> Int {
++        let point = convert(drag.draggingLocation, from: nil)
++        return point.y > Self.line ? tabs.count : TabOrder.gap(at: point.x, middles: tabs.map { Double($0.frame.midX) })
++    }
++
+     override func draggingUpdated(_ drag: any NSDraggingInfo) -> NSDragOperation {
++        if moving(drag) != nil {
++            tabGap = gap(drag)
++            return .move
++        }
+         let tab = target(drag)
+         let canLand = tab?.isLive == true && DropReader.hasFiles(drag)
+         for one in half?.tabs ?? [] where one.isDropTarget != (one === tab && canLand) { one.isDropTarget.toggle() }
+@@ -375,9 +406,18 @@ final class HalfView: NSView {
+ 
+     override func draggingExited(_ drag: (any NSDraggingInfo)?) { clearDrop() }
+     override func draggingEnded(_ drag: any NSDraggingInfo) { clearDrop() }
+-    private func clearDrop() { for tab in half?.tabs ?? [] where tab.isDropTarget { tab.isDropTarget = false } }
++    private func clearDrop() {
++        tabGap = nil
++        for tab in half?.tabs ?? [] where tab.isDropTarget { tab.isDropTarget = false }
++    }
+ 
+     override func performDragOperation(_ drag: any NSDraggingInfo) -> Bool {
++        if let tab = moving(drag) {
++            let gap = gap(drag)
++            clearDrop()
++            app.moveLowerTab(tab, to: number, gap: gap)
++            return true
++        }
+         let tab = target(drag)
+         clearDrop()
+         let items = DropReader.payload(drag).files
+diff --git a/Sources/Werf/Views/PaneView.swift b/Sources/Werf/Views/PaneView.swift
+index 492d06a..d3c91d9 100644
+--- a/Sources/Werf/Views/PaneView.swift
++++ b/Sources/Werf/Views/PaneView.swift
+@@ -2,7 +2,7 @@ import AppKit
+ import WerfCore
+ 
+ /// One pane: its tabs, its path, the headers and the list (SC2).
+-final class PaneView: NSView {
++final class PaneView: NSView, NSDraggingSource {
+     private let app: AppModel
+     private let side: Side
+     /// The list or the icons. The columns have a list each.
+@@ -18,6 +18,8 @@ final class PaneView: NSView {
+     private var partPool = Pool<Int, TextPress>()
+     private var headerPool = Pool<Column, HeaderPress>()
+     private var closers: [TextPress] = []
++    /// Where a dragged tab would land.
++    private var tabGap: Int? { didSet { if tabGap != oldValue { needsDisplay = true } } }
+     private let newTab = TextPress()
+     private var parts: [TextPress] = []
+     private let more = TextPress()
+@@ -66,6 +68,7 @@ final class PaneView: NSView {
+         lock.role = .staticText
+         lock.setAccessibilityIdentifier("\(side.rawValue):zip.inside")
+         for view in [newTab, more, chip, clearChip, lock] { addSubview(view) }
++        registerForDraggedTypes([DropReader.paneTab])
+         setAccessibilityElement(false)
+         follow { [weak self] in self?.update() }
+         follow { [weak self] in self?.updateList() }
+@@ -125,6 +128,10 @@ final class PaneView: NSView {
+                 app.activate(side)
+                 app.showTab(index, in: side)
+             }
++            button.onDrag = { [weak self, weak button] event in
++                guard let self, let button else { return }
++                beginDraggingSession(with: [DropReader.tab(tab.id, DropReader.paneTab, button)], event: event, source: self)
++            }
+             let closer = tabPool.take("\(tab.id):close", in: self) { TextPress() }
+             closer.icon = .close
+             closer.iconColor = Theme.textDim
+@@ -311,6 +318,38 @@ final class PaneView: NSView {
+         }
+         Theme.line.setFill()
+         NSRect(x: 0, y: scroll.frame.minY - 1, width: bounds.width, height: 1).fill()
++        if let tabGap, let last = tabs.last {
++            Theme.accent.setFill()
++            NSRect(x: tabs.indices.contains(tabGap) ? tabs[tabGap].frame.minX - 2 : last.frame.maxX, y: last.frame.minY, width: 2, height: last.frame.height).fill()
++        }
++    }
++
++    // MARK: Dragging a tab within its row (US-58)
++
++    func draggingSession(_ session: NSDraggingSession, sourceOperationMaskFor context: NSDraggingContext) -> NSDragOperation {
++        context == .withinApplication ? .move : []
++    }
++
++    override func draggingEntered(_ drag: any NSDraggingInfo) -> NSDragOperation { draggingUpdated(drag) }
++
++    override func draggingUpdated(_ drag: any NSDraggingInfo) -> NSDragOperation {
++        let point = convert(drag.draggingLocation, from: nil)
++        guard drag.draggingSource as? PaneView === self, let last = tabs.last, point.y <= last.frame.maxY + Theme.Space.normal else {
++            tabGap = nil
++            return []
++        }
++        tabGap = TabOrder.gap(at: point.x, middles: tabs.map { Double($0.frame.midX) })
++        return .move
++    }
++
++    override func draggingExited(_ drag: (any NSDraggingInfo)?) { tabGap = nil }
++    override func draggingEnded(_ drag: any NSDraggingInfo) { tabGap = nil }
++
++    override func performDragOperation(_ drag: any NSDraggingInfo) -> Bool {
++        guard let gap = tabGap, let id = drag.draggingPasteboard.string(forType: DropReader.paneTab) else { return false }
++        tabGap = nil
++        app.moveTab(id, to: gap, in: side)
++        return true
+     }
+ 
+     override func mouseDown(with event: NSEvent) { app.activate(side) }
+diff --git a/Sources/Werf/Views/Press.swift b/Sources/Werf/Views/Press.swift
+index fda75d0..7f31032 100644
+--- a/Sources/Werf/Views/Press.swift
++++ b/Sources/Werf/Views/Press.swift
+@@ -52,7 +52,8 @@ class Press: NSView {
+     override func acceptsFirstMouse(for event: NSEvent?) -> Bool { true }
+ 
+     override func updateTrackingAreas() {
+-        for area in trackingAreas { removeTrackingArea(area) }
++        // Only its own: macOS keeps one here for the tooltip.
++        for area in trackingAreas where area.owner === self { removeTrackingArea(area) }
+         addTrackingArea(
+             NSTrackingArea(rect: bounds, options: [.mouseEnteredAndExited, .activeInKeyWindow], owner: self))
+         super.updateTrackingAreas()
+diff --git a/Sources/Werf/WerfApplication.swift b/Sources/Werf/WerfApplication.swift
+index 9a90298..f7f1499 100644
+--- a/Sources/Werf/WerfApplication.swift
++++ b/Sources/Werf/WerfApplication.swift
+@@ -34,6 +34,8 @@ final class Director: NSObject, NSApplicationDelegate {
+     }
+ 
+     func applicationDidFinishLaunching(_ notification: Notification) {
++        // How long the pointer rests before a tooltip shows, in milliseconds. A value of the user's own goes first.
++        UserDefaults.standard.register(defaults: ["NSInitialToolTipDelay": 400])
+         app.start()
+         let window = MainWindow(app)
+         self.window = window
+diff --git a/Sources/WerfCore/AskedFolders.swift b/Sources/WerfCore/AskedFolders.swift
+index 181eead..e8ebefe 100644
+--- a/Sources/WerfCore/AskedFolders.swift
++++ b/Sources/WerfCore/AskedFolders.swift
+@@ -39,6 +39,9 @@ public struct AskedFolders: Equatable, Sendable {
+         return nil
+     }
+ 
++    /// Whether this is an asked folder itself. Then it is known by name alone that it is a folder.
++    public func isAsked(_ path: ItemPath) -> Bool { root(of: path) == Self.key(path) }
++
+     /// Whether Werf may open, read or watch this by itself.
+     public func mayTouch(_ path: ItemPath) -> Bool {
+         guard isAsking, let root = root(of: path) else { return true }
+diff --git a/Sources/WerfCore/LowerArea.swift b/Sources/WerfCore/LowerArea.swift
+index 368731e..ba14cf4 100644
+--- a/Sources/WerfCore/LowerArea.swift
++++ b/Sources/WerfCore/LowerArea.swift
+@@ -19,10 +19,12 @@ public struct LowerTab: Equatable, Sendable, Identifiable {
+     public var name: String?
+     /// What Claude Code called the session the last time that it ran here.
+     public var sessionName: String?
++    /// Claude ended in it before Werf did, so it does not go on by itself at the next start (US-57).
++    public var hasEnded: Bool
+ 
+     public init(
+         id: String = UUID().uuidString.lowercased(), kind: Kind, folder: ItemPath = .root, stays: Bool = false, conversation: String? = nil,
+-        name: String? = nil, sessionName: String? = nil
++        name: String? = nil, sessionName: String? = nil, hasEnded: Bool = false
+     ) {
+         self.id = id
+         self.kind = kind
+@@ -31,6 +33,7 @@ public struct LowerTab: Equatable, Sendable, Identifiable {
+         self.conversation = conversation
+         self.name = name
+         self.sessionName = sessionName
++        self.hasEnded = hasEnded
+     }
+ 
+     /// A typed name as it is kept: one line, without spaces around it. Nothing gives the tab its automatic name back.
+@@ -109,7 +112,8 @@ public struct LowerArea: Equatable, Sendable {
+                 else { return nil }
+                 let read = LowerTab(
+                     id: tab.id, kind: kind, folder: folder, stays: tab["stays"]?.bool ?? false, conversation: tab["conversation"]?.text,
+-                    name: tab["name"]?.text.flatMap(LowerTab.cleaned), sessionName: tab["sessionName"]?.text.flatMap(LowerTab.cleaned))
++                    name: tab["name"]?.text.flatMap(LowerTab.cleaned), sessionName: tab["sessionName"]?.text.flatMap(LowerTab.cleaned),
++                    hasEnded: tab["ended"]?.bool ?? false)
+                 return (read, tab["front"]?.bool ?? false)
+             }
+             return Half(tabs: read.map(\.0), front: read.firstIndex { $0.1 } ?? 0)
+@@ -134,6 +138,7 @@ public struct LowerArea: Equatable, Sendable {
+                 entry["conversation"] = tab.conversation.map { .string($0) }
+                 entry["name"] = tab.name.map { .string($0) }
+                 entry["sessionName"] = tab.sessionName.map { .string($0) }
++                entry["ended"] = tab.hasEnded ? .bool(true) : nil
+                 document.set(entry, now: now)
+                 kept.insert(tab.id)
+             }
+@@ -149,6 +154,18 @@ public struct LowerArea: Equatable, Sendable {
+     }
+ }
+ 
++/// A new order by dragging (US-58).
++public enum TabOrder {
++    /// The gap that is nearest to a place, from 0 for before the first to the count for after the last.
++    public static func gap(at x: Double, middles: [Double]) -> Int { middles.count { $0 < x } }
++
++    /// Where an item stands after it went into a gap of its own row; nothing when it stays.
++    public static func place(of index: Int, into gap: Int) -> Int? {
++        let new = gap > index ? gap - 1 : gap
++        return new == index ? nil : new
++    }
++}
++
+ /// Which terminals go along when the active pane shows another folder (6.7, WRF-R14).
+ public enum Following {
+     public static let shells: Set<String> = ["zsh"]
+diff --git a/Tests/WerfAppTests/TipAndIconTests.swift b/Tests/WerfAppTests/TipAndIconTests.swift
+new file mode 100644
+index 0000000..3932af7
+--- /dev/null
++++ b/Tests/WerfAppTests/TipAndIconTests.swift
+@@ -0,0 +1,73 @@
++import AppKit
++import Foundation
++import Testing
++import WerfCore
++
++@testable import WerfTest
++
++/// Run 5h: what a dot means (US-41), and the icon of a link into a folder that macOS asks about (D39).
++@Suite(.serialized)
++final class TipAndIconTests {
++    private func move(_ list: ListView, to row: Int) {
++        let rect = list.convert(list.rect(row), to: nil)
++        let event = NSEvent.mouseEvent(
++            with: .mouseMoved, location: NSPoint(x: rect.midX, y: rect.midY), modifierFlags: [], timestamp: 0, windowNumber: 0, context: nil,
++            eventNumber: 0, clickCount: 0, pressure: 0)!
++        list.mouseMoved(with: event)
++    }
++
++    @Test("US-41/AC16: the tooltip of a row says what its dot means, and only while it is there")
++    func dot() async throws {
++        try await withRig(["home/a.txt", "home/b.txt"]) { rig in
++            let list = ListView(rig.app, .left)
++            let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 600, height: 300), styleMask: [.borderless], backing: .buffered, defer: true)
++            window.isReleasedWhenClosed = false
++            let scroll = NSScrollView(frame: NSRect(x: 0, y: 0, width: 600, height: 300))
++            scroll.documentView = list
++            window.contentView?.addSubview(scroll)
++            list.update()
++            let tab = rig.app.panes[.left]!.tab
++            let row = try #require(tab.rows.firstIndex { $0.name == "a.txt" })
++            try await rig.wait("the rows") { list.inView.count == tab.rows.count }
++            move(list, to: row)
++            #expect(list.toolTip?.hasPrefix("a.txt\n") == true)
++            var marks = TabMarks()
++            marks.visit.names = ["a.txt"]
++            marks.since = rig.app.now
++            tab.marks = marks
++            #expect(list.tip?.hasPrefix("Changed since your last visit\na.txt\n") == true)
++            marks.now["a.txt"] = TabMarks.clock + 60
++            tab.marks = marks
++            #expect(list.tip?.hasPrefix("Changing now\na.txt\n") == true)
++            marks.byClaude = true
++            tab.marks = marks
++            #expect(list.tip?.hasPrefix("Changing now, Claude is writing\n") == true)
++            tab.marks = TabMarks()
++            #expect(list.tip?.hasPrefix("a.txt\n") == true)
++        }
++    }
++
++    @Test("A new size of a view keeps the tracking of macOS for its tooltip")
++    func tracking() {
++        let button = TextPress(frame: NSRect(x: 0, y: 0, width: 40, height: 20))
++        button.toolTip = "x"
++        let ofMacOS = button.trackingAreas.count
++        #expect(ofMacOS > 0)
++        button.updateTrackingAreas()
++        button.updateTrackingAreas()
++        #expect(button.trackingAreas.count == ofMacOS + 1)
++    }
++
++    @Test("A link straight to an asked folder is known by name; one to something in it is not")
++    func link() async throws {
++        try await withRig(["home/Documents/in/", "home/mine/"]) { rig in
++            let home = rig.path("home")
++            for (name, target) in [("whole", home.absolute + "/Documents"), ("short", "Documents"), ("deep", "Documents/in"), ("free", "mine")] {
++                try FileManager.default.createSymbolicLink(atPath: home.appending(name).absolute, withDestinationPath: target)
++            }
++            let asked = AskedFolders(isAsking: true, home: home, mounts: [], clouds: [])
++            #expect(["whole", "short", "deep", "free", "mine"].map { asked.leadsToAsked(home.appending($0)) } == [true, true, false, false, false])
++            #expect(["whole", "short", "deep", "free", "mine"].map { asked.mayFollow(home.appending($0)) } == [false, false, false, true, true])
++        }
++    }
++}
+diff --git a/Tests/WerfCoreTests/LowerTests.swift b/Tests/WerfCoreTests/LowerTests.swift
+index 07c6822..d128817 100644
+--- a/Tests/WerfCoreTests/LowerTests.swift
++++ b/Tests/WerfCoreTests/LowerTests.swift
+@@ -112,6 +112,30 @@ struct LowerAreaTests {
+         #expect(!area.isShown)
+     }
+ 
++    @Test("US-57/AC3: that a session ended comes back, and a file of an older Werf says nothing about it")
++    func ended() {
++        var file = DataDocument(.window)
++        var area = LowerArea()
++        area.isShown = true
++        area.halves = [.init(tabs: [LowerTab(id: "1", kind: .claude, folder: path("a"), hasEnded: true), LowerTab(id: "2", kind: .claude, folder: path("b"))])]
++        area.write(to: &file, now: now)
++        #expect(file["2"]?["ended"] == nil)
++        var back = LowerArea()
++        back.read(file)
++        #expect(back.halves[0].tabs.map(\.hasEnded) == [true, false])
++        back.halves[0].tabs[0].hasEnded = false
++        back.write(to: &file, now: now)
++        area.read(file)
++        #expect(!area.halves[0].tabs[0].hasEnded)
++    }
++
++    @Test("US-58: where a dragged tab lands")
++    func order() {
++        let middles = [50.0, 150, 250]
++        #expect([0, 60, 151, 400].map { TabOrder.gap(at: $0, middles: middles) } == [0, 1, 2, 3])
++        #expect([0, 1, 2, 3].map { TabOrder.place(of: 1, into: $0) } == [0, nil, nil, 2])
++    }
++
+     @Test("US-54/AC3: the own name and the last session name of a tab come back, and go when they are taken away")
+     func names() {
+         var file = DataDocument(.window)
+diff --git a/Tests/WerfCoreTests/ViewDataTests.swift b/Tests/WerfCoreTests/ViewDataTests.swift
+index d14453e..7161446 100644
+--- a/Tests/WerfCoreTests/ViewDataTests.swift
++++ b/Tests/WerfCoreTests/ViewDataTests.swift
+@@ -465,6 +465,12 @@ struct AskedFoldersTests {
+         #expect(AskedFolders(isAsking: false, home: home, mounts: [], clouds: []).mayTouch(at(place)))
+     }
+ 
++    @Test("The folder itself, for the icon of a link to it", arguments: [
++        ("/Users/sam/Library/CloudStorage/Dropbox", true), ("/users/SAM/documents", true), ("/Users/sam/Documents/x", false),
++        ("/Users/sam", false), ("/Volumes/usb", true), ("/Users/sam/mine", false),
++    ])
++    func itself(_ place: String, _ isIt: Bool) { #expect(asked.isAsked(at(place)) == isIt) }
++
+     @Test("Opening one opens nothing else")
+     func opening() {
+         var asked = asked
+diff --git a/Tests/app/lower.py b/Tests/app/lower.py
+index a97232d..d6b0324 100644
+--- a/Tests/app/lower.py
++++ b/Tests/app/lower.py
+@@ -1,5 +1,5 @@
+ """US-16 and US-17: terminals and Claude in the lower area."""
+-import json, os, subprocess, time
++import json, os, pathlib, subprocess, time
+ from werf import IS_STAGE, Werf, Failed, equal, until
+ from claude import Claude, Session
+ 
+@@ -315,11 +315,7 @@ def us17_stop_and_continue():
+         time.sleep(1.2)
+         w.quit()  # AC13: without a question
+         w.start()
+-        equal(tabs(w)[0]["state"], "ended")
+-        equal(len(list((w.folder / "claude").iterdir())), 1)
+-        w.expect("lower:left:quiet", "stopped when Werf quit")  # AC7
+-        w.do('press "lower:left:continue"')
+-        pid = until(lambda: tabs(w)[0]["pid"], "it does not start")
++        pid = until(lambda: tabs(w)[0]["pid"], "it does not go on by itself")  # AC7
+         s = Session(w, pid)
+         equal(s.start["words"][:2], ["--resume", "after-clear"])  # AC8, AC11
+         assert first != "after-clear"
+@@ -332,12 +328,131 @@ def us17_stop_and_continue():
+         # The session ends by itself: the tab stays.
+         s.end()
+         w.expect("lower:left:quiet", "This session has ended")
++        # US-57/AC3: it ended before Werf did, so it waits for the button.
++        w.quit()
++        w.start()
++        time.sleep(1)
++        equal(tabs(w)[0]["pid"], None)
++        w.expect("lower:left:quiet", "This session has ended")
+         (w.folder / "unknown").write_text("after-clear")
+-        w.do('click "lower:left:content"')
++        w.do('click "lower:left:tab:1"')
+         w.key("return")
+         w.expect("lower:left:quiet", "cannot be continued")
+ 
+ 
++def us57_old_tabs_go_on_when_seen():
++    with Claude({"A/a.txt": ""}) as w:
++        for _ in range(3):
++            w.claude()
++        until(lambda: [t["state"] for t in tabs(w)] == ["turn"] * 3, "not their turn")
++        w.do('click "lower:left:tab:1"')
++        until(lambda: tabs(w)[0]["front"], "not in front")
++        time.sleep(0.5)
++        began = len(list((w.folder / "claude").iterdir()))
++        w.quit()
++        w.start()
++        until(lambda: tabs(w)[0]["state"] == "turn", "the tab in view does not go on")  # AC1
++        time.sleep(1)
++        equal([bool(t["pid"]) for t in tabs(w)], [True, False, False])  # AC2
++        equal(len(list((w.folder / "claude").iterdir())), began + 1)
++        w.do('click "left:row:A"')
++        w.key("cmd+j")  # AC1: hidden and shown again, it goes on as before
++        w.key("cmd+j")
++        equal([bool(t["pid"]) for t in tabs(w)], [True, False, False])
++        w.do('click "lower:left:tab:3"')
++        until(lambda: tabs(w)[2]["state"] == "turn", "a click does not go on")
++        equal(bool(tabs(w)[1]["pid"]), False)
++        # AC4: closing old tabs in a row starts none of them.
++        w.quit()
++        w.start()
++        until(lambda: tabs(w)[2]["state"] == "turn", "the last one does not go on")
++        began = len(list((w.folder / "claude").iterdir()))
++        w.do('click "lower:left:tab:3:close"', 'click "lower:left:tab:2:close"')
++        until(lambda: len(tabs(w)) == 1 and tabs(w)[0]["pid"], "the one that is left does not go on")
++        until(lambda: tabs(w)[0]["state"] == "turn", "not its turn")
++        equal(len(list((w.folder / "claude").iterdir())), began + 1)
++
++
++def us57_hidden_area():
++    with Claude() as w:
++        w.claude()
++        until(lambda: tabs(w)[0]["state"] == "turn", "not its turn")
++        w.key("cmd+j")
++        until(lambda: not lower(w)["shown"], "still shown")
++        time.sleep(0.5)
++        w.quit()
++        w.start()
++        time.sleep(1)
++        equal(tabs(w)[0]["pid"], None)
++        w.key("cmd+j")
++        until(lambda: tabs(w)[0]["pid"], "it does not go on when the area opens")
++
++
++def names(w, half=0):
++    return [t["title"] for t in lower(w)["halves"][half]["tabs"]]
++
++
++def us58_drag_a_tab():
++    with Werf({"A/a.txt": ""}) as w:
++        w.key("cmd+j")
++        only_terminal(w)
++        shell(w)
++        w.do('click "lower:left:content"')
++        for n in (1, 2):
++            w.key("cmd+t")
++            shell(w, index=n)
++        for n in (1, 2, 3):
++            rename(w, f"t{n}", n)
++            w.key("return")
++            until(lambda: names(w)[n - 1] == f"t{n}", "no name")
++        pids = {t["title"]: t["pid"] for t in tabs(w)}
++        w.do('drag "lower:left:tab:1" "lower:left:tab:3" 0.9')  # AC1
++        until(lambda: names(w) == ["t2", "t3", "t1"], f"not behind: {names(w)}")
++        equal([t["title"] for t in tabs(w) if t["front"]], ["t3"])  # the same tab stays in front
++        w.do('drag "lower:left:tab:3" "lower:left:tab:2" 0.1')
++        until(lambda: names(w) == ["t2", "t1", "t3"], f"not between: {names(w)}")
++        w.do('drag "lower:left:tab:1" "lower:left:tab:1" 0.9')  # AC4: its own place
++        w.do('drag "lower:left:tab:1" "left:list"')
++        equal(names(w), ["t2", "t1", "t3"])
++        # AC2: to the other half, with its program.
++        w.do('click "lower:left:split"')
++        until(lambda: len(lower(w)["halves"]) == 2, "one half")
++        shell(w, half=1)
++        w.do('drag "lower:left:tab:2" "lower:right:content"')
++        until(lambda: names(w) == ["t2", "t3"] and names(w, 1)[1:] == ["t1"], f"not in the other half: {names(w)} {names(w, 1)}")
++        moved = lower(w)["halves"][1]["tabs"][1]
++        equal((moved["pid"], moved["front"]), (pids["t1"], True))
++        w.do("type pwd", "key return")  # it has the keyboard, and its screen is there
++        until(lambda: str(w.home) in "".join(lower(w)["halves"][1]["tabs"][1]["screen"]), "the moved tab has no screen")
++        # AC3
++        time.sleep(0.5)
++        w.quit()
++        w.start()
++        equal((names(w), names(w, 1)[1:]), (["t2", "t3"], ["t1"]))
++        # AC5: the last tab of a half takes the half along.
++        w.do('drag "lower:left:tab:1" "lower:right:tab:1" 0.1')
++        w.do('drag "lower:left:tab:1" "lower:right:tab:1" 0.1')
++        until(lambda: len(lower(w)["halves"]) == 1 and names(w)[:2] == ["t3", "t2"], "the empty half stays")
++        # A file still lands on a tab.
++        until(lambda: tabs(w)[0]["pid"], "no shell")
++
++
++def us58_pane_tabs():
++    with Werf({"A/a.txt": "", "B/b.txt": ""}) as w:
++        for name in "AB":
++            w.do(f'menu "left:row:{name}"', "press context:cmd.openNewTab", "wait left:tab:2")
++            w.do('click "left:tab:1"', "wait left:row:A")
++        def folders():
++            return [pathlib.Path(t["folder"]).name for t in w.pane("left")["tabs"]]
++        until(lambda: len(folders()) == 3, "no tabs")
++        old = folders()
++        w.do('drag "left:tab:1" "left:tab:3" 0.9')
++        until(lambda: folders() == old[1:] + old[:1], f"not behind: {folders()}")
++        equal([t["front"] for t in w.pane("left")["tabs"]], [False, False, True])
++        w.do('drag "left:tab:1" "right:list"')
++        equal(folders(), old[1:] + old[:1])
++
++
+ def us17_not_installed():
+     with Werf() as w:
+         w.key("cmd+opt+j")
