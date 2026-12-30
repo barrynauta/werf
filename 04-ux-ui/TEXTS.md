@@ -1,6 +1,6 @@
 # Werf: texts (step 4, build phases 1 to 4, and a draft for phase 6)
 
-The same 1051 texts as [texts.json](texts.json), with the place where each one is shown. English only. The build takes them from the JSON file, so change both.
+The same 1056 texts as [texts.json](texts.json), with the place where each one is shown. English only. The build takes them from the JSON file, so change both.
 
 - `{...}` is filled in by Werf. `{what}` is a name in quotes for one item, else "3 items".
 - A key that ends in `.one` is the form for one, in `.many` for several. A key that ends in `.aria` is read by VoiceOver and not shown.
@@ -1196,6 +1196,8 @@ The same 1051 texts as [texts.json](texts.json), with the place where each one i
 | `mark.count` | {n} items changed since your last visit | line above the list, 10 seconds |
 | `mark.now.aria` | is changing now | moving mark |
 | `mark.claude` | Claude is writing | behind the moving mark |
+| `mark.changed.help` | Changed since your last visit | tooltip of a row with the dot |
+| `mark.now.help` | Changing now | tooltip of a row with the moving mark |
 
 ## Phase 4: settings
 

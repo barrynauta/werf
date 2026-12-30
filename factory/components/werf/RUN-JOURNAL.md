@@ -285,3 +285,39 @@ Run 5e is the build to use.
 **To do in run 6:** apply the patches of runs 5d, 5e and 5f, in that order.
 
 Run 5f is the build to use.
+
+## 30 Dec 2026: run 5f, the tab that needs the user
+
+- A Claude tab glows slowly while Claude asks something, and has a white dot when Claude got ready out of view (D37, US-56). A copy of run 5e, changed by hand; `runs/run5f/run5f.patch` goes after `run5e.patch` and holds the build log.
+- 501 unit tests passed, and 211 of 212 stage scenarios. `us24_nothing_connects` fails about half the time, also on runs 5c, 5d and 5e: Quick Look sometimes does not open or close with the space bar. This is older than the runs by hand of 29 and 30 December, and is open. It corrects the entry of run 5e, which blamed a busy Mac.
+
+**To do in run 6:** apply the patches of runs 5d, 5e and 5f, in that order.
+
+Run 5f is the build to use.
+
+## 30 Dec 2026: run 5g, Quick Look from file to file
+
+- The cause of the failing `us24_nothing_connects` was a fault in Werf: macOS tells the end of its Quick Look window up to 0.2 seconds late, and Werf closed the next file on it (D38, US-24/AC27). A copy of run 5f, changed by hand; `runs/run5g/run5g.patch` goes after `run5f.patch` and holds the build log.
+- 501 unit tests and all 213 stage scenarios passed. The new scenario fails without the repair.
+
+**To do in run 6:** apply the patches of runs 5d, 5e, 5f and 5g, in that order.
+
+Run 5g is the build to use.
+
+## 30 Dec 2026: run 5h, tabs that go on and can be dragged
+
+- Five points of the owner after installing run 5f (D39): Claude tabs go on after a restart, tabs can be dragged, the icon of the Dropbox link, faster tooltips, and a tooltip for the dot of a change. A copy of run 5f with the patch of run 5g, changed by hand; `runs/run5h/run5h.patch` goes after `run5g.patch` and holds the build log.
+- 507 unit tests passed, and 215 of 217 stage scenarios. One failure was in a new test itself and is repaired. The other, `us24_quick_from_file_to_file` of run 5g, passes alone on runs 5g and 5h and fails on both, 5 of 6 times, when other copies of the stage run next to it. This is open.
+
+**To do in run 6:** apply the patches of runs 5d, 5e, 5f, 5g and 5h, in that order.
+
+Run 5h is the build to use.
+
+## 30 Dec 2026: run 5i, tests that close each other's Quick Look
+
+- Closes the open point of run 5h. macOS has one Quick Look window for all apps, so stages that ran next to each other closed each other's window. A stage now ignores the others; the app did not change. `runs/run5i/run5i.patch` goes after `run5h.patch` and holds the build log.
+- 12 of 12 passed with six stages at once. All 217 scenarios passed, `us14_release` after the release build was made.
+
+**To do in run 6:** apply the patches of runs 5d, 5e, 5f, 5g, 5h and 5i, in that order.
+
+Run 5h stays the build to use: the app of run 5i is the same.

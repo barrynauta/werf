@@ -1,10 +1,28 @@
 diff --git a/BUILD-LOG.md b/BUILD-LOG.md
-index 0894cae..5e13988 100644
+index 0894cae..22bc065 100644
 --- a/BUILD-LOG.md
 +++ b/BUILD-LOG.md
-@@ -1,5 +1,23 @@
+@@ -1,5 +1,41 @@
  # Build log
  
++## Run 5f, the tab that needs the user, by hand (30 December 2026)
++
++A copy of run 5e. Claude Code changed the code itself, at the owner's ask (D37, US-56). No agent of the factory wrote.
++
++- **A question glows.** While Claude asks something, a yellow light over the tab comes and goes in 2.4 seconds. In the tab where the user is, only the dot stays; when another application comes in front, the light is back. With "Reduce motion" it stands still.
++- **Ready out of view.** A white dot on a tab whose session went from working or asking to waiting while the tab was not in view. It goes when the tab is opened, and is not kept after a restart.
++- **No timer.** Core Animation moves the light. Measured on the stage over 20 seconds: 0.10% CPU without and 0.15% with a light. The windows of the stage are not visible, so the work of macOS itself is not in it.
++
++| Check | Result |
++|---|---|
++| `swift test` | 501 tests passed, 1 of them new |
++| 212 app scenarios on the stage, 2 of them new, six parts at once | 211 passed; `us24_nothing_connects` failed |
++| That scenario in turn on the older runs | failed on run 5c 3 of 6, 5d 3 of 5, 5e 4 of 5, 5f 4 of 5 |
++
++**An older fault, open.** `us24_nothing_connects` fails about half the time since run 5c or before, also on a quiet Mac: Quick Look does not open or close with the space bar, seen with a .docx. So the words "unstable on a busy Mac" under run 5e are not right. Not looked into yet.
++
++Not done: the light with another application really in front, the black-box screen suite in a test Mac, and the engine's design review and scans.
++
 +## Run 5f, the tab that needs the user, by hand (30 December 2026)
 +
 +A copy of run 5e. Claude Code changed the code itself, at the owner's ask (D37, US-56). No agent of the factory wrote.

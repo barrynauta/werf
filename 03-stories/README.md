@@ -202,7 +202,7 @@ Approved by Barry (product owner), 26 Dec 2026, with D30: daily comfort (ARCHITE
 
 | Story | Group | Title | Priority | Main | Corner |
 |---|---|---|---|---|---|
-| [US-24](US-24.md) | See your files | See a file next to my files | P1 | 17 | 8 |
+| [US-24](US-24.md) | See your files | See a file next to my files | P1 | 18 | 9 |
 | [US-25](US-25.md) | See your files | Read Markdown and code | P1 | 8 | 6 |
 | [US-26](US-26.md) | See your files | Everything about a file in one panel | P1 | 11 | 2 |
 | [US-27](US-27.md) | See your files | Cloud files without surprises | P1 | 13 | 3 |
@@ -226,7 +226,7 @@ Approved by Barry (product owner), 26 Dec 2026, with D30: daily comfort (ARCHITE
 | WRF-R05 | US-29 (AC11, AC14) |
 | WRF-R06 | US-28 (AC6); US-34 (AC4) |
 | WRF-R09 | US-26 (AC5) |
-| WRF-R11 | US-24 (AC3, AC5, AC7, AC16, AC22, AC23); US-25 (AC9, AC10) |
+| WRF-R11 | US-24 (AC3, AC5, AC7, AC16, AC22, AC23, AC27); US-25 (AC9, AC10) |
 | WRF-R12 | US-25 (AC1, AC2, AC3, AC5, AC6, AC7, AC8, AC9, AC11, AC12, AC13, AC14) |
 | WRF-R14 | US-29 (AC11) |
 | WRF-R19 | US-24 (AC17); US-25 (AC10, AC12); US-26 (AC11); US-27 (AC1, AC2, AC3, AC4, AC5, AC6, AC7, AC8); US-29 (AC13) |
@@ -284,10 +284,10 @@ Approved by Barry (product owner), 27 Dec 2026, with D32: extras (ARCHITECTURE.m
 | [US-38](US-38.md) | Zip files | Make a zip file | P2 | 7 | 9 |
 | [US-39](US-39.md) | See more in the list | See what git says about my files | P2 | 8 | 8 |
 | [US-40](US-40.md) | See more in the list | Lenses | P2 | 7 | 7 |
-| [US-41](US-41.md) | See more in the list | See what changed while I was away | P2 | 9 | 6 |
+| [US-41](US-41.md) | See more in the list | See what changed while I was away | P2 | 10 | 6 |
 | [US-42](US-42.md) | Character | The duck | P3 | 5 | 3 |
 | [US-43](US-43.md) | Quality | The extras are as light, private and safe as the rest | P2 | 8 | 2 |
-| 9 stories | | | | 80 | 81 |
+| 9 stories | | | | 81 | 81 |
 
 | Requirement or flow | Criteria of phase 4 |
 |---|---|
@@ -355,14 +355,16 @@ Approved by Barry (product owner), 29 Dec 2026. From the [security review of 29 
 
 ## Names of tabs, and pasting
 
-Asked for by Barry (product owner), 29 and 30 Dec 2026 (D36, D37), and built by hand in runs 5e and 5f. The rules for main and corner criteria are those of phase 1.
+Asked for by Barry (product owner), 29 and 30 Dec 2026 (D36, D37, D39), and built by hand in runs 5e, 5f and 5h. The rules for main and corner criteria are those of phase 1.
 
 | Story | Group | Title | Priority | Main | Corner |
 |---|---|---|---|---|---|
 | [US-54](US-54.md) | Terminal and Claude | Give a tab a name | P2 | 6 | 1 |
 | [US-55](US-55.md) | Terminal and Claude | Paste files and images into a session | P2 | 5 | 0 |
 | [US-56](US-56.md) | Terminal and Claude | See which tab needs me | P2 | 5 | 0 |
-| 3 stories | | | | 16 | 1 |
+| [US-57](US-57.md) | Terminal and Claude | Go on with my sessions after a restart | P2 | 3 | 2 |
+| [US-58](US-58.md) | Terminal and Claude | Put my tabs in order | P2 | 4 | 2 |
+| 5 stories | | | | 23 | 5 |
 
 | Requirement | Criteria |
 |---|---|
@@ -372,7 +374,10 @@ Asked for by Barry (product owner), 29 and 30 Dec 2026 (D36, D37), and built by 
 | WRF-R89 | US-55 (AC2, AC4) |
 | WRF-R118 | US-54 (AC1, AC2, AC3, AC4, AC5, AC6, AC7) |
 | WRF-R119 | US-55 (AC1, AC2, AC3, AC4, AC5) |
+| WRF-R88 | US-57 (AC1, AC2, AC3, AC4, AC5) |
 | WRF-R120 | US-56 (AC1, AC2, AC3, AC4, AC5) |
+| WRF-R121 | US-58 (AC1, AC2, AC3, AC4, AC5, AC6) |
+| WRF-R122 | US-41 (AC16) |
 
 ## Build phase 6
 
