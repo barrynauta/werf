@@ -1,0 +1,3 @@
+import QmdSearch
+
+plugin.run()
