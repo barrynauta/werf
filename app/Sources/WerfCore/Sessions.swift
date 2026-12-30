@@ -149,6 +149,33 @@ public struct HookReport: Codable, Equatable, Sendable {
     /// A tool that writes a file itself, so that Werf knows which one.
     public var editsFile: Bool { file != nil && ["Edit", "Write", "MultiEdit", "NotebookEdit"].contains(tool ?? "") }
     public var runsCommand: Bool { tool == "Bash" }
+
+    /// Where a command does its work: the folder that it starts in, or the one that it first goes to with `cd`.
+    /// Only a plain `cd` counts. What the shell would still have to work out leaves the folder that it starts in.
+    public func workFolder(_ start: ItemPath) -> ItemPath {
+        let start = folder ?? start
+        guard let command = command?.trimmingCharacters(in: .whitespacesAndNewlines), command.hasPrefix("cd ") else { return start }
+        var rest = command.dropFirst(3).drop { $0 == " " }
+        var word = ""
+        if let quote = rest.first, quote == "\"" || quote == "'" {
+            rest = rest.dropFirst()
+            guard let end = rest.firstIndex(of: quote) else { return start }
+            word = String(rest[..<end])
+            rest = rest[rest.index(after: end)...]
+            guard quote == "'" || !word.contains(where: { "$`\\".contains($0) }) else { return start }
+        } else {
+            word = String(rest.prefix { !" ;&|\n".contains($0) })
+            rest = rest.dropFirst(word.count)
+            guard !word.contains(where: { "$`\\*?[]{}()<>~\"'".contains($0) }) else { return start }
+        }
+        rest = rest.drop { $0 == " " }
+        guard !word.isEmpty, word != "-", rest.isEmpty || rest.hasPrefix("&&") || rest.hasPrefix(";") || rest.hasPrefix("\n") else { return start }
+        var parts = word.hasPrefix("/") ? [] : start.parts
+        for part in word.split(separator: "/") where part != "." {
+            if part == ".." { _ = parts.popLast() } else { parts.append(String(part)) }
+        }
+        return ItemPath(absolute: "/" + parts.joined(separator: "/")) ?? start
+    }
     var asksUser: Bool { tool == "AskUserQuestion" || tool == "ExitPlanMode" }
 }
 

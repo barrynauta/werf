@@ -406,4 +406,15 @@ Run 6f is not the build to use: see run 6g.
 
 **Open:** the owner checks the jump to a real tab of Warp; the six old scenarios of US-17 and US-18; and what run 6b left open.
 
-Run 6g is the build to use.
+Run 6g is not the build to use: see run 6h.
+
+## 30 Dec 2026: run 6h, a repository in a large folder can be put back
+
+- Built by hand at the owner's ask, after two remarks by someone who read the source (D47, US-21/AC24 to AC26). `runs/run6h/run6h.patch` goes on run 6g and has the build log; `runs/run6h/tests.patch` goes on the suite of run 6g. `app/` and `tests/` hold run 6h.
+- The six old screen scenarios of US-17 (AC1, AC7, AC8, AC11) and US-18 (AC6, AC10) follow D36, D39 and D40 now.
+- 601 unit tests, 255 app scenarios on the stage and 454 command line scenarios passed (the 3 known faults of the suite remain). In a clean virtual Mac all 55 screen scenarios of US-17, US-18 and US-21 passed, with the three new ones and the six that failed in run 6g; one of US-21 is left out by its own tag. The 85 reference pictures are the same.
+- An install test on a clean Mac: `sail/docs/install-test-20261230.md`. It found three points for the first start (I1 to I3).
+
+**Open:** the three points of the install test, and what run 6b left open.
+
+Run 6h is the build to use.

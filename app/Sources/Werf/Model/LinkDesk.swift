@@ -182,8 +182,9 @@ extension AppModel {
         guard let folder = session.startFolder ?? session.folder, let recorder else { return }
         let key = session.key
         Task {
-            guard let why = await offMain({ recorder.whyNoKeep(folder) }) else { return }
-            let message = Message("low.noKeep", ["why": texts[why.textKey]])
+            guard let (why, hasOwn) = await offMain({ recorder.whyNoKeep(folder).map { ($0, $0 == .large && !recorder.isInRepository(folder)) } })
+            else { return }
+            let message = hasOwn ? Message("low.keepsRepository") : Message("low.noKeep", ["why": texts[why.textKey]])
             if let session = claude.book.sessions[key], let tab = tab(of: session), tab.kind == .claude {
                 tab.say(QuietLine(kind: .noKeep, message: message))
             } else {

@@ -1,0 +1,406 @@
+diff --git a/BUILD-LOG.md b/BUILD-LOG.md
+index 8b6a574..8a0b366 100644
+--- a/BUILD-LOG.md
++++ b/BUILD-LOG.md
+@@ -1,5 +1,16 @@
+ # Build log
+ 
++## Run 6h, a repository in a large folder can be put back, by hand (30 December 2026)
++
++A copy of run 6g. In a folder above 20,000 items Werf kept nothing for the commands of a session. Now it keeps the Git repository that a command works in (D47, US-21/AC24 to AC26).
++
++- The repository is the nearest one around the folder where the command starts, or where a plain `cd` at its beginning goes. It must lie in the folder of the session.
++- The whole folder is still listed, up to 150,000 items. What the repository already listed, with its earlier version, is not listed twice.
++- The folder is counted once before the first command, so that one is covered too.
++- A session that starts in such a folder says so in its own words, `low.keepsRepository`.
++
++601 unit tests, 255 app scenarios on the stage and 454 command line scenarios passed (the 3 known faults of the suite remain). In a clean virtual Mac all 55 screen scenarios of US-17, US-18 and US-21 passed, with the three new ones and the six that failed in run 6g; one of US-21 is left out by its own tag. The 85 reference pictures are the same. In a folder of 20,100 items the longest wait before a command was 0.12 seconds.
++
+ ## Run 6g, a click brings a session elsewhere to the front, by hand (30 December 2026)
+ 
+ A copy of run 6f. A click on a session in the sidebar that runs in another app still opens its folder, and now also brings that app to the front (D46, US-18/AC14 and AC15).
+diff --git a/Sources/Werf/Model/LinkDesk.swift b/Sources/Werf/Model/LinkDesk.swift
+index 4f7975b..9d255a2 100644
+--- a/Sources/Werf/Model/LinkDesk.swift
++++ b/Sources/Werf/Model/LinkDesk.swift
+@@ -182,8 +182,9 @@ extension AppModel {
+         guard let folder = session.startFolder ?? session.folder, let recorder else { return }
+         let key = session.key
+         Task {
+-            guard let why = await offMain({ recorder.whyNoKeep(folder) }) else { return }
+-            let message = Message("low.noKeep", ["why": texts[why.textKey]])
++            guard let (why, hasOwn) = await offMain({ recorder.whyNoKeep(folder).map { ($0, $0 == .large && !recorder.isInRepository(folder)) } })
++            else { return }
++            let message = hasOwn ? Message("low.keepsRepository") : Message("low.noKeep", ["why": texts[why.textKey]])
+             if let session = claude.book.sessions[key], let tab = tab(of: session), tab.kind == .claude {
+                 tab.say(QuietLine(kind: .noKeep, message: message))
+             } else {
+diff --git a/Sources/Werf/Model/Recorder.swift b/Sources/Werf/Model/Recorder.swift
+index ada464c..d1c9366 100644
+--- a/Sources/Werf/Model/Recorder.swift
++++ b/Sources/Werf/Model/Recorder.swift
+@@ -51,14 +51,19 @@ nonisolated final class Recorder: @unchecked Sendable {
+         var inventory: Inventory?
+         /// What a tool of Claude changed in the meantime; that is listed as its own change.
+         var edited: Set<ItemPath> = []
++        /// The large folder that this repository lies in; that one is only listed at the same time.
++        let around: ItemPath?
++        /// What was listed for a repository in this folder, so that it is not listed twice.
++        var listed: Set<ItemPath> = []
+         var isReady = false
+         let ready = DispatchGroup()
+ 
+-        init(_ id: String, _ folder: ItemPath, _ context: Context, isCopy: Bool) {
++        init(_ id: String, _ folder: ItemPath, _ context: Context, isCopy: Bool, around: ItemPath? = nil) {
+             self.id = id
+             self.folder = folder
+             contexts = [context]
+             self.isCopy = isCopy
++            self.around = around
+         }
+     }
+ 
+@@ -78,6 +83,8 @@ nonisolated final class Recorder: @unchecked Sendable {
+     private var watches: [Watch] = []
+     /// Folders with more items than Werf copies.
+     private var large: Set<ItemPath> = []
++    /// Folders that Werf has counted once.
++    private var counted: Set<ItemPath> = []
+     /// Folders with more than Werf can look at in the time that a command may wait.
+     private var huge: Set<ItemPath> = []
+ 
+@@ -191,9 +198,7 @@ nonisolated final class Recorder: @unchecked Sendable {
+     func end(process key: ProcessKey) {
+         queue.async { [self] in
+             for (id, edit) in edits where edit.context.key == key { settle(id, edit, didFail: false) }
+-            for watch in watches where watch.contexts.contains(where: { $0.key == key }) {
+-                watch.contexts.count == 1 ? finish(watch) : ()
+-            }
++            finish(watches.filter { $0.contexts.count == 1 && $0.contexts[0].key == key })
+         }
+     }
+ 
+@@ -236,7 +241,25 @@ nonisolated final class Recorder: @unchecked Sendable {
+     /// Why the effects of a command in this folder can only be listed, or nothing.
+     func whyNoKeep(_ folder: ItemPath) -> NoKeep? {
+         if let known = knownReason(folder) { return known }
+-        return Inventory.read(files.real(folder), most: NoKeep.mostItems) == nil ? .large : nil
++        let real = files.real(folder)
++        guard Inventory.read(real, most: NoKeep.mostItems) == nil else { return nil }
++        queue.async { [self] in _ = large.insert(real) }
++        return .large
++    }
++
++    /// Whether the folder is a Git repository or lies in one.
++    func isInRepository(_ folder: ItemPath) -> Bool { Self.repository(of: files.real(folder), in: .root) != nil }
++
++    /// The nearest Git repository around a place, not further up than `top`. A worktree has a file `.git`.
++    private static func repository(of place: ItemPath, in top: ItemPath) -> ItemPath? {
++        var place = place
++        while place.isSameOrInside(top) {
++            var info = stat()
++            if lstat(place.appending(".git").absolute, &info) == 0 { return place }
++            if place.isRoot { return nil }
++            place = place.parent
++        }
++        return nil
+     }
+ 
+     private func knownReason(_ folder: ItemPath) -> NoKeep? {
+@@ -255,27 +278,48 @@ nonisolated final class Recorder: @unchecked Sendable {
+         // The comparison after the last command comes first, for it is ahead in the queue.
+         let (order, shared) = queue.sync { () -> (CopyOrder?, DispatchGroup?) in
+             let real = files.real(given)
+-            if let watch = watches.first(where: { $0.folder == real }) {
++            func isShared(_ folder: ItemPath) -> Watch? {
++                guard let watch = watches.first(where: { $0.folder == folder }) else { return nil }
+                 watch.uses.insert(use)
+                 if !watch.contexts.contains(context) { watch.contexts.append(context) }
+-                return (nil, watch.isReady ? nil : watch.ready)
++                return watch
+             }
++            func copy(_ folder: ItemPath, around: ItemPath? = nil) -> CopyOrder {
++                let watch = Watch(UUID().uuidString.lowercased(), folder, context, isCopy: true, around: around)
++                watch.uses = [use]
++                watch.ready.enter()
++                watches.append(watch)
++                return CopyOrder(id: watch.id, source: folder, isFolder: true, target: self.folder.place(watch.id), most: now.limits.size)
++            }
++            /// Of a folder that is too large, the repository that the command works in can still be copied (D47).
++            func repository() -> (CopyOrder?, DispatchGroup?) {
++                guard let found = Self.repository(of: files.real(report.workFolder(given)), in: real), found != real,
++                    !large.contains(found), knownReason(found) == nil
++                else { return (nil, nil) }
++                if let watch = isShared(found) { return (nil, watch.isReady ? nil : watch.ready) }
++                return (copy(found, around: real), nil)
++            }
++            let known = knownReason(real)
++            // Counted here once, for else the first command would find out only when it is too late for a copy.
++            if known == nil, !large.contains(real), counted.insert(real).inserted, Inventory.read(real, most: NoKeep.mostItems) == nil {
++                large.insert(real)
++            }
++            let why = known ?? (large.contains(real) ? .large : nil)
++            if let watch = isShared(real) {
++                return why == .large && !watch.isCopy ? repository() : (nil, watch.isReady ? nil : watch.ready)
++            }
++            guard why != nil else { return (copy(real), nil) }
+             let id = UUID().uuidString.lowercased()
+-            let why = large.contains(real) ? .large : knownReason(real)
+-            let watch = Watch(id, real, context, isCopy: why == nil)
++            let watch = Watch(id, real, context, isCopy: false)
+             watch.uses = [use]
+-            guard why == nil else {
+-                watch.isReady = true
+-                // Of the home folder and of a whole disk macOS would ask, for Werf itself reads them here.
+-                if now.isAsking, why == .home || why == .disk { return (nil, nil) }
+-                guard let inventory = look(at: real) else { return (nil, nil) }
++            watch.isReady = true
++            // Of the home folder and of a whole disk macOS would ask, for Werf itself reads them here.
++            if now.isAsking, why == .home || why == .disk { return (nil, nil) }
++            if let inventory = look(at: real) {
+                 watch.inventory = inventory
+                 watches.append(watch)
+-                return (nil, nil)
+             }
+-            watch.ready.enter()
+-            watches.append(watch)
+-            return (CopyOrder(id: id, source: real, isFolder: true, target: folder.place(id), most: now.limits.size), nil)
++            return why == .large ? repository() : (nil, nil)
+         }
+         // Another command makes the copy that this one needs too.
+         _ = shared?.wait(timeout: .now() + 1.4)
+@@ -292,18 +336,47 @@ nonisolated final class Recorder: @unchecked Sendable {
+ 
+     private func endCommand(_ use: String?, _ context: Context) {
+         let mine = watches.filter { $0.contexts.contains { $0.key == context.key } }
+-        guard let watch = mine.first(where: { use.map($0.uses.contains) == true }) ?? mine.first else { return }
+-        if let use { watch.uses.remove(use) } else { watch.uses = [] }
+-        if watch.uses.isEmpty { finish(watch) }
++        let own = mine.filter { use.map($0.uses.contains) == true }
++        for watch in own.isEmpty ? mine : own {
++            if let use { watch.uses.remove(use) } else { watch.uses = [] }
++        }
++        finish(mine.filter(\.uses.isEmpty))
++    }
++
++    /// What was found in a folder that is watched.
++    private typealias Found = (before: Inventory, after: Inventory, differences: [Inventory.Difference])
++
++    private func look(_ watch: Watch) -> Found? {
++        guard let before = watch.inventory, let after = Inventory.read(watch.folder, most: 400_000) else { return nil }
++        return (before, after, before.differences(to: after))
+     }
+ 
+-    private func finish(_ watch: Watch) {
+-        watches.removeAll { $0 === watch }
++    /// The repositories come first: what is listed for one of them, with its earlier version, is not listed
++    /// again for the folder around it.
++    private func finish(_ done: [Watch]) {
++        watches.removeAll { watch in done.contains { $0 === watch } }
++        let around = done.filter { $0.around == nil }.map { ($0, look($0)) }
++        for watch in done where watch.around != nil {
++            let outer = around.first { $0.0.folder == watch.around }
++            // What came in from outside the repository is a move, which only the folder around it can see.
++            for case .moved(let from, let to) in outer?.1?.differences ?? [] {
++                let (from, to) = (watch.around!.below(from), watch.around!.below(to))
++                if to.isInside(watch.folder), !from.isInside(watch.folder) { watch.edited.insert(to) }
++            }
++            let listed = finish(watch, look(watch))
++            (outer?.0 ?? watches.first { $0.folder == watch.around })?.listed.formUnion(listed)
++        }
++        for (watch, found) in around { finish(watch, found) }
++    }
++
++    /// Answers the places that it listed.
++    @discardableResult
++    private func finish(_ watch: Watch, _ found: Found?) -> Set<ItemPath> {
+         defer { if watch.isCopy { remove(watch.id) } }
+-        guard let before = watch.inventory, let after = Inventory.read(watch.folder, most: 400_000) else { return }
++        guard let (before, after, differences) = found else { return [] }
+         let rules = now
+         var new: [Change] = []
+-        for difference in before.differences(to: after) {
++        for difference in differences {
+             guard let change = change(difference, watch, before, after, rules) else { continue }
+             for context in watch.contexts {
+                 var own = change
+@@ -312,23 +385,28 @@ nonisolated final class Recorder: @unchecked Sendable {
+                 new.append(own)
+             }
+         }
+-        guard !new.isEmpty else { return }
++        guard !new.isEmpty else { return [] }
+         change { $0.add(new, limits: rules.limits) }
++        return Set(new.flatMap { [$0.path, $0.old].compactMap(\.self) })
+     }
+ 
+     private func change(
+         _ difference: Inventory.Difference, _ watch: Watch, _ before: Inventory, _ after: Inventory, _ rules: Rules
+     ) -> Change? {
+-        func place(_ text: String) -> ItemPath { ItemPath(absolute: watch.folder.absolute + "/" + text) ?? watch.folder }
+-        let (kind, text, old): (Change.Kind, String, String?) =
++        let place = watch.folder.below
++        var (kind, text, old): (Change.Kind, String, String?) =
+             switch difference {
+             case .changed(let path): (.changed, path, nil)
+             case .made(let path): (.made, path, nil)
+             case .deleted(let path): (.deleted, path, nil)
+             case .moved(let from, let to): ((from as NSString).deletingLastPathComponent == (to as NSString).deletingLastPathComponent ? .renamed : .moved, to, from)
+             }
++        // One half of a move is already listed for a repository; the other half is listed here.
++        if let from = old, watch.listed.contains(place(from)) != watch.listed.contains(place(text)) {
++            (kind, text, old) = watch.listed.contains(place(from)) ? (.made, text, nil) : (.deleted, from, nil)
++        }
+         let path = place(text)
+-        guard !watch.edited.contains(path) else { return nil }
++        guard !watch.edited.contains(path), !watch.listed.contains(path) else { return nil }
+         let was = kind == .made ? nil : old ?? text
+         let mark = was.flatMap { before.items[$0] } ?? after.items[text]
+         var version: Version?
+@@ -386,3 +464,8 @@ nonisolated final class Recorder: @unchecked Sendable {
+         cleaning.sync {}
+     }
+ }
++
++nonisolated extension ItemPath {
++    /// The place of an item of an inventory of this folder.
++    fileprivate func below(_ text: String) -> ItemPath { ItemPath(absolute: absolute + "/" + text) ?? self }
++}
+diff --git a/Sources/Werf/Resources/texts.json b/Sources/Werf/Resources/texts.json
+index 2332bfd..d7ec164 100644
+--- a/Sources/Werf/Resources/texts.json
++++ b/Sources/Werf/Resources/texts.json
+@@ -542,6 +542,7 @@
+   "low.sees": "{session} looked at Werf at {time}",
+   "low.changes": "What Changed",
+   "low.noKeep": "Files that a command deletes here cannot be brought back: {why}.",
++  "low.keepsRepository": "This folder holds more than 20,000 items. What a command deletes can be brought back only inside the Git repository that it works in.",
+   "low.why.home": "this is your home folder",
+   "low.why.disk": "this is the top of a disk",
+   "low.why.large": "the folder holds more than 20,000 items",
+diff --git a/Sources/WerfCore/Sessions.swift b/Sources/WerfCore/Sessions.swift
+index 50cb4f4..285c825 100644
+--- a/Sources/WerfCore/Sessions.swift
++++ b/Sources/WerfCore/Sessions.swift
+@@ -149,6 +149,33 @@ public struct HookReport: Codable, Equatable, Sendable {
+     /// A tool that writes a file itself, so that Werf knows which one.
+     public var editsFile: Bool { file != nil && ["Edit", "Write", "MultiEdit", "NotebookEdit"].contains(tool ?? "") }
+     public var runsCommand: Bool { tool == "Bash" }
++
++    /// Where a command does its work: the folder that it starts in, or the one that it first goes to with `cd`.
++    /// Only a plain `cd` counts. What the shell would still have to work out leaves the folder that it starts in.
++    public func workFolder(_ start: ItemPath) -> ItemPath {
++        let start = folder ?? start
++        guard let command = command?.trimmingCharacters(in: .whitespacesAndNewlines), command.hasPrefix("cd ") else { return start }
++        var rest = command.dropFirst(3).drop { $0 == " " }
++        var word = ""
++        if let quote = rest.first, quote == "\"" || quote == "'" {
++            rest = rest.dropFirst()
++            guard let end = rest.firstIndex(of: quote) else { return start }
++            word = String(rest[..<end])
++            rest = rest[rest.index(after: end)...]
++            guard quote == "'" || !word.contains(where: { "$`\\".contains($0) }) else { return start }
++        } else {
++            word = String(rest.prefix { !" ;&|\n".contains($0) })
++            rest = rest.dropFirst(word.count)
++            guard !word.contains(where: { "$`\\*?[]{}()<>~\"'".contains($0) }) else { return start }
++        }
++        rest = rest.drop { $0 == " " }
++        guard !word.isEmpty, word != "-", rest.isEmpty || rest.hasPrefix("&&") || rest.hasPrefix(";") || rest.hasPrefix("\n") else { return start }
++        var parts = word.hasPrefix("/") ? [] : start.parts
++        for part in word.split(separator: "/") where part != "." {
++            if part == ".." { _ = parts.popLast() } else { parts.append(String(part)) }
++        }
++        return ItemPath(absolute: "/" + parts.joined(separator: "/")) ?? start
++    }
+     var asksUser: Bool { tool == "AskUserQuestion" || tool == "ExitPlanMode" }
+ }
+ 
+diff --git a/Tests/WerfCoreTests/ChangesTests.swift b/Tests/WerfCoreTests/ChangesTests.swift
+index 1fdd98e..4d7a722 100644
+--- a/Tests/WerfCoreTests/ChangesTests.swift
++++ b/Tests/WerfCoreTests/ChangesTests.swift
+@@ -144,6 +144,26 @@ struct InventoryTests {
+     }
+ }
+ 
++@Suite("Where a command works (D47)")
++struct WorkFolderTests {
++    @Test("US-21/AC24: the folder that a command starts in, or first goes to")
++    func folders() {
++        func work(_ command: String, _ start: String = "/a/b") -> String {
++            var report = HookReport(.preToolUse, session: "s", folder: ItemPath(absolute: start))
++            report.command = command
++            return report.workFolder(.root).absolute
++        }
++        #expect(work("rm x") == "/a/b" && work("cd c && rm x") == "/a/b/c" && work("cd /d/e; ls") == "/d/e" && work("cd ../f/./g\nls") == "/a/f/g")
++        #expect(work("  cd c") == "/a/b/c" && work("cd \"my repo\" && ls") == "/a/b/my repo" && work("cd 'x $y'&&ls") == "/a/b/x $y")
++        // What only the shell can work out, or what is no plain `cd`.
++        for odd in ["cd $HOME && ls", "cd ~/x && ls", "cd \"$X\" && ls", "cd a* && ls", "cd - && ls", "cd a b", "cd 'open", "cd c | ls", "cd c || ls", "cdx c", "cd c & ls"] {
++            #expect(work(odd) == "/a/b", "\(odd)")
++        }
++        #expect(HookReport(.preToolUse, session: "s").workFolder(path("q")).absolute == "/q")
++        #expect(appTexts.has("low.keepsRepository"))
++    }
++}
++
+ @Suite("Putting back (US-21)")
+ struct PutBackTests {
+     let stage = Stage(usbTrash: false)
+diff --git a/Tests/app/changes.py b/Tests/app/changes.py
+index 7ed759c..8e25c8a 100644
+--- a/Tests/app/changes.py
++++ b/Tests/app/changes.py
+@@ -253,6 +253,52 @@ def us21_werf_does_not_answer():
+             w.app.send_signal(signal.SIGCONT)
+ 
+ 
++def us21_large_folder_with_repositories():
++    """AC24 to AC26: of a large folder only the repository that a command works in is copied (D47)."""
++    with Claude({"A/one/x.txt": "x", "A/one/m.txt": "m", "A/one/.git/HEAD": "h", "A/two/y.txt": "y", "A/two/.git/HEAD": "h",
++                 "A/loose.txt": "l", "A/in.txt": "i"}) as w:
++        folder = w.path("A")
++        for number in range(20_100):
++            if number % 300 == 0:
++                (folder / f"d{number // 300}").mkdir()
++            (folder / f"d{number // 300}/{number}").touch()
++        s = w.outside("A", name="boat-shed")
++        times = []
++        def run(command):
++            said = s.do("bash", command=command, seconds=20)
++            times.append((round(said["before"], 2), round(said["after"], 2)))
++        run("cd one && rm x.txt")  # the first command already
++        panel(w, "x.txt")
++        w.do('press "chg.row:x.txt:putBack"', "wait ghost.go")
++        w.key("return")
++        w.has("A/one/x.txt", "x")
++        run(f"cd {folder}/two; rm y.txt; echo z > z.txt; rm ../loose.txt")
++        panel(w, "x.txt", "y.txt", "z.txt", "loose.txt")  # each once
++        w.do('press "chg.row:y.txt:putBack"', "wait ghost.go")
++        w.key("return")
++        w.has("A/two/y.txt", "y")
++        equal([k for k in w.ids("chg.row:loose.txt") if k.endswith("putBack")], [])  # only listed
++        run("cd one && mv m.txt ../out.txt && mv ../in.txt in.txt")
++        panel(w, "x.txt", "y.txt", "z.txt", "loose.txt", "m.txt", "out.txt", "in.txt")
++        print("      before and after each command:", times)
++        assert max(max(t) for t in times) <= 2, times
++        until(lambda: not [p for p in (w.folder / "state/versions").iterdir() if (p / "one").exists() or (p / "two").exists()], "a copy stays")
++
++
++def us21_quiet_line_of_a_large_folder():
++    with Claude({"A/one/.git/HEAD": "h"}) as w:
++        for number in range(20_100):
++            if number % 300 == 0:
++                w.path(f"A/d{number // 300}").mkdir()
++            w.path(f"A/d{number // 300}/{number}").touch()
++        w.do('double "left:row:A"', "wait left:row:d0")
++        w.claude()
++        w.expect("lower:left:quiet", "only inside the Git repository")
++        w.path("A/.git").mkdir()
++        w.claude()
++        w.expect("lower:left:quiet", "cannot be brought back", "20,000 items")
++
++
+ def us21_twenty_commands():
+     with Claude({"A/": ""}) as w:
+         folder = w.path("A")

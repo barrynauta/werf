@@ -1,5 +1,16 @@
 # Build log
 
+## Run 6h, a repository in a large folder can be put back, by hand (30 December 2026)
+
+A copy of run 6g. In a folder above 20,000 items Werf kept nothing for the commands of a session. Now it keeps the Git repository that a command works in (D47, US-21/AC24 to AC26).
+
+- The repository is the nearest one around the folder where the command starts, or where a plain `cd` at its beginning goes. It must lie in the folder of the session.
+- The whole folder is still listed, up to 150,000 items. What the repository already listed, with its earlier version, is not listed twice.
+- The folder is counted once before the first command, so that one is covered too.
+- A session that starts in such a folder says so in its own words, `low.keepsRepository`.
+
+601 unit tests, 255 app scenarios on the stage and 454 command line scenarios passed (the 3 known faults of the suite remain). In a clean virtual Mac all 55 screen scenarios of US-17, US-18 and US-21 passed, with the three new ones and the six that failed in run 6g; one of US-21 is left out by its own tag. The 85 reference pictures are the same. In a folder of 20,100 items the longest wait before a command was 0.12 seconds.
+
 ## Run 6g, a click brings a session elsewhere to the front, by hand (30 December 2026)
 
 A copy of run 6f. A click on a session in the sidebar that runs in another app still opens its folder, and now also brings that app to the front (D46, US-18/AC14 and AC15).

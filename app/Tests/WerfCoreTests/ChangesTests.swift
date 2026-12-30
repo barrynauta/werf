@@ -144,6 +144,26 @@ struct InventoryTests {
     }
 }
 
+@Suite("Where a command works (D47)")
+struct WorkFolderTests {
+    @Test("US-21/AC24: the folder that a command starts in, or first goes to")
+    func folders() {
+        func work(_ command: String, _ start: String = "/a/b") -> String {
+            var report = HookReport(.preToolUse, session: "s", folder: ItemPath(absolute: start))
+            report.command = command
+            return report.workFolder(.root).absolute
+        }
+        #expect(work("rm x") == "/a/b" && work("cd c && rm x") == "/a/b/c" && work("cd /d/e; ls") == "/d/e" && work("cd ../f/./g\nls") == "/a/f/g")
+        #expect(work("  cd c") == "/a/b/c" && work("cd \"my repo\" && ls") == "/a/b/my repo" && work("cd 'x $y'&&ls") == "/a/b/x $y")
+        // What only the shell can work out, or what is no plain `cd`.
+        for odd in ["cd $HOME && ls", "cd ~/x && ls", "cd \"$X\" && ls", "cd a* && ls", "cd - && ls", "cd a b", "cd 'open", "cd c | ls", "cd c || ls", "cdx c", "cd c & ls"] {
+            #expect(work(odd) == "/a/b", "\(odd)")
+        }
+        #expect(HookReport(.preToolUse, session: "s").workFolder(path("q")).absolute == "/q")
+        #expect(appTexts.has("low.keepsRepository"))
+    }
+}
+
 @Suite("Putting back (US-21)")
 struct PutBackTests {
     let stage = Stage(usbTrash: false)
