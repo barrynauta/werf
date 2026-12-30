@@ -1,0 +1,46 @@
+diff --git a/BUILD-LOG.md b/BUILD-LOG.md
+index 2a9e1ea..765393a 100644
+--- a/BUILD-LOG.md
++++ b/BUILD-LOG.md
+@@ -1,5 +1,20 @@
+ # Build log
+ 
++## Run 5i, tests that close each other's Quick Look, by hand (30 December 2026)
++
++A copy of run 5h. Only `Tests/stage/main.swift` changed; the app is the same as in run 5h.
++
++- **Cause.** macOS has one Quick Look window for all apps. When an app opens it, macOS tells the others (`sharedPreviewPanelWillOpen:`) and theirs close. Stages that ran next to each other closed each other's window. The app keeps this behaviour, as it is that of macOS.
++- **Repair.** A stage does not listen to that signal. This replaces a method of macOS that is not public, in the stage only; when it is missing, the stage says so in its log.
++
++| Check | Result |
++|---|---|
++| `us24_quick_from_file_to_file`, six at once, two rounds | 12 of 12 passed (before: 3 of 5 failed) |
++| The same without the repair of run 5g | fails, as it should |
++| 217 app scenarios, six parts at once | 216 passed; `us14_release` needs the release build, which was missing, and passed after it was made |
++
++Not run again: the unit tests, as no code of the app changed.
++
+ ## Run 5h, tabs that go on and can be dragged, by hand (30 December 2026)
+ 
+ A copy of run 5f with the patch of run 5g. Claude Code changed the code itself, at the owner's ask (D39, US-57, US-58, US-41/AC16). No agent of the factory wrote.
+diff --git a/Tests/stage/main.swift b/Tests/stage/main.swift
+index 5556278..e31cbaf 100644
+--- a/Tests/stage/main.swift
++++ b/Tests/stage/main.swift
+@@ -64,6 +64,16 @@ Clipboard.board = NSPasteboard(name: .init("werf-stage-\(getpid())"))
+ // SwiftUI makes its elements only when a screen reader asks for them.
+ program.accessibilitySetValue(true, forAttribute: .init(rawValue: "AXEnhancedUserInterface"))
+ StageDrag.install()
++// macOS has one Quick Look window for all apps: when another one opens it, this one closes. Several stages run at
++// the same time, and somebody may use Quick Look at this Mac, so a stage does not listen to the others.
++if let kind = NSClassFromString("QLPreviewPanelController"),
++    let method = class_getInstanceMethod(kind, NSSelectorFromString("sharedPreviewPanelWillOpen:"))
++{
++    let ignore: @convention(block) (AnyObject, AnyObject?) -> Void = { _, _ in }
++    method_setImplementation(method, imp_implementationWithBlock(ignore))
++} else {
++    FileHandle.standardError.write(Data("Quick Look of other apps can close the one of this stage\n".utf8))
++}
+ let steps = Steps()
+ Thread.detachNewThread { steps.readAll() }
+ withExtendedLifetime(director) { program.run() }
