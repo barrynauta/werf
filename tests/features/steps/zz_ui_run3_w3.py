@@ -213,9 +213,9 @@ def us17_1c(context):
     assert "--session-id" in start["argv"] and "--plugin-dir" in start["argv"], start["argv"]
     tab = claude_tabs(x)[0]
     assert real(tab["folder"]) == real(x.path(A)) and tab["front"], tab
-    title = T("low.claudeTab", folder="harbour")
-    eventually(lambda: any(title in " ".join(x.texts_of(n)) for n in ui3.tab_nodes(x).values()),
-               f"a tab named {title!r}")
+    # the tab shows the name of its session (D36)
+    eventually(lambda: any(ONE in " ".join(x.texts_of(n)) for n in ui3.tab_nodes(x).values()),
+               f"a tab named {ONE!r}")
 
 
 @app_step("Claude Code is installed, and Werf had no Claude tab")
@@ -357,23 +357,39 @@ def us17_7b(context):
     open_again(context)
 
 
-@app_step("the tab is there, stopped, with a button to continue")
-def us17_7c(context):
+def goes_on(context, sid):
+    """The one Claude tab runs again in folder A, with this conversation, and nobody pressed a button (D39)."""
     x = context.ui
-    eventually(lambda: [t for t in claude_tabs(x) if real(t["folder"]) == real(x.path(A))],
-               "the Claude tab of folder A", 8)
+    argv = context.si.wait_start(2)[-1]["argv"]
+    assert "--resume" in argv and argv[argv.index("--resume") + 1] == sid, f"wanted --resume {sid}: {argv}"
+    ui3.wait_session(x, ONE, 10, state="turn")
+    tabs = claude_tabs(x)
+    assert len(tabs) == 1 and real(tabs[0]["folder"]) == real(x.path(A)), tabs
+    x.gone(ident="lower:left:continue")
+    time.sleep(2)
+    assert len(context.si.starts()) == 2, "it started more than once"
+
+
+@app_step("the tab is there, and the same conversation goes on in it")
+def us17_7c(context):
+    goes_on(context, context.sess.id)
+
+
+@app_step("a stopped Claude tab with a button to continue, for its session had ended before Werf was quit (US-57)")
+def us17_8a(context):
+    # only a session that had ended before the quit stays stopped (D39, US-57/AC3)
+    set_up_tab(context)
+    x = context.ui
+    context.sess.close()
+    continue_button(x)
+    x.key("cmd+q")
+    x.ended()
+    open_again(context)
     button = continue_button(x)
     assert any(T("low.continue") in n for n in x.texts_of(button)), x.texts_of(button)
-    x.says(T("low.stopped"))
+    x.says(T("low.ended"))
     time.sleep(2)
-    assert len(context.si.starts()) == 1, "a session started by itself"
-
-
-@app_step("a stopped Claude tab with a button to continue")
-def us17_8a(context):
-    stopped_tab(context)
-    open_again(context)
-    continue_button(context.ui)
+    assert len(context.si.starts()) == 1, "a session that had ended started by itself"
 
 
 @app_step("the user presses the button")
@@ -454,17 +470,9 @@ def us17_11a(context):
     x.ended()
 
 
-@app_step("the user opens Werf and presses the button to continue")
-def us17_11b(context):
-    open_again(context)
-    press_continue(context)
-
-
 @app_step("the newest conversation goes on, not the one from before `/clear`")
 def us17_11c(context):
-    argv = resumed_start(context)["argv"]
-    assert "--resume" in argv and argv[argv.index("--resume") + 1] == context.new_id, \
-        f"wanted --resume {context.new_id}: {argv}"
+    goes_on(context, context.new_id)
 
 
 @app_step("a file has a line end in its name")
@@ -648,7 +656,8 @@ def ended_session(context, hours):
     wait_row_state(x, TWO, "sess.turn", 10)
     s.close()
     s.proc.wait(20)
-    wait_row_state(x, TWO, "sess.finished", 15)
+    ui3.wait_session(x, TWO, 15, state="finished")
+    x.says(T("sess.finishedCount", n=1))
     x.clock(hours * 3600)
 
 
@@ -657,10 +666,14 @@ def us18_6a(context):
     ended_session(context, 1)
 
 
-@app_step("it is there as finished")
+@app_step("it is there as finished, under the line of US-59")
 def us18_6b(context):
+    x = context.ui
     time.sleep(2)
-    wait_row_state(context.ui, TWO, "sess.finished")
+    line = x.get(ident="sidebar:sessions:finished")
+    assert not [t for _, t, _ in ui3.session_rows(x) if TWO in t], "it is not folded at first"
+    x.click(line)
+    wait_row_state(x, TWO, "sess.finished")
 
 
 @app_step("the session files cannot be read")
@@ -727,6 +740,7 @@ def us18_10b(context):
     time.sleep(2)
     assert not [t for _, t, _ in ui3.session_rows(x) if TWO in t], ui3.session_rows(x)
     assert TWO not in [s.get("name") for s in ui3.session_state(x)], ui3.session_state(x)
+    x.gone(ident="sidebar:sessions:finished")
 
 
 @app_step("a session file holds a state that Werf does not know")
