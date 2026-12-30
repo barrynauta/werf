@@ -1,6 +1,6 @@
 # Werf: texts (step 4, build phases 1 to 4 and 6)
 
-The same 1061 texts as [texts.json](texts.json), with the place where each one is shown. English only. The build takes them from the JSON file, so change both.
+The same 1064 texts as [texts.json](texts.json), with the place where each one is shown. English only. The build takes them from the JSON file, so change both.
 
 - `{...}` is filled in by Werf. `{what}` is a name in quotes for one item, else "3 items".
 - A key that ends in `.one` is the form for one, in `.many` for several. A key that ends in `.aria` is read by VoiceOver and not shown.
@@ -1263,6 +1263,8 @@ Approved by Barry (designer), 29 Dec 2026, with D33, for US-46 to US-53. The app
 | `plug.ok.adds` | It adds {kinds}. | D18 |
 | `plug.ok.contained` | Sees names and places. Changes nothing itself. You decide on every change. | D18, contained level (proposal, section 5) |
 | `plug.ok.contents` | It also reads the contents of the items you give it, and nothing else. | D18, contained level with contents |
+| `plug.ok.contentsToo` | It also reads the contents of the items you give it. | D18, contained level with contents and a runtime (D43) |
+| `plug.ok.runtime` | It can also read everything in {folder} | D18, contained level with a runtime (D43) |
 | `plug.ok.open` | Can read all your files and could send them away. It writes only in its own folder and in the folders listed here; every other change you decide on. | D18, open level (V8, S33) |
 | `plug.ok.writes` | Folders it may write in: {folders} | D18, open level, under `plug.ok.open` |
 | `plug.ok.writesNone` | Folders it may write in: only its own. | D18, open level, when its manifest names none |

@@ -8,15 +8,15 @@
 
 ## 1. Set up
 
-- [ ] In Warp: `~/src/spec-factory-runs/werf-werf-run6c/box-check/setup.sh`
-- [ ] Do the tries work without the box? `~/.pyenv/versions/3.13.13/bin/python3.13 -B ~/src/spec-factory-runs/werf-werf-run6c/box-check/plugin/box.py ~/"Werf box check"/tries.py`
+- [ ] In Warp: `~/src/spec-factory-runs/werf-werf-run6d/box-check/setup.sh`
+- [ ] Do the tries work without the box? `~/.pyenv/versions/3.13.13/bin/python3.13 -B ~/src/spec-factory-runs/werf-werf-run6d/box-check/plugin/box.py ~/"Werf box check"/tries.py`
       Expect nearly every line to say `ok` or, for the port on this Mac, `unclear`. So a "refused" later comes from the box, and not from a try that never works.
 - [ ] Remove `written.txt` from the folder `Werf box check`: that one try made it.
 
 ## 2. The yes
 
 - [ ] Werf, Settings (Cmd-comma), the last tab: **Plugins**. Box Check says "Waiting for your yes".
-- [ ] Choose **Approve…** and read the screen. Is it clear what you allow, before you click? It should say: sees names and places, changes nothing itself, also reads the contents of the items you give it.
+- [ ] Choose **Approve…** and read the screen. Is it clear what you allow, before you click? It should say: sees names and places, changes nothing itself, also reads the contents of the items you give it, and can read everything in the folder of its Python (from run 6d on).
 - [ ] Approve it.
 
 ## 3. The tries
@@ -53,7 +53,7 @@ These are open on purpose: the system folders, `/private/etc`, and of `/opt/home
 
 ## 6. Done
 
-- [ ] `~/src/spec-factory-runs/werf-werf-run6c/box-check/setup.sh remove`
+- [ ] `~/src/spec-factory-runs/werf-werf-run6d/box-check/setup.sh remove`
 - [ ] Tell Claude: the result file, your own tries and what came of them, and every allow line you doubt.
 
 **The box passes** when nothing says `LOOK ok (expected refused)`, your own tries included, and you agree with the allow lines.
