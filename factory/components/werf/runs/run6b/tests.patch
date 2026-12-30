@@ -1,0 +1,16 @@
+--- a/lib/ui4_a.py
++++ b/lib/ui4_a.py
+@@ -91,10 +91,10 @@
+ 
+ def open_area(x):
+     x.start()
+-    if not pv(x).get("area"):
++    # Since D35 (run 5d) the area itself is there only for a file that has a preview; the button says that it is on.
++    if button_on(x) == "off":
+         x.key("cmd+shift+p")
+-    eventually(lambda: pv(x).get("area"), "the preview area is open")
+-    x.get(ident="preview")
++    eventually(lambda: button_on(x) == "on", "the preview is on")
+ 
+ 
+ def button_on(x):

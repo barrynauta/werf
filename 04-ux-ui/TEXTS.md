@@ -1277,6 +1277,7 @@ Approved by Barry (designer), 29 Dec 2026, with D33, for US-46 to US-53. The app
 
 | Key | Text | Where |
 |---|---|---|
+| `plug.unread` | Werf cannot read its list of plugins: {reason}. No approval and no data of a plugin is removed. | notice, the plugins folder or `plugins.json` cannot be read (D41) |
 | `plug.changed` | {name} has changed since your yes, so it does not run. | notice |
 | `plug.changed.go` | Open Settings | notice, opens the tab Plugins |
 | `plug.suspended` | {name} is switched off after 3 faults in 10 minutes. The last one: {fault}. | notice |

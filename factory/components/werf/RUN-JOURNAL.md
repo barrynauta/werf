@@ -341,3 +341,18 @@ Run 5h stays the build to use: the app of run 5i is the same.
 **To do in run 6:** apply the patches of runs 5d, 5e, 5f, 5g, 5h, 5i and 5j, in that order.
 
 Run 5j is the build to use.
+
+## 30 Dec 2026: run 6, the plugin system
+
+- Finished at 09:13, GOOD ENOUGH: 819 of 851 criteria, 21 failed scenarios, about 114 USD in API prices. `runs/run6/report/REPORT.md` has the whole story. Not in the export, by `.gitignore` or by choice: what was built, the raw lists of the scanners and the raw test reports.
+- One failure is a fault of the build (US-50/AC18), 17 came from the engine, which did not copy `plugins/` to the test Mac, and 3 from the suite. The design review has two major findings.
+
+## 30 Dec 2026: run 6b, the repair of run 6
+
+- The two major findings are repaired by hand, with US-50/AC18 and some small points (D41). A link in a preview of a plugin is only words, and a failed read removes no yes and no data. A copy of run 6 with the patches of runs 5d to 5j; `runs/run6b/run6b.patch` holds all of it, goes on `runs/run6/build`, and has the build log. It leaves out the reference pictures: make them with `Tests/app/pictures.py --new`.
+- 594 unit tests passed. Of 249 stage scenarios 248 passed; `us41_many` measures time and is not steady on a Mac in use, on runs 5j and 6 neither. On the screen of a clean virtual Mac all 82 scenarios of US-46 to US-53 passed, among them the 17 that run 6 could not run.
+- `runs/run6b/vm.py` starts the test Mac with `plugins/` copied along; `ui_vm.py` of the engine still has to learn that. `runs/run6b/tests.patch` changes one helper of the suite for the preview area of D35.
+
+**Open:** the 15 questions of the report of run 6; the check of the contained level by a person before the first real use (S32); US-53 with the real qmd; three faults of the suite; the other screen stories in a virtual Mac; a new design review and scans.
+
+Run 6b is the build to use.

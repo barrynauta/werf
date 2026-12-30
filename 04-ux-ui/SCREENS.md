@@ -1095,6 +1095,7 @@ Enter and Esc press Cancel (P3), because the sheet widens access. A click on App
 
 | Notice | Texts | Buttons |
 |---|---|---|
+| The plugins folder or the list of approvals cannot be read (WRF-R102) | `plug.unread` | `common.close` |
 | A plugin has changed | `plug.changed` | `plug.changed.go`, `common.close` |
 | A plugin is suspended | `plug.suspended` with a `plug.fault.*` | `plug.suspended.on` (needs a real click), `common.close` |
 | No sandbox | `plug.noSandbox` | `common.close` |

@@ -145,7 +145,7 @@ Drafted by AI on 25 Dec 2026 from the approved steps 1 and 2, approved the same 
 | [US-20](US-20.md) | Claude and my files | Claude proposes, I decide | P1 | 21 | 4 |
 | [US-21](US-21.md) | Claude and my files | See what Claude changed, and put it back | P1 | 18 | 5 |
 | [US-22](US-22.md) | Quality | The new parts are as light, private and safe as the rest | P2 | 10 | 2 |
-| 8 stories | | | | 84 | 38 |
+| 8 stories | | | | 84 | 40 |
 
 | Requirement or flow | Criteria of phase 2 |
 |---|---|
@@ -387,15 +387,15 @@ Approved by Barry (product owner), 29 Dec 2026, with D33: plugins (ARCHITECTURE.
 
 | Story | Group | Title | Priority | Main | Corner |
 |---|---|---|---|---|---|
-| [US-46](US-46.md) | Plugins | Install a plugin and say yes to it | P1 | 12 | 8 |
+| [US-46](US-46.md) | Plugins | Install a plugin and say yes to it | P1 | 12 | 9 |
 | [US-47](US-47.md) | Plugins | Switch plugins off, and stop one that goes wrong | P1 | 14 | 5 |
 | [US-48](US-48.md) | Plugins | An action of a plugin changes files only after my Enter | P1 | 15 | 5 |
-| [US-49](US-49.md) | Plugins | Columns, previews and sidebar sections from a plugin | P2 | 11 | 5 |
+| [US-49](US-49.md) | Plugins | Columns, previews and sidebar sections from a plugin | P2 | 11 | 6 |
 | [US-50](US-50.md) | Security | A contained plugin stays in its box | P1 | 10 | 8 |
 | [US-51](US-51.md) | Quality | Plugins cost nothing while I do not use them | P2 | 10 | 0 |
 | [US-52](US-52.md) | First plugins | Rename by pattern, PDFs and facts of notes | P2 | 6 | 6 |
 | [US-53](US-53.md) | First plugins | Search with qmd from the sidebar | P3 | 6 | 1 |
-| 8 stories | | | | 84 | 38 |
+| 8 stories | | | | 84 | 40 |
 
 | Requirement or flow | Criteria of phase 6 |
 |---|---|
@@ -418,15 +418,15 @@ Approved by Barry (product owner), 29 Dec 2026, with D33: plugins (ARCHITECTURE.
 | WRF-R90 | US-48 (AC4) |
 | WRF-R100 | US-47 (AC16, AC17); US-51 (AC3); US-52 (AC12) |
 | WRF-R101 | US-46 (AC15) |
-| WRF-R102 | US-46 (AC1, AC2, AC11, AC12, AC15, AC19) |
-| WRF-R103 | US-46 (AC3, AC5, AC6, AC7, AC8, AC9, AC10, AC13, AC16, AC18, AC20); US-47 (AC4) |
+| WRF-R102 | US-46 (AC1, AC2, AC11, AC12, AC15, AC19, AC21) |
+| WRF-R103 | US-46 (AC3, AC5, AC6, AC7, AC8, AC9, AC10, AC13, AC16, AC18, AC20, AC21); US-47 (AC4) |
 | WRF-R104 | US-46 (AC3, AC4, AC14, AC17, AC19); US-50 (AC1, AC2, AC3, AC4, AC5, AC6, AC8, AC9, AC10, AC11, AC12, AC14, AC15, AC16, AC17); US-52 (AC1); US-53 (AC1) |
 | WRF-R105 | US-47 (AC1, AC2, AC3, AC4, AC19); US-51 (AC4) |
 | WRF-R106 | US-48 (AC1, AC2, AC3, AC16, AC17, AC18, AC20); US-53 (AC2) |
 | WRF-R107 | US-48 (AC3, AC4, AC5, AC6, AC7, AC8, AC9, AC10, AC11, AC19); US-52 (AC2) |
 | WRF-R108 | US-48 (AC12, AC13, AC14, AC15); US-52 (AC6, AC7) |
 | WRF-R109 | US-49 (AC1, AC2, AC3, AC4, AC5, AC6, AC7, AC8); US-52 (AC9) |
-| WRF-R110 | US-49 (AC9, AC10, AC11) |
+| WRF-R110 | US-49 (AC9, AC10, AC11, AC17) |
 | WRF-R111 | US-49 (AC12, AC13, AC14, AC15, AC16); US-53 (AC2, AC3, AC6) |
 | WRF-R112 | US-46 (AC5); US-50 (AC2, AC7, AC13, AC16); US-52 (AC11) |
 | WRF-R113 | US-47 (AC5, AC6, AC7, AC8, AC9, AC10, AC11, AC12, AC13, AC14, AC18, AC19); US-49 (AC5); US-53 (AC4, AC5) |
