@@ -51,7 +51,7 @@ Feature: US-17 [macOS] Claude in a tab, where my files are
 
   @AC_US-17_AC8 @main @WRF-R88
   Scenario: US-17 AC8 (main)
-    Given a stopped Claude tab with a button to continue
+    Given a stopped Claude tab with a button to continue, for its session had ended before Werf was quit (US-57)
     When the user presses the button
     Then the same conversation goes on in that tab
 
@@ -70,7 +70,7 @@ Feature: US-17 [macOS] Claude in a tab, where my files are
   @AC_US-17_AC11 @corner @WRF-R88
   Scenario: US-17 AC11 (corner)
     Given the user started a new conversation with `/clear` in a Claude tab, and then quit Werf
-    When the user opens Werf and presses the button to continue
+    When the user opens Werf again
     Then the newest conversation goes on, not the one from before `/clear`
 
   @AC_US-17_AC12 @corner @WRF-R89 @WRF-R52

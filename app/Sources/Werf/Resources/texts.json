@@ -542,6 +542,7 @@
   "low.sees": "{session} looked at Werf at {time}",
   "low.changes": "What Changed",
   "low.noKeep": "Files that a command deletes here cannot be brought back: {why}.",
+  "low.keepsRepository": "This folder holds more than 20,000 items. What a command deletes can be brought back only inside the Git repository that it works in.",
   "low.why.home": "this is your home folder",
   "low.why.disk": "this is the top of a disk",
   "low.why.large": "the folder holds more than 20,000 items",

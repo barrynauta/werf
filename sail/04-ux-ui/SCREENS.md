@@ -639,7 +639,7 @@ VoiceOver names the panes `low.left.aria`, `low.right.aria` and `low.third.aria`
 | Another shell than zsh | works, does not follow | `low.noFollow` |
 | The active pane shows another folder than the Claude tab | nothing changes; an offer | `low.otherFolder`, `low.newSession` |
 | Claude Code not found | the tab does not open; a notice | `low.noClaudeCode` |
-| Nothing can be kept for commands | said once, when the session starts | `low.noKeep`, `low.why.home`, `low.why.disk`, `low.why.large`, `low.why.cloud`, `low.why.otherDisk`, `low.why.off` |
+| Nothing can be kept for commands | said once, when the session starts | `low.noKeep`, `low.why.home`, `low.why.disk`, `low.why.large`, `low.why.cloud`, `low.why.otherDisk`, `low.why.off`; for a folder above 20,000 items that lies in no Git repository `low.keepsRepository` (D47) |
 | A session asked what the user sees | said until the next time | `low.sees` |
 | The last tab is closed | the lower area goes away; Cmd-J opens it with a new terminal | |
 
@@ -816,7 +816,7 @@ In D9 and D11 Enter and Esc press Cancel (P3). In D1 without a copy, Enter press
 | US-20 | AC24 | none | `ans.cancelled` |
 | US-21 | AC1, AC2, AC6, AC9, AC12, AC13, AC14, AC17, AC19, AC21, AC22 | SC13 | list and lines |
 | US-21 | AC3, AC4, AC5, AC15 | SC13, SC5 | Put Back, then ghost files |
-| US-21 | AC7, AC16 | SC11 | `low.noKeep` |
+| US-21 | AC7, AC16, AC26 | SC11 | `low.noKeep`, `low.keepsRepository` |
 | US-21 | AC8 | SC13 | both versions |
 | US-21 | AC10 | SC13, SC5 | `chg.cannot` |
 | US-21 | AC11 | SC2 | Undo |

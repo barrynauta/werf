@@ -45,7 +45,7 @@ Feature: US-18 [macOS] See where my Claude sessions stand
   Scenario: US-18 AC6 (main)
     Given a session ended 1 hour ago
     When the user looks at the list
-    Then it is there as finished
+    Then it is there as finished, under the line of US-59
 
   @ui @negative
   @AC_US-18_AC7 @main @WRF-R85 @FLOW.17

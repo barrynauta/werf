@@ -44,7 +44,7 @@ The files in these pictures are made up.
 - **Safe changes**: copying, moving, renaming and the Trash can be undone, and Werf picks up unfinished work after a crash.
 - **Previews** of pictures, PDF, Markdown, code, web pages and mail. A preview never loads anything from the internet.
 - **A terminal** below the panes, in the folder you are in.
-- **Claude Code next to your files**: a session can look at what you see and propose a plan. Only you can make it real. What a session changed itself can be put back.
+- **Claude Code next to your files**: a session can look at what you see and propose a plan. Only you can make it real. What a session changed itself can be put back. For that Werf keeps the version from before a change for up to 7 days, **also of files with secrets such as `.env`**. These copies stay on your Mac, in `~/Library/Application Support/Werf/versions`, which only your account can open.
 - **Two folders** compared, and made the same after you have seen the plan.
 - **Zip files** open like folders. **Git** states stand in a column; Werf only reads them.
 - **Finder tags**, groups, cloud files, and marks for what changed since your last visit.

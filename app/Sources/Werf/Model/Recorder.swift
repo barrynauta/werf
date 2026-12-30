@@ -51,14 +51,19 @@ nonisolated final class Recorder: @unchecked Sendable {
         var inventory: Inventory?
         /// What a tool of Claude changed in the meantime; that is listed as its own change.
         var edited: Set<ItemPath> = []
+        /// The large folder that this repository lies in; that one is only listed at the same time.
+        let around: ItemPath?
+        /// What was listed for a repository in this folder, so that it is not listed twice.
+        var listed: Set<ItemPath> = []
         var isReady = false
         let ready = DispatchGroup()
 
-        init(_ id: String, _ folder: ItemPath, _ context: Context, isCopy: Bool) {
+        init(_ id: String, _ folder: ItemPath, _ context: Context, isCopy: Bool, around: ItemPath? = nil) {
             self.id = id
             self.folder = folder
             contexts = [context]
             self.isCopy = isCopy
+            self.around = around
         }
     }
 
@@ -78,6 +83,8 @@ nonisolated final class Recorder: @unchecked Sendable {
     private var watches: [Watch] = []
     /// Folders with more items than Werf copies.
     private var large: Set<ItemPath> = []
+    /// Folders that Werf has counted once.
+    private var counted: Set<ItemPath> = []
     /// Folders with more than Werf can look at in the time that a command may wait.
     private var huge: Set<ItemPath> = []
 
@@ -191,9 +198,7 @@ nonisolated final class Recorder: @unchecked Sendable {
     func end(process key: ProcessKey) {
         queue.async { [self] in
             for (id, edit) in edits where edit.context.key == key { settle(id, edit, didFail: false) }
-            for watch in watches where watch.contexts.contains(where: { $0.key == key }) {
-                watch.contexts.count == 1 ? finish(watch) : ()
-            }
+            finish(watches.filter { $0.contexts.count == 1 && $0.contexts[0].key == key })
         }
     }
 
@@ -236,7 +241,25 @@ nonisolated final class Recorder: @unchecked Sendable {
     /// Why the effects of a command in this folder can only be listed, or nothing.
     func whyNoKeep(_ folder: ItemPath) -> NoKeep? {
         if let known = knownReason(folder) { return known }
-        return Inventory.read(files.real(folder), most: NoKeep.mostItems) == nil ? .large : nil
+        let real = files.real(folder)
+        guard Inventory.read(real, most: NoKeep.mostItems) == nil else { return nil }
+        queue.async { [self] in _ = large.insert(real) }
+        return .large
+    }
+
+    /// Whether the folder is a Git repository or lies in one.
+    func isInRepository(_ folder: ItemPath) -> Bool { Self.repository(of: files.real(folder), in: .root) != nil }
+
+    /// The nearest Git repository around a place, not further up than `top`. A worktree has a file `.git`.
+    private static func repository(of place: ItemPath, in top: ItemPath) -> ItemPath? {
+        var place = place
+        while place.isSameOrInside(top) {
+            var info = stat()
+            if lstat(place.appending(".git").absolute, &info) == 0 { return place }
+            if place.isRoot { return nil }
+            place = place.parent
+        }
+        return nil
     }
 
     private func knownReason(_ folder: ItemPath) -> NoKeep? {
@@ -255,27 +278,48 @@ nonisolated final class Recorder: @unchecked Sendable {
         // The comparison after the last command comes first, for it is ahead in the queue.
         let (order, shared) = queue.sync { () -> (CopyOrder?, DispatchGroup?) in
             let real = files.real(given)
-            if let watch = watches.first(where: { $0.folder == real }) {
+            func isShared(_ folder: ItemPath) -> Watch? {
+                guard let watch = watches.first(where: { $0.folder == folder }) else { return nil }
                 watch.uses.insert(use)
                 if !watch.contexts.contains(context) { watch.contexts.append(context) }
-                return (nil, watch.isReady ? nil : watch.ready)
+                return watch
             }
+            func copy(_ folder: ItemPath, around: ItemPath? = nil) -> CopyOrder {
+                let watch = Watch(UUID().uuidString.lowercased(), folder, context, isCopy: true, around: around)
+                watch.uses = [use]
+                watch.ready.enter()
+                watches.append(watch)
+                return CopyOrder(id: watch.id, source: folder, isFolder: true, target: self.folder.place(watch.id), most: now.limits.size)
+            }
+            /// Of a folder that is too large, the repository that the command works in can still be copied (D47).
+            func repository() -> (CopyOrder?, DispatchGroup?) {
+                guard let found = Self.repository(of: files.real(report.workFolder(given)), in: real), found != real,
+                    !large.contains(found), knownReason(found) == nil
+                else { return (nil, nil) }
+                if let watch = isShared(found) { return (nil, watch.isReady ? nil : watch.ready) }
+                return (copy(found, around: real), nil)
+            }
+            let known = knownReason(real)
+            // Counted here once, for else the first command would find out only when it is too late for a copy.
+            if known == nil, !large.contains(real), counted.insert(real).inserted, Inventory.read(real, most: NoKeep.mostItems) == nil {
+                large.insert(real)
+            }
+            let why = known ?? (large.contains(real) ? .large : nil)
+            if let watch = isShared(real) {
+                return why == .large && !watch.isCopy ? repository() : (nil, watch.isReady ? nil : watch.ready)
+            }
+            guard why != nil else { return (copy(real), nil) }
             let id = UUID().uuidString.lowercased()
-            let why = large.contains(real) ? .large : knownReason(real)
-            let watch = Watch(id, real, context, isCopy: why == nil)
+            let watch = Watch(id, real, context, isCopy: false)
             watch.uses = [use]
-            guard why == nil else {
-                watch.isReady = true
-                // Of the home folder and of a whole disk macOS would ask, for Werf itself reads them here.
-                if now.isAsking, why == .home || why == .disk { return (nil, nil) }
-                guard let inventory = look(at: real) else { return (nil, nil) }
+            watch.isReady = true
+            // Of the home folder and of a whole disk macOS would ask, for Werf itself reads them here.
+            if now.isAsking, why == .home || why == .disk { return (nil, nil) }
+            if let inventory = look(at: real) {
                 watch.inventory = inventory
                 watches.append(watch)
-                return (nil, nil)
             }
-            watch.ready.enter()
-            watches.append(watch)
-            return (CopyOrder(id: id, source: real, isFolder: true, target: folder.place(id), most: now.limits.size), nil)
+            return why == .large ? repository() : (nil, nil)
         }
         // Another command makes the copy that this one needs too.
         _ = shared?.wait(timeout: .now() + 1.4)
@@ -292,18 +336,47 @@ nonisolated final class Recorder: @unchecked Sendable {
 
     private func endCommand(_ use: String?, _ context: Context) {
         let mine = watches.filter { $0.contexts.contains { $0.key == context.key } }
-        guard let watch = mine.first(where: { use.map($0.uses.contains) == true }) ?? mine.first else { return }
-        if let use { watch.uses.remove(use) } else { watch.uses = [] }
-        if watch.uses.isEmpty { finish(watch) }
+        let own = mine.filter { use.map($0.uses.contains) == true }
+        for watch in own.isEmpty ? mine : own {
+            if let use { watch.uses.remove(use) } else { watch.uses = [] }
+        }
+        finish(mine.filter(\.uses.isEmpty))
     }
 
-    private func finish(_ watch: Watch) {
-        watches.removeAll { $0 === watch }
+    /// What was found in a folder that is watched.
+    private typealias Found = (before: Inventory, after: Inventory, differences: [Inventory.Difference])
+
+    private func look(_ watch: Watch) -> Found? {
+        guard let before = watch.inventory, let after = Inventory.read(watch.folder, most: 400_000) else { return nil }
+        return (before, after, before.differences(to: after))
+    }
+
+    /// The repositories come first: what is listed for one of them, with its earlier version, is not listed
+    /// again for the folder around it.
+    private func finish(_ done: [Watch]) {
+        watches.removeAll { watch in done.contains { $0 === watch } }
+        let around = done.filter { $0.around == nil }.map { ($0, look($0)) }
+        for watch in done where watch.around != nil {
+            let outer = around.first { $0.0.folder == watch.around }
+            // What came in from outside the repository is a move, which only the folder around it can see.
+            for case .moved(let from, let to) in outer?.1?.differences ?? [] {
+                let (from, to) = (watch.around!.below(from), watch.around!.below(to))
+                if to.isInside(watch.folder), !from.isInside(watch.folder) { watch.edited.insert(to) }
+            }
+            let listed = finish(watch, look(watch))
+            (outer?.0 ?? watches.first { $0.folder == watch.around })?.listed.formUnion(listed)
+        }
+        for (watch, found) in around { finish(watch, found) }
+    }
+
+    /// Answers the places that it listed.
+    @discardableResult
+    private func finish(_ watch: Watch, _ found: Found?) -> Set<ItemPath> {
         defer { if watch.isCopy { remove(watch.id) } }
-        guard let before = watch.inventory, let after = Inventory.read(watch.folder, most: 400_000) else { return }
+        guard let (before, after, differences) = found else { return [] }
         let rules = now
         var new: [Change] = []
-        for difference in before.differences(to: after) {
+        for difference in differences {
             guard let change = change(difference, watch, before, after, rules) else { continue }
             for context in watch.contexts {
                 var own = change
@@ -312,23 +385,28 @@ nonisolated final class Recorder: @unchecked Sendable {
                 new.append(own)
             }
         }
-        guard !new.isEmpty else { return }
+        guard !new.isEmpty else { return [] }
         change { $0.add(new, limits: rules.limits) }
+        return Set(new.flatMap { [$0.path, $0.old].compactMap(\.self) })
     }
 
     private func change(
         _ difference: Inventory.Difference, _ watch: Watch, _ before: Inventory, _ after: Inventory, _ rules: Rules
     ) -> Change? {
-        func place(_ text: String) -> ItemPath { ItemPath(absolute: watch.folder.absolute + "/" + text) ?? watch.folder }
-        let (kind, text, old): (Change.Kind, String, String?) =
+        let place = watch.folder.below
+        var (kind, text, old): (Change.Kind, String, String?) =
             switch difference {
             case .changed(let path): (.changed, path, nil)
             case .made(let path): (.made, path, nil)
             case .deleted(let path): (.deleted, path, nil)
             case .moved(let from, let to): ((from as NSString).deletingLastPathComponent == (to as NSString).deletingLastPathComponent ? .renamed : .moved, to, from)
             }
+        // One half of a move is already listed for a repository; the other half is listed here.
+        if let from = old, watch.listed.contains(place(from)) != watch.listed.contains(place(text)) {
+            (kind, text, old) = watch.listed.contains(place(from)) ? (.made, text, nil) : (.deleted, from, nil)
+        }
         let path = place(text)
-        guard !watch.edited.contains(path) else { return nil }
+        guard !watch.edited.contains(path), !watch.listed.contains(path) else { return nil }
         let was = kind == .made ? nil : old ?? text
         let mark = was.flatMap { before.items[$0] } ?? after.items[text]
         var version: Version?
@@ -385,4 +463,9 @@ nonisolated final class Recorder: @unchecked Sendable {
         }
         cleaning.sync {}
     }
+}
+
+nonisolated extension ItemPath {
+    /// The place of an item of an inventory of this folder.
+    fileprivate func below(_ text: String) -> ItemPath { ItemPath(absolute: absolute + "/" + text) ?? self }
 }

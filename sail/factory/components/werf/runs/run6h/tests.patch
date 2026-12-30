@@ -1,0 +1,334 @@
+diff --git a/features/specified/US-17.feature b/features/specified/US-17.feature
+index 095ed33..3b255e8 100644
+--- a/features/specified/US-17.feature
++++ b/features/specified/US-17.feature
+@@ -54,12 +54,12 @@ Feature: US-17 [macOS] Claude in a tab, where my files are
+   Scenario: US-17 AC7 (main)
+     Given a Claude tab was open when Werf was quit
+     When the user opens Werf again
+-    Then the tab is there, stopped, with a button to continue
++    Then the tab is there, and the same conversation goes on in it
+ 
+   @ui
+   @AC_US-17_AC8 @main @WRF-R88
+   Scenario: US-17 AC8 (main)
+-    Given a stopped Claude tab with a button to continue
++    Given a stopped Claude tab with a button to continue, for its session had ended before Werf was quit (US-57)
+     When the user presses the button
+     Then the same conversation goes on in that tab
+ 
+@@ -81,7 +81,7 @@ Feature: US-17 [macOS] Claude in a tab, where my files are
+   @AC_US-17_AC11 @corner @WRF-R88
+   Scenario: US-17 AC11 (corner)
+     Given the user started a new conversation with `/clear` in a Claude tab, and then quit Werf
+-    When the user opens Werf and presses the button to continue
++    When the user opens Werf again
+     Then the newest conversation goes on, not the one from before `/clear`
+ 
+   @ui @D27 @negative
+diff --git a/features/specified/US-18.feature b/features/specified/US-18.feature
+index 157f9fd..c82b393 100644
+--- a/features/specified/US-18.feature
++++ b/features/specified/US-18.feature
+@@ -45,7 +45,7 @@ Feature: US-18 [macOS] See where my Claude sessions stand
+   Scenario: US-18 AC6 (main)
+     Given a session ended 1 hour ago
+     When the user looks at the list
+-    Then it is there as finished
++    Then it is there as finished, under the line of US-59
+ 
+   @ui @negative
+   @AC_US-18_AC7 @main @WRF-R85 @FLOW.17
+diff --git a/features/specified/US-21.feature b/features/specified/US-21.feature
+index e4b935e..f32e4ff 100644
+--- a/features/specified/US-21.feature
++++ b/features/specified/US-21.feature
+@@ -167,3 +167,24 @@ Feature: US-21 [macOS] See what Claude changed, and put it back
+     Given a session in a folder of 20,000 items
+     When the session runs 20 commands one after another
+     Then Werf adds at most 1 second to 19 of them, and never more than 2 seconds
++
++  @ui
++  @AC_US-21_AC24 @main @WRF-R84
++  Scenario: US-21 AC24 (main)
++    Given a session in a folder of more than 20,000 items with 2 Git repositories in it
++    When the session goes to one of them with `cd` and deletes a file there, in one command
++    Then the file is listed once, and "Put back" brings it back with its content
++
++  @ui @negative
++  @AC_US-21_AC25 @corner @WRF-R84
++  Scenario: US-21 AC25 (corner)
++    Given a session in a folder of more than 20,000 items with 2 Git repositories in it
++    When a command of the session deletes a file outside the repository that it works in
++    Then the file is listed, and it says that there is no earlier version
++
++  @ui
++  @AC_US-21_AC26 @main @WRF-R84
++  Scenario: US-21 AC26 (main)
++    Given a folder of more than 20,000 items that is not a Git repository
++    When a session starts in it
++    Then a quiet line says that what a command deletes can be brought back only inside the Git repository that it works in
+diff --git a/features/steps/zz_ui_run3_w3.py b/features/steps/zz_ui_run3_w3.py
+index c6f28ad..8e72993 100644
+--- a/features/steps/zz_ui_run3_w3.py
++++ b/features/steps/zz_ui_run3_w3.py
+@@ -213,9 +213,9 @@ def us17_1c(context):
+     assert "--session-id" in start["argv"] and "--plugin-dir" in start["argv"], start["argv"]
+     tab = claude_tabs(x)[0]
+     assert real(tab["folder"]) == real(x.path(A)) and tab["front"], tab
+-    title = T("low.claudeTab", folder="harbour")
+-    eventually(lambda: any(title in " ".join(x.texts_of(n)) for n in ui3.tab_nodes(x).values()),
+-               f"a tab named {title!r}")
++    # the tab shows the name of its session (D36)
++    eventually(lambda: any(ONE in " ".join(x.texts_of(n)) for n in ui3.tab_nodes(x).values()),
++               f"a tab named {ONE!r}")
+ 
+ 
+ @app_step("Claude Code is installed, and Werf had no Claude tab")
+@@ -357,23 +357,39 @@ def us17_7b(context):
+     open_again(context)
+ 
+ 
+-@app_step("the tab is there, stopped, with a button to continue")
+-def us17_7c(context):
++def goes_on(context, sid):
++    """The one Claude tab runs again in folder A, with this conversation, and nobody pressed a button (D39)."""
+     x = context.ui
+-    eventually(lambda: [t for t in claude_tabs(x) if real(t["folder"]) == real(x.path(A))],
+-               "the Claude tab of folder A", 8)
+-    button = continue_button(x)
+-    assert any(T("low.continue") in n for n in x.texts_of(button)), x.texts_of(button)
+-    x.says(T("low.stopped"))
++    argv = context.si.wait_start(2)[-1]["argv"]
++    assert "--resume" in argv and argv[argv.index("--resume") + 1] == sid, f"wanted --resume {sid}: {argv}"
++    ui3.wait_session(x, ONE, 10, state="turn")
++    tabs = claude_tabs(x)
++    assert len(tabs) == 1 and real(tabs[0]["folder"]) == real(x.path(A)), tabs
++    x.gone(ident="lower:left:continue")
+     time.sleep(2)
+-    assert len(context.si.starts()) == 1, "a session started by itself"
++    assert len(context.si.starts()) == 2, "it started more than once"
+ 
+ 
+-@app_step("a stopped Claude tab with a button to continue")
++@app_step("the tab is there, and the same conversation goes on in it")
++def us17_7c(context):
++    goes_on(context, context.sess.id)
++
++
++@app_step("a stopped Claude tab with a button to continue, for its session had ended before Werf was quit (US-57)")
+ def us17_8a(context):
+-    stopped_tab(context)
++    # only a session that had ended before the quit stays stopped (D39, US-57/AC3)
++    set_up_tab(context)
++    x = context.ui
++    context.sess.close()
++    continue_button(x)
++    x.key("cmd+q")
++    x.ended()
+     open_again(context)
+-    continue_button(context.ui)
++    button = continue_button(x)
++    assert any(T("low.continue") in n for n in x.texts_of(button)), x.texts_of(button)
++    x.says(T("low.ended"))
++    time.sleep(2)
++    assert len(context.si.starts()) == 1, "a session that had ended started by itself"
+ 
+ 
+ @app_step("the user presses the button")
+@@ -454,17 +470,9 @@ def us17_11a(context):
+     x.ended()
+ 
+ 
+-@app_step("the user opens Werf and presses the button to continue")
+-def us17_11b(context):
+-    open_again(context)
+-    press_continue(context)
+-
+-
+ @app_step("the newest conversation goes on, not the one from before `/clear`")
+ def us17_11c(context):
+-    argv = resumed_start(context)["argv"]
+-    assert "--resume" in argv and argv[argv.index("--resume") + 1] == context.new_id, \
+-        f"wanted --resume {context.new_id}: {argv}"
++    goes_on(context, context.new_id)
+ 
+ 
+ @app_step("a file has a line end in its name")
+@@ -648,7 +656,8 @@ def ended_session(context, hours):
+     wait_row_state(x, TWO, "sess.turn", 10)
+     s.close()
+     s.proc.wait(20)
+-    wait_row_state(x, TWO, "sess.finished", 15)
++    ui3.wait_session(x, TWO, 15, state="finished")
++    x.says(T("sess.finishedCount", n=1))
+     x.clock(hours * 3600)
+ 
+ 
+@@ -657,10 +666,14 @@ def us18_6a(context):
+     ended_session(context, 1)
+ 
+ 
+-@app_step("it is there as finished")
++@app_step("it is there as finished, under the line of US-59")
+ def us18_6b(context):
++    x = context.ui
+     time.sleep(2)
+-    wait_row_state(context.ui, TWO, "sess.finished")
++    line = x.get(ident="sidebar:sessions:finished")
++    assert not [t for _, t, _ in ui3.session_rows(x) if TWO in t], "it is not folded at first"
++    x.click(line)
++    wait_row_state(x, TWO, "sess.finished")
+ 
+ 
+ @app_step("the session files cannot be read")
+@@ -727,6 +740,7 @@ def us18_10b(context):
+     time.sleep(2)
+     assert not [t for _, t, _ in ui3.session_rows(x) if TWO in t], ui3.session_rows(x)
+     assert TWO not in [s.get("name") for s in ui3.session_state(x)], ui3.session_state(x)
++    x.gone(ident="sidebar:sessions:finished")
+ 
+ 
+ @app_step("a session file holds a state that Werf does not know")
+diff --git a/features/steps/zz_ui_run3_w5.py b/features/steps/zz_ui_run3_w5.py
+index 1794ba2..e415bb3 100644
+--- a/features/steps/zz_ui_run3_w5.py
++++ b/features/steps/zz_ui_run3_w5.py
+@@ -786,6 +786,78 @@ def t_20(context):
+     eventually(lambda: versions(x), "Werf kept an earlier version of the changed file", 10)
+ 
+ 
++# US-21/AC24 to AC26 (run 6h, D47): of a large folder only the repository that a command works in is copied.
++def large_folder(x):
++    big = x.path("home/Documents/Big")
++    for repo in ("one", "two"):
++        file_with(big / repo / ".git/HEAD", "ref")
++        file_with(big / repo / f"{repo}.txt", f"text of {repo}")
++    file_with(big / "loose.txt", "loose")
++    for i in range(20_100):
++        if i % 300 == 0:
++            (big / f"d{i // 300:03d}").mkdir()
++        os.close(os.open(big / f"d{i // 300:03d}/i{i:05d}", os.O_CREAT | os.O_WRONLY, 0o644))
++    return big
++
++
++@app_step("a session in a folder of more than 20,000 items with 2 Git repositories in it")
++def g_21_24(context):
++    context.big = large_folder(context.ui)
++    outside_session(context, context.big)
++
++
++@app_step("the session goes to one of them with `cd` and deletes a file there, in one command")
++def w_21_24(context):
++    bash(context.s, "cd two && rm two.txt")
++    assert read(context.big / "two/two.txt") is None
++
++
++@app_step('the file is listed once, and "Put back" brings it back with its content')
++def t_21_24(context):
++    x = context.ui
++    open_changes(x)
++    row(x, "two.txt")
++    rows = [n for n in x.all(prefix="chg.row:two.txt") if n.ident.count(":") == 1]
++    assert len(rows) == 1, rows
++    put_back_item(x, "two.txt")
++    run_ghosts(x)
++    eventually(lambda: read(context.big / "two/two.txt") == "text of two", "the file is back", 8)
++
++
++@app_step("a command of the session deletes a file outside the repository that it works in")
++def w_21_25(context):
++    bash(context.s, "cd one && rm ../loose.txt")
++    assert read(context.big / "loose.txt") is None
++
++
++@app_step("the file is listed, and it says that there is no earlier version")
++def t_21_25(context):
++    x = context.ui
++    open_changes(x)
++    x.click(row(x, "loose.txt"), fx=0.2)
++    x.says(T("chg.noVersion.none"))
++    assert not x.all(ident="chg.row:loose.txt:putBack")
++
++
++@app_step("a folder of more than 20,000 items that is not a Git repository")
++def g_21_26(context):
++    context.big = large_folder(context.ui)
++    standin(context)
++
++
++@app_step("a session starts in it")
++def w_21_26(context):
++    x = context.ui
++    x.show(left=context.big)
++    ui3.new_claude(x)
++    context.s = context.si.attach()
++
++
++@app_step("a quiet line says that what a command deletes can be brought back only inside the Git repository that it works in")
++def t_21_26(context):
++    context.ui.says(T("low.keepsRepository"), 10)
++
++
+ # ---------------------------------------------------------------- accessibility, phase 2
+ @app_step('the phase 2 view "{name}" is open')
+ def a11y_phase2(context, name):
+diff --git a/features/steps/zzz_placeholders_run3.py b/features/steps/zzz_placeholders_run3.py
+index 15ab94f..f0e0e9f 100644
+--- a/features/steps/zzz_placeholders_run3.py
++++ b/features/steps/zzz_placeholders_run3.py
+@@ -177,8 +177,8 @@ STEPS = [
+     'the path is copied, a message says so, and the question is still open',
+     'a Claude tab was open when Werf was quit',
+     'the user opens Werf again',
+-    'the tab is there, stopped, with a button to continue',
+-    'a stopped Claude tab with a button to continue',
++    'the tab is there, and the same conversation goes on in it',
++    'a stopped Claude tab with a button to continue, for its session had ended before Werf was quit (US-57)',
+     'the user presses the button',
+     'the same conversation goes on in that tab',
+     'Claude is working in a tab',
+@@ -186,7 +186,6 @@ STEPS = [
+     'Claude Code is not installed',
+     'Werf says that Claude Code is not found, and everything else works',
+     'the user started a new conversation with `/clear` in a Claude tab, and then quit Werf',
+-    'the user opens Werf and presses the button to continue',
+     'the newest conversation goes on, not the one from before `/clear`',
+     'a file has a line end in its name',
+     'the user drags it onto a Claude tab',
+@@ -211,7 +210,7 @@ STEPS = [
+     'a session of the list runs in a Werf tab, and another tab is in front',
+     'its folder opens in the active pane, and its tab comes to the front',
+     'a session ended 1 hour ago',
+-    'it is there as finished',
++    'it is there as finished, under the line of US-59',
+     'the session files cannot be read',
+     'one line says that the sessions cannot be read, and the rest of Werf works',
+     'a session runs in Warp',
+@@ -403,6 +402,14 @@ STEPS = [
+     'within 1 hour the change and its earlier version are gone',
+     'a session in a folder of 20,000 items',
+     'the session runs 20 commands one after another',
++    'a session in a folder of more than 20,000 items with 2 Git repositories in it',
++    'the session goes to one of them with `cd` and deletes a file there, in one command',
++    'the file is listed once, and "Put back" brings it back with its content',
++    'a command of the session deletes a file outside the repository that it works in',
++    'the file is listed, and it says that there is no earlier version',
++    'a folder of more than 20,000 items that is not a Git repository',
++    'a session starts in it',
++    'a quiet line says that what a command deletes can be brought back only inside the Git repository that it works in',
+     'Werf adds at most 1 second to 19 of them, and never more than 2 seconds',
+     'Terminal is the external terminal',
+     'the user chooses iTerm in the settings',
+diff --git a/lib/texts.json b/lib/texts.json
+index f253839..1a546fd 100644
+--- a/lib/texts.json
++++ b/lib/texts.json
+@@ -537,6 +537,7 @@
+   "low.sees": "{session} looked at Werf at {time}",
+   "low.changes": "What Changed",
+   "low.noKeep": "Files that a command deletes here cannot be brought back: {why}.",
++  "low.keepsRepository": "This folder holds more than 20,000 items. What a command deletes can be brought back only inside the Git repository that it works in.",
+   "low.why.home": "this is your home folder",
+   "low.why.disk": "this is the top of a disk",
+   "low.why.large": "the folder holds more than 20,000 items",

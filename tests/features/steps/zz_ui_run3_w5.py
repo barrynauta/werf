@@ -786,6 +786,78 @@ def t_20(context):
     eventually(lambda: versions(x), "Werf kept an earlier version of the changed file", 10)
 
 
+# US-21/AC24 to AC26 (run 6h, D47): of a large folder only the repository that a command works in is copied.
+def large_folder(x):
+    big = x.path("home/Documents/Big")
+    for repo in ("one", "two"):
+        file_with(big / repo / ".git/HEAD", "ref")
+        file_with(big / repo / f"{repo}.txt", f"text of {repo}")
+    file_with(big / "loose.txt", "loose")
+    for i in range(20_100):
+        if i % 300 == 0:
+            (big / f"d{i // 300:03d}").mkdir()
+        os.close(os.open(big / f"d{i // 300:03d}/i{i:05d}", os.O_CREAT | os.O_WRONLY, 0o644))
+    return big
+
+
+@app_step("a session in a folder of more than 20,000 items with 2 Git repositories in it")
+def g_21_24(context):
+    context.big = large_folder(context.ui)
+    outside_session(context, context.big)
+
+
+@app_step("the session goes to one of them with `cd` and deletes a file there, in one command")
+def w_21_24(context):
+    bash(context.s, "cd two && rm two.txt")
+    assert read(context.big / "two/two.txt") is None
+
+
+@app_step('the file is listed once, and "Put back" brings it back with its content')
+def t_21_24(context):
+    x = context.ui
+    open_changes(x)
+    row(x, "two.txt")
+    rows = [n for n in x.all(prefix="chg.row:two.txt") if n.ident.count(":") == 1]
+    assert len(rows) == 1, rows
+    put_back_item(x, "two.txt")
+    run_ghosts(x)
+    eventually(lambda: read(context.big / "two/two.txt") == "text of two", "the file is back", 8)
+
+
+@app_step("a command of the session deletes a file outside the repository that it works in")
+def w_21_25(context):
+    bash(context.s, "cd one && rm ../loose.txt")
+    assert read(context.big / "loose.txt") is None
+
+
+@app_step("the file is listed, and it says that there is no earlier version")
+def t_21_25(context):
+    x = context.ui
+    open_changes(x)
+    x.click(row(x, "loose.txt"), fx=0.2)
+    x.says(T("chg.noVersion.none"))
+    assert not x.all(ident="chg.row:loose.txt:putBack")
+
+
+@app_step("a folder of more than 20,000 items that is not a Git repository")
+def g_21_26(context):
+    context.big = large_folder(context.ui)
+    standin(context)
+
+
+@app_step("a session starts in it")
+def w_21_26(context):
+    x = context.ui
+    x.show(left=context.big)
+    ui3.new_claude(x)
+    context.s = context.si.attach()
+
+
+@app_step("a quiet line says that what a command deletes can be brought back only inside the Git repository that it works in")
+def t_21_26(context):
+    context.ui.says(T("low.keepsRepository"), 10)
+
+
 # ---------------------------------------------------------------- accessibility, phase 2
 @app_step('the phase 2 view "{name}" is open')
 def a11y_phase2(context, name):

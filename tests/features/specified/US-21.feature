@@ -167,3 +167,24 @@ Feature: US-21 [macOS] See what Claude changed, and put it back
     Given a session in a folder of 20,000 items
     When the session runs 20 commands one after another
     Then Werf adds at most 1 second to 19 of them, and never more than 2 seconds
+
+  @ui
+  @AC_US-21_AC24 @main @WRF-R84
+  Scenario: US-21 AC24 (main)
+    Given a session in a folder of more than 20,000 items with 2 Git repositories in it
+    When the session goes to one of them with `cd` and deletes a file there, in one command
+    Then the file is listed once, and "Put back" brings it back with its content
+
+  @ui @negative
+  @AC_US-21_AC25 @corner @WRF-R84
+  Scenario: US-21 AC25 (corner)
+    Given a session in a folder of more than 20,000 items with 2 Git repositories in it
+    When a command of the session deletes a file outside the repository that it works in
+    Then the file is listed, and it says that there is no earlier version
+
+  @ui
+  @AC_US-21_AC26 @main @WRF-R84
+  Scenario: US-21 AC26 (main)
+    Given a folder of more than 20,000 items that is not a Git repository
+    When a session starts in it
+    Then a quiet line says that what a command deletes can be brought back only inside the Git repository that it works in

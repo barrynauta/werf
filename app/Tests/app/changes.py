@@ -253,6 +253,52 @@ def us21_werf_does_not_answer():
             w.app.send_signal(signal.SIGCONT)
 
 
+def us21_large_folder_with_repositories():
+    """AC24 to AC26: of a large folder only the repository that a command works in is copied (D47)."""
+    with Claude({"A/one/x.txt": "x", "A/one/m.txt": "m", "A/one/.git/HEAD": "h", "A/two/y.txt": "y", "A/two/.git/HEAD": "h",
+                 "A/loose.txt": "l", "A/in.txt": "i"}) as w:
+        folder = w.path("A")
+        for number in range(20_100):
+            if number % 300 == 0:
+                (folder / f"d{number // 300}").mkdir()
+            (folder / f"d{number // 300}/{number}").touch()
+        s = w.outside("A", name="boat-shed")
+        times = []
+        def run(command):
+            said = s.do("bash", command=command, seconds=20)
+            times.append((round(said["before"], 2), round(said["after"], 2)))
+        run("cd one && rm x.txt")  # the first command already
+        panel(w, "x.txt")
+        w.do('press "chg.row:x.txt:putBack"', "wait ghost.go")
+        w.key("return")
+        w.has("A/one/x.txt", "x")
+        run(f"cd {folder}/two; rm y.txt; echo z > z.txt; rm ../loose.txt")
+        panel(w, "x.txt", "y.txt", "z.txt", "loose.txt")  # each once
+        w.do('press "chg.row:y.txt:putBack"', "wait ghost.go")
+        w.key("return")
+        w.has("A/two/y.txt", "y")
+        equal([k for k in w.ids("chg.row:loose.txt") if k.endswith("putBack")], [])  # only listed
+        run("cd one && mv m.txt ../out.txt && mv ../in.txt in.txt")
+        panel(w, "x.txt", "y.txt", "z.txt", "loose.txt", "m.txt", "out.txt", "in.txt")
+        print("      before and after each command:", times)
+        assert max(max(t) for t in times) <= 2, times
+        until(lambda: not [p for p in (w.folder / "state/versions").iterdir() if (p / "one").exists() or (p / "two").exists()], "a copy stays")
+
+
+def us21_quiet_line_of_a_large_folder():
+    with Claude({"A/one/.git/HEAD": "h"}) as w:
+        for number in range(20_100):
+            if number % 300 == 0:
+                w.path(f"A/d{number // 300}").mkdir()
+            w.path(f"A/d{number // 300}/{number}").touch()
+        w.do('double "left:row:A"', "wait left:row:d0")
+        w.claude()
+        w.expect("lower:left:quiet", "only inside the Git repository")
+        w.path("A/.git").mkdir()
+        w.claude()
+        w.expect("lower:left:quiet", "cannot be brought back", "20,000 items")
+
+
 def us21_twenty_commands():
     with Claude({"A/": ""}) as w:
         folder = w.path("A")

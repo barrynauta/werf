@@ -691,6 +691,7 @@ The same 1065 texts as [texts.json](texts.json), with the place where each one i
 | `low.sees` | {session} looked at Werf at {time} | quiet line in its tab; for a session elsewhere the status line |
 | `low.changes` | What Changed | Claude tab, button |
 | `low.noKeep` | Files that a command deletes here cannot be brought back: {why}. | quiet line |
+| `low.keepsRepository` | This folder holds more than 20,000 items. What a command deletes can be brought back only inside the Git repository that it works in. | quiet line |
 | `low.why.home` | this is your home folder | {why} |
 | `low.why.disk` | this is the top of a disk | {why} |
 | `low.why.large` | the folder holds more than 20,000 items | {why} |
