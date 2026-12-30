@@ -943,6 +943,8 @@
   "mark.count": "{n} items changed since your last visit",
   "mark.now.aria": "is changing now",
   "mark.claude": "Claude is writing",
+  "mark.changed.help": "Changed since your last visit",
+  "mark.now.help": "Changing now",
   "set.compareButton": "Offer Compare when two folders look alike",
   "set.changeMarks": "Mark what changed since my last visit",
   "set.zipInWerf": "Open a zip in Werf",

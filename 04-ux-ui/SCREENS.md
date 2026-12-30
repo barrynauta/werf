@@ -619,6 +619,7 @@ While Werf counts, the size so far decides. All six have the same frame, 559 by 
 | Element | Text key | Notes |
 |---|---|---|
 | Tabs | the user's own name; else the folder name, and when a program runs, its name. Claude: the name of the session, else `low.claudeTab` | a double click types a new name (D36); right-click: `cmd.renameTab`, on a terminal also `cmd.stayHere`. Claude asks something: a yellow dot, and the tab glows slowly unless the user is in it, `low.claudeTab.asks.aria`. Claude got ready while the tab was not in view: a white dot until it is opened, `low.claudeTab.ready.aria` (D37) |
+| A tab that is dragged | none | a line of 2 points in the accent colour shows where it lands, also in the other half; the tabs of a pane do the same (D39) |
 | Plus behind the tabs | `low.new.aria` | menu: `cmd.newTerminal`, `cmd.newClaude` |
 | Pin on a terminal tab | `low.pin.aria`, `cmd.stayHere` | filled when the tab stays in its folder |
 | Right end | `low.split.aria`, `cmd.split`; with two halves `cmd.closeHalf`; in a Claude tab `low.changes` | "Close This Half" moves its tabs to the other half, so nothing stops |
@@ -992,6 +993,7 @@ The pane looks as for a folder. The last parts of the path are the zip with the 
 | Lens Git | the word behind the name, also when the column is off |
 | Changed since the last visit | a dot of 6 points before the name in the accent colour, 10 seconds, the last 2 fading |
 | Changing now | the same dot, growing and shrinking once a second; with Claude also `mark.claude` |
+| Tooltip of a row with a dot | `mark.changed.help` or `mark.now.help` on the first line, then what every row says (D39) |
 
 A colour is never the only sign. With "Reduce motion" nothing moves or fades: a mark is there or it is not.
 
