@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "werf.plugin 1: source.answer",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "maxItems": 5000,
+          "items": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string",
+                "pattern": "^/"
+              },
+              "title": {
+                "oneOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "path"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "items"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "answer": {
+          "const": "cannot"
+        },
+        "reason": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "access": {
+          "enum": [
+            "fullDisk",
+            "files"
+          ]
+        }
+      },
+      "required": [
+        "answer",
+        "reason"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # SAIL and Werf
 
-This folder shows how [Werf](../README.md) is made: the specifications, the decisions, the reviews, the trials and the build runs, with the source code of each run.
+This folder shows how [Werf](../README.md) is made: the specifications, the decisions, the reviews, the trials and the build runs. The source code is in [app/](../app/docs/README.md) and the acceptance tests are in [tests/](../tests/README.md).
 
 ## What SAIL does
 
@@ -18,8 +18,9 @@ This folder shows how [Werf](../README.md) is made: the specifications, the deci
 | 2 Architecture | [02-architecture/](02-architecture/ARCHITECTURE.md), with the decision records in [adr/](adr/) and the trials in [trial/](trial/RESULTS.md) |
 | 3 Stories and acceptance criteria | [03-stories/](03-stories/README.md) |
 | 4 UX and UI | [04-ux-ui/](04-ux-ui/SCREENS.md) |
-| 5 Code | [05-code/](05-code/HANDOVER.md): the handover to the build |
-| 6 Testing, 7 Documentation | no folders of their own; the build runs did this work, see [factory/](factory/components/werf/README.md) |
+| 5 Code | [05-code/](05-code/README.md): the handover to the build; the source code itself is in [app/](../app/docs/README.md) |
+| 6 Testing | [06-testing/](06-testing/README.md): the tests themselves are in [tests/](../tests/README.md) |
+| 7 Documentation | no folder of its own; it is in [app/docs/](../app/docs/README.md) |
 
 The status and the counts of each step are in [README-steps.md](README-steps.md).
 
@@ -36,5 +37,5 @@ Werf is built in phases. SAIL builds a phase in a numbered run (run 1 to run 6).
 | Review rounds and verified findings | [validation/](validation/) |
 | Proposals, later ideas and the security review | [docs/](docs/) |
 | The build: component, inputs and the record of every run | [factory/](factory/components/werf/README.md), [RUN-JOURNAL.md](factory/components/werf/RUN-JOURNAL.md) |
-| The source code | in the run folders, under [factory/components/werf/runs/](factory/components/werf/runs/): complete in `run6/build`, the later changes as patches |
+| The source code and the acceptance tests | [app/](../app/docs/README.md), [tests/](../tests/README.md) |
 | Notes I dictated, the logo and pictures of other apps | [inputs/](inputs/) |

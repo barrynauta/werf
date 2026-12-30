@@ -6,6 +6,8 @@ sail/factory/components/werf/runs/run*/report/security/*/*grep.json
 sail/factory/components/werf/runs/run*/report/security/*/gitleaks.json
 # Part of the app: the file that tells Claude Code about WerfLink. Many people ignore this name everywhere.
 !sail/factory/components/werf/runs/*/build/Sources/**/.mcp.json
+!app/Sources/**/.mcp.json
 # A copy of the git of Xcode, for the test Mac. Not ours to publish.
 sail/factory/components/werf/runs/*/tests/support/fixtures/git-bin/git
+tests/support/fixtures/git-bin/git
 sail/factory/components/werf/runs/*/tests/work/support/fixtures/git-bin/git
