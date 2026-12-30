@@ -1,6 +1,6 @@
 # Werf: texts (step 4, build phases 1 to 4 and 6)
 
-The same 1064 texts as [texts.json](texts.json), with the place where each one is shown. English only. The build takes them from the JSON file, so change both.
+The same 1065 texts as [texts.json](texts.json), with the place where each one is shown. English only. The build takes them from the JSON file, so change both.
 
 - `{...}` is filled in by Werf. `{what}` is a name in quotes for one item, else "3 items".
 - A key that ends in `.one` is the form for one, in `.many` for several. A key that ends in `.aria` is read by VoiceOver and not shown.
@@ -604,7 +604,7 @@ The same 1064 texts as [texts.json](texts.json), with the place where each one i
 | `cmd.newTerminal` | New Terminal Tab | Terminal |
 | `cmd.newClaude` | New Claude Tab | Terminal, right-click on a folder |
 | `cmd.split` | Split the Lower Area | Terminal |
-| `cmd.closeHalf` | Close This Half | Terminal |
+| `cmd.closeHalf` | Close This Lower Pane | Terminal |
 | `cmd.stayHere` | Stay in This Folder | Terminal, right-click on a tab |
 | `cmd.renameTab` | Rename Tab | Terminal, right-click on a tab, one bar |
 | `cmd.changes` | What Claude Changed… | Go, right-click on a session |
@@ -654,8 +654,10 @@ The same 1064 texts as [texts.json](texts.json), with the place where each one i
 
 | Key | Text | Where |
 |---|---|---|
-| `low.left.aria` | Lower area, left half | VoiceOver |
-| `low.right.aria` | Lower area, right half | VoiceOver |
+| `low.left.aria` | Lower area, first pane | VoiceOver |
+| `low.right.aria` | Lower area, second pane | VoiceOver |
+| `low.third.aria` | Lower area, third pane | VoiceOver |
+| `low.thirdEdge.aria` | Edge of the third lower pane | VoiceOver |
 | `low.edge.aria` | Top edge of the lower area | VoiceOver |
 | `low.divider.aria` | Divider of the lower area | VoiceOver |
 | `low.new.aria` | New tab | plus behind the tabs; opens a menu with the two kinds |
@@ -887,7 +889,7 @@ The same 1064 texts as [texts.json](texts.json), with the place where each one i
 
 | Key | Text | Where |
 |---|---|---|
-| `cmd.previewArea` | Show or Hide Preview Area | View, one bar |
+| `cmd.thirdPart` | Show or Hide Third Lower Pane | View, one bar |
 | `cmd.getInfo` | Get Info | File, right-click on an item and on empty space |
 | `cmd.viewIcons` | as Icons | View |
 | `cmd.viewList` | as List | View |
@@ -913,7 +915,7 @@ The same 1064 texts as [texts.json](texts.json), with the place where each one i
 
 | Key | Text | Where |
 |---|---|---|
-| `tool.preview.aria` | Preview area | toolbar |
+| `tool.third.aria` | Third lower pane | right end of the lower area (D45) |
 | `tool.view.aria` | View of the active pane | toolbar |
 | `tool.arrange.aria` | Arrange | toolbar |
 | `tool.iconSize.aria` | Size of the thumbnails | toolbar, with icons only |
@@ -923,7 +925,6 @@ The same 1064 texts as [texts.json](texts.json), with the place where each one i
 | Key | Text | Where |
 |---|---|---|
 | `look.tab` | Preview | tab in the lower area |
-| `look.edge.aria` | Edge of the preview area | preview area |
 | `look.film.aria` | Pictures in this folder | filmstrip |
 | `look.play.aria` | Play | button on a film or sound |
 | `look.pause.aria` | Pause | the same button while it plays |

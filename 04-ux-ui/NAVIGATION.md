@@ -162,18 +162,18 @@ flowchart LR
 | Action | Key | Where | From |
 |---|---|---|---|
 | Get Info | Cmd-I | pane | Finder, US-26 |
-| Preview Area | Shift-Cmd-P | window | Finder |
+| Third Lower Pane | Shift-Cmd-P | window | Finder (its preview); D45 |
 | As Icons, as List, as Columns | Cmd-1, Cmd-2, Cmd-3 | pane | Finder |
 
 **Without a key at the start:** Arrange By, Tags, Keep Offline, Remove Download, everything of a workspace. All are in the menu bar and in the one bar. A command of a workspace works on the workspace or the pinned item in hand in the sidebar; else it is grey.
 
-**Areas.** After the right pane comes the preview area, then the lower area.
+**Areas.** After the right pane come the two or three panes of the lower area, from left to right. Who walks past the right pane and a terminal on the way to the preview keeps the selection that it shows.
 
 | In | Arrows | Enter or Space | Tab |
 |---|---|---|---|
 | Icons | all four through the grid, also from group to group | as in the list | the other pane, as in the list |
 | Columns | Up and Down in a column, Left and Right between columns | as in the list | the other pane, as in the list |
-| Preview area | Left and Right through the filmstrip; Up and Down scroll | Space plays or stops a film | next control in it, then the panes |
+| Preview tab | Left and Right through the filmstrip; Up and Down scroll | Space plays or stops a film | next control in it, then the panes |
 | Info tab | Up and Down through the values | Enter copies the value, or opens "All metadata" | next control |
 | Title of a sidebar section, a workspace | Left folds, Right unfolds | folds or unfolds; on a workspace Enter opens it | back to the active pane |
 

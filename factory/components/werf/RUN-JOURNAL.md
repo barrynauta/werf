@@ -376,4 +376,14 @@ The check of the contained level by a person (S32) passed on this run, 30 Dec 20
 
 **Open:** what run 6b left open, without that check.
 
-Run 6d is the build to use.
+Run 6d is not the build to use: see run 6e.
+
+## 30 Dec 2026: run 6e, a third pane at the bottom
+
+- Built by hand at the owner's ask (D45, US-60). `runs/run6e/run6e.patch` goes on run 6d and has the build log; it leaves out the reference pictures. `runs/run6e/tests.patch` changes the black-box suite with it: US-24 has new criteria, and the names of the parts of the preview are longer.
+- 599 unit tests and 454 command line scenarios passed. On the stage 249 of 252 at once; two of the others by themselves, and `us41_many` in 3 of 5 rounds, the same as run 6d on the same busy Mac. 276 screen scenarios in clean virtual Macs passed: US-14, US-16, US-24 to US-27, US-33, US-37, US-45, US-46, US-49, US-50, US-51 and the corner files of runs 4 and 5. Eleven failed at first on old names or texts in the suite, and passed after the suite was corrected. US-25 and US-27 ran on the build from just before the last change of the keyboard walk.
+- US-60 has scenarios on the stage only (`Tests/app/third.py`), written by the builder; the black-box suite has none for it yet.
+
+**Open:** black-box scenarios for US-60, and what run 6b left open.
+
+Run 6e is the build to use.

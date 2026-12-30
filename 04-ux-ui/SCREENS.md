@@ -622,11 +622,12 @@ While Werf counts, the size so far decides. All six have the same frame, 559 by 
 | A tab that is dragged | none | a line of 2 points in the accent colour shows where it lands, also in the other half; the tabs of a pane do the same (D39) |
 | Plus behind the tabs | `low.new.aria` | menu: `cmd.newTerminal`, `cmd.newClaude` |
 | Pin on a terminal tab | `low.pin.aria`, `cmd.stayHere` | filled when the tab stays in its folder |
-| Right end | `low.split.aria`, `cmd.split`; with two halves `cmd.closeHalf`; in a Claude tab `low.changes` | "Close This Half" moves its tabs to the other half, so nothing stops |
-| Edges | `low.edge.aria`, `low.divider.aria` | drag; a double click gives the start size: a third of the height, two equal halves. Smallest: 120 high, 240 wide |
+| Right end | `low.split.aria`, `cmd.split`; with two or three panes `cmd.closeHalf`; in a Claude tab `low.changes` | "Close This Lower Pane" moves its tabs to the pane next to it, so nothing stops |
+| Third pane, at the right end of the last pane | `tool.third.aria`, `cmd.thirdPart` | filled when on; there with two or three panes. On: the tab without a program that stands behind another one there, such as Info behind Preview, comes out into the third pane; without one a new Info or Preview tab. Off: its tabs go back behind those of the second pane, and what runs in them goes on (D45) |
+| Edges | `low.edge.aria`, `low.divider.aria`, `low.thirdEdge.aria` | drag; a double click gives the start size: a third of the height, two equal halves, a quarter of the width for the third pane. Smallest: 120 high, 240 wide |
 | Quiet line, at the top of a tab | see the states | small and dim, with at most one button; a cross closes it |
 
-VoiceOver names the halves `low.left.aria` and `low.right.aria`, and a cross `low.closeTab.aria`.
+VoiceOver names the panes `low.left.aria`, `low.right.aria` and `low.third.aria`, and a cross `low.closeTab.aria`.
 
 | State | What the user sees | Text keys |
 |---|---|---|
@@ -837,7 +838,7 @@ Status: approved by Barry (designer), 26 Dec 2026, on the sketches ("I like the 
 
 | Screen | Change |
 |---|---|
-| SC1 Toolbar | after Back and Forward: the three views `tool.view.aria` as one control, then `tool.arrange.aria`; with icons in the active pane also the slider `tool.iconSize.aria`. They work on the active pane. At the right end, after "Second pane": `tool.preview.aria`. In a window below 1,000 points the slider goes first, then Arrange; both stay in the menu View |
+| SC1 Toolbar | after Back and Forward: the three views `tool.view.aria` as one control, then `tool.arrange.aria`; with icons in the active pane also the slider `tool.iconSize.aria`. They work on the active pane. In a window below 1,000 points the slider goes first, then Arrange; both stay in the menu View |
 | SC2 Pane | three views (8.3); the column `col.tags`, off at the start; tag dots behind the name, at most three; the mark `item.kept.aria`. Right-click: `cmd.getInfo` after Quick Look and also on empty space, `cmd.tags`, and on a cloud file `cmd.keepOffline` or `cmd.stopKeeping`, and `cmd.removeDownload` |
 | SC3 Sidebar | every title folds its section with a click; an arrow shows it, and turns. Folded, Claude sessions says how many wait for the user: `side.waiting`. New sections `side.workspaces`, first in the row, and `side.tags`, last and off at the start. An empty Workspaces shows only its title with a plus, `side.newWorkspace.aria` |
 | SC4 One bar | under typed text, workspaces whose name holds it stand as lines (`bar.line:<n>`) above `one.findFor`; Enter on one opens it. A click on a tag opens the bar with the results: the field holds the name of the tag, the switch stands on the whole Mac, and each row shows `one.hitName` |
@@ -849,8 +850,8 @@ Status: approved by Barry (designer), 26 Dec 2026, on the sketches ("I like the 
 ### 8.2 SC14 Preview
 
 - **Purpose:** see the selected file without opening it.
-- **Comes and goes (D35):** the button switches the preview on or off, and Werf remembers it. While it is on, the area opens for a file that has something to show, also one that is damaged, and closes for a folder, for a file without a preview, such as a .dmg or a .zip, and when nothing is selected. After a click it waits for the time of a double click, so that nothing moves between two clicks. The tab in the lower area always stays.
-- **Reached from:** the toolbar, Shift-Cmd-P; the tab `look.tab` in the lower area. Both follow the selection of the active pane.
+- **Only at the bottom (D45):** a preview in the window stands in the lower area and nowhere else. It stays in its place for every file; the panes above keep their size.
+- **Reached from:** the tab `look.tab` in the lower area, which Shift-Cmd-P opens too. It follows the selection of the active pane.
 
 | Element | Text key | Notes |
 |---|---|---|
@@ -859,12 +860,11 @@ Status: approved by Barry (designer), 26 Dec 2026, on the sketches ("I like the 
 | Filmstrip | `look.film.aria` | in a folder with mostly pictures (WRF-R59), one row, 56 points high, the selected one outlined. A click selects that file in the pane |
 | Properties of a note | the lines between the two lines `---`, dim, in a block above the page | only when the note starts with them (US-25/AC15) |
 | Switch above a page | `look.plain` | only for Markdown |
-| Edge | `look.edge.aria` | drag; double click gives 320. Between 220 and half the window; the panes keep 280 each. When the window is too narrow for all of them, the area is not drawn; its button stays on, and it comes back when there is room. In the state of 5.9 `area` is then false |
 
 | State | What the user sees | Text keys |
 |---|---|---|
-| Nothing, a folder (only in the tab) | a line; icon, name and number of items | `look.nothing`, `look.folder` |
-| No preview (only in the tab), damaged | icon, name, size, date, and a line. A file with an ending that nobody knows is first tried as text (D31) | `look.none`, `look.cannot` |
+| Nothing, a folder | a line; icon, name and number of items | `look.nothing`, `look.folder` |
+| No preview, damaged | icon, name, size, date, and a line. A file with an ending that nobody knows is first tried as text (D31) | `look.none`, `look.cannot` |
 | Web page, mail | the text, with a line | `look.asText` |
 | Code above 1 MB | plain text, with a line | `look.tooLargeForColour` |
 | Only online, small | the icon; after a second it loads | `look.isOnline`, `look.downloading` |
@@ -878,7 +878,7 @@ Status: approved by Barry (designer), 26 Dec 2026, on the sketches ("I like the 
 |---|---|
 | Icons | a grid; the name under the picture in two lines, the middle goes when it is longer. 48 to 256 points, 96 at the start; the slider keeps the item in view that was in view |
 | List | as before |
-| Columns | 200 points each, the edge between two can be dragged. The path above follows the selection. The last two are always in view, the others by scrolling. No preview column: the preview area does that |
+| Columns | 200 points each, the edge between two can be dragged. The path above follows the selection. The last two are always in view, the others by scrolling. No preview column: the Preview tab does that |
 
 Ghost files, items that leave, a drop, a rename in place and the dimmed pane look the same in every view. **Groups** (`arrange.*`): a title in small letters with the number behind it, sticky at the top while its items scroll by. Folders are the first group. The title by kind is the text of the column Kind. Kinds and tags stand in alphabetical order, sizes from large to small, dates from new to old, "No tag" last. In columns the button is grey: `arrange.notColumns`.
 
