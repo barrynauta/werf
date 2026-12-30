@@ -254,3 +254,15 @@ Run 5b is the build to use. Waiting for the owner: the 33 choices of the builder
 
 Run 5c is the build to use. Open: the low points LOW2 to LOW5 and F8, the brief wrong name in the notice of US-19 AC3, and what was open after run 5b.
 
+
+## 29 Dec 2026: run 5d, sessions of programs left out of the list
+
+- The owner saw a list full of finished sessions. Most came from Tokenotch, which starts a session every 5.5 minutes. Sessions that a program started are no longer listed (D34, US-18/AC13).
+- A copy of run 5c, changed by hand. `runs/run5d/run5d.patch` is the whole difference; apply it to `runs/run5c/build`. It holds the build log.
+- 498 unit tests passed. Of 205 stage scenarios 199 passed in the first round and 6 failed on waiting times, while run 6 was building on the same Mac; the 6 passed when repeated. No round in a test Mac.
+
+- In the same run: the preview area opens and closes with the selection (D35, US-24/AC26). 206 scenarios, all passed at the end; four older ones were changed with the criteria.
+
+**To do in run 6:** it started from run 5c, before both changes, so its build has neither. Apply the patch to the build of run 6 before it is installed. Its black-box suite still expects the old preview: an open area for a folder, for a file without a preview and for nothing.
+
+Run 5d is the build to use.
