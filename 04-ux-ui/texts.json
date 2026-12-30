@@ -533,6 +533,7 @@
   "low.ended": "This session has ended.",
   "low.cannotContinue": "This conversation cannot be continued: Claude Code no longer has it.",
   "low.claudeTab.asks.aria": "Claude: {folder}, asks you",
+  "low.claudeTab.ready.aria": "Claude: {folder}, your turn",
   "cmd.continue": "Continue Claude",
   "cmd.newSessionHere": "New Claude Session in This Folder",
   "low.sees": "{session} looked at Werf at {time}",

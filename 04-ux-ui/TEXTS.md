@@ -681,6 +681,7 @@ The same 1051 texts as [texts.json](texts.json), with the place where each one i
 | `low.ended` | This session has ended. | quiet line in a Claude tab |
 | `low.cannotContinue` | This conversation cannot be continued: Claude Code no longer has it. | quiet line in a Claude tab |
 | `low.claudeTab.asks.aria` | Claude: {folder}, asks you | VoiceOver, a tab with the yellow dot |
+| `low.claudeTab.ready.aria` | Claude: {folder}, your turn | VoiceOver, tab |
 | `cmd.continue` | Continue Claude | Terminal |
 | `cmd.newSessionHere` | New Claude Session in This Folder | Terminal |
 | `low.sees` | {session} looked at Werf at {time} | quiet line in its tab; for a session elsewhere the status line |

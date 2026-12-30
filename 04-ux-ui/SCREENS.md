@@ -618,7 +618,7 @@ While Werf counts, the size so far decides. All six have the same frame, 559 by 
 
 | Element | Text key | Notes |
 |---|---|---|
-| Tabs | the user's own name; else the folder name, and when a program runs, its name. Claude: the name of the session, else `low.claudeTab` | a double click types a new name (D36); right-click: `cmd.renameTab`, on a terminal also `cmd.stayHere`. A yellow dot when Claude asks something there, for VoiceOver `low.claudeTab.asks.aria` |
+| Tabs | the user's own name; else the folder name, and when a program runs, its name. Claude: the name of the session, else `low.claudeTab` | a double click types a new name (D36); right-click: `cmd.renameTab`, on a terminal also `cmd.stayHere`. Claude asks something: a yellow dot, and the tab glows slowly unless the user is in it, `low.claudeTab.asks.aria`. Claude got ready while the tab was not in view: a white dot until it is opened, `low.claudeTab.ready.aria` (D37) |
 | Plus behind the tabs | `low.new.aria` | menu: `cmd.newTerminal`, `cmd.newClaude` |
 | Pin on a terminal tab | `low.pin.aria`, `cmd.stayHere` | filled when the tab stays in its folder |
 | Right end | `low.split.aria`, `cmd.split`; with two halves `cmd.closeHalf`; in a Claude tab `low.changes` | "Close This Half" moves its tabs to the other half, so nothing stops |

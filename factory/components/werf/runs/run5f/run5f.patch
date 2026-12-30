@@ -1,0 +1,404 @@
+diff --git a/BUILD-LOG.md b/BUILD-LOG.md
+index 0894cae..5e13988 100644
+--- a/BUILD-LOG.md
++++ b/BUILD-LOG.md
+@@ -1,5 +1,23 @@
+ # Build log
+ 
++## Run 5f, the tab that needs the user, by hand (30 December 2026)
++
++A copy of run 5e. Claude Code changed the code itself, at the owner's ask (D37, US-56). No agent of the factory wrote.
++
++- **A question glows.** While Claude asks something, a yellow light over the tab comes and goes in 2.4 seconds. In the tab where the user is, only the dot stays; when another application comes in front, the light is back. With "Reduce motion" it stands still.
++- **Ready out of view.** A white dot on a tab whose session went from working or asking to waiting while the tab was not in view. It goes when the tab is opened, and is not kept after a restart.
++- **No timer.** Core Animation moves the light. Measured on the stage over 20 seconds: 0.10% CPU without and 0.15% with a light. The windows of the stage are not visible, so the work of macOS itself is not in it.
++
++| Check | Result |
++|---|---|
++| `swift test` | 501 tests passed, 1 of them new |
++| 212 app scenarios on the stage, 2 of them new, six parts at once | 211 passed; `us24_nothing_connects` failed |
++| That scenario in turn on the older runs | failed on run 5c 3 of 6, 5d 3 of 5, 5e 4 of 5, 5f 4 of 5 |
++
++**An older fault, open.** `us24_nothing_connects` fails about half the time since run 5c or before, also on a quiet Mac: Quick Look does not open or close with the space bar, seen with a .docx. So the words "unstable on a busy Mac" under run 5e are not right. Not looked into yet.
++
++Not done: the light with another application really in front, the black-box screen suite in a test Mac, and the engine's design review and scans.
++
+ ## Run 5e, names of tabs, files and images can be pasted, by hand (29 December 2026)
+ 
+ A copy of run 5d. Claude Code changed the code itself, at the owner's ask (D36, US-54, US-55). No agent of the factory wrote.
+diff --git a/Sources/Werf/Model/AppModel.swift b/Sources/Werf/Model/AppModel.swift
+index 5ef85f3..7ff2047 100644
+--- a/Sources/Werf/Model/AppModel.swift
++++ b/Sources/Werf/Model/AppModel.swift
+@@ -346,6 +346,8 @@ final class AppModel {
+ 
+     /// The window is saved a moment after its last change, for a drag changes it many times.
+     func windowChanged() {
++        // Every change of the tab in front comes by here.
++        for tab in lower.tabs where tab.isUnseen && isInView(tab) { tab.isUnseen = false }
+         saving?.cancel()
+         saving = Task { [weak self] in
+             do { try await Task.sleep(for: .milliseconds(300)) } catch { return }
+diff --git a/Sources/Werf/Model/Claude.swift b/Sources/Werf/Model/Claude.swift
+index 655c3e2..5715f51 100644
+--- a/Sources/Werf/Model/Claude.swift
++++ b/Sources/Werf/Model/Claude.swift
+@@ -180,6 +180,10 @@ extension AppModel {
+         for tab in lower.tabs {
+             guard let session = session(in: tab) else { continue }
+             tab.hadSession = true
++            if session.state == .turn, let before = old.sessions[session.key]?.state, before == .working || before == .asks, !isInView(tab) {
++                tab.isUnseen = true
++            }
++            if session.state == .working, tab.isUnseen { tab.isUnseen = false }
+             if tab.kind == .claude, let name = session.name.flatMap(LowerTab.cleaned), tab.sessionName != name {
+                 tab.sessionName = name
+                 windowChanged()
+diff --git a/Sources/Werf/Model/Lower.swift b/Sources/Werf/Model/Lower.swift
+index d687869..8bde466 100644
+--- a/Sources/Werf/Model/Lower.swift
++++ b/Sources/Werf/Model/Lower.swift
+@@ -30,6 +30,8 @@ final class TermTab: Identifiable {
+     var name: String?
+     /// The last name that Claude Code gave the session, also while nothing runs.
+     var sessionName: String?
++    /// Claude got ready here while another tab was in view (US-56).
++    var isUnseen = false
+     /// Its name is being typed.
+     var isRenaming = false
+     var life = Life.notStarted
+@@ -104,6 +106,8 @@ final class LowerModel {
+     var area = LowerArea()
+     var halves = [LowerHalf()]
+     var activeHalf = 0
++    /// Whether the user is in Werf, and not in another application.
++    var isAppInFront = true
+     @ObservationIgnored var uses = 0
+     /// The folder of the active pane that the terminals know.
+     @ObservationIgnored var followed: ItemPath?
+@@ -362,6 +366,13 @@ extension AppModel {
+         return session(in: tab)?.state ?? .unknown
+     }
+ 
++    /// Whether the tab stands in front in the lower area.
++    func isInView(_ tab: TermTab) -> Bool { lower.area.isShown && lower.halves.contains { $0.tab === tab } }
++
++    func call(of tab: TermTab) -> TabCall? {
++        TabCall(state(of: tab), isHere: lower.isAppInFront && lowerTabInHand === tab, isUnseen: tab.isUnseen && !isInView(tab))
++    }
++
+     // MARK: The quiet line
+ 
+     /// Offers a session in the folder of the active pane, when Claude works in another one.
+diff --git a/Sources/Werf/Resources/texts.json b/Sources/Werf/Resources/texts.json
+index d22ed0d..fb8ec7b 100644
+--- a/Sources/Werf/Resources/texts.json
++++ b/Sources/Werf/Resources/texts.json
+@@ -534,6 +534,7 @@
+   "low.ended": "This session has ended.",
+   "low.cannotContinue": "This conversation cannot be continued: Claude Code no longer has it.",
+   "low.claudeTab.asks.aria": "Claude: {folder}, asks you",
++  "low.claudeTab.ready.aria": "Claude: {folder}, your turn",
+   "cmd.continue": "Continue Claude",
+   "cmd.newSessionHere": "New Claude Session in This Folder",
+   "low.sees": "{session} looked at Werf at {time}",
+diff --git a/Sources/Werf/TestDriver.swift b/Sources/Werf/TestDriver.swift
+index 968c4a3..305ef26 100644
+--- a/Sources/Werf/TestDriver.swift
++++ b/Sources/Werf/TestDriver.swift
+@@ -403,7 +403,13 @@ final class TestDriver {
+             "halves": app.lower.halves.enumerated().map { number, half in
+                 [
+                     "width": isShown ? Int(views?.widths[number] ?? 0) : 0,
+-                    "tabs": half.tabs.enumerated().map { index, tab in lowerTab(tab, isFront: index == half.front) },
++                    "tabs": half.tabs.enumerated().map { index, tab in
++                        var one = lowerTab(tab, isFront: index == half.front)
++                        one["call"] = app.call(of: tab)?.rawValue ?? NSNull()
++                        let glows = app.mainWindow?.root.lowerGlows[number] ?? []
++                        one["glowMoves"] = glows.indices.contains(index) ? glows[index] ?? NSNull() : NSNull()
++                        return one
++                    },
+                 ] as [String: Any]
+             },
+         ]
+diff --git a/Sources/Werf/Views/LowerView.swift b/Sources/Werf/Views/LowerView.swift
+index bbfbd90..ec4b4dc 100644
+--- a/Sources/Werf/Views/LowerView.swift
++++ b/Sources/Werf/Views/LowerView.swift
+@@ -45,6 +45,8 @@ final class LowerView: NSView {
+     }
+ 
+     var widths: [CGFloat] { halves.map(\.frame.width) }
++    /// What a test asks: whether the light of each tab moves.
++    var glows: [[Bool?]] { halves.map(\.glows) }
+     private static let line = 1.0
+ 
+     private func drag(to x: CGFloat) {
+@@ -135,6 +137,7 @@ final class HalfView: NSView {
+     private func id(_ part: String) -> String { "lower:\(side):\(part)" }
+     private var half: LowerHalf? { app.lower.halves.indices.contains(number) ? app.lower.halves[number] : nil }
+     private var isActive: Bool { app.area == Area(half: number) }
++    var glows: [Bool?] { tabs.map(\.glowMoves) }
+ 
+     // MARK: Contents
+ 
+@@ -155,12 +158,18 @@ final class HalfView: NSView {
+         for (index, tab) in half.tabs.enumerated() {
+             let isFront = index == half.front
+             let title = app.title(of: tab)
+-            let asks = app.state(of: tab) == .asks
++            let call = app.call(of: tab)
+             let button = tabPool.take(tab.id, in: self) { LowerTabPress() }
+             button.text = title
+-            button.name = asks ? texts["low.claudeTab.asks.aria", ["folder": app.name(of: tab.folder)]] : title
++            button.name =
++                switch call {
++                case .asks, .asksHere: texts["low.claudeTab.asks.aria", ["folder": app.name(of: tab)]]
++                case .ready: texts["low.claudeTab.ready.aria", ["folder": app.name(of: tab)]]
++                case nil: title
++                }
+             button.isFront = isFront
+-            button.asks = asks
++            button.call = call
++            button.glow(call == .asks, isStill: app.world.reducesMotion)
+             button.isTarget = tab.isDropTarget
+             button.role = .radioButton
+             button.stateText = texts[isFront ? "state.on" : "state.off"]
+@@ -379,16 +388,37 @@ final class HalfView: NSView {
+     }
+ }
+ 
+-/// The title of a tab, with a yellow dot when Claude asks something there.
++/// The title of a tab. When Claude asks something there it has a yellow dot and glows; when Claude is
++/// ready and nobody looked yet it has a white dot.
+ final class LowerTabPress: Press {
+     var text = ""
+     var isFront = false
+-    var asks = false
++    var call: TabCall?
++    private var light: Glow?
+     var isTarget = false
+     var onDouble: () -> Void = {}
+     /// How much of the tab the title may use.
+     var room: CGFloat = 0
+ 
++    /// Whether the light moves; nothing without a light.
++    var glowMoves: Bool? { light?.isMoving }
++
++    func glow(_ isOn: Bool, isStill: Bool) {
++        guard isOn else {
++            light?.removeFromSuperview()
++            light = nil
++            return
++        }
++        let light = light ?? Glow(frame: bounds)
++        if light.superview == nil {
++            light.autoresizingMask = [.width, .height]
++            addSubview(light)
++            self.light = light
++        }
++        light.isStill = isStill
++        light.dress()
++    }
++
+     /// The first click showed the tab already.
+     override func mouseUp(with event: NSEvent) {
+         super.mouseUp(with: event)
+@@ -402,12 +432,12 @@ final class LowerTabPress: Press {
+             shape.fill()
+         }
+         var box = NSRect(x: 8, y: 0, width: max(room - 10, 0), height: bounds.height)
+-        if asks {
+-            Theme.accent.setFill()
++        if let call {
++            (call == .ready ? Theme.text : Theme.accent).setFill()
+             NSBezierPath(ovalIn: NSRect(x: box.maxX - 8, y: bounds.midY - 4, width: 8, height: 8)).fill()
+             box.size.width -= 12
+         }
+-        Ink(font: isFront ? Theme.bodyMedium : Theme.body, color: isFront ? Theme.text : Theme.textDim).draw(text, in: box)
++        Ink(font: isFront ? Theme.bodyMedium : Theme.body, color: isFront || call != nil ? Theme.text : Theme.textDim).draw(text, in: box)
+         if isTarget {
+             Theme.accent.setStroke()
+             shape.lineWidth = Theme.Outline.focus
+@@ -417,6 +447,50 @@ final class LowerTabPress: Press {
+     }
+ }
+ 
++/// A yellow light over a tab that comes and goes. macOS moves it, so Werf itself does nothing meanwhile.
++private final class Glow: NSView {
++    var isStill = false
++    /// From dim to bright, and the same time back.
++    private static let half = 1.2
++
++    override init(frame: NSRect) {
++        super.init(frame: frame)
++        wantsLayer = true
++    }
++
++    required init?(coder: NSCoder) { nil }
++    // The click is for the tab.
++    override func hitTest(_ point: NSPoint) -> NSView? { nil }
++    override func isAccessibilityElement() -> Bool { false }
++
++    /// Also after the window was away, for then macOS has dropped the movement.
++    override func viewDidMoveToWindow() {
++        super.viewDidMoveToWindow()
++        dress()
++    }
++
++    func dress() {
++        guard let layer else { return }
++        layer.backgroundColor = Theme.accent.withAlphaComponent(0.22).cgColor
++        layer.borderColor = Theme.accent.cgColor
++        layer.borderWidth = Theme.Outline.focus
++        layer.cornerRadius = Theme.Radius.row
++        guard !isStill else { return layer.removeAnimation(forKey: "glow") }
++        guard layer.animation(forKey: "glow") == nil else { return }
++        let move = CABasicAnimation(keyPath: "opacity")
++        move.fromValue = 0.15
++        move.toValue = 1
++        move.duration = Self.half
++        move.autoreverses = true
++        move.repeatCount = .infinity
++        move.isRemovedOnCompletion = false
++        move.timingFunction = CAMediaTimingFunction(name: .easeInEaseOut)
++        layer.add(move, forKey: "glow")
++    }
++
++    var isMoving: Bool { layer?.animation(forKey: "glow") != nil }
++}
++
+ /// The name of a tab while it is typed. Return and a click somewhere else keep it, Esc does not.
+ final class TabNameField: NSTextField, NSTextFieldDelegate {
+     private(set) weak var tab: TermTab?
+diff --git a/Sources/Werf/Views/MainWindow.swift b/Sources/Werf/Views/MainWindow.swift
+index fc7d5e6..9415b8d 100644
+--- a/Sources/Werf/Views/MainWindow.swift
++++ b/Sources/Werf/Views/MainWindow.swift
+@@ -481,6 +481,7 @@ final class RootView: NSView {
+ 
+     private var lowerRoom: CGFloat = 0
+     /// The height of the lower area, and the width of each half.
++    var lowerGlows: [[Bool?]] { lower.glows }
+     var lowerSizes: (height: CGFloat, widths: [CGFloat]) { (lower.frame.height, lower.widths) }
+ 
+     private func dragLower(to y: CGFloat) {
+diff --git a/Sources/Werf/WerfApplication.swift b/Sources/Werf/WerfApplication.swift
+index 4b01535..9a90298 100644
+--- a/Sources/Werf/WerfApplication.swift
++++ b/Sources/Werf/WerfApplication.swift
+@@ -65,6 +65,9 @@ final class Director: NSObject, NSApplicationDelegate {
+     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { false }
+     func applicationSupportsSecureRestorableState(_ app: NSApplication) -> Bool { true }
+ 
++    func applicationDidBecomeActive(_ notification: Notification) { app.lower.isAppInFront = true }
++    func applicationDidResignActive(_ notification: Notification) { app.lower.isAppInFront = false }
++
+     // MARK: Keys
+ 
+     func take(_ event: NSEvent) -> Bool {
+diff --git a/Sources/WerfCore/Sessions.swift b/Sources/WerfCore/Sessions.swift
+index 1f7eff5..6f85e8c 100644
+--- a/Sources/WerfCore/Sessions.swift
++++ b/Sources/WerfCore/Sessions.swift
+@@ -16,6 +16,24 @@ public enum SessionState: String, Codable, Sendable, CaseIterable {
+     }
+ }
+ 
++/// How a tab of the lower area says that its session needs the user (US-56).
++public enum TabCall: String, Equatable, Sendable {
++    /// It asks something: the whole tab glows, slowly.
++    case asks
++    /// The question stands in the tab where the user is, so nothing moves.
++    case asksHere
++    /// It was working and is ready, and the user has not looked since.
++    case ready
++
++    public init?(_ state: SessionState?, isHere: Bool, isUnseen: Bool) {
++        switch state {
++        case .asks: self = isHere ? .asksHere : .asks
++        case .turn where isUnseen: self = .ready
++        default: return nil
++        }
++    }
++}
++
+ /// A process that cannot be mixed up with a later one that gets the same number.
+ public struct ProcessKey: Hashable, Codable, Sendable {
+     public var pid: Int32
+diff --git a/Tests/WerfCoreTests/AccessTests.swift b/Tests/WerfCoreTests/AccessTests.swift
+index 3330ed0..e3e329f 100644
+--- a/Tests/WerfCoreTests/AccessTests.swift
++++ b/Tests/WerfCoreTests/AccessTests.swift
+@@ -168,6 +168,13 @@ struct SessionBookTests {
+         #expect(later.list.isEmpty)
+     }
+ 
++    @Test("US-56: a question glows unless the user stands before it; being ready shows only until it was seen")
++    func calls() {
++        #expect(TabCall(.asks, isHere: false, isUnseen: false) == .asks && TabCall(.asks, isHere: true, isUnseen: true) == .asksHere)
++        #expect(TabCall(.turn, isHere: false, isUnseen: true) == .ready && TabCall(.turn, isHere: false, isUnseen: false) == nil)
++        for state in [SessionState.working, .finished, .unknown, nil] { #expect(TabCall(state, isHere: false, isUnseen: true) == nil) }
++    }
++
+     @Test("US-18/AC13: a session that a program started is not in the list, not counted and not kept", arguments: ["sdk-cli", "sdk-ts", "sdk-py"])
+     func startedByAProgram(_ entry: String) {
+         var book = SessionBook()
+diff --git a/Tests/app/lower.py b/Tests/app/lower.py
+index 4033ce1..a97232d 100644
+--- a/Tests/app/lower.py
++++ b/Tests/app/lower.py
+@@ -464,3 +464,53 @@ def us55_paste_in_a_terminal():
+         clip(w, files(w.path("A/a b.txt")))  # AC2
+         w.key("cmd+v")
+         until(lambda: "a b.txt'" in screen(w).replace("\n", ""), "no path")
++
++
++def calls(w):
++    return [(t["call"], t["glowMoves"]) for t in tabs(w)]
++
++
++def us56_a_tab_that_needs_me():
++    with Claude({"A/a.txt": ""}) as w:
++        s = w.claude()
++        until(lambda: tabs(w)[0]["state"] == "turn", "not its turn")
++        equal(calls(w), [(None, None)])  # a session that just started calls nobody
++        w.do('click "left:row:A"')
++        s.status("waiting", waitingFor="permission prompt")
++        until(lambda: calls(w) == [("asks", True)], f"does not glow: {calls(w)}")  # AC1
++        w.expect("lower:left:tab:1", "asks you")
++        w.do('click "lower:left:content"')
++        until(lambda: calls(w) == [("asksHere", None)], f"still glows: {calls(w)}")  # AC2
++        w.do('click "left:row:A"')
++        until(lambda: calls(w) == [("asks", True)], "does not glow again")
++        s.status("busy")
++        until(lambda: calls(w) == [(None, None)], "glows without a question")  # AC1
++        # AC3: ready behind another tab.
++        w.do('click "lower:left:content"')
++        w.key("cmd+t")
++        until(lambda: len(tabs(w)) == 2 and tabs(w)[1]["front"], "no second tab")
++        s.status("idle")
++        until(lambda: calls(w)[0] == ("ready", None), f"does not say it is ready: {calls(w)}")
++        w.expect("lower:left:tab:1", "your turn")
++        w.do('click "lower:left:tab:1"')
++        until(lambda: calls(w)[0] == (None, None), "still says it is ready")
++        w.do('click "lower:left:tab:2"')
++        time.sleep(0.5)
++        equal(calls(w)[0], (None, None))
++        # AC4
++        w.world(reduceMotion=True)
++        s.status("waiting", waitingFor="permission prompt")
++        until(lambda: calls(w)[0] == ("asks", False), f"moves, or no light: {calls(w)}")
++        # The click goes through the light.
++        w.do('click "lower:left:tab:1"')
++        until(lambda: tabs(w)[0]["front"] and calls(w)[0] == ("asksHere", None), "the tab does not open")
++
++
++def us56_ready_in_view():
++    with Claude({"A/a.txt": ""}) as w:
++        s = w.claude()
++        s.status("busy")
++        until(lambda: tabs(w)[0]["state"] == "working", "not working")
++        s.status("idle")
++        until(lambda: tabs(w)[0]["state"] == "turn", "not its turn")
++        equal(calls(w), [(None, None)])

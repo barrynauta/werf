@@ -276,3 +276,12 @@ Run 5d is the build to use.
 **To do in run 6:** apply this patch too, after the one of run 5d.
 
 Run 5e is the build to use.
+
+## 30 Dec 2026: run 5f, the tab that needs the user
+
+- A Claude tab glows slowly while Claude asks something, and has a white dot when Claude got ready out of view (D37, US-56). A copy of run 5e, changed by hand; `runs/run5f/run5f.patch` goes after `run5e.patch` and holds the build log.
+- 501 unit tests passed, and 211 of 212 stage scenarios. `us24_nothing_connects` fails about half the time, also on runs 5c, 5d and 5e: Quick Look sometimes does not open or close with the space bar. This is older than the runs by hand of 29 and 30 December, and is open. It corrects the entry of run 5e, which blamed a busy Mac.
+
+**To do in run 6:** apply the patches of runs 5d, 5e and 5f, in that order.
+
+Run 5f is the build to use.
