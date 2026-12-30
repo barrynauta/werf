@@ -1039,7 +1039,7 @@ In D16 Enter shows the plan, which changes nothing yet. In D17 Enter presses Can
 
 ## 10. Build phase 6: plugins
 
-Status: draft, 29 Dec 2026, not approved. For US-46 to US-53. No sketch yet; the screens follow the patterns of the earlier phases (PATTERNS.md), and the texts are in TEXTS.md, "Phase 6".
+Status: approved by Barry (designer), 29 Dec 2026, with D33. For US-46 to US-53. No sketch yet; the screens follow the patterns of the earlier phases (PATTERNS.md), and the texts are in TEXTS.md, "Phase 6".
 
 ### 10.1 What changes in the earlier screens
 
@@ -1095,6 +1095,7 @@ Enter and Esc press Cancel (P3), because the sheet widens access. A click on App
 
 | Notice | Texts | Buttons |
 |---|---|---|
+| The plugins folder or the list of approvals cannot be read (WRF-R102) | `plug.unread` | `common.close` |
 | A plugin has changed | `plug.changed` | `plug.changed.go`, `common.close` |
 | A plugin is suspended | `plug.suspended` with a `plug.fault.*` | `plug.suspended.on` (needs a real click), `common.close` |
 | No sandbox | `plug.noSandbox` | `common.close` |

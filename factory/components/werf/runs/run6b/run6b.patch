@@ -1,0 +1,3669 @@
+diff --git a/BUILD-LOG.md b/BUILD-LOG.md
+index 8e1da84..5748e32 100644
+--- a/BUILD-LOG.md
++++ b/BUILD-LOG.md
+@@ -1,5 +1,30 @@
+ # Build log
+ 
++## Run 6b, the repair of run 6, by hand (30 December 2026)
++
++A copy of run 6 with the changes of runs 5d to 5j put on it. Claude Code changed the code itself, at the owner's ask (D41). No agent of the factory wrote.
++
++- **5d to 5j.** The patches went on in order. Four files needed a hand: `Preview.swift` (the area also opens for what a plugin draws), `Places.swift` and twice `lower.py`.
++- **Links in a preview of a plugin** are only words (major finding 1, US-49/AC17). Pages of the user keep theirs.
++- **A failed read takes nothing** (major finding 2, US-46/AC21). The plugins folder and `plugins.json` throw when they cannot be read. An unreadable `plugins.json` was a second way to lose every yes: the next change saved a list without the others. Switching off, taking back and counting faults still work then. `UserDataFolder.load` tells "not there" from "cannot be looked at" for all data files.
++- **The notice about a protected folder** names the program by its real path (US-50/AC18).
++- **The log** has `pluginOn` and `pluginOff`, and "taken back" only after it worked. An SVG is not read past its limit. `docs/README.md` says which files of a plugin Werf looks at.
++- **Two tests that shared a limit** (`ZipDirectory.mostItems`) failed now and then next to each other. The test now gives its own limit.
++- **Reference pictures:** 51 of 83 were old since runs 5d, 5e and 5j ("No sessions", Rename Tab, the area that closes). Made anew, and the kinds of difference looked at.
++
++| Check | Result |
++|---|---|
++| The new tests on the code before the repair | four of the five unit tests and the three stage tests failed: five live links in one page, and a huge SVG stopped the program. The fifth, faults that count without the list, guards what already worked |
++| `swift test` | 594 tests passed, 5 of them new |
++| 249 app scenarios on the stage, six parts at once | 248 passed, `us41_many` was too slow; the round before the last changes passed all 249 |
++| `us41_many` by itself, its largest gap (limit 100 ms), 7 times | 26 to 129 ms; run 5j 17 to 259 ms and run 6 15 to 101 ms in the same minutes. The test is not steady on a Mac in use |
++| US-46 to US-53 on the screen of a clean virtual Mac, now with `plugins/` | all 82 scenarios passed. Three of US-49 first failed in a helper of the suite that expected the old preview area (D35); it is changed |
++| The command line half of the black-box suite | 454 passed; the 3 known faults of the suite are still there |
++| Tests of the four plugins | passed |
++| `check-release.sh`, signatures, 83 reference pictures | ok |
++
++Not done: the other screen stories in a virtual Mac, the design review and the scans of the engine, the check of the contained level by a person (S32), and US-53 with the real qmd.
++
+ ## Run 6, after the first run of the black-box suite (30 December 2026)
+ 
+ 129 scenarios failed. Two came from faults of the build. Both are fixed.
+@@ -76,6 +101,156 @@ The mutation runs were done before the last repair of the terminal. That repair
+ - The black-box suite of run 5c was not run here, for this build may not read it. Our own old tests and scenarios were.
+ - The 8 new pictures and the 9 with one tab more have no approval by the owner yet.
+ 
++## Run 5j, the finished sessions, by hand (30 December 2026)
++
++A copy of run 5i. Claude Code changed the code itself, at the owner's ask (D40, US-59). No agent of the factory wrote.
++
++- **One row for one conversation.** Werf knows a session by its process, so one that went on after a restart stood in the list twice: running and finished. Since run 5h every restart did that. A finished session now goes when its last conversation runs in another process, or ended later there. Two that run both stay, and a session of a program takes no place.
++- **Finished ones fold.** They stand under one line, "Finished (3)", folded at first. `window.json` keeps it open with `sessions.finished` in `unfolded`.
++- **Out of the list.** "Clear Finished" on that line, "Remove from List" on one finished session. Only the list changes: the conversation stays with Claude Code, and the changes stay in Werf.
++- **The text of an empty list** is "No sessions": after clearing, "No session in the last 24 hours" is not true.
++
++| Check | Result |
++|---|---|
++| `swift test`, the three targets next to each other | 511 tests passed, 4 of them new |
++| The two new tests of one row for one conversation | failed without the change |
++| 220 app scenarios on the stage, 3 of them new, six parts at once with the unit tests next to them | 218 passed; `us35_many` and `us41_many` were too slow |
++| Those two again, without the others | 3 of 3 passed, both |
++| Reference picture of the sessions | the same |
++
++Not done: selecting several rows (the owner first tries it this way), the black-box screen suite in a test Mac, and the engine's design review and scans.
++
++## Run 5i, tests that close each other's Quick Look, by hand (30 December 2026)
++
++A copy of run 5h. Only `Tests/stage/main.swift` changed; the app is the same as in run 5h.
++
++- **Cause.** macOS has one Quick Look window for all apps. When an app opens it, macOS tells the others (`sharedPreviewPanelWillOpen:`) and theirs close. Stages that ran next to each other closed each other's window. The app keeps this behaviour, as it is that of macOS.
++- **Repair.** A stage does not listen to that signal. This replaces a method of macOS that is not public, in the stage only; when it is missing, the stage says so in its log.
++
++| Check | Result |
++|---|---|
++| `us24_quick_from_file_to_file`, six at once, two rounds | 12 of 12 passed (before: 3 of 5 failed) |
++| The same without the repair of run 5g | fails, as it should |
++| 217 app scenarios, six parts at once | 216 passed; `us14_release` needs the release build, which was missing, and passed after it was made |
++
++Not run again: the unit tests, as no code of the app changed.
++
++## Run 5h, tabs that go on and can be dragged, by hand (30 December 2026)
++
++A copy of run 5f with the patch of run 5g. Claude Code changed the code itself, at the owner's ask (D39, US-57, US-58, US-41/AC16). No agent of the factory wrote.
++
++- **Sessions go on.** After a restart the Claude tab in view resumes its conversation by itself, the others when they come in view. A session that had ended before the quit waits for its button; `window.json` has `ended` for that. Resuming sends no question.
++- **Dragging tabs.** Those of the lower area within and between the halves, those of a pane within the pane.
++- **Dropbox icon.** A link to a folder that macOS guards shows a folder with an arrow, without a look at that folder.
++- **Tooltips.** After 0.4 seconds in place of 1.5, through `NSInitialToolTipDelay`, a default of macOS that Apple does not document. Measured in a small program: the tooltip manager takes it over. The row of an item with a dot says what the dot means. Views no longer remove the tracking that macOS keeps for its tooltips.
++
++| Check | Result |
++|---|---|
++| `swift test`, the three targets next to each other | 507 tests passed, 6 of them new |
++| 217 app scenarios on the stage, 4 of them new, six parts at once | 215 passed; `us57_old_tabs_go_on_when_seen` had a fault in the test itself, repaired, then 4 of 4; `us24_quick_from_file_to_file` failed |
++| That last scenario again | alone it passes on run 5g and on run 5h; with other copies of the stage next to it, it fails on both, 5 of 6 times |
++
++**Open, older than this run.** After a restart, a click in the empty area of a stopped Claude tab does not give it the keyboard, so Return does not press Continue (also on run 5f). A click on the tab does.
++
++Not done: dragging with the real pointer, the tooltips in the real window, resuming a real session (the scenarios use a stand-in), the black-box screen suite in a test Mac, and the engine's design review and scans.
++
++## Run 5g, Quick Look from file to file, by hand (30 December 2026)
++
++A copy of run 5f. Claude Code changed the code itself, at the owner's ask (D38, US-24/AC27). No agent of the factory wrote.
++
++- **Cause.** After Werf closes the window of macOS (`QLPreviewPanel`), macOS calls `endPreviewPanelControl` 30 to 170 ms later. When the next file was open by then, Werf took that end for the user closing the new window. The window also still had the old look as its source.
++- **Repair.** `LookModel.panelEnded` closes only when the window has this look as its source. Otherwise it is the late end of the look before, and the look takes the window again.
++- **Test.** `us24_quick_from_file_to_file` closes and opens at once, and asks the window of macOS which file it has (`quickLookPanel` in the state, new). It fails without the repair. It also presses the close button of the window, on the stage only.
++
++| Check | Result |
++|---|---|
++| `swift test` | 501 tests passed |
++| 213 app scenarios on the stage, 1 of them new, six parts at once | all passed, `us24_nothing_connects` too |
++| The new scenario | failed without the repair, 3 of 3 passed with it |
++
++This closes the open fault under run 5f. Not done: the black-box screen suite in a test Mac, and the engine's design review and scans.
++
++## Run 5f, the tab that needs the user, by hand (30 December 2026)
++
++A copy of run 5e. Claude Code changed the code itself, at the owner's ask (D37, US-56). No agent of the factory wrote.
++
++- **A question glows.** While Claude asks something, a yellow light over the tab comes and goes in 2.4 seconds. In the tab where the user is, only the dot stays; when another application comes in front, the light is back. With "Reduce motion" it stands still.
++- **Ready out of view.** A white dot on a tab whose session went from working or asking to waiting while the tab was not in view. It goes when the tab is opened, and is not kept after a restart.
++- **No timer.** Core Animation moves the light. Measured on the stage over 20 seconds: 0.10% CPU without and 0.15% with a light. The windows of the stage are not visible, so the work of macOS itself is not in it.
++
++| Check | Result |
++|---|---|
++| `swift test` | 501 tests passed, 1 of them new |
++| 212 app scenarios on the stage, 2 of them new, six parts at once | 211 passed; `us24_nothing_connects` failed |
++| That scenario in turn on the older runs | failed on run 5c 3 of 6, 5d 3 of 5, 5e 4 of 5, 5f 4 of 5 |
++
++**An older fault, open.** `us24_nothing_connects` fails about half the time since run 5c or before, also on a quiet Mac: Quick Look does not open or close with the space bar, seen with a .docx. So the words "unstable on a busy Mac" under run 5e are not right. Not looked into yet.
++
++Not done: the light with another application really in front, the black-box screen suite in a test Mac, and the engine's design review and scans.
++
++## Run 5f, the tab that needs the user, by hand (30 December 2026)
++
++A copy of run 5e. Claude Code changed the code itself, at the owner's ask (D37, US-56). No agent of the factory wrote.
++
++- **A question glows.** While Claude asks something, a yellow light over the tab comes and goes in 2.4 seconds. In the tab where the user is, only the dot stays; when another application comes in front, the light is back. With "Reduce motion" it stands still.
++- **Ready out of view.** A white dot on a tab whose session went from working or asking to waiting while the tab was not in view. It goes when the tab is opened, and is not kept after a restart.
++- **No timer.** Core Animation moves the light. Measured on the stage over 20 seconds: 0.10% CPU without and 0.15% with a light. The windows of the stage are not visible, so the work of macOS itself is not in it.
++
++| Check | Result |
++|---|---|
++| `swift test` | 501 tests passed, 1 of them new |
++| 212 app scenarios on the stage, 2 of them new, six parts at once | 211 passed; `us24_nothing_connects` failed |
++| That scenario in turn on the older runs | failed on run 5c 3 of 6, 5d 3 of 5, 5e 4 of 5, 5f 4 of 5 |
++
++**An older fault, open.** `us24_nothing_connects` fails about half the time since run 5c or before, also on a quiet Mac: Quick Look does not open or close with the space bar, seen with a .docx. So the words "unstable on a busy Mac" under run 5e are not right. Not looked into yet.
++
++Not done: the light with another application really in front, the black-box screen suite in a test Mac, and the engine's design review and scans.
++
++## Run 5e, names of tabs, files and images can be pasted, by hand (29 December 2026)
++
++A copy of run 5d. Claude Code changed the code itself, at the owner's ask (D36, US-54, US-55). No agent of the factory wrote.
++
++- **Names.** A Claude tab shows the name that Claude Code gave the session, in place of "Claude:" and the folder. The user can give a terminal or Claude tab a name of its own: double click, right-click, or `cmd.renameTab`. Both names stand in `window.json`. The right-click menu of a terminal tab also has "Stay in This Folder", which the texts of step 4 already promised.
++- **Pasting.** Cmd-V takes files first (as dropped paths, with the same rules), then text, then an image. For an image the tab gets Ctrl-V, the key with which Claude Code reads the clipboard itself.
++- **Changed for old habits.** Cmd-V with a copied file used to paste only its name; now it is the full path. While a program runs in a terminal the path is copied as text instead, so a second Cmd-V pastes it.
++- **Test driver.** Each tab in `state` also has `title`.
++
++| Check | Result |
++|---|---|
++| `swift test` | 500 tests passed, 2 of them new |
++| 210 app scenarios on the stage, six parts at once while run 6 was building | 208 passed, 2 failed on waiting times: `us33_every_control_has_a_name` and `us24_nothing_connects` |
++| The same 2 again, next to each other, 3 times | the first passed 3 of 3, the second 1 of 3 |
++| `us24_nothing_connects` 13 times more on run 5d and on run 5e, side by side | 13 of 13 on both, so the change is not the cause; it is unstable on a busy Mac |
++| The 4 new scenarios | passed |
++
++Not done: an image in a real session of Claude Code (the stand-in only shows that the key arrives), the black-box screen suite in a test Mac, and the engine's design review and scans.
++
++## Run 5d, sessions of programs left out of the list, by hand (29 December 2026)
++
++A copy of run 5c. Claude Code changed the code itself, at the owner's ask (D34, US-18/AC13). No agent of the factory wrote.
++
++- **The fault.** Every session file of Claude Code came in the sidebar, also when a program had started the session. Tokenotch starts one every 5.5 minutes and it ends at once, so the list filled with rows that say "finished" for a day.
++- **The repair.** `SessionFile` reads `entrypoint`. A session whose word starts with `sdk-` stays in `SessionBook` for its permission and its changes, but is not in the list, not in the count of waiting sessions and not in `sessions.json`. After its end it goes at the next look. Any other word, or none, is listed as before.
++- **Seen on this Mac:** `sdk-cli` for Tokenotch and for a factory step, `cli` for the four sessions of the owner. `sdk-ts` and `sdk-py` are the expected words for the Agent SDK; they were not seen here.
++- **Known limits.** A `claude -p` that the user types in a terminal is left out too. A session whose hook reports before its file is read can stand in the list for a moment. Rows of programs that run 5c already kept in `sessions.json` go when their 24 hours are over.
++
++| Check | Result |
++|---|---|
++| New unit test, on the code of run 5c | failed, as it should |
++| `swift test` | 498 tests passed |
++| 205 app scenarios on the stage, six parts at once while run 6 was building | 199 passed, 6 failed on waiting times |
++| The same 6 again, two at a time | all passed |
++
++### The preview comes and goes (D35, US-24/AC26)
++
++- The area is there only while the selected file has something to show. What was read decides; for a file that is only online the name decides. `PreviewModel.showsSomething` holds it, and `MainWindow.layout` draws the area when it is on, there is a place, and there is something.
++- It changes 0.1 seconds after the selection, and after a click not before the time of a double click is over. That wait was not tested with a real mouse: the stage has none.
++- A file that is only online and has no preview, such as a .dmg, no longer comes in by itself to find that out.
++- `us24_comes_and_goes` failed before the change. Four older scenarios expected an open area for nothing, a folder or an unknown file, and were changed with the criteria: `us24_area_and_button`, `us24_kinds`, `us24_edge_and_tab` and `us33_keyboard_only`. The black-box suite of run 5c has the old expectations too and was not changed.
++- 206 scenarios on the stage: 203 passed; the other three were older ones of the four above, and pass since their change. 498 unit tests passed.
++
++Not done: the black-box screen suite in a test Mac, and the engine's design review and scans.
++
+ ## Run 5c, the security repair by hand (29 December 2026)
+ 
+ A copy of run 5b. Claude Code changed the code itself, after the security review of 29 Dec 2026 (`docs/security-review-2026-12-29.md` in the Werf repository) and the stories US-44 and US-45. No agent of the factory wrote code or tests.
+diff --git a/Sources/Werf/Model/Actions.swift b/Sources/Werf/Model/Actions.swift
+index 6b618b8..02826f5 100644
+--- a/Sources/Werf/Model/Actions.swift
++++ b/Sources/Werf/Model/Actions.swift
+@@ -77,6 +77,7 @@ extension AppModel {
+         case .split: return lower.halves.count > 1 ? none : nil
+         case .closeHalf: return lower.halves.count < 2 ? none : nil
+         case .stayHere: return terminalInHand == nil ? none : nil
++        case .renameTab: return lowerTabInHand?.kind.hasProgram == true ? nil : none
+         case .continueClaude: return claudeTab.map(\.isLive) == false ? nil : none
+         case .boatMove, .boatCopy, .boatZip:
+             if boat.items.isEmpty { return Message("boat.empty") }
+@@ -288,6 +289,7 @@ extension AppModel {
+         case .split: splitLower()
+         case .closeHalf: closeHalf(lower.activeHalf)
+         case .stayHere: if let one = terminalInHand { toggleStay(one) }
++        case .renameTab: if let one = lowerTabInHand { startRenaming(one) }
+         case .continueClaude: if let one = claudeTab { continueClaude(one) }
+         case .launch: mainWindow?.showMenu(command)
+         case .boatMove: launch(.move)
+@@ -636,6 +638,8 @@ enum Clipboard {
+         return urls.compactMap { ItemPath($0) }
+     }
+ 
++    static var hasImage: Bool { board.availableType(from: [.png, .tiff]) != nil }
++
+     @discardableResult
+     static func write(_ items: [ItemPath]) -> Int {
+         let board = board
+diff --git a/Sources/Werf/Model/AppModel.swift b/Sources/Werf/Model/AppModel.swift
+index 27136ea..f6f17b7 100644
+--- a/Sources/Werf/Model/AppModel.swift
++++ b/Sources/Werf/Model/AppModel.swift
+@@ -141,7 +141,9 @@ final class AppModel {
+     // The preview, the cloud files, the tags and the workspaces.
+     @ObservationIgnored private(set) lazy var preview = PreviewModel(self, .pane)
+     let info = InfoModel()
+-    /// Whether the preview area has a place in the window now.
++    /// Whether the window is wide enough for the preview area.
++    var previewHasPlace = true
++    /// Whether the preview area is in the window now: it is on, there is a place, and there is something to show.
+     var previewIsDrawn = false
+     /// The active pane before a walk through the areas came past the other one.
+     @ObservationIgnored var walkedFrom: Side?
+@@ -330,6 +332,7 @@ final class AppModel {
+             }
+             lower.followed = tab.holder
+             isReady = true
++            continueInView()
+             follow { [weak self] in
+                 _ = self?.tab.holder
+                 Task { @MainActor in self?.activeFolderChanged() }
+@@ -354,6 +357,8 @@ final class AppModel {
+ 
+     /// The window is saved a moment after its last change, for a drag changes it many times.
+     func windowChanged() {
++        // Every change of the tab in front comes by here.
++        for tab in lower.tabs where tab.isUnseen && isInView(tab) { tab.isUnseen = false }
+         saving?.cancel()
+         saving = Task { [weak self] in
+             do { try await Task.sleep(for: .milliseconds(300)) } catch { return }
+diff --git a/Sources/Werf/Model/Claude.swift b/Sources/Werf/Model/Claude.swift
+index a312048..45a9474 100644
+--- a/Sources/Werf/Model/Claude.swift
++++ b/Sources/Werf/Model/Claude.swift
+@@ -174,12 +174,21 @@ extension AppModel {
+         let old = claude.book
+         guard book != old else { return }
+         claude.book = book
+-        for (key, session) in book.sessions where session.ended != nil && old.sessions[key]?.ended == nil && old.sessions[key] != nil {
++        // One that ended can be out of the list at once, when another process went on with it.
++        for (key, session) in old.sessions where session.ended == nil && (book.sessions[key].map { $0.ended != nil } ?? true) {
+             ended(key)
+         }
+         for tab in lower.tabs {
+             guard let session = session(in: tab) else { continue }
+             tab.hadSession = true
++            if session.state == .turn, let before = old.sessions[session.key]?.state, before == .working || before == .asks, !isInView(tab) {
++                tab.isUnseen = true
++            }
++            if session.state == .working, tab.isUnseen { tab.isUnseen = false }
++            if tab.kind == .claude, let name = session.name.flatMap(LowerTab.cleaned), tab.sessionName != name {
++                tab.sessionName = name
++                windowChanged()
++            }
+             if let new = session.conversation, tab.conversation != new {
+                 remember(new, after: session.conversations.first ?? tab.conversation)
+                 tab.conversation = new
+@@ -270,6 +279,23 @@ extension AppModel {
+             ])
+     }
+ 
++    func remove(_ session: Session) {
++        var book = claude.book
++        guard book.remove(session.key) else { return }
++        use(book)
++        sayCleared(1)
++    }
++
++    func clearFinished() {
++        var book = claude.book
++        let count = book.clearFinished()
++        guard count > 0 else { return }
++        use(book)
++        sayCleared(count)
++    }
++
++    private func sayCleared(_ count: Int) { say(texts.key("sess.cleared", count), ["n": texts.number(count)]) }
++
+     /// Items land on a row of the list.
+     func drop(_ items: [ItemPath], on session: Session) {
+         guard !items.isEmpty, session.ended == nil else { return }
+diff --git a/Sources/Werf/Model/Keyboard.swift b/Sources/Werf/Model/Keyboard.swift
+index c266eae..9d108ae 100644
+--- a/Sources/Werf/Model/Keyboard.swift
++++ b/Sources/Werf/Model/Keyboard.swift
+@@ -353,12 +353,12 @@ extension AppModel {
+         return true
+     }
+ 
+-    /// Left on a line goes to what it stands under: the workspace of a pinned item, or the title.
++    /// Left on a line goes to what it stands under: the workspace of a pinned item, the line of the finished sessions, or the title.
+     private func goToTitle() {
+         let stops = sideStops
+         guard stops.indices.contains(hand) else { return }
+-        let isPin = stops[hand].pin != nil
+-        if let above = stops[..<hand].lastIndex(where: { $0.isTitle || isPin && $0.workspace != nil && $0.pin == nil }) { hand = above }
++        let isPin = stops[hand].pin != nil, isFinished = stops[hand].session?.ended != nil
++        if let above = stops[..<hand].lastIndex(where: { $0.isTitle || isFinished && $0.isFinished || isPin && $0.workspace != nil && $0.pin == nil }) { hand = above }
+         showsHand = true
+     }
+ 
+diff --git a/Sources/Werf/Model/Lanes.swift b/Sources/Werf/Model/Lanes.swift
+index 85f696c..21b6583 100644
+--- a/Sources/Werf/Model/Lanes.swift
++++ b/Sources/Werf/Model/Lanes.swift
+@@ -48,9 +48,17 @@ extension AskedFolders {
+     /// Whether Werf may look at what a link leads to. Only the text of the link is read for that.
+     /// A link that leads to another link is judged by the first one.
+     nonisolated func mayFollow(_ link: ItemPath) -> Bool {
+-        guard isAsking else { return true }
+-        guard let text = try? FileManager.default.destinationOfSymbolicLink(atPath: link.absolute) else { return true }
++        guard isAsking, let target = Self.target(of: link) else { return true }
++        return target.path.map(mayTouch) ?? false
++    }
++
++    /// Whether a link leads straight to an asked folder, so that its icon is known without a look at the folder.
++    nonisolated func leadsToAsked(_ link: ItemPath) -> Bool { Self.target(of: link)?.path.map(isAsked) ?? false }
++
++    /// What stands in a link; nothing when it is no link. A text that is no path has none.
++    nonisolated private static func target(of link: ItemPath) -> (path: ItemPath?, text: String)? {
++        guard let text = try? FileManager.default.destinationOfSymbolicLink(atPath: link.absolute) else { return nil }
+         let whole = text.hasPrefix("/") ? text : link.parent.absolute + "/" + text
+-        return ItemPath(absolute: URL(fileURLWithPath: whole).standardized.path).map(mayTouch) ?? false
++        return (ItemPath(absolute: URL(fileURLWithPath: whole).standardized.path), text)
+     }
+ }
+diff --git a/Sources/Werf/Model/Lower.swift b/Sources/Werf/Model/Lower.swift
+index a86b073..844c01a 100644
+--- a/Sources/Werf/Model/Lower.swift
++++ b/Sources/Werf/Model/Lower.swift
+@@ -26,6 +26,14 @@ final class TermTab: Identifiable {
+     var folder: ItemPath
+     var stays: Bool
+     var conversation: String?
++    /// The user's own name for it, which goes before every other (US-54).
++    var name: String?
++    /// The last name that Claude Code gave the session, also while nothing runs.
++    var sessionName: String?
++    /// Claude got ready here while another tab was in view (US-56).
++    var isUnseen = false
++    /// Its name is being typed.
++    var isRenaming = false
+     var life = Life.notStarted
+     /// The program in front of the shell.
+     var program: String?
+@@ -41,6 +49,8 @@ final class TermTab: Identifiable {
+     /// Claude Code wrote a session file or sent a report from this process.
+     @ObservationIgnored var hadSession = false
+     @ObservationIgnored var wasContinued = false
++    /// Claude ended here before Werf did, so only the button goes on with it.
++    @ObservationIgnored var hasEnded = false
+     /// The folder of which the user closed the offer of a new session.
+     @ObservationIgnored var closedOffer: ItemPath?
+     /// Paths for the first empty prompt, and until when they wait.
+@@ -55,14 +65,18 @@ final class TermTab: Identifiable {
+         folder = tab.folder
+         stays = tab.stays
+         conversation = tab.conversation
++        name = tab.name
++        sessionName = tab.sessionName
++        hasEnded = tab.hasEnded
+     }
+ 
+-    var saved: LowerTab { LowerTab(id: id, kind: kind, folder: folder, stays: stays, conversation: conversation) }
++    var saved: LowerTab { LowerTab(id: id, kind: kind, folder: folder, stays: stays, conversation: conversation, name: name, sessionName: sessionName, hasEnded: hasEnded) }
+     var isLive: Bool { life == .running }
+ 
+     /// The line that is shown now.
+     var line: QuietLine? {
+         switch life {
++        case .notStarted where kind == .claude && hasEnded: QuietLine(kind: .ended, message: Message("low.ended"), button: Message("low.continue"))
+         case .notStarted where kind == .claude: QuietLine(kind: .stopped, message: Message("low.stopped"), button: Message("low.continue"))
+         case .ended where kind == .claude: QuietLine(kind: .ended, message: Message("low.ended"), button: Message("low.continue"))
+         case .cannotContinue:
+@@ -96,6 +110,8 @@ final class LowerModel {
+     var area = LowerArea()
+     var halves = [LowerHalf()]
+     var activeHalf = 0
++    /// Whether the user is in Werf, and not in another application.
++    var isAppInFront = true
+     @ObservationIgnored var uses = 0
+     /// The folder of the active pane that the terminals know.
+     @ObservationIgnored var followed: ItemPath?
+@@ -217,6 +233,16 @@ extension AppModel {
+     func startShells() {
+         guard lower.area.isShown else { return }
+         for tab in lower.tabs where tab.kind == .terminal && tab.life == .notStarted { startShell(tab) }
++        continueInView()
++    }
++
++    /// Claude tabs of the last time go on by themselves once they are in view (US-57). Those behind another tab
++    /// wait, so that many old tabs do not start together.
++    func continueInView() {
++        guard isReady, !isEnding, lower.area.isShown else { return }
++        for tab in lower.halves.compactMap(\.tab) where tab.kind == .claude && tab.life == .notStarted && !tab.hasEnded && tab.conversation != nil {
++            continueClaude(tab, isAsked: false)
++        }
+     }
+ 
+     var shellName: String { (world.shell as NSString).lastPathComponent }
+@@ -282,6 +308,8 @@ extension AppModel {
+         guard tab.kind == .claude else { return remove(tab) }
+         // Claude Code that knows no such conversation ends at once, before it has a session.
+         tab.life = code != 0 && !tab.hadSession && tab.wasContinued ? .cannotContinue : .ended
++        tab.hasEnded = true
++        windowChanged()
+         if let pending = tab.pending {
+             tab.pending = nil
+             copyInstead(pending.paths, .copiedUnsure, name(of: tab))
+@@ -308,12 +336,15 @@ extension AppModel {
+         }
+     }
+ 
+-    /// The button of a tab that stopped: the same conversation goes on (WRF-R88).
+-    func continueClaude(_ tab: TermTab) {
++    /// The same conversation goes on, by the button of a tab that stopped or by itself (WRF-R88).
++    func continueClaude(_ tab: TermTab, isAsked: Bool = true) {
+         guard tab.kind == .claude, !tab.isLive else { return }
+         Task {
+-            guard let program = await world.claude() else { return notice("low.noClaudeCode", about: "claude") }
+-            guard !tab.isLive else { return }
++            guard let program = await world.claude() else {
++                if isAsked { notice("low.noClaudeCode", about: "claude") }
++                return
++            }
++            guard !tab.isLive, !isEnding, lower.place(of: tab) != nil else { return }
+             startClaude(tab, program, continues: true)
+         }
+     }
+@@ -324,6 +355,7 @@ extension AppModel {
+         tab.conversation = conversation
+         tab.wasContinued = isOld
+         tab.hadSession = false
++        tab.hasEnded = false
+         tab.lines = []
+         let plugin = world.resources.appending(path: "claude/werf").path
+         let words = ["exec", PathText.quoted(program), isOld ? "--resume" : "--session-id", conversation, "--plugin-dir", PathText.quoted(plugin)]
+@@ -339,10 +371,12 @@ extension AppModel {
+         return ([lower.half] + lower.halves).compactMap(\.tab).first { $0.kind == .claude }
+     }
+ 
+-    func name(of tab: TermTab) -> String { session(in: tab)?.title.nonEmpty ?? name(of: tab.folder) }
++    func name(of tab: TermTab) -> String { tab.name ?? session(in: tab)?.title.nonEmpty ?? tab.sessionName ?? name(of: tab.folder) }
+ 
+     func title(of tab: TermTab) -> String {
+         if !tab.kind.hasProgram { return texts[tab.kind == .preview ? "look.tab" : "info.tab"] }
++        if let name = tab.name { return name }
++        if tab.kind == .claude, let name = tab.sessionName { return name }
+         if tab.kind == .claude { return texts["low.claudeTab", ["folder": name(of: tab.folder)]] }
+         return tab.program ?? name(of: tab.folder)
+     }
+@@ -353,6 +387,13 @@ extension AppModel {
+         return session(in: tab)?.state ?? .unknown
+     }
+ 
++    /// Whether the tab stands in front in the lower area.
++    func isInView(_ tab: TermTab) -> Bool { lower.area.isShown && lower.halves.contains { $0.tab === tab } }
++
++    func call(of tab: TermTab) -> TabCall? {
++        TabCall(state(of: tab), isHere: lower.isAppInFront && lowerTabInHand === tab, isUnseen: tab.isUnseen && !isInView(tab))
++    }
++
+     // MARK: The quiet line
+ 
+     /// Offers a session in the folder of the active pane, when Claude works in another one.
+@@ -406,6 +447,23 @@ extension AppModel {
+         windowChanged()
+     }
+ 
++    // MARK: The name of a tab (US-54)
++
++    func startRenaming(_ tab: TermTab) {
++        guard tab.kind.hasProgram else { return }
++        for one in lower.tabs where one !== tab && one.isRenaming { one.isRenaming = false }
++        tab.isRenaming = true
++    }
++
++    /// Without a name the tab gets its automatic one back. A name that was only looked at does not become the user's own.
++    func rename(_ tab: TermTab, to typed: String) {
++        tab.isRenaming = false
++        let name = LowerTab.cleaned(typed)
++        guard name != tab.name, name == nil || name != title(of: tab) else { return }
++        tab.name = name
++        windowChanged()
++    }
++
+     // MARK: Halves and tabs
+ 
+     func splitLower() {
+@@ -428,6 +486,32 @@ extension AppModel {
+         lower.activeHalf = 0
+         if area.half != nil { area = .lowerLeft }
+         windowChanged()
++        continueInView()
++    }
++
++    /// Another place for a tab, by dragging (US-58): into a gap between the tabs of a half. What runs in it goes on.
++    func moveLowerTab(_ tab: TermTab, to half: Int, gap: Int) {
++        guard let old = lower.place(of: tab), lower.halves.indices.contains(half) else { return }
++        let (from, to) = (lower.halves[old.half], lower.halves[half])
++        if from === to {
++            guard let new = TabOrder.place(of: old.index, into: gap) else { return }
++            let front = from.tab
++            var tabs = from.tabs
++            tabs.insert(tabs.remove(at: old.index), at: min(new, tabs.count))
++            from.tabs = tabs
++            from.front = tabs.firstIndex { $0 === front } ?? 0
++            return windowChanged()
++        }
++        let front = from.tab
++        from.tabs.remove(at: old.index)
++        from.front = from.tabs.firstIndex { $0 === front } ?? max(min(old.index, from.tabs.count - 1), 0)
++        let index = min(max(gap, 0), to.tabs.count)
++        to.tabs.insert(tab, at: index)
++        to.front = index
++        if from.tabs.isEmpty { lower.halves = [to] }
++        takeLower(lower.halves.firstIndex { $0 === to } ?? 0)
++        windowChanged()
++        continueInView()
+     }
+ 
+     func showLowerTab(_ tab: TermTab, takesKeyboard: Bool) {
+@@ -446,6 +530,7 @@ extension AppModel {
+         lower.halves[half].front = (lower.halves[half].front + distance + count) % count
+         takeLower(half)
+         windowChanged()
++        continueInView()
+     }
+ 
+     /// What still runs in a tab, as it is now, in the words of the question about it.
+@@ -504,6 +589,11 @@ extension AppModel {
+             leaveLower()
+         }
+         windowChanged()
++        // Who closes several old tabs in a row does not start the ones between.
++        Task { [weak self] in
++            try? await Task.sleep(for: .milliseconds(700))
++            self?.continueInView()
++        }
+     }
+ 
+     // MARK: Paths at a prompt (6.7)
+@@ -533,6 +623,22 @@ extension AppModel {
+         return true
+     }
+ 
++    /// Cmd-V in a tab (US-55): files as paths, text as text, and an image by the key with which Claude Code
++    /// takes it from the clipboard itself. Werf does not read the image.
++    func paste(in tab: TermTab) {
++        guard let process = tab.process, let screen = tab.screen else { return }
++        let marksPaste = screen.getTerminal().bracketedPasteMode
++        let files = Clipboard.files()
++        if !files.isEmpty {
++            place(files, in: tab)
++        } else if let text = Clipboard.board.string(forType: .string), !text.isEmpty {
++            process.write(Data(PathText.pasted(text, isMarked: marksPaste).utf8))
++        } else if Clipboard.hasImage {
++            guard tab.kind == .claude || session(in: tab) != nil else { return say("low.imageOnlyClaude") }
++            process.write(Data(PathText.imageKey.utf8))
++        }
++    }
++
+     func copyInstead(_ items: [ItemPath], _ placement: Placement, _ session: String) {
+         Clipboard.write(text: PathText.quoted(items))
+         if let message = placement.message(texts, count: items.count, session: session) { notice(message, about: "placed") }
+diff --git a/Sources/Werf/Model/MarkdownPage.swift b/Sources/Werf/Model/MarkdownPage.swift
+index 9f40354..6490e61 100644
+--- a/Sources/Werf/Model/MarkdownPage.swift
++++ b/Sources/Werf/Model/MarkdownPage.swift
+@@ -26,9 +26,10 @@ nonisolated struct MarkdownPage: @unchecked Sendable {
+     static let picture = NSAttributedString.Key("werf.picture")
+     static let target = NSAttributedString.Key("werf.target")
+ 
+-    /// Without `hasPictures` the page of a plugin loads no picture from the disk, and shows only what it says of it.
+-    init(_ text: String, in folder: ItemPath, files: any AppFiles, hasPictures: Bool = true) {
+-        var writer = Writer(folder: folder, files: files, hasPictures: hasPictures)
++    /// The page of a plugin loads no picture from the disk, and its links are only words: a plugin can read a file
++    /// and put what it read in an address, and one click would send it out (WRF-R110).
++    init(_ text: String, in folder: ItemPath, files: any AppFiles, isOfPlugin: Bool = false) {
++        var writer = Writer(folder: folder, files: files, isOfPlugin: isOfPlugin)
+         let document = Document(parsing: text)
+         for block in document.children { writer.write(block) }
+         blocks = Block.allCases.filter(writer.blocks.contains)
+@@ -75,7 +76,7 @@ nonisolated struct MarkdownPage: @unchecked Sendable {
+     private struct Writer {
+         let folder: ItemPath
+         let files: any AppFiles
+-        let hasPictures: Bool
++        let isOfPlugin: Bool
+         var blocks: Set<Block> = []
+         var pictures: [Picture] = []
+         let result = NSMutableAttributedString()
+@@ -85,8 +86,8 @@ nonisolated struct MarkdownPage: @unchecked Sendable {
+         private var cell: NSTextTableBlock?
+         private let body = NSFont.preferredFont(forTextStyle: .body)
+ 
+-        init(folder: ItemPath, files: any AppFiles, hasPictures: Bool) {
+-            self.hasPictures = hasPictures
++        init(folder: ItemPath, files: any AppFiles, isOfPlugin: Bool) {
++            self.isOfPlugin = isOfPlugin
+             self.folder = folder
+             self.files = files
+         }
+@@ -263,7 +264,7 @@ nonisolated struct MarkdownPage: @unchecked Sendable {
+                     look.role = .code
+                     add(code.code, look)
+                 case let link as Markdown.Link:
+-                    switch MarkdownRules.link(link.destination, in: folder) {
++                    switch isOfPlugin ? .none : MarkdownRules.link(link.destination, in: folder) {
+                     case .web(let address): look.link = address.url
+                     case .item(let path): look.link = path.url
+                     case .none: break
+@@ -280,7 +281,7 @@ nonisolated struct MarkdownPage: @unchecked Sendable {
+ 
+         private mutating func add(_ image: Markdown.Image) {
+             let place = MarkdownRules.picture(image.source, in: folder)
+-            let found = hasPictures ? place.flatMap(read) : nil
++            let found = isOfPlugin ? nil : place.flatMap(read)
+             let last = place?.name ?? image.source?.split(separator: "/").last.map(String.init) ?? ""
+             let about = image.plainText.isEmpty ? last : image.plainText
+             pictures.append(Picture(name: last, about: about, image: found))
+diff --git a/Sources/Werf/Model/Panes.swift b/Sources/Werf/Model/Panes.swift
+index 4a8b680..cc53a56 100644
+--- a/Sources/Werf/Model/Panes.swift
++++ b/Sources/Werf/Model/Panes.swift
+@@ -461,6 +461,18 @@ extension AppModel {
+         tabCameToFront(side, isChosen: true)
+     }
+ 
++    /// Another place in the row of its own pane, by dragging (US-58).
++    func moveTab(_ id: String, to gap: Int, in side: Side) {
++        let pane = panes[side]!
++        guard let old = pane.tabs.firstIndex(where: { $0.id == id }), let new = TabOrder.place(of: old, into: gap) else { return }
++        let front = pane.tab
++        var tabs = pane.tabs
++        tabs.insert(tabs.remove(at: old), at: min(new, tabs.count))
++        pane.tabs = tabs
++        pane.front = tabs.firstIndex { $0 === front } ?? 0
++        windowChanged()
++    }
++
+     /// The user does not see this tab any more.
+     private func goBehind(_ tab: TabModel) {
+         leave(tab)
+diff --git a/Sources/Werf/Model/Places.swift b/Sources/Werf/Model/Places.swift
+index 56f4d9f..462b171 100644
+--- a/Sources/Werf/Model/Places.swift
++++ b/Sources/Werf/Model/Places.swift
+@@ -41,6 +41,8 @@ struct SideLine: Identifiable, Equatable {
+     /// A word behind the name, for a drive that is not available.
+     var suffix: String?
+     var session: Session?
++    /// The line above the finished sessions, which folds them (US-59).
++    var isFinished = false
+     /// The title of the section itself.
+     var isTitle = false
+     /// The workspace, also of a pinned item.
+@@ -55,6 +57,7 @@ struct SideLine: Identifiable, Equatable {
+     var id: String {
+         let section = "sidebar:\(section.rawValue)"
+         if isTitle { return "\(section):title" }
++        if isFinished { return "\(section):finished" }
+         if let extra { return "\(section):\(extra.rawValue)" }
+         return pin == nil ? "\(section):\(number)" : "\(section):\(number):item:\(pinNumber)"
+     }
+@@ -254,8 +257,17 @@ extension AppModel {
+                 }
+             }
+         case .sessions:
+-            for session in claude.book.list {
++            // The finished ones are the last of the list, under a line of their own.
++            let finished = claude.book.list.count { $0.ended != nil }
++            for (index, session) in claude.book.list.enumerated() {
++                if session.ended != nil {
++                    if !lines.contains(where: \.isFinished) {
++                        add(texts["sess.finishedCount", ["n": texts.number(finished)]], .claude) { $0.isFinished = true }
++                    }
++                    if !showsFinished { break }
++                }
+                 add(session.title.nonEmpty ?? texts["sess.unknown"], .claude) {
++                    $0.number = index + 1
+                     $0.folder = session.folder
+                     $0.session = session
+                 }
+@@ -293,7 +305,7 @@ extension AppModel {
+             return favoritesFrom.map { Message("side.favoritesOld", ["date": texts.day($0)]) }
+         case .sessions:
+             if claude.book.isUnreadable { return Message("sess.unreadable") }
+-            return claude.book.sessions.isEmpty ? Message("sess.none") : nil
++            return claude.book.list.isEmpty ? Message("sess.none") : nil
+         case .recent:
+             if !documentsAreReadable { return Message("side.documentsUnreadable") }
+             return recentFolders.isEmpty && recentDocuments.isEmpty ? Message("side.recentEmpty") : nil
+@@ -309,6 +321,7 @@ extension AppModel {
+ 
+     func open(_ line: SideLine) {
+         if line.isTitle { return fold(line.section, !isFolded(line.section)) }
++        if line.isFinished { return foldFinished(showsFinished) }
+         if let part = line.section.part {
+             if let source = line.source { return openSource(source) }
+             if line.extra == .again { askSource(part) } else { plugins.wantsField = part }
+diff --git a/Sources/Werf/Model/Plugins.swift b/Sources/Werf/Model/Plugins.swift
+index 0358b46..45b7f06 100644
+--- a/Sources/Werf/Model/Plugins.swift
++++ b/Sources/Werf/Model/Plugins.swift
+@@ -108,7 +108,13 @@ extension AppModel {
+         #if WERF_TEST
+         await host.use(hasSandbox: world.pluginAround.hasSandbox)
+         #endif
+-        tell(await host.refresh())
++        do {
++            tell(try await host.refresh())
++            closeNotice(about: "plug.unread")
++        } catch {
++            let reason = texts[Reasons.message((error as? WerfError)?.code ?? .noAccess, nil, .init())]
++            notice("plug.unread", ["reason": reason], about: "plug.unread")
++        }
+         await syncPlugins()
+         if plugins.list.contains(where: { $0.state == .noSandbox && $0.isWanted }), claude.isOn(.pluginsOn), !plugins.saidNoSandbox {
+             plugins.saidNoSandbox = true
+@@ -280,19 +286,23 @@ extension AppModel {
+     func switchPlugin(_ id: String, isOn: Bool, then: @escaping () -> Void = {}) {
+         if isOn, !isRealPress("set.realClick", .accessRefused) { return }
+         closeNotice(about: "set.realClick")
+-        changePlugin(id) { try await $0.set(id, isOn: isOn) }
++        changePlugin(id, isOn ? .pluginOn : .pluginOff) { try await $0.set(id, isOn: isOn) }
+         then()
+     }
+ 
+     func takeBackPlugin(_ id: String) {
+-        changePlugin(id) { try await $0.takeBack(id) }
+-        write(.security(.pluginTakenBack, .done, time: now))
++        changePlugin(id, .pluginTakenBack) { try await $0.takeBack(id) }
+     }
+ 
+-    private func changePlugin(_ id: String, _ change: @escaping (PluginHost) async throws -> [DataNotice]) {
++    /// The log says it only after it happened.
++    private func changePlugin(_ id: String, _ code: SecurityCode, _ change: @escaping (PluginHost) async throws -> [DataNotice]) {
+         guard let host = plugins.host else { return }
+         Task {
+-            do { tell(try await change(host)) } catch { return await refusedPlugin(error, PluginPart(id, .action, "")) }
++            do { tell(try await change(host)) } catch {
++                write(.security(code, .failed, time: now))
++                return await refusedPlugin(error, PluginPart(id, .action, ""))
++            }
++            write(.security(code, .done, time: now))
+             await syncPlugins()
+         }
+     }
+@@ -386,8 +396,9 @@ extension AppModel {
+     /// The user gives a plugin access to a folder of macOS, never Werf (WRF-R117).
+     private func tellAccess(_ access: PluginAccess, _ shown: ShownPart) {
+         let info = plugins.info(shown.part.plugin)
+-        // macOS looks at the program that runs, which is the runtime when there is one.
+-        let program = (info?.files?.runtime ?? info?.files?.program ?? "").split(separator: "/").last.map(String.init) ?? shown.plugin
++        // macOS looks at the program that runs, which is the runtime when there is one. Its real path, for many
++        // programs share a name such as python3 (US-50/AC18).
++        let program = info?.files?.runtimeProgram ?? info?.files?.program ?? shown.plugin
+         let place = texts[access == .fullDisk ? "plug.access.fullDisk" : "plug.access.files"]
+         notice(
+             Message("plug.access", ["name": shown.plugin, "program": ItemName.visible(program), "place": place]), about: "plug-access-\(shown.part.plugin)",
+diff --git a/Sources/Werf/Model/Preview.swift b/Sources/Werf/Model/Preview.swift
+index 1c8cee9..933d9cd 100644
+--- a/Sources/Werf/Model/Preview.swift
++++ b/Sources/Werf/Model/Preview.swift
+@@ -64,6 +64,8 @@ final class PreviewModel {
+     private(set) var film: [FolderEntry] = []
+     private(set) var player: AVPlayer?
+     private(set) var isPlaying = false
++    /// Whether the selected file has something to show; the area at the right is there only then (D35).
++    private(set) var showsSomething = false
+ 
+     /// What is asked for now; it is shown once it is read.
+     @ObservationIgnored private(set) var wanted: Subject?
+@@ -71,6 +73,7 @@ final class PreviewModel {
+     @ObservationIgnored private var waiting: Task<Void, Never>?
+     @ObservationIgnored private var settling: Task<Void, Never>?
+     @ObservationIgnored private var fading: Task<Void, Never>?
++    @ObservationIgnored private var opening: Task<Void, Never>?
+     @ObservationIgnored private var asking: Task<Void, Never>?
+     @ObservationIgnored private var watching: NSKeyValueObservation?
+     @ObservationIgnored private var ending: (any NSObjectProtocol)?
+@@ -131,6 +134,26 @@ final class PreviewModel {
+         if colours != nil { colours = nil }
+         if !film.isEmpty { film = [] }
+         if isPlain { isPlain = false }
++        makeRoom(false)
++    }
++
++    /// Opens or closes the area at the right. Not at once: with a held arrow key it would flap, and between the
++    /// two clicks of a double click the items would move away under the pointer.
++    private func makeRoom(_ isNeeded: Bool) {
++        guard role == .pane else { return }
++        opening?.cancel()
++        guard isNeeded != showsSomething else { return }
++        opening = Task { [weak self] in
++            repeat {
++                do { try await Task.sleep(for: .milliseconds(100)) } catch { return }
++            } while Self.isClicking
++            self?.showsSomething = isNeeded
++        }
++    }
++
++    private static var isClicking: Bool {
++        NSEvent.pressedMouseButtons != 0
++            || CGEventSource.secondsSinceLastEventType(.combinedSessionState, eventType: .leftMouseDown) < NSEvent.doubleClickInterval
+     }
+ 
+     func read() {
+@@ -194,11 +217,17 @@ final class PreviewModel {
+         if case .gone = content {
+             shown = nil
+             download = nil
++            makeRoom(false)
+             return
+         }
+         if shown?.subject.path != subject.path || player != nil { stopFilm() }
+         shown = Shown(subject: wanted ?? subject, content: content, number: number, file: file, by: plugin)
+         switch content {
++        case .none, .folder: makeRoom(false)
++        case .online, .tooLarge: makeRoom(PreviewReader.mayShow(subject.path.name))
++        default: makeRoom(true)
++        }
++        switch content {
+         case .online: decide(subject)
+         case .film(let url): prepare(url)
+         case .code(let text, let language, isTooLarge: false):
+@@ -289,6 +318,8 @@ final class PreviewModel {
+         if case .failed = download, shown?.number == number, failed == subject.path { return }
+         failed = nil
+         guard !app.world.isOffline else { return download = .noNetwork }
++        // Never by itself for a file that has no preview, such as a disk image.
++        guard PreviewReader.mayShow(subject.path.name) else { return download = .offered }
+         let limits = app.preferences.previewLimits
+         switch app.previewDownloads.answer(size: subject.entry.size ?? 0, in: subject.path.parent, limits) {
+         case .click: download = .offered
+@@ -343,8 +374,8 @@ final class PreviewModel {
+ extension AppModel {
+     // MARK: Following the selection
+ 
+-    /// Whether the user sees a preview: the area, or the tab in front of a half.
+-    var showsAPreview: Bool { previewIsDrawn || lowerShows(.preview) }
++    /// Whether the user sees a preview, or would when there is one: the area, or the tab in front of a half.
++    var showsAPreview: Bool { window.showsPreview && previewHasPlace || lowerShows(.preview) }
+ 
+     func lowerShows(_ kind: LowerTab.Kind) -> Bool { lower.area.isShown && lower.halves.contains { $0.tab?.kind == kind } }
+ 
+diff --git a/Sources/Werf/Model/PreviewReader.swift b/Sources/Werf/Model/PreviewReader.swift
+index 163fbf3..165856d 100644
+--- a/Sources/Werf/Model/PreviewReader.swift
++++ b/Sources/Werf/Model/PreviewReader.swift
+@@ -125,7 +125,7 @@ nonisolated struct PreviewReader: Sendable {
+     static func content(_ preview: PluginPreview, _ path: ItemPath, files: any AppFiles) -> PreviewContent? {
+         switch preview {
+         case .text(let text): return .text(text, isCut: false, isMadeSafe: false)
+-        case .markdown(let text): return .page(MarkdownPage(text, in: path.parent, files: files, hasPictures: false))
++        case .markdown(let text): return .page(MarkdownPage(text, in: path.parent, files: files, isOfPlugin: true))
+         case .png(let data): return NSImage(data: data).flatMap { $0.isValid && $0.size.width > 0 ? .picture($0) : nil }
+         case .table(let columns, let rows): return .table(columns, rows)
+         }
+@@ -135,6 +135,13 @@ nonisolated struct PreviewReader: Sendable {
+         try? path.url.resourceValues(forKeys: [.contentTypeKey]).contentType
+     }
+ 
++    /// Whether a file with this name can have a preview, without a look inside. A name that says nothing may be text.
++    static func mayShow(_ name: String) -> Bool {
++        guard PreviewWay(name: name) == .byKind, let type = UTType(filenameExtension: PreviewWay.ending(name)), !type.isDynamic else { return true }
++        let kinds: [UTType] = [.image, .audiovisualContent, .audio, .text]
++        return kinds.contains(where: type.conforms(to:)) || isDrawnByMacOS(type) || loadsFromTheWeb(type)
++    }
++
+     static func loadsFromTheWeb(_ type: UTType) -> Bool {
+         let kinds: [UTType] = [.html, .webArchive, .emailMessage, .internetLocation, .internetShortcut, .playlist, .m3uPlaylist]
+         return kinds.contains { type.conforms(to: $0) } || type.identifier == "com.apple.mail.emlx"
+@@ -198,7 +205,9 @@ nonisolated enum Pictures {
+ 
+     /// An SVG picture. AppKit draws it, and loads nothing that it points to (tested, 9.2).
+     static func drawing(_ file: URL) -> NSImage? {
+-        guard let data = try? Data(contentsOf: file), data.count <= PreviewLimits.text, let image = NSImage(data: data), image.isValid,
++        guard let handle = try? FileHandle(forReadingFrom: file) else { return nil }
++        defer { try? handle.close() }
++        guard let data = try? handle.read(upToCount: PreviewLimits.text + 1), data.count <= PreviewLimits.text, let image = NSImage(data: data), image.isValid,
+             image.size.width > 0, image.size.height > 0
+         else { return nil }
+         return image
+diff --git a/Sources/Werf/Model/Workspaces.swift b/Sources/Werf/Model/Workspaces.swift
+index cefcc5d..011ba7d 100644
+--- a/Sources/Werf/Model/Workspaces.swift
++++ b/Sources/Werf/Model/Workspaces.swift
+@@ -300,11 +300,23 @@ extension AppModel {
+         windowChanged()
+     }
+ 
++    /// Stands between the ids of the workspaces, which are UUIDs.
++    private static let finished = "sessions.finished"
++    var showsFinished: Bool { window.unfolded.contains(Self.finished) }
++
++    func foldFinished(_ isFolded: Bool) {
++        guard showsFinished == isFolded else { return }
++        if isFolded { window.unfolded.remove(Self.finished) } else { window.unfolded.insert(Self.finished) }
++        windowChanged()
++    }
++
+     /// Left and Right on a title or a workspace. Answers whether the line in hand is one of them.
+     func foldInHand(_ isFolded: Bool) -> Bool {
+         guard let line = sideLineInHand else { return false }
+         if line.isTitle {
+             fold(line.section, isFolded)
++        } else if line.isFinished {
++            foldFinished(isFolded)
+         } else if let workspace = line.workspace, line.pin == nil {
+             fold(workspace, isFolded)
+         } else {
+diff --git a/Sources/Werf/Resources/texts.json b/Sources/Werf/Resources/texts.json
+index 3326ab2..4c3485e 100644
+--- a/Sources/Werf/Resources/texts.json
++++ b/Sources/Werf/Resources/texts.json
+@@ -469,6 +469,7 @@
+   "cmd.split": "Split the Lower Area",
+   "cmd.closeHalf": "Close This Half",
+   "cmd.stayHere": "Stay in This Folder",
++  "cmd.renameTab": "Rename Tab",
+   "cmd.changes": "What Claude Changed…",
+   "cmd.takeBackYes": "Take Back Permission",
+   "menu.terminal": "Terminal",
+@@ -527,11 +528,13 @@
+   "low.nameCopied.one": "{name} has a character that could act as a key press. Nothing is placed: the path is copied.",
+   "low.unsureCopied": "Werf cannot see if {session} is ready. {n} paths are copied.",
+   "low.unsureCopied.one": "Werf cannot see if {session} is ready. The path is copied.",
++  "low.imageOnlyClaude": "An image can be pasted only where Claude runs.",
+   "low.programCopied": "{program} runs here. {n} paths are copied.",
+   "low.programCopied.one": "{program} runs here. The path is copied.",
+   "low.ended": "This session has ended.",
+   "low.cannotContinue": "This conversation cannot be continued: Claude Code no longer has it.",
+   "low.claudeTab.asks.aria": "Claude: {folder}, asks you",
++  "low.claudeTab.ready.aria": "Claude: {folder}, your turn",
+   "cmd.continue": "Continue Claude",
+   "cmd.newSessionHere": "New Claude Session in This Folder",
+   "low.sees": "{session} looked at Werf at {time}",
+@@ -556,7 +559,12 @@
+   "sess.finished": "finished",
+   "sess.unknown": "unknown",
+   "sess.row.aria": "{session}, {state}, folder {folder}, in {app}",
+-  "sess.none": "No session in the last 24 hours",
++  "sess.none": "No sessions",
++  "sess.finishedCount": "Finished ({n})",
++  "sess.cleared": "{n} finished sessions removed from the list. Claude Code keeps the conversations.",
++  "sess.cleared.one": "The session is removed from the list. Claude Code keeps the conversation.",
++  "cmd.removeSession": "Remove from List",
++  "cmd.clearFinished": "Clear Finished",
+   "sess.unreadable": "Claude's sessions cannot be read. The rest of Werf works.",
+   "sess.copied": "Path copied. Paste it in {session} in {app}.",
+   "sess.copied.many": "{n} paths copied. Paste them in {session} in {app}.",
+@@ -943,6 +951,8 @@
+   "mark.count": "{n} items changed since your last visit",
+   "mark.now.aria": "is changing now",
+   "mark.claude": "Claude is writing",
++  "mark.changed.help": "Changed since your last visit",
++  "mark.now.help": "Changing now",
+   "set.compareButton": "Offer Compare when two folders look alike",
+   "set.changeMarks": "Mark what changed since my last visit",
+   "set.zipInWerf": "Open a zip in Werf",
+@@ -993,6 +1003,7 @@
+   "plug.ok.once": "This yes is for this version only. When the plugin changes, Werf asks again.",
+   "plug.ok.go": "Approve",
+   "plug.ok.notReal": "Nothing was approved: that click came from another program. Click it yourself at the Mac.",
++  "plug.unread": "Werf cannot read its list of plugins: {reason}. No approval and no data of a plugin is removed.",
+   "plug.changed": "{name} has changed since your yes, so it does not run.",
+   "plug.changed.go": "Open Settings",
+   "plug.suspended": "{name} is switched off after 3 faults in 10 minutes. The last one: {fault}.",
+diff --git a/Sources/Werf/TestDriver.swift b/Sources/Werf/TestDriver.swift
+index 752f77c..75ee6d7 100644
+--- a/Sources/Werf/TestDriver.swift
++++ b/Sources/Werf/TestDriver.swift
+@@ -273,7 +273,7 @@ final class TestDriver {
+                     "state": session.state.rawValue,
+                 ] as [String: Any]
+             },
+-            "preview": preview, "quickLook": quickLook ?? NSNull(), "theme": theme,
++            "preview": preview, "quickLook": quickLook ?? NSNull(), "quickLookPanel": LookModel.inPanel ?? NSNull(), "theme": theme,
+             "info": ["path": app.info.path?.absolute ?? NSNull(), "size": app.info.size ?? NSNull(), "counting": app.info.isCounting] as [String: Any],
+             "compare": compare ?? NSNull(), "sync": sync ?? NSNull(),
+             "lens": app.lens.name.map { ["name": $0.rawValue, "stays": app.lens.stays] as [String: Any] } ?? NSNull(),
+@@ -449,7 +449,13 @@ final class TestDriver {
+             "halves": app.lower.halves.enumerated().map { number, half in
+                 [
+                     "width": isShown ? Int(views?.widths[number] ?? 0) : 0,
+-                    "tabs": half.tabs.enumerated().map { index, tab in lowerTab(tab, isFront: index == half.front) },
++                    "tabs": half.tabs.enumerated().map { index, tab in
++                        var one = lowerTab(tab, isFront: index == half.front)
++                        one["call"] = app.call(of: tab)?.rawValue ?? NSNull()
++                        let glows = app.mainWindow?.root.lowerGlows[number] ?? []
++                        one["glowMoves"] = glows.indices.contains(index) ? glows[index] ?? NSNull() : NSNull()
++                        return one
++                    },
+                 ] as [String: Any]
+             },
+         ]
+@@ -476,7 +482,7 @@ final class TestDriver {
+         }
+         return [
+             "kind": tab.kind.rawValue, "folder": tab.folder.absolute, "follows": follows, "front": isFront,
+-            "program": tab.program ?? NSNull(), "pid": tab.process.map { Int($0.pid) } ?? NSNull(), "state": state ?? NSNull(),
++            "title": app.title(of: tab), "program": tab.program ?? NSNull(), "pid": tab.process.map { Int($0.pid) } ?? NSNull(), "state": state ?? NSNull(),
+             "screen": lines(tab.screen?.visibleText), "text": lines(tab.screen?.lastText(200)),
+         ]
+     }
+diff --git a/Sources/Werf/Views/Dragging.swift b/Sources/Werf/Views/Dragging.swift
+index 20a6569..c467bae 100644
+--- a/Sources/Werf/Views/Dragging.swift
++++ b/Sources/Werf/Views/Dragging.swift
+@@ -7,6 +7,9 @@ enum DropReader {
+     static let place = NSPasteboard.PasteboardType("be.nauta.werf.place")
+     static let favorite = NSPasteboard.PasteboardType("be.nauta.werf.favorite")
+     static let workspace = NSPasteboard.PasteboardType("be.nauta.werf.workspace")
++    /// A tab of the lower area, and one of a pane, on their way to another place in the row.
++    static let lowerTab = NSPasteboard.PasteboardType("be.nauta.werf.lowerTab")
++    static let paneTab = NSPasteboard.PasteboardType("be.nauta.werf.paneTab")
+     /// An item in a zip that is open in a pane. Only Werf understands it.
+     static let zip = NSPasteboard.PasteboardType("be.nauta.werf.zip.drag")
+     private static let finder = NSPasteboard.PasteboardType("com.apple.finder.node")
+@@ -21,6 +24,15 @@ enum DropReader {
+         return item
+     }
+ 
++    /// A tab that is dragged, with its own picture under the pointer.
++    static func tab(_ id: String, _ type: NSPasteboard.PasteboardType, _ button: Press) -> NSDraggingItem {
++        let writer = NSPasteboardItem()
++        writer.setString(id, forType: type)
++        let item = NSDraggingItem(pasteboardWriter: writer)
++        item.setDraggingFrame(button.frame, contents: button.picture)
++        return item
++    }
++
+     static func files(_ board: NSPasteboard) -> [ItemPath] {
+         let options: [NSPasteboard.ReadingOptionKey: Any] = [.urlReadingFileURLsOnly: true]
+         let urls = board.readObjects(forClasses: [NSURL.self], options: options) as? [URL] ?? []
+diff --git a/Sources/Werf/Views/ListView.swift b/Sources/Werf/Views/ListView.swift
+index 04da20c..deee5e5 100644
+--- a/Sources/Werf/Views/ListView.swift
++++ b/Sources/Werf/Views/ListView.swift
+@@ -601,6 +601,7 @@ final class ListView: NSView, NSDraggingSource {
+             timer?.invalidate()
+             timer = nil
+             ghostPhase = 1
++            updateTip()
+         } else if timer == nil {
+             let start = Date.now
+             let timer = Timer(timeInterval: 0.1, repeats: true) { [weak self] _ in
+@@ -617,6 +618,7 @@ final class ListView: NSView, NSDraggingSource {
+ 
+     /// Only what moves is drawn again, so a mark in a long list costs one row.
+     private func redrawMoving() {
++        updateTip()
+         if app.ghosts != nil { return needsDisplay = true }
+         for index in places.indices(in: visibleRect) where rows.indices.contains(index) {
+             let name = rows[index].entry.name
+@@ -627,7 +629,8 @@ final class ListView: NSView, NSDraggingSource {
+     // MARK: Pointer
+ 
+     override func updateTrackingAreas() {
+-        for area in trackingAreas { removeTrackingArea(area) }
++        // Only its own: macOS keeps one here for the tooltip.
++        for area in trackingAreas where area.owner === self { removeTrackingArea(area) }
+         let options: NSTrackingArea.Options = [.mouseMoved, .mouseEnteredAndExited, .activeInKeyWindow, .inVisibleRect]
+         addTrackingArea(NSTrackingArea(rect: .zero, options: options, owner: self))
+         super.updateTrackingAreas()
+@@ -640,11 +643,29 @@ final class ListView: NSView, NSDraggingSource {
+         guard index != pointerRow else { return }
+         for old in [pointerRow, index].compactMap({ $0 }) { setNeedsDisplay(rect(old)) }
+         pointerRow = index
+-        // The whole name, and the date with seconds (P9).
+-        guard let index, rows.indices.contains(index) else { return toolTip = nil }
++        updateTip()
++    }
++
++    /// The whole name, and the date with seconds (P9). For a row with a dot first what the dot means (US-41).
++    private func updateTip() {
++        let tip = tip
++        if toolTip != tip { toolTip = tip }
++    }
++
++    /// What the tooltip says of the row under the pointer.
++    var tip: String? {
++        guard let index = pointerRow, rows.indices.contains(index) else { return nil }
+         let entry = rows[index].entry
+         let tags = entry.tags.isEmpty ? nil : entry.tags.map(\.name).joined(separator: ", ")
+-        toolTip = [ItemName.visible(entry.name), entry.changed.map { app.texts.fullDate($0) }, tags].compactMap { $0 }.joined(separator: "\n")
++        return [markTip(entry), ItemName.visible(entry.name), entry.changed.map { app.texts.fullDate($0) }, tags].compactMap { $0 }.joined(separator: "\n")
++    }
++
++    private func markTip(_ entry: FolderEntry) -> String? {
++        let marks = tab.marks
++        if marks.isChanging(entry.name) {
++            return marks.byClaude ? "\(app.texts["mark.now.help"]), \(app.texts["mark.claude"])" : app.texts["mark.now.help"]
++        }
++        return marks.strength(entry.name, at: app.now, reducesMotion: true) > 0 ? app.texts["mark.changed.help"] : nil
+     }
+ 
+     override func mouseDown(with event: NSEvent) {
+diff --git a/Sources/Werf/Views/Look.swift b/Sources/Werf/Views/Look.swift
+index 6fe9686..9a8272a 100644
+--- a/Sources/Werf/Views/Look.swift
++++ b/Sources/Werf/Views/Look.swift
+@@ -97,8 +97,35 @@ final class LookModel: NSObject, QLPreviewPanelDataSource, QLPreviewPanelDelegat
+         return app.take(event)
+     }
+ 
+-    /// The user closed the window with its own button.
+-    func wasClosed() { if usesQuickLook { app.closeLook() } }
++    /// The window of macOS stopped with what it showed. The user closed it with its own button, or this is the
++    /// end of the look before this one: macOS tells that up to 0.2 seconds late, when the next file can be open.
++    func panelEnded() {
++        guard usesQuickLook, let panel = QLPreviewPanel.shared() else { return }
++        if panel.dataSource === self { return app.closeLook() }
++        // macOS is still busy with the end; after it the window is free for this file.
++        Task { [weak self] in self?.takePanel() }
++    }
++
++    private func takePanel() {
++        guard isOpen, usesQuickLook, let panel = QLPreviewPanel.shared() else { return }
++        panel.orderFront(nil)
++        panel.updateController()
++        if panel.dataSource !== self {
++            panel.dataSource = self
++            panel.delegate = self
++        }
++        panel.reloadData()
++    }
++
++    #if WERF_TEST
++    /// The file that the window of macOS really has, or nothing when it is not on the screen.
++    static var inPanel: String? {
++        guard QLPreviewPanel.sharedPreviewPanelExists(), let panel = QLPreviewPanel.shared(), panel.isVisible,
++            let source = panel.dataSource as? LookModel, source.isOpen
++        else { return nil }
++        return (panel.currentPreviewItem as? NSURL)?.path
++    }
++    #endif
+ 
+     // MARK: Werf's own window
+ 
+@@ -217,6 +244,10 @@ final class Icons {
+         return icon
+     }
+ 
++    /// A folder with the arrow of a link, for a link into a folder that Werf may not look at. macOS has no name for
++    /// this icon, but `/etc` is such a link on every Mac.
++    nonisolated private static var linkToFolder: NSImage { NSWorkspace.shared.icon(forFile: "/etc") }
++
+     /// An image that was made on another thread and is only used here.
+     nonisolated private struct Loaded: @unchecked Sendable { var image: NSImage? }
+ 
+@@ -227,7 +258,8 @@ final class Icons {
+         let asked = rule()
+         Task {
+             let icon = await offMain {
+-                Loaded(image: asked?.mayFollow(path) == false ? nil : NSWorkspace.shared.icon(forFile: path.absolute))
++                guard asked?.mayFollow(path) == false else { return Loaded(image: NSWorkspace.shared.icon(forFile: path.absolute)) }
++                return Loaded(image: asked?.leadsToAsked(path) == true ? Self.linkToFolder : nil)
+             }
+             if let image = icon.image {
+                 known[key] = image
+diff --git a/Sources/Werf/Views/LowerView.swift b/Sources/Werf/Views/LowerView.swift
+index b219766..d89c4c0 100644
+--- a/Sources/Werf/Views/LowerView.swift
++++ b/Sources/Werf/Views/LowerView.swift
+@@ -45,6 +45,8 @@ final class LowerView: NSView {
+     }
+ 
+     var widths: [CGFloat] { halves.map(\.frame.width) }
++    /// What a test asks: whether the light of each tab moves.
++    var glows: [[Bool?]] { halves.map(\.glows) }
+     private static let line = 1.0
+ 
+     private func drag(to x: CGFloat) {
+@@ -68,7 +70,7 @@ final class LowerView: NSView {
+ }
+ 
+ /// One half: its tabs, the quiet line, and the screen of the tab in front.
+-final class HalfView: NSView {
++final class HalfView: NSView, NSDraggingSource {
+     private let app: AppModel
+     private let number: Int
+     private let content: LowerContent
+@@ -77,6 +79,9 @@ final class HalfView: NSView {
+     private var tabs: [LowerTabPress] = []
+     private var pins: [Int: TextPress] = [:]
+     private var closers: [TextPress] = []
++    private var nameField: TabNameField?
++    /// Where a dragged tab would land.
++    private var tabGap: Int? { didSet { if tabGap != oldValue { needsDisplay = true } } }
+     private let newTab = TextPress()
+     private let split = TextPress()
+     private let changes = TextPress()
+@@ -119,7 +124,7 @@ final class HalfView: NSView {
+         closing.setAccessibilityLabel(texts["cmd.closeHalf"])
+         closing.button = split
+         for view in [content, newTab, closing, changes, quiet, continuing, quietClose] { addSubview(view) }
+-        registerForDraggedTypes(DropReader.types)
++        registerForDraggedTypes(DropReader.types + [DropReader.lowerTab])
+         setAccessibilityElement(true)
+         setAccessibilityRole(.group)
+         setAccessibilityIdentifier("lower:\(side)")
+@@ -134,6 +139,7 @@ final class HalfView: NSView {
+     private func id(_ part: String) -> String { "lower:\(side):\(part)" }
+     private var half: LowerHalf? { app.lower.halves.indices.contains(number) ? app.lower.halves[number] : nil }
+     private var isActive: Bool { app.area == Area(half: number) }
++    var glows: [Bool?] { tabs.map(\.glowMoves) }
+ 
+     // MARK: Contents
+ 
+@@ -154,18 +160,30 @@ final class HalfView: NSView {
+         for (index, tab) in half.tabs.enumerated() {
+             let isFront = index == half.front
+             let title = app.title(of: tab)
+-            let asks = app.state(of: tab) == .asks
++            let call = app.call(of: tab)
+             let button = tabPool.take(tab.id, in: self) { LowerTabPress() }
+             button.text = title
+-            button.name = asks ? texts["low.claudeTab.asks.aria", ["folder": app.name(of: tab.folder)]] : title
++            button.name =
++                switch call {
++                case .asks, .asksHere: texts["low.claudeTab.asks.aria", ["folder": app.name(of: tab)]]
++                case .ready: texts["low.claudeTab.ready.aria", ["folder": app.name(of: tab)]]
++                case nil: title
++                }
+             button.isFront = isFront
+-            button.asks = asks
++            button.call = call
++            button.glow(call == .asks, isStill: app.world.reducesMotion)
+             button.isTarget = tab.isDropTarget
+             button.role = .radioButton
+             button.stateText = texts[isFront ? "state.on" : "state.off"]
+             button.toolTip = tab.kind.hasProgram ? ItemName.visible(tab.folder.absolute) : nil
+             button.setAccessibilityIdentifier(id("tab:\(index + 1)"))
+             button.onPress = { [app] in app.showLowerTab(tab, takesKeyboard: true) }
++            button.onDouble = { [app] in app.startRenaming(tab) }
++            button.onDrag = { [weak self, weak button] event in
++                guard let self, let button else { return }
++                beginDraggingSession(with: [DropReader.tab(tab.id, DropReader.lowerTab, button)], event: event, source: self)
++            }
++            button.onMenu = tab.kind.hasProgram ? { [app] _ in Self.menu(of: tab, app) } : nil
+             button.needsDisplay = true
+             tabs.append(button)
+             if tab.kind == .terminal {
+@@ -193,6 +211,7 @@ final class HalfView: NSView {
+         partPool.finish()
+         // The marks of a tab stand on it.
+         for view in Array(pins.values) + closers { addSubview(view) }
++        updateNameField(half)
+         let isSplit = app.lower.halves.count > 1
+         closing.isNamed = isSplit
+         split.icon = isSplit ? .closeHalf : .secondPane
+@@ -212,6 +231,30 @@ final class HalfView: NSView {
+         needsDisplay = true
+     }
+ 
++    private static func menu(of tab: TermTab, _ app: AppModel) -> NSMenu {
++        let menu = NSMenu()
++        menu.add(app.title(.renameTab), "context:cmd.renameTab") { app.startRenaming(tab) }
++        if tab.kind == .terminal {
++            menu.add(app.title(.stayHere), "context:cmd.stayHere") { app.toggleStay(tab) }.state = tab.stays ? .on : .off
++        }
++        return menu
++    }
++
++    /// The field stands on the tab whose name is typed.
++    private func updateNameField(_ half: LowerHalf) {
++        let tab = half.tabs.first(where: \.isRenaming)
++        if nameField?.tab !== tab {
++            nameField?.close()
++            nameField = nil
++        }
++        guard let tab, nameField == nil else { return }
++        let field = TabNameField(tab, app)
++        nameField = field
++        addSubview(field)
++        layout()
++        field.start()
++    }
++
+     private func updateQuiet(_ tab: TermTab?) {
+         let line = tab?.line
+         quiet.isHidden = line == nil
+@@ -282,6 +325,9 @@ final class HalfView: NSView {
+             }
+             tab.room = max(end - x, 0)
+         }
++        if let field = nameField, let index = half?.tabs.firstIndex(where: { $0 === field.tab }), tabs.indices.contains(index) {
++            field.frame = tabs[index].frame.insetBy(dx: 2, dy: 1)
++        }
+         newTab.frame = NSRect(x: Theme.Space.small + CGFloat(tabs.count) * width + 2, y: 5, width: 24, height: line - 7)
+         var y = line + 2
+         if !quiet.isHidden {
+@@ -306,13 +352,18 @@ final class HalfView: NSView {
+         dirtyRect.fill()
+         (isActive ? Theme.accent : Theme.line).setFill()
+         NSRect(x: 0, y: 0, width: bounds.width, height: isActive ? 2 : 1).fill()
++        if let tabGap {
++            let x = tabs.indices.contains(tabGap) ? tabs[tabGap].frame.minX - 2 : tabs.last?.frame.maxX ?? Theme.Space.small
++            Theme.accent.setFill()
++            NSRect(x: x, y: 4, width: 2, height: Self.line - 5).fill()
++        }
+     }
+ 
+     override func mouseDown(with event: NSEvent) { app.takeLower(number) }
+ 
+     override func accessibilityChildren() -> [Any]? {
+         let marks = tabs.indices.flatMap { index in [tabs[index], pins[index], closers[index]].compactMap { $0 as NSView? } }
+-        return (marks + [newTab, changes, closing, quiet, continuing, quietClose, content]).filter { !$0.isHidden }
++        return (marks + [nameField].compactMap { $0 } + [newTab, changes, closing, quiet, continuing, quietClose, content]).filter { !$0.isHidden }
+     }
+ 
+     // MARK: Drops
+@@ -326,7 +377,27 @@ final class HalfView: NSView {
+ 
+     override func draggingEntered(_ drag: any NSDraggingInfo) -> NSDragOperation { draggingUpdated(drag) }
+ 
++    func draggingSession(_ session: NSDraggingSession, sourceOperationMaskFor context: NSDraggingContext) -> NSDragOperation {
++        context == .withinApplication ? .move : []
++    }
++
++    /// The tab that is dragged, when it is one.
++    private func moving(_ drag: any NSDraggingInfo) -> TermTab? {
++        guard drag.draggingSource is HalfView, let id = drag.draggingPasteboard.string(forType: DropReader.lowerTab) else { return nil }
++        return app.lower.tabs.first { $0.id == id }
++    }
++
++    /// Below the tabs it lands behind the last one.
++    private func gap(_ drag: any NSDraggingInfo) -> Int {
++        let point = convert(drag.draggingLocation, from: nil)
++        return point.y > Self.line ? tabs.count : TabOrder.gap(at: point.x, middles: tabs.map { Double($0.frame.midX) })
++    }
++
+     override func draggingUpdated(_ drag: any NSDraggingInfo) -> NSDragOperation {
++        if moving(drag) != nil {
++            tabGap = gap(drag)
++            return .move
++        }
+         let tab = target(drag)
+         let canLand = tab?.isLive == true && DropReader.hasFiles(drag)
+         for one in half?.tabs ?? [] where one.isDropTarget != (one === tab && canLand) { one.isDropTarget.toggle() }
+@@ -335,9 +406,18 @@ final class HalfView: NSView {
+ 
+     override func draggingExited(_ drag: (any NSDraggingInfo)?) { clearDrop() }
+     override func draggingEnded(_ drag: any NSDraggingInfo) { clearDrop() }
+-    private func clearDrop() { for tab in half?.tabs ?? [] where tab.isDropTarget { tab.isDropTarget = false } }
++    private func clearDrop() {
++        tabGap = nil
++        for tab in half?.tabs ?? [] where tab.isDropTarget { tab.isDropTarget = false }
++    }
+ 
+     override func performDragOperation(_ drag: any NSDraggingInfo) -> Bool {
++        if let tab = moving(drag) {
++            let gap = gap(drag)
++            clearDrop()
++            app.moveLowerTab(tab, to: number, gap: gap)
++            return true
++        }
+         let tab = target(drag)
+         clearDrop()
+         let items = DropReader.payload(drag).files
+@@ -348,15 +428,43 @@ final class HalfView: NSView {
+     }
+ }
+ 
+-/// The title of a tab, with a yellow dot when Claude asks something there.
++/// The title of a tab. When Claude asks something there it has a yellow dot and glows; when Claude is
++/// ready and nobody looked yet it has a white dot.
+ final class LowerTabPress: Press {
+     var text = ""
+     var isFront = false
+-    var asks = false
++    var call: TabCall?
++    private var light: Glow?
+     var isTarget = false
++    var onDouble: () -> Void = {}
+     /// How much of the tab the title may use.
+     var room: CGFloat = 0
+ 
++    /// Whether the light moves; nothing without a light.
++    var glowMoves: Bool? { light?.isMoving }
++
++    func glow(_ isOn: Bool, isStill: Bool) {
++        guard isOn else {
++            light?.removeFromSuperview()
++            light = nil
++            return
++        }
++        let light = light ?? Glow(frame: bounds)
++        if light.superview == nil {
++            light.autoresizingMask = [.width, .height]
++            addSubview(light)
++            self.light = light
++        }
++        light.isStill = isStill
++        light.dress()
++    }
++
++    /// The first click showed the tab already.
++    override func mouseUp(with event: NSEvent) {
++        super.mouseUp(with: event)
++        if event.clickCount == 2, bounds.contains(convert(event.locationInWindow, from: nil)) { onDouble() }
++    }
++
+     override func draw(_ dirtyRect: NSRect) {
+         let shape = NSBezierPath(roundedRect: bounds, xRadius: Theme.Radius.row, yRadius: Theme.Radius.row)
+         if isFront || isUnderPointer {
+@@ -364,12 +472,12 @@ final class LowerTabPress: Press {
+             shape.fill()
+         }
+         var box = NSRect(x: 8, y: 0, width: max(room - 10, 0), height: bounds.height)
+-        if asks {
+-            Theme.accent.setFill()
++        if let call {
++            (call == .ready ? Theme.text : Theme.accent).setFill()
+             NSBezierPath(ovalIn: NSRect(x: box.maxX - 8, y: bounds.midY - 4, width: 8, height: 8)).fill()
+             box.size.width -= 12
+         }
+-        Ink(font: isFront ? Theme.bodyMedium : Theme.body, color: isFront ? Theme.text : Theme.textDim).draw(text, in: box)
++        Ink(font: isFront ? Theme.bodyMedium : Theme.body, color: isFront || call != nil ? Theme.text : Theme.textDim).draw(text, in: box)
+         if isTarget {
+             Theme.accent.setStroke()
+             shape.lineWidth = Theme.Outline.focus
+@@ -379,6 +487,106 @@ final class LowerTabPress: Press {
+     }
+ }
+ 
++/// A yellow light over a tab that comes and goes. macOS moves it, so Werf itself does nothing meanwhile.
++private final class Glow: NSView {
++    var isStill = false
++    /// From dim to bright, and the same time back.
++    private static let half = 1.2
++
++    override init(frame: NSRect) {
++        super.init(frame: frame)
++        wantsLayer = true
++    }
++
++    required init?(coder: NSCoder) { nil }
++    // The click is for the tab.
++    override func hitTest(_ point: NSPoint) -> NSView? { nil }
++    override func isAccessibilityElement() -> Bool { false }
++
++    /// Also after the window was away, for then macOS has dropped the movement.
++    override func viewDidMoveToWindow() {
++        super.viewDidMoveToWindow()
++        dress()
++    }
++
++    func dress() {
++        guard let layer else { return }
++        layer.backgroundColor = Theme.accent.withAlphaComponent(0.22).cgColor
++        layer.borderColor = Theme.accent.cgColor
++        layer.borderWidth = Theme.Outline.focus
++        layer.cornerRadius = Theme.Radius.row
++        guard !isStill else { return layer.removeAnimation(forKey: "glow") }
++        guard layer.animation(forKey: "glow") == nil else { return }
++        let move = CABasicAnimation(keyPath: "opacity")
++        move.fromValue = 0.15
++        move.toValue = 1
++        move.duration = Self.half
++        move.autoreverses = true
++        move.repeatCount = .infinity
++        move.isRemovedOnCompletion = false
++        move.timingFunction = CAMediaTimingFunction(name: .easeInEaseOut)
++        layer.add(move, forKey: "glow")
++    }
++
++    var isMoving: Bool { layer?.animation(forKey: "glow") != nil }
++}
++
++/// The name of a tab while it is typed. Return and a click somewhere else keep it, Esc does not.
++final class TabNameField: NSTextField, NSTextFieldDelegate {
++    private(set) weak var tab: TermTab?
++    private let app: AppModel
++    private var isDone = false
++
++    init(_ tab: TermTab, _ app: AppModel) {
++        self.tab = tab
++        self.app = app
++        super.init(frame: .zero)
++        stringValue = app.title(of: tab)
++        font = Theme.body
++        textColor = Theme.text
++        backgroundColor = Theme.control
++        isBordered = false
++        drawsBackground = true
++        focusRingType = .none
++        usesSingleLineMode = true
++        cell?.isScrollable = true
++        delegate = self
++        wantsLayer = true
++        layer?.borderWidth = Theme.Outline.focus
++        layer?.borderColor = Theme.accent.cgColor
++        setAccessibilityIdentifier("lower.rename.field")
++        setAccessibilityLabel(app.texts["rename.field.aria", ["name": app.title(of: tab)]])
++    }
++
++    required init?(coder: NSCoder) { nil }
++
++    func start() {
++        window?.makeFirstResponder(self)
++        currentEditor()?.selectAll(nil)
++    }
++
++    func close() {
++        isDone = true
++        if currentEditor() != nil { window?.makeFirstResponder(nil) }
++        removeFromSuperview()
++        // The program of the tab has the keyboard again.
++        app.mainWindow?.settle()
++    }
++
++    func controlTextDidEndEditing(_ note: Notification) {
++        guard !isDone, let tab else { return }
++        isDone = true
++        app.rename(tab, to: stringValue)
++    }
++
++    func control(_ control: NSControl, textView: NSTextView, doCommandBy selector: Selector) -> Bool {
++        guard selector == #selector(cancelOperation(_:)) else { return false }
++        isDone = true
++        tab?.isRenaming = false
++        return true
++    }
++}
++
+ /// Around a button that has two names, such as "Continue", a part of the quiet line and of the tab.
+ private final class Wrap: NSView {
+     var button: TextPress? {
+diff --git a/Sources/Werf/Views/MainWindow.swift b/Sources/Werf/Views/MainWindow.swift
+index d376c48..50d36d1 100644
+--- a/Sources/Werf/Views/MainWindow.swift
++++ b/Sources/Werf/Views/MainWindow.swift
+@@ -112,7 +112,7 @@ final class MainWindow: NSWindow, NSWindowDelegate {
+         }
+     }
+     nonisolated override func endPreviewPanelControl(_ panel: QLPreviewPanel!) {
+-        MainActor.assumeIsolated { app.look?.wasClosed() }
++        MainActor.assumeIsolated { app.look?.panelEnded() }
+     }
+ 
+     // MARK: Menus that a key or the one bar opens
+@@ -361,7 +361,7 @@ final class RootView: NSView {
+         divider.isHidden = !app.window.showsSecondPane
+         preview.isHidden = !app.previewIsDrawn
+         previewEdge.isHidden = !app.previewIsDrawn
+-        _ = app.window.showsPreview
++        _ = (app.window.showsPreview, app.preview.showsSomething)
+         toast.isHidden = app.toast == nil
+         panel.isHidden = app.panel == nil
+         needsLayout = true
+@@ -396,9 +396,12 @@ final class RootView: NSView {
+         placeLights()
+         let state = app.window
+         // In a window that is too narrow for all, the preview waits until there is room.
+-        let looking = state.showsPreview
++        let place = state.showsPreview
+             ? state.layout.previewWidth(
+                 total: bounds.width, divider: dividerWidth, showsSidebar: state.showsSidebar, showsBoth: state.showsSecondPane) : nil
++        if state.showsPreview, app.previewHasPlace != (place != nil) { app.previewHasPlace = place != nil }
++        // It comes and goes with the selection (D35).
++        let looking = app.preview.showsSomething ? place : nil
+         if app.previewIsDrawn != (looking != nil) {
+             app.previewIsDrawn = looking != nil
+             if looking == nil, app.area == .preview { app.area = Area(app.active) }
+@@ -481,6 +484,7 @@ final class RootView: NSView {
+ 
+     private var lowerRoom: CGFloat = 0
+     /// The height of the lower area, and the width of each half.
++    var lowerGlows: [[Bool?]] { lower.glows }
+     var lowerSizes: (height: CGFloat, widths: [CGFloat]) { (lower.frame.height, lower.widths) }
+ 
+     private func dragLower(to y: CGFloat) {
+diff --git a/Sources/Werf/Views/Menus.swift b/Sources/Werf/Views/Menus.swift
+index 72da8ff..7dde834 100644
+--- a/Sources/Werf/Views/Menus.swift
++++ b/Sources/Werf/Views/Menus.swift
+@@ -235,6 +235,10 @@ enum Menus {
+         if app.allowedSessions.contains(session.key) {
+             menu.add(app.texts["cmd.takeBackYes"], "context:cmd.takeBackYes") { app.takeBack(session.key) }
+         }
++        if session.ended != nil {
++            menu.addLine()
++            menu.add(app.texts["cmd.removeSession"], "context:cmd.removeSession") { app.remove(session) }
++        }
+         return menu
+     }
+ 
+@@ -273,6 +277,11 @@ enum Menus {
+     static func line(_ app: AppModel, _ line: SideLine) -> NSMenu? {
+         if let session = line.session { return Self.session(app, session) }
+         if line.isTitle { return sections(app, line.section) }
++        if line.isFinished {
++            let menu = NSMenu()
++            menu.add(app.texts["cmd.clearFinished"], "context:cmd.clearFinished") { app.clearFinished() }
++            return menu
++        }
+         if let workspace = line.workspace { return Self.workspace(app, workspace, line.pin) }
+         let menu = NSMenu()
+         if let favorite = line.favorite {
+@@ -406,7 +415,7 @@ final class MainMenu: NSObject, NSMenuDelegate {
+     ]
+ 
+     private static let terminal: [[Command]] = [
+-        [.lowerArea], [.newTerminal, .newClaude, .newPreviewTab, .newInfoTab, .newSessionHere, .continueClaude], [.split, .closeHalf, .stayHere], [.openIn],
++        [.lowerArea], [.newTerminal, .newClaude, .newPreviewTab, .newInfoTab, .newSessionHere, .continueClaude], [.split, .closeHalf, .stayHere, .renameTab], [.openIn],
+     ]
+ 
+     init(_ app: AppModel) {
+diff --git a/Sources/Werf/Views/PaneView.swift b/Sources/Werf/Views/PaneView.swift
+index d7eb0e6..f5b10b5 100644
+--- a/Sources/Werf/Views/PaneView.swift
++++ b/Sources/Werf/Views/PaneView.swift
+@@ -2,7 +2,7 @@ import AppKit
+ import WerfCore
+ 
+ /// One pane: its tabs, its path, the headers and the list (SC2).
+-final class PaneView: NSView {
++final class PaneView: NSView, NSDraggingSource {
+     private let app: AppModel
+     private let side: Side
+     /// The list or the icons. The columns have a list each.
+@@ -18,6 +18,8 @@ final class PaneView: NSView {
+     private var partPool = Pool<Int, TextPress>()
+     private var headerPool = Pool<Column, HeaderPress>()
+     private var closers: [TextPress] = []
++    /// Where a dragged tab would land.
++    private var tabGap: Int? { didSet { if tabGap != oldValue { needsDisplay = true } } }
+     private let newTab = TextPress()
+     private var parts: [TextPress] = []
+     private let more = TextPress()
+@@ -66,6 +68,7 @@ final class PaneView: NSView {
+         lock.role = .staticText
+         lock.setAccessibilityIdentifier("\(side.rawValue):zip.inside")
+         for view in [newTab, more, chip, clearChip, lock] { addSubview(view) }
++        registerForDraggedTypes([DropReader.paneTab])
+         setAccessibilityElement(false)
+         follow { [weak self] in self?.update() }
+         follow { [weak self] in self?.updateList() }
+@@ -125,6 +128,10 @@ final class PaneView: NSView {
+                 app.activate(side)
+                 app.showTab(index, in: side)
+             }
++            button.onDrag = { [weak self, weak button] event in
++                guard let self, let button else { return }
++                beginDraggingSession(with: [DropReader.tab(tab.id, DropReader.paneTab, button)], event: event, source: self)
++            }
+             let closer = tabPool.take("\(tab.id):close", in: self) { TextPress() }
+             closer.icon = .close
+             closer.iconColor = Theme.textDim
+@@ -312,6 +319,38 @@ final class PaneView: NSView {
+         }
+         Theme.line.setFill()
+         NSRect(x: 0, y: scroll.frame.minY - 1, width: bounds.width, height: 1).fill()
++        if let tabGap, let last = tabs.last {
++            Theme.accent.setFill()
++            NSRect(x: tabs.indices.contains(tabGap) ? tabs[tabGap].frame.minX - 2 : last.frame.maxX, y: last.frame.minY, width: 2, height: last.frame.height).fill()
++        }
++    }
++
++    // MARK: Dragging a tab within its row (US-58)
++
++    func draggingSession(_ session: NSDraggingSession, sourceOperationMaskFor context: NSDraggingContext) -> NSDragOperation {
++        context == .withinApplication ? .move : []
++    }
++
++    override func draggingEntered(_ drag: any NSDraggingInfo) -> NSDragOperation { draggingUpdated(drag) }
++
++    override func draggingUpdated(_ drag: any NSDraggingInfo) -> NSDragOperation {
++        let point = convert(drag.draggingLocation, from: nil)
++        guard drag.draggingSource as? PaneView === self, let last = tabs.last, point.y <= last.frame.maxY + Theme.Space.normal else {
++            tabGap = nil
++            return []
++        }
++        tabGap = TabOrder.gap(at: point.x, middles: tabs.map { Double($0.frame.midX) })
++        return .move
++    }
++
++    override func draggingExited(_ drag: (any NSDraggingInfo)?) { tabGap = nil }
++    override func draggingEnded(_ drag: any NSDraggingInfo) { tabGap = nil }
++
++    override func performDragOperation(_ drag: any NSDraggingInfo) -> Bool {
++        guard let gap = tabGap, let id = drag.draggingPasteboard.string(forType: DropReader.paneTab) else { return false }
++        tabGap = nil
++        app.moveTab(id, to: gap, in: side)
++        return true
+     }
+ 
+     override func mouseDown(with event: NSEvent) { app.activate(side) }
+diff --git a/Sources/Werf/Views/Press.swift b/Sources/Werf/Views/Press.swift
+index fda75d0..7f31032 100644
+--- a/Sources/Werf/Views/Press.swift
++++ b/Sources/Werf/Views/Press.swift
+@@ -52,7 +52,8 @@ class Press: NSView {
+     override func acceptsFirstMouse(for event: NSEvent?) -> Bool { true }
+ 
+     override func updateTrackingAreas() {
+-        for area in trackingAreas { removeTrackingArea(area) }
++        // Only its own: macOS keeps one here for the tooltip.
++        for area in trackingAreas where area.owner === self { removeTrackingArea(area) }
+         addTrackingArea(
+             NSTrackingArea(rect: bounds, options: [.mouseEnteredAndExited, .activeInKeyWindow], owner: self))
+         super.updateTrackingAreas()
+diff --git a/Sources/Werf/Views/SidebarView.swift b/Sources/Werf/Views/SidebarView.swift
+index b219087..61e3db1 100644
+--- a/Sources/Werf/Views/SidebarView.swift
++++ b/Sources/Werf/Views/SidebarView.swift
+@@ -195,6 +195,7 @@ private final class SideList: NSView, NSDraggingSource {
+                 button.onPress = { [app] in app.open(line) }
+                 button.onMenu = { [app] _ in Menus.line(app, line) }
+                 if let workspace = line.workspace { dress(button, line, workspace) }
++                if line.isFinished { addFold(button, line, isFolded: !app.showsFinished) { [app] in app.foldFinished($0) } }
+                 if line.favorite?.isOwn == true || line.workspace != nil { button.onDrag = { [weak self] in self?.startDrag(line, $0) } }
+                 lines.append(button)
+                 stops.append(button)
+@@ -286,17 +287,7 @@ private final class SideList: NSView, NSDraggingSource {
+     /// A workspace with its arrow, or an item that is pinned in it (US-34).
+     private func dress(_ button: SidePress, _ line: SideLine, _ workspace: Workspace) {
+         guard let pin = line.pin else {
+-            let isFolded = !app.window.unfolded.contains(workspace.id)
+-            let fold = foldPool.take(line.id, in: button) { FoldPress() }
+-            fold.isFolded = isFolded
+-            fold.isSmall = true
+-            fold.name = app.texts[isFolded ? "side.fold.aria" : "side.unfold.aria", ["section": button.name]]
+-            fold.setAccessibilityIdentifier("\(line.id):fold")
+-            fold.onPress = { [app] in app.fold(workspace, !isFolded) }
+-            fold.onMenu = button.onMenu
+-            fold.needsDisplay = true
+-            button.fold = fold
+-            return
++            return addFold(button, line, isFolded: !app.window.unfolded.contains(workspace.id)) { [app] in app.fold(workspace, $0) }
+         }
+         button.stateText = [line.isMissing ? app.texts["ws.missing"] : nil, pin.note.nonEmpty].compactMap { $0 }.joined(separator: ", ").nonEmpty
+         button.toolTip = ItemName.visible(pin.target.text)
+@@ -304,6 +295,19 @@ private final class SideList: NSView, NSDraggingSource {
+         if case .item = pin.target, !line.isMissing { button.onDouble = { [app] in app.openPins([pin], of: workspace) } }
+     }
+ 
++    /// The small arrow of a line that has others under it.
++    private func addFold(_ button: SidePress, _ line: SideLine, isFolded: Bool, _ act: @escaping (Bool) -> Void) {
++        let fold = foldPool.take(line.id, in: button) { FoldPress() }
++        fold.isFolded = isFolded
++        fold.isSmall = true
++        fold.name = app.texts[isFolded ? "side.fold.aria" : "side.unfold.aria", ["section": button.name]]
++        fold.setAccessibilityIdentifier("\(line.id):fold")
++        fold.onPress = { act(!isFolded) }
++        fold.onMenu = button.onMenu
++        fold.needsDisplay = true
++        button.fold = fold
++    }
++
+     /// A session: its name, its folder when that differs, and what it does.
+     private func dress(_ button: SidePress, _ session: Session) {
+         let texts = app.texts
+@@ -339,7 +343,7 @@ private final class SideList: NSView, NSDraggingSource {
+             let height = press.isTitle ? 20 : Theme.Size.sidebarRow + (hasNote ? Theme.Size.sidebarNote : 0)
+             press.frame = NSRect(x: 6, y: y, width: size.width - 12, height: height)
+             if let fold = press.fold {
+-                fold.frame = press.isTitle ? press.bounds : NSRect(x: 0, y: 0, width: 16, height: height)
++                fold.frame = press.isTitle ? press.bounds : NSRect(x: 0, y: 0, width: press.line?.isFinished == true ? 30 : 16, height: height)
+                 fold.plus?.frame = NSRect(x: press.bounds.maxX - 26, y: 0, width: 22, height: height)
+                 if let again = fold.again {
+                     let width = min(again.fittingWidth, press.bounds.width / 2)
+@@ -591,6 +595,11 @@ final class SidePress: Press {
+         }
+         if let session { return draw(session, line.title) }
+         if let pin = line.pin { return draw(pin, line) }
++        // Its arrow stands where the sessions have their dot.
++        if line.isFinished {
++            Ink(font: Theme.body, color: Theme.Sidebar.textDim).draw(name, in: NSRect(x: 30, y: 0, width: bounds.width - 36, height: bounds.height))
++            return drawHand()
++        }
+         let isOff = line.suffix != nil
+         let color = isOff ? Theme.Sidebar.textDim : Theme.Sidebar.text
+         // A workspace has room for its arrow.
+diff --git a/Sources/Werf/Views/TerminalScreen.swift b/Sources/Werf/Views/TerminalScreen.swift
+index 8b48c60..8ab4206 100644
+--- a/Sources/Werf/Views/TerminalScreen.swift
++++ b/Sources/Werf/Views/TerminalScreen.swift
+@@ -52,8 +52,7 @@ final class TerminalScreen: TerminalView {
+     override func copy(_ sender: Any) { copyText() }
+ 
+     override func paste(_ sender: Any) {
+-        guard let text = Clipboard.board.string(forType: .string), !text.isEmpty else { return }
+-        owner?.process?.write(Data(PathText.pasted(text, isMarked: getTerminal().bracketedPasteMode).utf8))
++        if let owner { app?.paste(in: owner) }
+     }
+ 
+     override func acceptsFirstMouse(for event: NSEvent?) -> Bool { true }
+diff --git a/Sources/Werf/WerfApplication.swift b/Sources/Werf/WerfApplication.swift
+index 09538b5..a70c1b2 100644
+--- a/Sources/Werf/WerfApplication.swift
++++ b/Sources/Werf/WerfApplication.swift
+@@ -34,6 +34,8 @@ final class Director: NSObject, NSApplicationDelegate {
+     }
+ 
+     func applicationDidFinishLaunching(_ notification: Notification) {
++        // How long the pointer rests before a tooltip shows, in milliseconds. A value of the user's own goes first.
++        UserDefaults.standard.register(defaults: ["NSInitialToolTipDelay": 400])
+         app.start()
+         let window = MainWindow(app)
+         self.window = window
+@@ -65,6 +67,9 @@ final class Director: NSObject, NSApplicationDelegate {
+     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { false }
+     func applicationSupportsSecureRestorableState(_ app: NSApplication) -> Bool { true }
+ 
++    func applicationDidBecomeActive(_ notification: Notification) { app.lower.isAppInFront = true }
++    func applicationDidResignActive(_ notification: Notification) { app.lower.isAppInFront = false }
++
+     // MARK: Keys
+ 
+     func take(_ event: NSEvent) -> Bool {
+diff --git a/Sources/WerfCore/AskedFolders.swift b/Sources/WerfCore/AskedFolders.swift
+index 39eae09..666122e 100644
+--- a/Sources/WerfCore/AskedFolders.swift
++++ b/Sources/WerfCore/AskedFolders.swift
+@@ -47,6 +47,9 @@ public struct AskedFolders: Equatable, Sendable {
+         [".photoslibrary", ".musiclibrary", ".tvlibrary"].contains(where: name.lowercased().hasSuffix)
+     }
+ 
++    /// Whether this is an asked folder itself. Then it is known by name alone that it is a folder.
++    public func isAsked(_ path: ItemPath) -> Bool { root(of: path) == Self.key(path) }
++
+     /// Whether Werf may open, read or watch this by itself.
+     public func mayTouch(_ path: ItemPath) -> Bool {
+         guard isAsking, let root = root(of: path) else { return true }
+diff --git a/Sources/WerfCore/Commands.swift b/Sources/WerfCore/Commands.swift
+index 97cb8b5..fe639dc 100644
+--- a/Sources/WerfCore/Commands.swift
++++ b/Sources/WerfCore/Commands.swift
+@@ -90,7 +90,7 @@ public enum Command: String, CaseIterable, Sendable {
+     case hiddenFiles, folderSizes, columns, sortBy, reverseSort
+     case sidebar, sections, placesRow, secondPane, equalPanes, widerPane, narrowerPane, queue
+     // Terminal
+-    case lowerArea, newTerminal, newClaude, split, closeHalf, stayHere
++    case lowerArea, newTerminal, newClaude, split, closeHalf, stayHere, renameTab
+     case continueClaude = "continue"
+     case newSessionHere
+     // The boat
+diff --git a/Sources/WerfCore/LowerArea.swift b/Sources/WerfCore/LowerArea.swift
+index 12d3526..ba14cf4 100644
+--- a/Sources/WerfCore/LowerArea.swift
++++ b/Sources/WerfCore/LowerArea.swift
+@@ -15,15 +15,32 @@ public struct LowerTab: Equatable, Sendable, Identifiable {
+     public var stays: Bool
+     /// The latest conversation of a Claude tab, for "Continue".
+     public var conversation: String?
++    /// The user's own name for it (US-54).
++    public var name: String?
++    /// What Claude Code called the session the last time that it ran here.
++    public var sessionName: String?
++    /// Claude ended in it before Werf did, so it does not go on by itself at the next start (US-57).
++    public var hasEnded: Bool
+ 
+     public init(
+-        id: String = UUID().uuidString.lowercased(), kind: Kind, folder: ItemPath = .root, stays: Bool = false, conversation: String? = nil
++        id: String = UUID().uuidString.lowercased(), kind: Kind, folder: ItemPath = .root, stays: Bool = false, conversation: String? = nil,
++        name: String? = nil, sessionName: String? = nil, hasEnded: Bool = false
+     ) {
+         self.id = id
+         self.kind = kind
+         self.folder = folder
+         self.stays = stays
+         self.conversation = conversation
++        self.name = name
++        self.sessionName = sessionName
++        self.hasEnded = hasEnded
++    }
++
++    /// A typed name as it is kept: one line, without spaces around it. Nothing gives the tab its automatic name back.
++    public static func cleaned(_ typed: String) -> String? {
++        let line = typed.components(separatedBy: .controlCharacters.union(.newlines)).joined(separator: " ")
++        let name = String(line.trimmingCharacters(in: .whitespaces).prefix(80)).trimmingCharacters(in: .whitespaces)
++        return name.isEmpty ? nil : ItemName.visible(name)
+     }
+ }
+ 
+@@ -94,7 +111,9 @@ public struct LowerArea: Equatable, Sendable {
+                     let folder = kind.hasProgram ? tab["folder"]?.text.flatMap(ItemPath.init(absolute:)) : .root
+                 else { return nil }
+                 let read = LowerTab(
+-                    id: tab.id, kind: kind, folder: folder, stays: tab["stays"]?.bool ?? false, conversation: tab["conversation"]?.text)
++                    id: tab.id, kind: kind, folder: folder, stays: tab["stays"]?.bool ?? false, conversation: tab["conversation"]?.text,
++                    name: tab["name"]?.text.flatMap(LowerTab.cleaned), sessionName: tab["sessionName"]?.text.flatMap(LowerTab.cleaned),
++                    hasEnded: tab["ended"]?.bool ?? false)
+                 return (read, tab["front"]?.bool ?? false)
+             }
+             return Half(tabs: read.map(\.0), front: read.firstIndex { $0.1 } ?? 0)
+@@ -117,6 +136,9 @@ public struct LowerArea: Equatable, Sendable {
+                 entry["stays"] = .bool(tab.stays)
+                 entry["front"] = .bool(order == half.front)
+                 entry["conversation"] = tab.conversation.map { .string($0) }
++                entry["name"] = tab.name.map { .string($0) }
++                entry["sessionName"] = tab.sessionName.map { .string($0) }
++                entry["ended"] = tab.hasEnded ? .bool(true) : nil
+                 document.set(entry, now: now)
+                 kept.insert(tab.id)
+             }
+@@ -132,6 +154,18 @@ public struct LowerArea: Equatable, Sendable {
+     }
+ }
+ 
++/// A new order by dragging (US-58).
++public enum TabOrder {
++    /// The gap that is nearest to a place, from 0 for before the first to the count for after the last.
++    public static func gap(at x: Double, middles: [Double]) -> Int { middles.count { $0 < x } }
++
++    /// Where an item stands after it went into a gap of its own row; nothing when it stays.
++    public static func place(of index: Int, into gap: Int) -> Int? {
++        let new = gap > index ? gap - 1 : gap
++        return new == index ? nil : new
++    }
++}
++
+ /// Which terminals go along when the active pane shows another folder (6.7, WRF-R14).
+ public enum Following {
+     public static let shells: Set<String> = ["zsh"]
+diff --git a/Sources/WerfCore/PathPlacing.swift b/Sources/WerfCore/PathPlacing.swift
+index 551b19d..44d3749 100644
+--- a/Sources/WerfCore/PathPlacing.swift
++++ b/Sources/WerfCore/PathPlacing.swift
+@@ -29,6 +29,9 @@ public enum PathText {
+         return isMarked ? markedPaste(lines) : harmless(lines)
+     }
+ 
++    /// Ctrl-V. Claude Code then takes the image from the clipboard itself; nothing is sent.
++    public static let imageKey = "\u{16}"
++
+     /// Without control characters, for those act as keys (NAT-18). Tabs and line ends stay.
+     private static func harmless(_ text: String) -> String {
+         var kept = String.UnicodeScalarView()
+diff --git a/Sources/WerfCore/PluginBook.swift b/Sources/WerfCore/PluginBook.swift
+index 700a6a9..2d8a3f9 100644
+--- a/Sources/WerfCore/PluginBook.swift
++++ b/Sources/WerfCore/PluginBook.swift
+@@ -76,12 +76,12 @@ public actor PluginBook {
+     // MARK: What is there
+ 
+     /// Takes the plugins folder as it is now. A plugin that is gone takes its yes with it (US-46/AC11).
+-    /// Answers the notices about `plugins.json` itself.
++    /// Answers the notices about `plugins.json` itself. When that cannot be read, no yes goes and this throws.
+     @discardableResult
+-    public func take(_ found: [FoundPlugin], hasSandbox: Bool) -> [DataNotice] {
++    public func take(_ found: [FoundPlugin], hasSandbox: Bool) throws -> [DataNotice] {
+         self.found = found.sorted { $0.name < $1.name }
+         self.hasSandbox = hasSandbox
+-        var notices = load()
++        var notices = try load()
+         let names = Set(found.map(\.name))
+         for id in Set(document.entries.map(\.id) + records.keys) where !names.contains(id) {
+             document.remove(id)
+@@ -139,11 +139,13 @@ public actor PluginBook {
+ 
+     public func takeBack(_ id: String) throws -> [DataNotice] {
+         guard found.contains(where: { $0.name == id }) || document[id] != nil else { throw WerfError(.gone) }
+-        _ = load()
++        // It works also when the list cannot be read: without its record there is no yes.
++        var unread: WerfError?
++        do { _ = try load() } catch { unread = error }
+         document.remove(id)
+         records[id] = nil
+         columns.forget(id)
+-        return save()
++        return unread.map { [.notSaved(.plugins, $0.code)] } ?? save()
+     }
+ 
+     /// Switches a plugin on or off. On again counts its faults from zero (US-47/AC11).
+@@ -155,7 +157,7 @@ public actor PluginBook {
+         if isOn { yes.faults = [] }
+         yes.suspendedBy = nil
+         columns.forget(id)
+-        return try write(yes, for: id)
++        return try write(yes, for: id, always: !isOn)
+     }
+ 
+     // MARK: Before a start, and after a fault
+@@ -183,7 +185,7 @@ public actor PluginBook {
+         guard var yes = yes(id) else { return [] }
+         yes.prints.runtime = "version"
+         columns.forget(id)
+-        return (try? write(yes, for: id)) ?? []
++        return (try? write(yes, for: id, always: true)) ?? []
+     }
+ 
+     /// Counts a fault, and answers whether the plugin is suspended now.
+@@ -195,7 +197,7 @@ public actor PluginBook {
+             columns.forget(id)
+         }
+         // A list that cannot be saved still counts while Werf runs.
+-        _ = try? write(yes, for: id)
++        _ = try? write(yes, for: id, always: true)
+         return yes.state == .suspended
+     }
+ 
+@@ -225,8 +227,11 @@ public actor PluginBook {
+ 
+     // MARK: The file
+ 
+-    private func load() -> [DataNotice] {
+-        guard let data = try? store.load(document.file) else {
++    /// Throws when the file is there and cannot be read: that is no empty list, and nothing may be saved over it.
++    private func load() throws(WerfError) -> [DataNotice] {
++        let read: Data?
++        do { read = try store.load(document.file) } catch { throw error as? WerfError ?? WerfError(.noAccess) }
++        guard let data = read else {
+             // The file is gone: then there is no yes any more.
+             if document.exists { document = DataDocument(.plugins) }
+             return []
+@@ -248,9 +253,21 @@ public actor PluginBook {
+         } catch { return [.notSaved(.plugins, (error as? WerfError)?.code ?? .noAccess)] }
+     }
+ 
+-    private func write(_ yes: Yes, for id: String) throws -> [DataNotice] {
+-        var notices = load()
++    /// `always`: what takes something away from a plugin counts while Werf runs, also when the list cannot be read.
++    private func write(_ yes: Yes, for id: String, always: Bool = false) throws -> [DataNotice] {
++        var notices: [DataNotice]
++        do { notices = try load() } catch {
++            guard always else { throw error }
++            put(yes, for: id)
++            return [.notSaved(.plugins, error.code)]
++        }
+         if document.isReadOnly { return [.newer(file: document.file)] }
++        put(yes, for: id)
++        notices += save()
++        return notices
++    }
++
++    private func put(_ yes: Yes, for id: String) {
+         var entry = document[id] ?? DataEntry(id: id)
+         func text(_ text: String?) -> JSONValue { text.map { .string($0) } ?? .null }
+         entry["state"] = .string(yes.state.rawValue)
+@@ -265,8 +282,6 @@ public actor PluginBook {
+         entry["suspendedBy"] = text(yes.suspendedBy?.rawValue)
+         document.set(entry, now: clock.now)
+         records[id] = Self.record(yes)
+-        notices += save()
+-        return notices
+     }
+ 
+     /// The yes for a plugin: only one that Werf recorded itself, for exactly these files and this state.
+diff --git a/Sources/WerfCore/Records.swift b/Sources/WerfCore/Records.swift
+index b6e9bf5..0501c7c 100644
+--- a/Sources/WerfCore/Records.swift
++++ b/Sources/WerfCore/Records.swift
+@@ -26,7 +26,7 @@ public struct MoveGroup: Equatable, Sendable, Identifiable {
+ }
+ 
+ /// The events about who may do what (OWT-A09).
+-public enum SecurityCode: String, Sendable { case callRefused, permissionGiven, permissionTakenBack, notRealRefused, contentsGiven, accessRefused, startRefused, listenerRefused, pluginApproved, pluginTakenBack }
++public enum SecurityCode: String, Sendable { case callRefused, permissionGiven, permissionTakenBack, notRealRefused, contentsGiven, accessRefused, startRefused, listenerRefused, pluginApproved, pluginTakenBack, pluginOn, pluginOff }
+ 
+ /// A line of the log: what happened and how it ended, never a name, a path or contents (WRF-R58).
+ public struct LogLine: Encodable, Equatable, Sendable {
+diff --git a/Sources/WerfCore/Sessions.swift b/Sources/WerfCore/Sessions.swift
+index 4480222..5e5bd95 100644
+--- a/Sources/WerfCore/Sessions.swift
++++ b/Sources/WerfCore/Sessions.swift
+@@ -16,6 +16,24 @@ public enum SessionState: String, Codable, Sendable, CaseIterable {
+     }
+ }
+ 
++/// How a tab of the lower area says that its session needs the user (US-56).
++public enum TabCall: String, Equatable, Sendable {
++    /// It asks something: the whole tab glows, slowly.
++    case asks
++    /// The question stands in the tab where the user is, so nothing moves.
++    case asksHere
++    /// It was working and is ready, and the user has not looked since.
++    case ready
++
++    public init?(_ state: SessionState?, isHere: Bool, isUnseen: Bool) {
++        switch state {
++        case .asks: self = isHere ? .asksHere : .asks
++        case .turn where isUnseen: self = .ready
++        default: return nil
++        }
++    }
++}
++
+ /// A process that cannot be mixed up with a later one that gets the same number.
+ public struct ProcessKey: Hashable, Codable, Sendable {
+     public var pid: Int32
+@@ -37,6 +55,8 @@ public struct SessionFile: Equatable, Sendable {
+     public var name: String?
+     public var state: SessionState
+     public var updated: Date?
++    /// A program started it with `claude -p` or the Agent SDK, so nobody can talk to it (US-18/AC13).
++    public var isFromProgram = false
+ 
+     /// Nothing for a file that is no session that a person can see.
+     public init?(name file: String, _ data: Data) {
+@@ -48,6 +68,8 @@ public struct SessionFile: Equatable, Sendable {
+         id = fields["sessionId"]?.text
+         folder = fields["cwd"]?.text.flatMap(ItemPath.init(absolute:))
+         name = fields["name"]?.text.flatMap { $0.isEmpty ? nil : $0 }
++        // `sdk-cli`, `sdk-ts`, `sdk-py`. Any other word, or none, may be a person's.
++        isFromProgram = fields["entrypoint"]?.text?.hasPrefix("sdk-") == true
+         updated = fields["updatedAt"]?.double.map { Date(timeIntervalSince1970: $0 / 1000) }
+         state =
+             switch fields["status"]?.text {
+@@ -130,6 +152,8 @@ public struct Session: Codable, Equatable, Sendable, Identifiable {
+     public var state = SessionState.unknown
+     public var app: String?
+     public var ended: Date?
++    /// Started by a program: known for its permission and its changes, but not in the list (US-18/AC13).
++    public var isFromProgram: Bool?
+ 
+     public var id: ProcessKey { key }
+ 
+@@ -176,6 +200,8 @@ public struct SessionBook: Equatable, Sendable {
+             if let name = file.name { session.name = name }
+             session.app = app ?? session.app
+             session.ended = nil
++            // Never back: a file that is half written says nothing about it.
++            if file.isFromProgram { session.isFromProgram = true }
+             fileState[key] = file.state
+             sessions[key] = session
+             settle(key)
+@@ -186,9 +212,40 @@ public struct SessionBook: Equatable, Sendable {
+                 settle(key)
+             }
+         }
++        replaceFinished()
+         forget(now: now)
+     }
+ 
++    /// A conversation that goes on in another process, as after `claude --resume`, has one row: that of the newer
++    /// process (US-59/AC1). Two that run both stay.
++    private mutating func replaceFinished() {
++        for old in finished {
++            guard let conversation = old.conversation, let ended = old.ended else { continue }
++            let hasNewer = shown.contains { new in
++                guard new.key != old.key, new.conversations.contains(conversation) else { return false }
++                guard let end = new.ended else { return true }
++                return (end, new.key.start, new.key.pid) > (ended, old.key.start, old.key.pid)
++            }
++            if hasNewer { sessions[old.key] = nil }
++        }
++    }
++
++    /// Takes a finished session out of the list. Its conversation stays with Claude Code, and its changes with Werf (US-59/AC6).
++    @discardableResult
++    public mutating func remove(_ key: ProcessKey) -> Bool {
++        guard sessions[key]?.ended != nil else { return false }
++        sessions[key] = nil
++        return true
++    }
++
++    /// Takes out all finished sessions of the list, and says how many (US-59/AC5).
++    @discardableResult
++    public mutating func clearFinished() -> Int {
++        let all = finished
++        for session in all { remove(session.key) }
++        return all.count
++    }
++
+     private mutating func end(_ key: ProcessKey, now: Date) {
+         sessions[key]?.ended = now
+         sessions[key]?.state = .finished
+@@ -197,9 +254,10 @@ public struct SessionBook: Equatable, Sendable {
+         reported[key] = nil
+     }
+ 
+-    /// Sessions that ended more than a day ago go away.
++    /// Sessions that ended more than a day ago go away; one of a program goes at the next look, when its end was handled.
+     public mutating func forget(now: Date) {
+-        for (key, session) in sessions where session.ended.map({ now.timeIntervalSince($0) > Self.keptAfterEnd }) == true {
++        for (key, session) in sessions {
++            guard let ended = session.ended, now.timeIntervalSince(ended) > (session.isFromProgram == true ? 0 : Self.keptAfterEnd) else { continue }
+             sessions[key] = nil
+         }
+     }
+@@ -242,18 +300,21 @@ public struct SessionBook: Equatable, Sendable {
+     }
+ 
+     /// How many sessions wait for the user: for the next words, or for an answer (AD-17).
+-    public var waiting: Int { sessions.values.count { $0.state == .turn || $0.state == .asks } }
++    public var waiting: Int { shown.count { $0.state == .turn || $0.state == .asks } }
++
++    /// What a person can talk to.
++    private var shown: [Session] { sessions.values.filter { $0.isFromProgram != true } }
+ 
+     /// The list of the sidebar.
+     public var list: [Session] {
+-        sessions.values.sorted { one, other in
++        shown.sorted { one, other in
+             if one.state != other.state { return one.state.rank < other.state.rank }
+             if one.title != other.title { return one.title.localizedStandardCompare(other.title) == .orderedAscending }
+             return one.key.pid < other.key.pid
+         }
+     }
+ 
+-    public var finished: [Session] { sessions.values.filter { $0.ended != nil }.sorted { $0.key.pid < $1.key.pid } }
++    public var finished: [Session] { shown.filter { $0.ended != nil }.sorted { $0.key.pid < $1.key.pid } }
+ }
+ 
+ // MARK: - Who may ask
+diff --git a/Sources/WerfCore/Zip.swift b/Sources/WerfCore/Zip.swift
+index d9cec42..05e2478 100644
+--- a/Sources/WerfCore/Zip.swift
++++ b/Sources/WerfCore/Zip.swift
+@@ -38,15 +38,16 @@ public enum ZipDirectory {
+     /// The most items that Werf opens, from the setting (S24, F5).
+     public static let mostItems = Mutex(50_000)
+ 
+-    /// `read` gives bytes of the file from a place on, fewer at its end.
+-    public static func items(size: Int64, zone: TimeZone, read: (Int64, Int) throws -> Data) throws -> [ZipItem] {
++    /// `read` gives bytes of the file from a place on, fewer at its end. `most` is for a test, which must not
++    /// change the setting for the tests next to it.
++    public static func items(size: Int64, zone: TimeZone, most: Int? = nil, read: (Int64, Int) throws -> Data) throws -> [ZipItem] {
+         let end = try End(size: size, read)
+         guard end.start >= 0, end.length >= 0, end.length <= size, end.start <= size - end.length,
+             // An entry has 46 bytes at least, so a number that cannot be true is seen before the list is made.
+             end.count <= end.length / 46
+         else { throw WerfError(.zipDamaged) }
+         // Before anything is read: a small zip can name millions of empty items (F5).
+-        guard end.count <= mostItems.withLock({ $0 }) else { throw WerfError(.zipTooMany) }
++        guard end.count <= most ?? mostItems.withLock({ $0 }) else { throw WerfError(.zipTooMany) }
+         let bytes = try read(end.start, Int(end.length))
+         guard bytes.count == Int(end.length) else { throw WerfError(.zipDamaged) }
+         var calendar = Calendar(identifier: .gregorian)
+diff --git a/Sources/WerfSystem/PluginFolders.swift b/Sources/WerfSystem/PluginFolders.swift
+index ea1eb92..93c015f 100644
+--- a/Sources/WerfSystem/PluginFolders.swift
++++ b/Sources/WerfSystem/PluginFolders.swift
+@@ -66,10 +66,18 @@ public struct PluginFolders: Sendable {
+ 
+     /// Everything of one name in the state folder goes.
+     func empty(_ name: String) {
+-        for entry in names(name) { try? FileManager.default.removeItem(atPath: folder(name) + "/" + entry) }
++        for entry in (try? names(name)) ?? [] { try? FileManager.default.removeItem(atPath: folder(name) + "/" + entry) }
+     }
+ 
+-    func names(_ name: String) -> [String] { ((try? FileManager.default.contentsOfDirectory(atPath: folder(name))) ?? []).sorted() }
++    /// What is in it. A folder that is not there holds nothing; one that cannot be read throws, for that says nothing
++    /// about what it holds.
++    func names(_ name: String) throws -> [String] {
++        do { return try FileManager.default.contentsOfDirectory(atPath: folder(name)).sorted() } catch {
++            var facts = stat()
++            if lstat(folder(name), &facts) != 0, errno == ENOENT { return [] }
++            throw WerfError(.noAccess)
++        }
++    }
+ 
+     /// The bytes in a folder, by what they take or by what they say, whichever is more.
+     static func size(_ folder: String) -> Int64 {
+@@ -87,13 +95,18 @@ public struct PluginFolders: Sendable {
+ 
+     // MARK: Reading the plugins
+ 
+-    public func read() -> [FoundPlugin] { names(PluginPlace.plugins).compactMap(read) }
++    public func read() throws -> [FoundPlugin] { try names(PluginPlace.plugins).compactMap(read) }
+ 
+-    /// One plugin, or nothing when there is no folder with this name.
+-    public func read(_ name: String) -> FoundPlugin? {
++    /// One plugin, or nothing when there is no folder with this name. Throws when that cannot be known.
++    public func read(_ name: String) throws -> FoundPlugin? {
+         let place = folder(PluginPlace.plugins) + "/" + name
+         var facts = stat()
+-        guard !name.hasPrefix("."), !name.contains("/"), lstat(place, &facts) == 0, facts.st_mode & S_IFMT == S_IFDIR else { return nil }
++        guard !name.hasPrefix("."), !name.contains("/") else { return nil }
++        guard lstat(place, &facts) == 0 else {
++            if [ENOENT, ENOTDIR].contains(errno) { return nil }
++            throw WerfError(.noAccess)
++        }
++        guard facts.st_mode & S_IFMT == S_IFDIR else { return nil }
+         guard let data = Self.contents(place + "/plugin.json", most: PluginManifest.largest) else { return FoundPlugin(name: name, broken: .noManifest) }
+         let manifest: PluginManifest
+         do { manifest = try PluginManifest(data) } catch { return FoundPlugin(name: name, broken: error) }
+diff --git a/Sources/WerfSystem/PluginHost.swift b/Sources/WerfSystem/PluginHost.swift
+index 5a383bc..9e14f54 100644
+--- a/Sources/WerfSystem/PluginHost.swift
++++ b/Sources/WerfSystem/PluginHost.swift
+@@ -123,7 +123,7 @@ public actor PluginHost {
+ 
+     /// Removes what an earlier Werf left: fresh folders, profiles, and processes that outlived a crash.
+     public func clean() {
+-        for name in folders.names(PluginPlace.profiles) where name.hasSuffix(".pid") {
++        for name in (try? folders.names(PluginPlace.profiles)) ?? [] where name.hasSuffix(".pid") {
+             let words = ((try? String(contentsOfFile: folders.folder(PluginPlace.profiles) + "/" + name, encoding: .utf8)) ?? "").split(separator: " ")
+             guard words.count == 2, let pid = Int32(words[0]), let start = Int64(words[1]), Processes.isAlive(ProcessKey(pid: pid, start: start))
+             else { continue }
+@@ -131,17 +131,19 @@ public actor PluginHost {
+         }
+         folders.empty(PluginPlace.fresh)
+         folders.empty(PluginPlace.profiles)
+-        let known = Set(folders.names(PluginPlace.plugins))
+-        for id in folders.names(PluginPlace.data) where !known.contains(id) { try? FileManager.default.removeItem(atPath: folders.data(id)) }
++        // Data goes only when its plugin is known to be gone, never because a folder could not be read.
++        guard let plugins = try? folders.names(PluginPlace.plugins), let data = try? folders.names(PluginPlace.data) else { return }
++        let known = Set(plugins)
++        for id in data where !known.contains(id) { try? FileManager.default.removeItem(atPath: folders.data(id)) }
+     }
+ 
+-    /// Reads the plugins folder. There is no watch on it.
++    /// Reads the plugins folder. There is no watch on it. When it cannot be read, everything stays as it was.
+     @discardableResult
+-    public func refresh() async -> [DataNotice] {
+-        let found = folders.read()
++    public func refresh() async throws -> [DataNotice] {
++        let found = try folders.read()
+         // Without a plugin nothing needs to be known of the sandbox.
+         let hasSandbox = found.isEmpty ? around.hasSandbox : await hasSandbox()
+-        let notices = await book.take(found, hasSandbox: hasSandbox)
++        let notices = try await book.take(found, hasSandbox: hasSandbox)
+         await endStale()
+         return notices
+     }
+@@ -178,11 +180,11 @@ public actor PluginHost {
+     /// Records the user's yes to the files that the approval screen showed.
+     @discardableResult
+     public func approve(_ id: String, seen: PluginPrints? = nil) async throws -> [DataNotice] {
+-        guard let plugin = folders.read(id) else { throw WerfError(.gone) }
++        guard let plugin = try folders.read(id) else { throw WerfError(.gone) }
+         guard let manifest = plugin.manifest, let files = plugin.files else { throw WerfError(.pluginBroken) }
+         guard await hasSandbox() else { throw WerfError(.noSandbox) }
+         // The book may know older files; what the user saw decides.
+-        await book.take(folders.read(), hasSandbox: true)
++        try await book.take(folders.read(), hasSandbox: true)
+         var version: String?
+         if files.runtime != nil { version = await runtimeVersion(manifest, files) }
+         end(id, .off)
+@@ -381,7 +383,7 @@ public actor PluginHost {
+ 
+     /// The profile that a start for this request would use. Starts nothing.
+     public func profileText(_ id: String, _ request: PluginRequest) throws -> String {
+-        guard let plugin = folders.read(id) else { throw WerfError(.gone) }
++        guard let plugin = try folders.read(id) else { throw WerfError(.gone) }
+         guard let manifest = plugin.manifest, let files = plugin.files else { throw WerfError(.pluginBroken) }
+         return profile(manifest, files, request, "none").text
+     }
+diff --git a/Sources/WerfSystem/UserDataFolder.swift b/Sources/WerfSystem/UserDataFolder.swift
+index 8305d53..26f16af 100644
+--- a/Sources/WerfSystem/UserDataFolder.swift
++++ b/Sources/WerfSystem/UserDataFolder.swift
+@@ -24,7 +24,12 @@ public struct UserDataFolder: UserDataStore {
+ 
+     public func load(_ file: String) throws -> Data? {
+         let place = folder.appending(path: file)
+-        guard FileManager.default.fileExists(atPath: place.path) else { return nil }
++        // Only what is not there is nothing; what cannot be looked at throws.
++        var facts = stat()
++        if stat(place.path, &facts) != 0 {
++            if [ENOENT, ENOTDIR].contains(errno) { return nil }
++            throw failure()
++        }
+         let handle = try FileHandle(forReadingFrom: place)
+         defer { try? handle.close() }
+         let data = try handle.read(upToCount: Self.largest + 1) ?? Data()
+diff --git a/Sources/werfcore-test/Plugins.swift b/Sources/werfcore-test/Plugins.swift
+index 4365fc2..a86876e 100644
+--- a/Sources/werfcore-test/Plugins.swift
++++ b/Sources/werfcore-test/Plugins.swift
+@@ -36,7 +36,7 @@ struct PluginWorld {
+ 
+     /// Reads the folder, and says when `plugins.json` itself could not be used.
+     func refresh() async throws {
+-        tell(await host.refresh())
++        tell(try await host.refresh())
+         if world.data.preferences().pluginsOn == false { await host.setEnabled(false) }
+         try await keep()
+     }
+@@ -138,7 +138,7 @@ struct PluginWorld {
+     /// Checks an answer without a plugin that runs.
+     func check(_ id: String, _ tool: String, _ json: JSONValue, _ answer: Data) throws {
+         guard let part = PluginPart(plugin: id, tool: tool) else { throw WerfError(.notUnderstood) }
+-        guard let found = folders.read(id) else { throw WerfError(.gone) }
++        guard let found = try folders.read(id) else { throw WerfError(.gone) }
+         guard let manifest = found.manifest, found.broken == nil else { throw WerfError(.pluginBroken) }
+         guard let entry = manifest.entry(part.kind, part.name) else { throw WerfError(.notUnderstood) }
+         let (request, fresh) = try request(json, part.kind)
+diff --git a/Tests/WerfAppTests/PluginPreviewTests.swift b/Tests/WerfAppTests/PluginPreviewTests.swift
+new file mode 100644
+index 0000000..2328937
+--- /dev/null
++++ b/Tests/WerfAppTests/PluginPreviewTests.swift
+@@ -0,0 +1,48 @@
++import AppKit
++import Foundation
++import Testing
++@testable import WerfTest
++@testable import WerfCore
++
++/// What a plugin draws cannot send anything out (US-49/AC17).
++@MainActor struct PluginPreviewTests {
++    private let text = """
++        [read more](https://example.com/?q=secret) <https://example.com/secret> [there](file:///etc/hosts) [next](b.md)
++
++        | a |
++        | - |
++        | [cell](https://example.com/cell) |
++        """
++
++    private func links(_ page: MarkdownPage) -> Int {
++        var count = 0
++        let text = page.content
++        text.enumerateAttributes(in: NSRange(location: 0, length: text.length)) { looks, _, _ in
++            if looks[.link] != nil || looks[MarkdownPage.target] != nil { count += 1 }
++        }
++        return count
++    }
++
++    @Test func aPageOfAPluginHasNoLinks() async throws {
++        let rig = try await Rig(["a.md"])
++        let place = try #require(ItemPath(absolute: rig.folder + "/a.md"))
++        guard case .page(let page)? = PreviewReader.content(.markdown(text), place, files: rig.app.files) else { throw WerfError(.notUnderstood) }
++        #expect(links(page) == 0)
++        // The words stay, and so does the address that the page itself shows.
++        #expect(page.content.string.contains("read more") && page.content.string.contains("https://example.com/secret"))
++        // The user's own page keeps its links.
++        #expect(links(MarkdownPage(text, in: place.parent, files: rig.app.files)) > 0)
++    }
++
++    @Test func aHugeDrawingIsNotRead() throws {
++        let file = FileManager.default.temporaryDirectory.appending(path: "werf-\(UUID().uuidString).svg")
++        defer { try? FileManager.default.removeItem(at: file) }
++        let svg = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"9\" height=\"9\"><rect width=\"9\" height=\"9\"/></svg>"
++        try Data(svg.utf8).write(to: file)
++        #expect(Pictures.drawing(file) != nil)
++        let handle = try FileHandle(forWritingTo: file)
++        try handle.truncate(atOffset: 1 << 40)  // holes, which take no place on the disk
++        try handle.close()
++        #expect(Pictures.drawing(file) == nil)
++    }
++}
+diff --git a/Tests/WerfAppTests/TipAndIconTests.swift b/Tests/WerfAppTests/TipAndIconTests.swift
+new file mode 100644
+index 0000000..3932af7
+--- /dev/null
++++ b/Tests/WerfAppTests/TipAndIconTests.swift
+@@ -0,0 +1,73 @@
++import AppKit
++import Foundation
++import Testing
++import WerfCore
++
++@testable import WerfTest
++
++/// Run 5h: what a dot means (US-41), and the icon of a link into a folder that macOS asks about (D39).
++@Suite(.serialized)
++final class TipAndIconTests {
++    private func move(_ list: ListView, to row: Int) {
++        let rect = list.convert(list.rect(row), to: nil)
++        let event = NSEvent.mouseEvent(
++            with: .mouseMoved, location: NSPoint(x: rect.midX, y: rect.midY), modifierFlags: [], timestamp: 0, windowNumber: 0, context: nil,
++            eventNumber: 0, clickCount: 0, pressure: 0)!
++        list.mouseMoved(with: event)
++    }
++
++    @Test("US-41/AC16: the tooltip of a row says what its dot means, and only while it is there")
++    func dot() async throws {
++        try await withRig(["home/a.txt", "home/b.txt"]) { rig in
++            let list = ListView(rig.app, .left)
++            let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 600, height: 300), styleMask: [.borderless], backing: .buffered, defer: true)
++            window.isReleasedWhenClosed = false
++            let scroll = NSScrollView(frame: NSRect(x: 0, y: 0, width: 600, height: 300))
++            scroll.documentView = list
++            window.contentView?.addSubview(scroll)
++            list.update()
++            let tab = rig.app.panes[.left]!.tab
++            let row = try #require(tab.rows.firstIndex { $0.name == "a.txt" })
++            try await rig.wait("the rows") { list.inView.count == tab.rows.count }
++            move(list, to: row)
++            #expect(list.toolTip?.hasPrefix("a.txt\n") == true)
++            var marks = TabMarks()
++            marks.visit.names = ["a.txt"]
++            marks.since = rig.app.now
++            tab.marks = marks
++            #expect(list.tip?.hasPrefix("Changed since your last visit\na.txt\n") == true)
++            marks.now["a.txt"] = TabMarks.clock + 60
++            tab.marks = marks
++            #expect(list.tip?.hasPrefix("Changing now\na.txt\n") == true)
++            marks.byClaude = true
++            tab.marks = marks
++            #expect(list.tip?.hasPrefix("Changing now, Claude is writing\n") == true)
++            tab.marks = TabMarks()
++            #expect(list.tip?.hasPrefix("a.txt\n") == true)
++        }
++    }
++
++    @Test("A new size of a view keeps the tracking of macOS for its tooltip")
++    func tracking() {
++        let button = TextPress(frame: NSRect(x: 0, y: 0, width: 40, height: 20))
++        button.toolTip = "x"
++        let ofMacOS = button.trackingAreas.count
++        #expect(ofMacOS > 0)
++        button.updateTrackingAreas()
++        button.updateTrackingAreas()
++        #expect(button.trackingAreas.count == ofMacOS + 1)
++    }
++
++    @Test("A link straight to an asked folder is known by name; one to something in it is not")
++    func link() async throws {
++        try await withRig(["home/Documents/in/", "home/mine/"]) { rig in
++            let home = rig.path("home")
++            for (name, target) in [("whole", home.absolute + "/Documents"), ("short", "Documents"), ("deep", "Documents/in"), ("free", "mine")] {
++                try FileManager.default.createSymbolicLink(atPath: home.appending(name).absolute, withDestinationPath: target)
++            }
++            let asked = AskedFolders(isAsking: true, home: home, mounts: [], clouds: [])
++            #expect(["whole", "short", "deep", "free", "mine"].map { asked.leadsToAsked(home.appending($0)) } == [true, true, false, false, false])
++            #expect(["whole", "short", "deep", "free", "mine"].map { asked.mayFollow(home.appending($0)) } == [false, false, false, true, true])
++        }
++    }
++}
+diff --git a/Tests/WerfCoreTests/AccessTests.swift b/Tests/WerfCoreTests/AccessTests.swift
+index f9b881e..589acb9 100644
+--- a/Tests/WerfCoreTests/AccessTests.swift
++++ b/Tests/WerfCoreTests/AccessTests.swift
+@@ -168,6 +168,117 @@ struct SessionBookTests {
+         #expect(later.list.isEmpty)
+     }
+ 
++    @Test("US-56: a question glows unless the user stands before it; being ready shows only until it was seen")
++    func calls() {
++        #expect(TabCall(.asks, isHere: false, isUnseen: false) == .asks && TabCall(.asks, isHere: true, isUnseen: true) == .asksHere)
++        #expect(TabCall(.turn, isHere: false, isUnseen: true) == .ready && TabCall(.turn, isHere: false, isUnseen: false) == nil)
++        for state in [SessionState.working, .finished, .unknown, nil] { #expect(TabCall(state, isHere: false, isUnseen: true) == nil) }
++    }
++
++    @Test("US-18/AC13: a session that a program started is not in the list, not counted and not kept", arguments: ["sdk-cli", "sdk-ts", "sdk-py"])
++    func startedByAProgram(_ entry: String) {
++        var book = SessionBook()
++        let quiet = file(1, #","status":"idle","entrypoint":"\#(entry)""#)
++        // Its hook can report before its file is read.
++        book.take(HookReport(.stop, session: "s1", folder: path("x")), from: one, app: nil, now: now)
++        book.read([(quiet, one, "Tokenotch"), (file(2, #","status":"idle","entrypoint":"cli""#), two, "Warp")], isAlive: { _ in true }, now: now)
++        #expect(book.list.map(\.key) == [two] && book.waiting == 1)
++        // A file that is half written does not bring it back.
++        book.read([(SessionFile(name: "1.json", Data("{".utf8))!, one, nil), (file(2, #","status":"idle""#), two, nil)], isAlive: { _ in true }, now: now)
++        #expect(book.list.map(\.key) == [two])
++        // Its permission and its changes still need it while it lives.
++        #expect(book.sessions[one]?.app == "Tokenotch")
++        book.read([], isAlive: { _ in false }, now: now + 1)
++        #expect(book.list.map(\.key) == [two] && book.finished.map(\.key) == [two])
++        #expect(book.sessions[one]?.ended != nil)
++        book.read([], isAlive: { _ in false }, now: now + 2)
++        #expect(book.sessions[one] == nil && book.sessions[two] != nil)
++    }
++
++    /// A session in process `pid` that has the conversation `id` now.
++    private func file(_ pid: Int32, conversation id: String, _ more: String = "") -> SessionFile {
++        var file = file(pid, #","status":"idle""# + more)
++        file.id = id
++        return file
++    }
++
++    @Test("US-59/AC1: a session that goes on takes the place of its finished row, also of one that was kept")
++    func goesOn() {
++        var book = SessionBook()
++        book.read([(file(1, conversation: "a"), one, nil)], isAlive: { _ in true }, now: now)
++        book.read([], isAlive: { _ in false }, now: now + 1)
++        var next = SessionBook(kept: book.finished)
++        next.read([(file(2, conversation: "a"), two, nil)], isAlive: { $0 == two }, now: now + 2)
++        #expect(next.list.map(\.key) == [two] && next.finished.isEmpty)
++        // It ends and another process takes it over in one look.
++        let three = ProcessKey(pid: 3, start: 1)
++        next.read([(file(3, conversation: "a"), three, nil)], isAlive: { $0 == three }, now: now + 3)
++        #expect(next.list.map(\.key) == [three])
++        // After `/clear` it still is the one that went on with "a".
++        next.read([(file(3, conversation: "b"), three, nil)], isAlive: { $0 == three }, now: now + 4)
++        #expect(next.list.map(\.key) == [three] && next.sessions[three]?.conversations == ["a", "b"])
++    }
++
++    @Test("US-59/AC1: of two finished rows with one conversation, as an older version kept them, the last one stays")
++    func keptTwice() {
++        var old = Session(key: one), new = Session(key: two)
++        (old.conversation, old.conversations, old.ended) = ("a", ["a"], now)
++        (new.conversation, new.conversations, new.ended) = ("a", ["a"], now + 5)
++        var book = SessionBook(kept: [old, new])
++        book.read([], isAlive: { _ in false }, now: now + 6)
++        #expect(book.list.map(\.key) == [two])
++        // The same second leaves one of them, not none.
++        new.ended = now
++        book = SessionBook(kept: [old, new])
++        book.read([], isAlive: { _ in false }, now: now + 6)
++        #expect(book.list.count == 1)
++    }
++
++    @Test("US-59/AC2: other conversations stay, two that run stay, and a program takes no place")
++    func staysApart() {
++        var book = SessionBook()
++        book.read([(file(1, conversation: "a"), one, nil)], isAlive: { _ in true }, now: now)
++        book.read([(file(1, conversation: "a"), one, nil), (file(2, conversation: "a"), two, nil)], isAlive: { _ in true }, now: now)
++        #expect(book.list.count == 2)
++        // Its last conversation is "b", and the other one runs with "a".
++        book.read([(file(1, conversation: "b"), one, nil), (file(2, conversation: "a"), two, nil)], isAlive: { _ in true }, now: now)
++        book.read([(file(2, conversation: "a"), two, nil)], isAlive: { $0 == two }, now: now + 1)
++        #expect(book.finished.map(\.key) == [one])
++        let three = ProcessKey(pid: 3, start: 1)
++        book.read([(file(3, conversation: "b", #","entrypoint":"sdk-cli""#), three, nil)], isAlive: { $0 == three }, now: now + 2)
++        #expect(Set(book.finished.map(\.key)) == [one, two])
++        // A session that nobody knows the conversation of is not the same as another one.
++        var odd = SessionBook(kept: [Int32(1), 2].map { number in
++            var session = Session(key: ProcessKey(pid: number, start: 1))
++            session.ended = now
++            return session
++        })
++        odd.read([], isAlive: { _ in false }, now: now + 1)
++        #expect(odd.finished.count == 2)
++    }
++
++    @Test("US-59/AC5, AC6: finished rows can be taken out, one that runs cannot")
++    func takeOut() {
++        var book = SessionBook()
++        let all = (Int32(1)...4).map { ProcessKey(pid: $0, start: 1) }
++        let files = all.map { (file: file($0.pid, conversation: "c\($0.pid)"), key: $0, app: String?.none) }
++        book.read(files, isAlive: { _ in true }, now: now)
++        book.read([files[3]], isAlive: { $0 == all[3] }, now: now + 1)
++        #expect(!book.remove(all[3]) && book.remove(all[0]) && !book.remove(all[0]))
++        #expect(book.finished.map(\.key) == [all[1], all[2]])
++        #expect(book.clearFinished() == 2 && book.clearFinished() == 0)
++        #expect(book.list.map(\.key) == [all[3]])
++        book.read([files[3]], isAlive: { $0 == all[3] }, now: now + 2)
++        #expect(book.list.map(\.key) == [all[3]])
++    }
++
++    @Test("US-18/AC13: any other start, or none in the file, is in the list", arguments: ["", #","entrypoint":"cli""#, #","entrypoint":"claude-vscode""#, #","entrypoint":7"#])
++    func startedByAPerson(_ more: String) {
++        var book = SessionBook()
++        book.read([(file(1, #","status":"idle""# + more), one, nil)], isAlive: { _ in true }, now: now)
++        #expect(book.list.count == 1)
++    }
++
+     @Test("US-18/AC3: a hook says that a question is open, and when it is not")
+     func questions() {
+         var book = SessionBook()
+diff --git a/Tests/WerfCoreTests/LowerTests.swift b/Tests/WerfCoreTests/LowerTests.swift
+index 8bf11fc..d128817 100644
+--- a/Tests/WerfCoreTests/LowerTests.swift
++++ b/Tests/WerfCoreTests/LowerTests.swift
+@@ -112,6 +112,51 @@ struct LowerAreaTests {
+         #expect(!area.isShown)
+     }
+ 
++    @Test("US-57/AC3: that a session ended comes back, and a file of an older Werf says nothing about it")
++    func ended() {
++        var file = DataDocument(.window)
++        var area = LowerArea()
++        area.isShown = true
++        area.halves = [.init(tabs: [LowerTab(id: "1", kind: .claude, folder: path("a"), hasEnded: true), LowerTab(id: "2", kind: .claude, folder: path("b"))])]
++        area.write(to: &file, now: now)
++        #expect(file["2"]?["ended"] == nil)
++        var back = LowerArea()
++        back.read(file)
++        #expect(back.halves[0].tabs.map(\.hasEnded) == [true, false])
++        back.halves[0].tabs[0].hasEnded = false
++        back.write(to: &file, now: now)
++        area.read(file)
++        #expect(!area.halves[0].tabs[0].hasEnded)
++    }
++
++    @Test("US-58: where a dragged tab lands")
++    func order() {
++        let middles = [50.0, 150, 250]
++        #expect([0, 60, 151, 400].map { TabOrder.gap(at: $0, middles: middles) } == [0, 1, 2, 3])
++        #expect([0, 1, 2, 3].map { TabOrder.place(of: 1, into: $0) } == [0, nil, nil, 2])
++    }
++
++    @Test("US-54/AC3: the own name and the last session name of a tab come back, and go when they are taken away")
++    func names() {
++        var file = DataDocument(.window)
++        var area = LowerArea()
++        area.isShown = true
++        area.halves = [.init(tabs: [LowerTab(id: "1", kind: .claude, folder: path("a"), name: "Kade", sessionName: "Status"), LowerTab(id: "2", kind: .terminal, folder: path("b"))])]
++        area.write(to: &file, now: now)
++        var back = LowerArea()
++        back.read(file)
++        #expect(back.halves[0].tabs.map(\.name) == ["Kade", nil] && back.halves[0].tabs.map(\.sessionName) == ["Status", nil])
++        back.halves[0].tabs[0].name = nil
++        back.write(to: &file, now: now)
++        area.read(file)
++        #expect(area.halves[0].tabs[0].name == nil && area.halves[0].tabs[0].sessionName == "Status")
++    }
++
++    @Test("US-54/AC4, AC7: a name is one line without control characters, and spaces alone are no name", arguments: [
++        ("  Kade ", "Kade"), ("", nil), (" \t\n", nil), ("a\nb", "a b"), ("a\u{1B}b", "a b"), (String(repeating: "x", count: 90), String(repeating: "x", count: 80)),
++    ] as [(String, String?)])
++    func cleaned(_ typed: String, _ name: String?) { #expect(LowerTab.cleaned(typed) == name) }
++
+     @Test("Odd values in the file")
+     func odd() {
+         var area = LowerArea()
+diff --git a/Tests/WerfCoreTests/PluginTests.swift b/Tests/WerfCoreTests/PluginTests.swift
+index ad1abfa..6062ad5 100644
+--- a/Tests/WerfCoreTests/PluginTests.swift
++++ b/Tests/WerfCoreTests/PluginTests.swift
+@@ -1,4 +1,5 @@
+ import Foundation
++import Synchronization
+ import Testing
+ 
+ @testable import WerfCore
+@@ -414,7 +415,7 @@ struct PluginBookTests {
+     }
+     private func book(_ found: [FoundPlugin]? = nil, records: [String: String] = [:]) async -> PluginBook {
+         let book = PluginBook(store: store, clock: clock, records: records)
+-        await book.take(found ?? [self.found()], hasSandbox: true)
++        try! await book.take(found ?? [self.found()], hasSandbox: true)
+         return book
+     }
+     private func approved() async throws -> PluginBook {
+@@ -466,9 +467,9 @@ struct PluginBookTests {
+ 
+     @Test func aFolderThatGoesTakesItsYes() async throws {
+         let book = try await approved()
+-        await book.take([], hasSandbox: true)
++        try await book.take([], hasSandbox: true)
+         #expect(await book.records.isEmpty)
+-        await book.take([found()], hasSandbox: true)
++        try await book.take([found()], hasSandbox: true)
+         #expect(await state(book) == .waiting)
+     }
+ 
+@@ -478,7 +479,7 @@ struct PluginBookTests {
+         _ = try await book.set("mu", isOn: false)
+         let text = String(decoding: store.load("plugins.json")!, as: UTF8.self)
+         try store.save("plugins.json", Data(text.replacingOccurrences(of: #""state":"off""#, with: #""state":"on""#).utf8))
+-        await book.take([found()], hasSandbox: true)
++        try await book.take([found()], hasSandbox: true)
+         #expect(await book.info("mu")?.state == .waiting)
+     }
+ 
+@@ -515,12 +516,12 @@ struct PluginBookTests {
+         #expect(await state(book) == .on)
+         await expectRefusal(.declined) { try await book.permit(part, now: found(), items: 1) }
+         await book.setEnabled(true)
+-        await book.take([found(), FoundPlugin(name: "x", broken: .noManifest)], hasSandbox: false)
++        try await book.take([found(), FoundPlugin(name: "x", broken: .noManifest)], hasSandbox: false)
+         #expect(await state(book) == .noSandbox)
+         #expect(await state(book, "x") == .broken)
+         await expectRefusal(.noSandbox) { try await book.permit(part, now: found(), items: 1) }
+         await expectRefusal(.pluginBroken) { try await book.approve("x", seen: found().files!.prints, runtimeVersion: nil) }
+-        await book.take([found()], hasSandbox: true)
++        try await book.take([found()], hasSandbox: true)
+         _ = try await book.takeBack("mu")
+         #expect(await state(book) == .waiting)
+         #expect(await book.records.isEmpty)
+@@ -531,15 +532,71 @@ struct PluginBookTests {
+         let first = try await approved()
+         try store.save("plugins.json", Data("{".utf8))
+         let book = PluginBook(store: store, clock: clock, records: await first.records)
+-        let notices = await book.take([found()], hasSandbox: true)
++        let notices = try await book.take([found()], hasSandbox: true)
+         #expect(await state(book) == .waiting)
+         #expect(notices.count == 1)
+         #expect(store.names().contains { $0.hasPrefix("plugins.json.broken-") })
+     }
+ 
++    /// A list that cannot be read is not an empty list (US-46/AC21).
++    @Test func aListThatCannotBeReadKeepsEveryYes() async throws {
++        let first = try await approved()
++        let before = store.load("plugins.json")
++        let (records, closed) = (await first.records, ClosedStore(inside: store))
++        for book in [first, PluginBook(store: closed, clock: clock, records: records)] {
++            let isLater = book !== first
++            if isLater { await #expect(throws: WerfError.self) { try try await book.take([found()], hasSandbox: true) } }
++            #expect(await book.records == records)
++            #expect(store.load("plugins.json") == before)
++        }
++        // A new yes would write a list without the others.
++        let later = PluginBook(store: closed, clock: clock, records: records)
++        _ = try? await later.take([found(), found("other")], hasSandbox: true)
++        await #expect(throws: WerfError.self) { try await later.approve("other", seen: found().files!.prints, runtimeVersion: nil) }
++        #expect(await later.records == records)
++        closed.isOpen.withLock { $0 = true }
++        try await later.take([found()], hasSandbox: true)
++        #expect(await state(later) == .on)
++        // What takes something away works without the list, and stays so.
++        closed.isOpen.withLock { $0 = false }
++        #expect(try await later.set("mu", isOn: false) == [.notSaved(.plugins, .noAccess)])
++        #expect(await state(later) == .off)
++        #expect(try await later.takeBack("mu") == [.notSaved(.plugins, .noAccess)])
++        #expect(await later.records.isEmpty)
++        closed.isOpen.withLock { $0 = true }
++        try await later.take([found()], hasSandbox: true)
++        #expect(await state(later) == .waiting)
++    }
++
++    /// It counts while Werf runs, also when the list cannot be read or saved.
++    @Test func faultsCountWithoutTheList() async throws {
++        let closed = ClosedStore(inside: store)
++        closed.isOpen.withLock { $0 = true }
++        let book = PluginBook(store: closed, clock: clock, records: [:])
++        try try await book.take([found()], hasSandbox: true)
++        _ = try await book.approve("mu", seen: found().files!.prints, runtimeVersion: nil)
++        closed.isOpen.withLock { $0 = false }
++        #expect(await !book.fault("mu", .pluginCrash))
++        #expect(await !book.fault("mu", .pluginCrash))
++        #expect(await book.fault("mu", .pluginCrash))
++        #expect(await state(book) == .suspended)
++    }
++
+     @Test func aDataCheckKnowsNoPluginsFile() { #expect(DataFiles.check("plugins.json", Data("{}".utf8)).state == .unknown) }
+ }
+ 
++/// A folder whose files are there and cannot be read.
++private final class ClosedStore: UserDataStore {
++    let isOpen = Mutex(false)
++    private let inside: MemoryUserStore
++    init(inside: MemoryUserStore) { self.inside = inside }
++    private func check() throws { guard isOpen.withLock({ $0 }) else { throw WerfError(.noAccess) } }
++    func load(_ file: String) throws -> Data? { try check(); return inside.load(file) }
++    func save(_ file: String, _ data: Data) throws { try check(); try inside.save(file, data) }
++    func setAside(_ file: String, as name: String) throws { try check(); try inside.setAside(file, as: name) }
++    func names() throws -> [String] { try check(); return inside.names() }
++}
++
+ struct PluginColumnTests {
+     private let part = PluginPart("mu", .column, "c")
+     private func items(_ range: Range<Int>, size: Int64 = 1) -> [PluginItem] { range.map { PluginItem(path("f/\($0).md"), size: size) } }
+diff --git a/Tests/WerfCoreTests/SecurityRepairTests.swift b/Tests/WerfCoreTests/SecurityRepairTests.swift
+index 3a5f0d9..abf4945 100644
+--- a/Tests/WerfCoreTests/SecurityRepairTests.swift
++++ b/Tests/WerfCoreTests/SecurityRepairTests.swift
+@@ -113,11 +113,9 @@ import Testing
+     @Test("US-45/AC5: a zip with more items than the setting is refused before its list is read")
+     func tooMany() throws {
+         let entries = (0..<5).map { ZipBytes.Entry("f\($0)") }
+-        let old = ZipDirectory.mostItems.withLock { old in defer { old = 4 }; return old }
+-        defer { ZipDirectory.mostItems.withLock { $0 = old } }
+-        #expect(throws: WerfError(.zipTooMany)) { try ZipBytes.read(ZipBytes.zip(entries)) }
+-        ZipDirectory.mostItems.withLock { $0 = 5 }
+-        #expect(try ZipBytes.read(ZipBytes.zip(entries)).count == 5)
++        #expect(throws: WerfError(.zipTooMany)) { try ZipBytes.read(ZipBytes.zip(entries), most: 4) }
++        #expect(try ZipBytes.read(ZipBytes.zip(entries), most: 5).count == 5)
++        #expect(ZipDirectory.mostItems.withLock { $0 } == 50_000)
+         #expect(Preferences().zipMostItems == 50_000)
+     }
+ 
+diff --git a/Tests/WerfCoreTests/ViewDataTests.swift b/Tests/WerfCoreTests/ViewDataTests.swift
+index 0844377..0ffe578 100644
+--- a/Tests/WerfCoreTests/ViewDataTests.swift
++++ b/Tests/WerfCoreTests/ViewDataTests.swift
+@@ -498,6 +498,12 @@ struct AskedFoldersTests {
+         #expect(AskedFolders(isAsking: false, home: home, mounts: [], clouds: []).mayTouch(at(place)))
+     }
+ 
++    @Test("The folder itself, for the icon of a link to it", arguments: [
++        ("/Users/sam/Library/CloudStorage/Dropbox", true), ("/users/SAM/documents", true), ("/Users/sam/Documents/x", false),
++        ("/Users/sam", false), ("/Volumes/usb", true), ("/Users/sam/mine", false),
++    ])
++    func itself(_ place: String, _ isIt: Bool) { #expect(asked.isAsked(at(place)) == isIt) }
++
+     @Test("Opening one opens nothing else")
+     func opening() {
+         var asked = asked
+diff --git a/Tests/WerfCoreTests/ZipTests.swift b/Tests/WerfCoreTests/ZipTests.swift
+index 70db24c..ef6b649 100644
+--- a/Tests/WerfCoreTests/ZipTests.swift
++++ b/Tests/WerfCoreTests/ZipTests.swift
+@@ -39,8 +39,8 @@ struct ZipBytes {
+         return before + list + end(count: entries.count, length: list.count, start: before.count, comment: comment)
+     }
+ 
+-    static func read(_ bytes: [UInt8], zone: TimeZone = .gmt) throws -> [ZipItem] {
+-        try ZipDirectory.items(size: Int64(bytes.count), zone: zone) { start, count in
++    static func read(_ bytes: [UInt8], zone: TimeZone = .gmt, most: Int? = nil) throws -> [ZipItem] {
++        try ZipDirectory.items(size: Int64(bytes.count), zone: zone, most: most) { start, count in
+             guard start >= 0, start <= bytes.count else { return Data() }
+             return Data(bytes[Int(start)..<min(Int(start) + count, bytes.count)])
+         }
+diff --git a/Tests/WerfSystemTests/PluginTests.swift b/Tests/WerfSystemTests/PluginTests.swift
+index 2d28b20..38845dc 100644
+--- a/Tests/WerfSystemTests/PluginTests.swift
++++ b/Tests/WerfSystemTests/PluginTests.swift
+@@ -82,7 +82,7 @@ final class PluginBench: Sendable {
+     ) async throws -> (host: PluginHost, book: PluginBook) {
+         try install(arguments, level: level, contents: contents, kinds: kinds, writes: writes, change: change)
+         let made = try host(limits)
+-        await made.host.refresh()
++        try await made.host.refresh()
+         try await made.host.approve("mu")
+         return made
+     }
+@@ -387,7 +387,7 @@ struct PluginHostTests {
+     @Test func onlyAYesStartsIt() async throws {
+         try bench.install([])
+         let (host, book) = try bench.host { $0.idle = 60 }
+-        await host.refresh()
++        try await host.refresh()
+         #expect(await bench.code(host) == .declined)
+         try await host.approve("mu")
+         #expect(bench.pids.isEmpty)
+@@ -408,10 +408,33 @@ struct PluginHostTests {
+         await host.close()
+     }
+ 
++    /// A read that fails says nothing about what is there: no yes and no data goes (US-46/AC21).
++    @Test(arguments: [("state/plugins", 0o000), ("state/plugins", 0o600), ("state/plugins.json", 0o000)])
++    func aFailedReadTakesNothing(_ name: String, _ rights: Int) async throws {
++        let (host, book) = try await bench.approved(["--log-calls"])
++        #expect(await bench.code(host) == nil)
++        let (records, list) = (await book.records, bench.text("state/plugins.json"))
++        #expect(!records.isEmpty && bench.exists("state/plugin-data/mu/calls.jsonl"))
++        let place = bench.root + "/" + name
++        let old = try #require(try FileManager.default.attributesOfItem(atPath: place)[.posixPermissions])
++        try FileManager.default.setAttributes([.posixPermissions: rights], ofItemAtPath: place)
++        defer { try? FileManager.default.setAttributes([.posixPermissions: old], ofItemAtPath: place) }
++        await host.clean()
++        await #expect(throws: WerfError.self) { try await host.refresh() }
++        #expect(await book.records == records)
++        #expect(bench.exists("state/plugin-data/mu/calls.jsonl"))
++        try FileManager.default.setAttributes([.posixPermissions: old], ofItemAtPath: place)
++        #expect(bench.text("state/plugins.json") == list)
++        try await host.refresh()
++        #expect(await book.info("mu")?.state == .on)
++        #expect(await bench.code(host) == nil)
++        await host.close()
++    }
++
+     @Test func noSandboxNoPlugin() async throws {
+         try bench.install([], level: .open)
+         let (host, book) = try bench.host(hasSandbox: false)
+-        await host.refresh()
++        try await host.refresh()
+         #expect(await book.info("mu")?.state == .noSandbox)
+         #expect(await bench.code(host) == .noSandbox)
+         await #expect { try await host.approve("mu") } throws: { ($0 as? WerfError)?.code == .noSandbox }
+@@ -615,7 +638,7 @@ struct PluginHostTests {
+         let again = PluginHost(try bench.folders, book: later, around: .init(home: bench.root + "/home"), rules: {
+             PluginRules(planner: Planner(fs: try! RealFileSystem(root: "/", trashName: ".none")), guarded: [])
+         })
+-        await again.refresh()
++        try await again.refresh()
+         #expect(await later.info("mu")?.state == .on)
+         #expect(await bench.code(again) == .pluginChanged)
+         #expect(await later.info("mu")?.state == .changed)
+diff --git a/Tests/app/lower.py b/Tests/app/lower.py
+index c088959..95837fe 100644
+--- a/Tests/app/lower.py
++++ b/Tests/app/lower.py
+@@ -1,6 +1,6 @@
+ """US-16 and US-17: terminals and Claude in the lower area."""
+-import os, time
+-from werf import Werf, Failed, equal, until
++import json, os, pathlib, subprocess, time
++from werf import IS_STAGE, Werf, Failed, equal, until
+ from claude import Claude, Session
+ 
+ 
+@@ -315,11 +315,7 @@ def us17_stop_and_continue():
+         time.sleep(1.2)
+         w.quit()  # AC13: without a question
+         w.start()
+-        equal(tabs(w)[0]["state"], "ended")
+-        equal(len(list((w.folder / "claude").iterdir())), 1)
+-        w.expect("lower:left:quiet", "stopped when Werf quit")  # AC7
+-        w.do('press "lower:left:continue"')
+-        pid = until(lambda: tabs(w)[0]["pid"], "it does not start")
++        pid = until(lambda: tabs(w)[0]["pid"], "it does not go on by itself")  # AC7
+         s = Session(w, pid)
+         equal(s.start["words"][:2], ["--resume", "after-clear"])  # AC8, AC11
+         assert first != "after-clear"
+@@ -332,12 +328,131 @@ def us17_stop_and_continue():
+         # The session ends by itself: the tab stays.
+         s.end()
+         w.expect("lower:left:quiet", "This session has ended")
++        # US-57/AC3: it ended before Werf did, so it waits for the button.
++        w.quit()
++        w.start()
++        time.sleep(1)
++        equal(tabs(w)[0]["pid"], None)
++        w.expect("lower:left:quiet", "This session has ended")
+         (w.folder / "unknown").write_text("after-clear")
+-        w.do('click "lower:left:content"')
++        w.do('click "lower:left:tab:1"')
+         w.key("return")
+         w.expect("lower:left:quiet", "cannot be continued")
+ 
+ 
++def us57_old_tabs_go_on_when_seen():
++    with Claude({"A/a.txt": ""}) as w:
++        for _ in range(3):
++            w.claude()
++        until(lambda: [t["state"] for t in tabs(w)] == ["turn"] * 3, "not their turn")
++        w.do('click "lower:left:tab:1"')
++        until(lambda: tabs(w)[0]["front"], "not in front")
++        time.sleep(0.5)
++        began = len(list((w.folder / "claude").iterdir()))
++        w.quit()
++        w.start()
++        until(lambda: tabs(w)[0]["state"] == "turn", "the tab in view does not go on")  # AC1
++        time.sleep(1)
++        equal([bool(t["pid"]) for t in tabs(w)], [True, False, False])  # AC2
++        equal(len(list((w.folder / "claude").iterdir())), began + 1)
++        w.do('click "left:row:A"')
++        w.key("cmd+j")  # AC1: hidden and shown again, it goes on as before
++        w.key("cmd+j")
++        equal([bool(t["pid"]) for t in tabs(w)], [True, False, False])
++        w.do('click "lower:left:tab:3"')
++        until(lambda: tabs(w)[2]["state"] == "turn", "a click does not go on")
++        equal(bool(tabs(w)[1]["pid"]), False)
++        # AC4: closing old tabs in a row starts none of them.
++        w.quit()
++        w.start()
++        until(lambda: tabs(w)[2]["state"] == "turn", "the last one does not go on")
++        began = len(list((w.folder / "claude").iterdir()))
++        w.do('click "lower:left:tab:3:close"', 'click "lower:left:tab:2:close"')
++        until(lambda: len(tabs(w)) == 1 and tabs(w)[0]["pid"], "the one that is left does not go on")
++        until(lambda: tabs(w)[0]["state"] == "turn", "not its turn")
++        equal(len(list((w.folder / "claude").iterdir())), began + 1)
++
++
++def us57_hidden_area():
++    with Claude() as w:
++        w.claude()
++        until(lambda: tabs(w)[0]["state"] == "turn", "not its turn")
++        w.key("cmd+j")
++        until(lambda: not lower(w)["shown"], "still shown")
++        time.sleep(0.5)
++        w.quit()
++        w.start()
++        time.sleep(1)
++        equal(tabs(w)[0]["pid"], None)
++        w.key("cmd+j")
++        until(lambda: tabs(w)[0]["pid"], "it does not go on when the area opens")
++
++
++def names(w, half=0):
++    return [t["title"] for t in lower(w)["halves"][half]["tabs"]]
++
++
++def us58_drag_a_tab():
++    with Werf({"A/a.txt": ""}) as w:
++        w.key("cmd+j")
++        only_terminal(w)
++        shell(w)
++        w.do('click "lower:left:content"')
++        for n in (1, 2):
++            w.key("cmd+t")
++            shell(w, index=n)
++        for n in (1, 2, 3):
++            rename(w, f"t{n}", n)
++            w.key("return")
++            until(lambda: names(w)[n - 1] == f"t{n}", "no name")
++        pids = {t["title"]: t["pid"] for t in tabs(w)}
++        w.do('drag "lower:left:tab:1" "lower:left:tab:3" 0.9')  # AC1
++        until(lambda: names(w) == ["t2", "t3", "t1"], f"not behind: {names(w)}")
++        equal([t["title"] for t in tabs(w) if t["front"]], ["t3"])  # the same tab stays in front
++        w.do('drag "lower:left:tab:3" "lower:left:tab:2" 0.1')
++        until(lambda: names(w) == ["t2", "t1", "t3"], f"not between: {names(w)}")
++        w.do('drag "lower:left:tab:1" "lower:left:tab:1" 0.9')  # AC4: its own place
++        w.do('drag "lower:left:tab:1" "left:list"')
++        equal(names(w), ["t2", "t1", "t3"])
++        # AC2: to the other half, with its program.
++        w.do('click "lower:left:split"')
++        until(lambda: len(lower(w)["halves"]) == 2, "one half")
++        shell(w, half=1)
++        w.do('drag "lower:left:tab:2" "lower:right:content"')
++        until(lambda: names(w) == ["t2", "t3"] and names(w, 1)[1:] == ["t1"], f"not in the other half: {names(w)} {names(w, 1)}")
++        moved = lower(w)["halves"][1]["tabs"][1]
++        equal((moved["pid"], moved["front"]), (pids["t1"], True))
++        w.do("type pwd", "key return")  # it has the keyboard, and its screen is there
++        until(lambda: str(w.home) in "".join(lower(w)["halves"][1]["tabs"][1]["screen"]), "the moved tab has no screen")
++        # AC3
++        time.sleep(0.5)
++        w.quit()
++        w.start()
++        equal((names(w), names(w, 1)[1:]), (["t2", "t3"], ["t1"]))
++        # AC5: the last tab of a half takes the half along.
++        w.do('drag "lower:left:tab:1" "lower:right:tab:1" 0.1')
++        w.do('drag "lower:left:tab:1" "lower:right:tab:1" 0.1')
++        until(lambda: len(lower(w)["halves"]) == 1 and names(w)[:2] == ["t3", "t2"], "the empty half stays")
++        # A file still lands on a tab.
++        until(lambda: tabs(w)[0]["pid"], "no shell")
++
++
++def us58_pane_tabs():
++    with Werf({"A/a.txt": "", "B/b.txt": ""}) as w:
++        for name in "AB":
++            w.do(f'menu "left:row:{name}"', "press context:cmd.openNewTab", "wait left:tab:2")
++            w.do('click "left:tab:1"', "wait left:row:A")
++        def folders():
++            return [pathlib.Path(t["folder"]).name for t in w.pane("left")["tabs"]]
++        until(lambda: len(folders()) == 3, "no tabs")
++        old = folders()
++        w.do('drag "left:tab:1" "left:tab:3" 0.9')
++        until(lambda: folders() == old[1:] + old[:1], f"not behind: {folders()}")
++        equal([t["front"] for t in w.pane("left")["tabs"]], [False, False, True])
++        w.do('drag "left:tab:1" "right:list"')
++        equal(folders(), old[1:] + old[:1])
++
++
+ def us17_not_installed():
+     with Werf() as w:
+         w.key("cmd+opt+j")
+@@ -381,3 +496,174 @@ def us44_a_file_with_queries():
+         w.do('type "exec bash --norc"', "key return")
+         until(lambda: last().startswith("bash"), screen(w))
+         show()
++
++
++def clip(w, script):
++    """Fills the clipboard of the stage, never that of the Mac."""
++    if not IS_STAGE:
++        raise Failed("only on the stage: elsewhere this would use the clipboard of the Mac")
++    code = f'''ObjC.import("AppKit"); const b = $.NSPasteboard.pasteboardWithName("werf-stage-{w.app.pid}"); b.clearContents; {script}; b.types.count'''
++    done = subprocess.run(["osascript", "-l", "JavaScript", "-e", code], capture_output=True, text=True)
++    assert done.returncode == 0 and int(done.stdout) > 0, done.stderr or "nothing on the clipboard"
++
++
++IMAGE = '''const i = $.NSImage.imageNamed("NSFolder"); b.setDataForType(i.TIFFRepresentation, "public.tiff")'''
++
++
++def files(*paths):
++    return "b.writeObjects($(" + json.dumps([str(p) for p in paths]) + ".map(p => $.NSURL.fileURLWithPath(p))))"
++
++
++def titles(w):
++    return [t.get("title") for t in tabs(w)]
++
++
++def rename(w, name, tab=1):
++    w.do(f'double "lower:left:tab:{tab}"', 'wait "lower.rename.field"', "key cmd+a", "key delete")
++    if name:
++        w.do(f"type {name}")
++
++
++def us54_rename_a_tab():
++    with Claude({"A/a.txt": ""}) as w:
++        s = w.claude()
++        until(lambda: tabs(w)[0]["state"] == "turn", "not its turn")
++        equal(titles(w), ["Claude: Home"])
++        s.status("idle", name="Status of the project")  # AC1
++        until(lambda: titles(w) == ["Status of the project"], "no session name")
++        before = s.typed
++        rename(w, "Kade")  # AC2
++        w.key("return")
++        until(lambda: titles(w) == ["Kade"], f"not renamed: {titles(w)}")
++        w.missing("lower.rename.field")
++        s.status("idle", name="Another name")
++        time.sleep(1)
++        equal(titles(w), ["Kade"])
++        equal(s.typed, before)
++        w.do("type x")  # the session has the keyboard again
++        until(lambda: s.typed == before + "x", f"no keyboard: {s.typed!r}")
++        rename(w, "Wrong")  # AC5
++        w.key("esc")
++        w.missing("lower.rename.field")
++        equal(titles(w), ["Kade"])
++        w.quit()  # AC3
++        w.start()
++        equal(titles(w), ["Kade"])
++        rename(w, "")  # AC4
++        w.key("return")
++        until(lambda: titles(w) == ["Another name"], f"not automatic: {titles(w)}")
++
++
++def us54_other_ways():
++    with Werf({"A/a.txt": ""}) as w:
++        w.key("cmd+j")
++        shell(w)
++        only_terminal(w)
++        rename(w, "Server")  # a click somewhere else keeps the name
++        w.do('click "left:row:A"')
++        until(lambda: titles(w) == ["Server"], f"not renamed: {titles(w)}")
++        w.do('double "left:row:A"')
++        pwd(w, w.path("A"))
++        equal(titles(w), ["Server"])
++        # AC6: from the right-click menu.
++        w.do('menu "lower:left:tab:1"', 'press "context:cmd.renameTab"', 'wait "lower.rename.field"')
++        w.key("return")
++        w.missing("lower.rename.field")
++        equal(titles(w), ["Server"])
++        # From the keyboard alone, with the one bar.
++        w.do('click "lower:left:content"')
++        w.key("cmd+k")
++        w.do('type ">Rename Tab"', 'expect "bar.line:1" "Rename Tab"')
++        w.key("return")
++        w.do('wait "lower.rename.field"')
++        w.key("esc")
++
++
++def us55_paste_in_claude():
++    with Claude({"A/a b.txt": "", "A/c.png": ""}) as w:
++        s = w.claude()
++        until(lambda: tabs(w)[0]["state"] == "turn", "not its turn")
++        w.do('click "lower:left:content"')
++        clip(w, IMAGE)  # AC1
++        w.key("cmd+v")
++        until(lambda: s.typed == "\x16", f"no image key: {s.typed!r}")
++        clip(w, files(w.path("A/a b.txt"), w.path("A/c.png")))  # AC2
++        w.key("cmd+v")
++        until(lambda: "c.png'" in s.typed, f"no paths: {s.typed!r}")
++        assert s.typed.startswith("\x16\x1b[200~'") and str(w.path("A/a b.txt")) in s.typed and "\r" not in s.typed, s.typed
++        before = s.typed
++        clip(w, '''b.setStringForType("plain words", "public.utf8-plain-text"); const i = $.NSImage.imageNamed("NSFolder"); b.setDataForType(i.TIFFRepresentation, "public.tiff")''')
++        w.key("cmd+v")  # AC3: text goes before a picture of it
++        until(lambda: s.typed == before + "\x1b[200~plain words\x1b[201~", f"no text: {s.typed!r}")
++        before = s.typed
++        s.status("waiting", waitingFor="permission prompt")  # AC4
++        until(lambda: tabs(w)[0]["state"] == "asks", "does not ask")
++        clip(w, files(w.path("A/a b.txt")))
++        w.key("cmd+v")
++        w.says("low.asksCopied.one")
++        equal(s.typed, before)
++
++
++def us55_paste_in_a_terminal():
++    with Werf({"A/a b.txt": ""}) as w:
++        w.key("cmd+j")
++        shell(w)
++        w.do('click "lower:left:content"')
++        before = screen(w)
++        clip(w, IMAGE)  # AC5
++        w.key("cmd+v")
++        w.says("low.imageOnlyClaude")
++        equal(screen(w), before)
++        clip(w, files(w.path("A/a b.txt")))  # AC2
++        w.key("cmd+v")
++        until(lambda: "a b.txt'" in screen(w).replace("\n", ""), "no path")
++
++
++def calls(w):
++    return [(t["call"], t["glowMoves"]) for t in tabs(w)]
++
++
++def us56_a_tab_that_needs_me():
++    with Claude({"A/a.txt": ""}) as w:
++        s = w.claude()
++        until(lambda: tabs(w)[0]["state"] == "turn", "not its turn")
++        equal(calls(w), [(None, None)])  # a session that just started calls nobody
++        w.do('click "left:row:A"')
++        s.status("waiting", waitingFor="permission prompt")
++        until(lambda: calls(w) == [("asks", True)], f"does not glow: {calls(w)}")  # AC1
++        w.expect("lower:left:tab:1", "asks you")
++        w.do('click "lower:left:content"')
++        until(lambda: calls(w) == [("asksHere", None)], f"still glows: {calls(w)}")  # AC2
++        w.do('click "left:row:A"')
++        until(lambda: calls(w) == [("asks", True)], "does not glow again")
++        s.status("busy")
++        until(lambda: calls(w) == [(None, None)], "glows without a question")  # AC1
++        # AC3: ready behind another tab.
++        w.do('click "lower:left:content"')
++        w.key("cmd+t")
++        until(lambda: len(tabs(w)) == 2 and tabs(w)[1]["front"], "no second tab")
++        s.status("idle")
++        until(lambda: calls(w)[0] == ("ready", None), f"does not say it is ready: {calls(w)}")
++        w.expect("lower:left:tab:1", "your turn")
++        w.do('click "lower:left:tab:1"')
++        until(lambda: calls(w)[0] == (None, None), "still says it is ready")
++        w.do('click "lower:left:tab:2"')
++        time.sleep(0.5)
++        equal(calls(w)[0], (None, None))
++        # AC4
++        w.world(reduceMotion=True)
++        s.status("waiting", waitingFor="permission prompt")
++        until(lambda: calls(w)[0] == ("asks", False), f"moves, or no light: {calls(w)}")
++        # The click goes through the light.
++        w.do('click "lower:left:tab:1"')
++        until(lambda: tabs(w)[0]["front"] and calls(w)[0] == ("asksHere", None), "the tab does not open")
++
++
++def us56_ready_in_view():
++    with Claude({"A/a.txt": ""}) as w:
++        s = w.claude()
++        s.status("busy")
++        until(lambda: tabs(w)[0]["state"] == "working", "not working")
++        s.status("idle")
++        until(lambda: tabs(w)[0]["state"] == "turn", "not its turn")
++        equal(calls(w), [(None, None)])
+diff --git a/Tests/app/plugins.py b/Tests/app/plugins.py
+index bddc3c6..e59d972 100644
+--- a/Tests/app/plugins.py
++++ b/Tests/app/plugins.py
+@@ -191,6 +191,46 @@ def us46_broken_and_changed():
+         until(lambda: info(w)["state"] in ("waiting", "broken"), "the yes came back")
+ 
+ 
++def us46_a_folder_that_cannot_be_read():
++    """A read that fails takes no yes and no data, and the user hears of it (AC21)."""
++    with Werf({"a.txt": "a"}) as w:
++        ready(w, answers={"werf.action.go": {"answer": "text", "text": "hi"}})
++        pick(w, "a.txt")
++        w.says("plug.says", name="Made Up", text="hi")
++        folder, data = w.folder / "state/plugins", w.folder / "state/plugin-data/made-up/calls.jsonl"
++        assert data.exists()
++        folder.chmod(0)
++        try:
++            open_tab(w)
++            w.says("plug.unread", reason=TEXTS["reason.noAccess"])
++            is_now(w, "on")
++        finally:
++            folder.chmod(0o700)
++        close_tab(w)
++        open_tab(w)
++        is_now(w, "on")
++        until(lambda: not any("list of plugins" in words for words in w.ids("notice:").values()), "the notice stays")
++        close_tab(w)
++        w.quit()
++        w.start()
++        is_now(w, "on")
++        assert data.exists()
++
++
++def us47_the_log_says_who_may():
++    with Werf({"a.txt": "a"}) as w:
++        ready(w)
++        open_tab(w)
++        def log():
++            lines = "".join(p.read_text() for p in sorted((w.folder / "state/log").iterdir())).splitlines()
++            return [line["code"] for line in map(json.loads, lines) if line["kind"] == "security"]
++        for on, word in ((False, "pluginOff"), (True, "pluginOn")):
++            w.do("click settings:plugin:made-up:switch")
++            is_now(w, "on" if on else "off")
++            until(lambda: log()[-1:] == [word], f"{word} is not in the log: {log()}")
++        equal(log(), ["pluginApproved", "pluginOff", "pluginOn"])
++
++
+ def us46_yes_of_another_program():
+     with Werf({"a.txt": "a"}, start=False) as w:
+         import hashlib
+@@ -556,7 +596,7 @@ def us51_a_column_that_hangs():
+ 
+ def us49_previews():
+     with Server() as server, Werf({"m.xyz": "x", "t.xyz": "x", "a.md": "# Own"}) as w:
+-        pages = {"shows": "markdown", "text": f"# Title\n\n<b>bold</b> ![pic](http://127.0.0.1:{server.port}/p.png)"}
++        pages = {"shows": "markdown", "text": f"# Title\n\n[more](http://127.0.0.1:{server.port}/?q=secret) <b>bold</b> ![pic](http://127.0.0.1:{server.port}/p.png)"}
+         png(w.folder / "drawn.png")
+         drawn = base64.b64encode((w.folder / "drawn.png").read_bytes()).decode()
+         install(w, kinds=[PREVIEW, *({**PREVIEW, "name": name, "types": types} for name, types in {"two": ["md", "pdf"], "three": ["tbl"], "four": ["pix"], "five": ["bad"]}.items())],
+@@ -624,7 +664,8 @@ def us50_no_sandbox_and_access():
+         cannot = {"answer": "cannot", "reason": "no access", "access": "fullDisk"}
+         ready(w, answers={"werf.action.go": cannot}, level="open")
+         pick(w, "a.txt")
+-        w.says("plug.access", name="Made Up", program="made-up", place=TEXTS["plug.access.fullDisk"])
++        real = os.path.realpath(w.folder / "state/plugins/made-up/bin/made-up")
++        w.says("plug.access", name="Made Up", program=real, place=TEXTS["plug.access.fullDisk"])  # AC18: by its real path
+         w.do("press notice:1:plug.access.open")
+         until(lambda: w.seen("systemSetting", which="fullDiskAccess"), w.seen()[-3:])
+         equal(info(w)["faults"], 0)
+diff --git a/Tests/app/preview.py b/Tests/app/preview.py
+index e775e24..e7221a7 100644
+--- a/Tests/app/preview.py
++++ b/Tests/app/preview.py
+@@ -52,11 +52,14 @@ def us24_area_and_button():
+     with Werf({"a.txt": "one", "b.txt": "two", "Downloads/c.txt": "three"}) as w:
+         equal(look(w)["area"], False)
+         w.expect("toolbar:tool.preview", "off")
+-        w.do('press "toolbar:tool.preview"', "wait preview", 'expect preview:look.nothing "Select a file"')  # AC1, AC23
++        w.do('press "toolbar:tool.preview"')
+         w.expect("toolbar:tool.preview", "on")
+-        equal((look(w)["width"], look(w)["path"], look(w)["shows"]), (320, None, "none"))
++        time.sleep(0.5)
++        equal((look(w)["area"], look(w)["path"], look(w)["shows"]), (False, None, "none"))  # AC23
+         w.select("a.txt")
+         shows(w, "a.txt", "text")
++        until(lambda: look(w)["area"], "the area does not open")  # AC1
++        equal(look(w)["width"], 320)
+         w.key("down")  # AC4
+         equal(shows(w, "b.txt", "text")["text"], "two")
+         w.key("up")
+@@ -69,9 +72,11 @@ def us24_area_and_button():
+         until(lambda: look(w).get("text") == "new words", "the old text stays", 2)
+         w.path("b.txt").unlink()  # AC20
+         shows(w, None, seconds=3)
+-        w.do("wait preview:look.nothing")
++        until(lambda: not look(w)["area"], "the area stays")
+         w.quit()  # AC13
+         w.start()
++        w.expect("toolbar:tool.preview", "on")
++        w.select("a.txt")
+         until(lambda: look(w)["area"], "the area is not there")
+         w.key("shift+cmd+p")  # AC2
+         until(lambda: not look(w)["area"], "still there")
+@@ -81,6 +86,35 @@ def us24_area_and_button():
+         equal(look(w)["area"], False)
+ 
+ 
++def us24_comes_and_goes():
++    """AC26: the area is there for a file with a preview, and away for one without."""
++    with Werf({"a.txt": "one", "disk.dmg": "\0\1", "pack.zip": "\0\1", "F/1": ""}, start=False) as w:
++        png(w.path("p.png"))
++        w.start()
++        w.select("p.png")
++        time.sleep(0.5)
++        equal(look(w)["area"], False)  # the button is off
++        w.key("shift+cmd+p")
++        until(lambda: look(w)["area"], "not there for a picture")
++        narrow = w.pane("left")["width"]
++        for name in ("disk.dmg", "pack.zip", "F"):
++            w.select(name)
++            until(lambda: not look(w)["area"], f"it stays for {name}")
++            until(lambda: w.pane("left")["width"] > narrow, "the panes do not take the room")
++            w.expect("toolbar:tool.preview", "on")
++            w.select("a.txt")
++            until(lambda: look(w)["area"], f"not back after {name}")
++        w.select("p.png")  # from one preview to the next it never goes
++        for _ in range(8):
++            equal(look(w)["area"], True)
++            time.sleep(0.05)
++        w.key("shift+cmd+p")
++        until(lambda: not look(w)["area"], "still there")
++        w.select("a.txt")
++        time.sleep(0.5)
++        equal(look(w)["area"], False)
++
++
+ def us24_photos_and_strip():
+     with Werf({f"Mix/t{n}.txt": "" for n in range(4)}, start=False) as w:
+         for n in range(6):
+@@ -119,9 +153,10 @@ def us24_kinds():
+         sound(w.path("s.wav"))
+         w.start()
+         w.key("shift+cmd+p")
++        w.select("words.qqq")
++        until(lambda: look(w)["area"], "no area")
+         w.select("x.qqq")
+-        shows(w, "x.qqq", "none")  # AC11
+-        w.do("wait preview:look.none", 'expect preview.name "x.qqq"', 'expect preview.facts "2 bytes"')
++        until(lambda: not look(w)["area"], "the area is there for nothing")  # AC26
+         w.select("words.qqq")  # an ending that nobody knows, but text
+         shows(w, "words.qqq", "text")
+         for name in ("bad.jpg", "d.pdf"):  # AC25
+@@ -129,8 +164,7 @@ def us24_kinds():
+             shows(w, name, "cannot")
+             w.do("wait preview:look.cannot")
+         w.select("F")  # AC23
+-        shows(w, "F", "folder")
+-        w.expect("preview:look.folder", "2 items")
++        until(lambda: not look(w)["area"], "the area is there for a folder")
+         w.select("s.wav")  # AC16
+         shows(w, "s.wav", "quickLook")
+         time.sleep(0.6)
+@@ -139,9 +173,10 @@ def us24_kinds():
+         until(lambda: look(w)["playing"], "it does not play")
+         w.do("press preview:look.play")
+         until(lambda: not look(w)["playing"], "it does not stop")
+-        w.select("F", "x.qqq")  # AC22
+-        shows(w, "x.qqq")
+-        w.expect("preview.name", "2 selected", "x.qqq")
++        w.select("F", "words.qqq")  # AC22
++        shows(w, "words.qqq")
++        w.do("wait preview")
++        w.expect("preview.name", "2 selected", "words.qqq")
+ 
+ 
+ def us24_edge_and_tab():
+@@ -164,11 +199,43 @@ def us24_edge_and_tab():
+         assert min(w.pane(s)["width"] for s in ("left", "right")) >= 280, w.state()["panes"]
+         w.quit()
+         w.start()
++        w.select("a.txt")
+         until(lambda: look(w)["width"] == wide, "another width")
+         w.do('double "preview.edge"')
+         until(lambda: look(w)["width"] == 320, "not the first width")
+ 
+ 
++def us24_quick_from_file_to_file():
++    """AC27: the end of the last look, which macOS tells late, does not close the next one."""
++    with Werf({f"{n}.csv": f"{n},b\n1,2\n" for n in "ab"}) as w:
++
++        def stands(n):
++            path = str(w.path(f"{n}.csv"))
++            until(lambda: w.state()["quickLookPanel"] == path, f"macOS does not show {n}: {w.state()['quickLookPanel']}")
++            time.sleep(0.4)
++            state = w.state()
++            equal(((state["quickLook"] or {}).get("path"), state["quickLookPanel"]), (path, path))  # it stays
++
++        for n in "abab":
++            w.do(f'click "left:row:{n}.csv"')
++            w.key("space")
++            stands(n)
++            w.do("key space", "key space")  # closed, and open again before macOS is ready with the first
++            stands(n)
++            other = "b" if n == "a" else "a"
++            w.do("key space", "key down" if n == "a" else "key up", "key space")
++            stands(other)
++            w.key("space")
++            until(lambda: w.state()["quickLook"] is None and w.state()["quickLookPanel"] is None, "Quick Look stays")
++        if IS_STAGE:  # the window of macOS has a close button of its own
++            for n in "ab":
++                w.do(f'click "left:row:{n}.csv"')
++                w.key("space")
++                stands(n)
++                w.do("closelook")
++                until(lambda: w.state()["quickLook"] is None, "Werf does not see that the user closed it")
++
++
+ def us24_nothing_connects():
+     """AC15 and US-25/AC4: no kind of file makes a connection, in the area, as a thumbnail or with the space bar."""
+     with Werf(start=False) as w, Server() as server:
+diff --git a/Tests/app/sessions.py b/Tests/app/sessions.py
+index 91c8d4f..834bd07 100644
+--- a/Tests/app/sessions.py
++++ b/Tests/app/sessions.py
+@@ -63,6 +63,96 @@ def us18_list():
+         until(lambda: "finished" in {s["state"] for s in w.sessions()}, "not finished")  # AC6
+ 
+ 
++def us18_started_by_a_program():
++    with Claude({"Documents/d.txt": ""}) as w:
++        quiet = w.outside("Documents", app="Tokenotch", name="quiet")
++        quiet.status("idle", entrypoint="sdk-cli")
++        until(lambda: not w.sessions(), f"in the list: {w.sessions()}")  # AC13
++        w.do("wait sess.none")
++        mine = w.outside("Documents", name="boat-shed")
++        mine.status("idle", entrypoint="cli")
++        until(lambda: [s["name"] for s in w.sessions()] == ["boat-shed"], f"wrong: {w.sessions()}")
++        quiet.end()
++        mine.end()
++        until(lambda: [(s["name"], s["state"]) for s in w.sessions()] == [("boat-shed", "finished")], f"wrong: {w.sessions()}")
++        w.quit()
++        w.start()
++        equal([s["name"] for s in w.sessions()], ["boat-shed"])
++
++
++FINISHED = "sidebar:sessions:finished"
++
++
++def in_sidebar(w):
++    """The numbers of the rows with a session that the sidebar shows."""
++    return sorted(int(name.split(":")[2]) for name in w.ids("sidebar:sessions:") if name.split(":")[2].isdigit() and name.count(":") == 2)
++
++
++def us59_finished_are_folded():
++    with Claude({"Documents/d.txt": ""}) as w:
++        runs, *others = [w.outside("Documents", name=name) for name in ("boat", "anchor", "buoy", "crane")]
++        until(lambda: len(w.sessions()) == 4, "not four")
++        equal(FINISHED in w.ids(FINISHED), False)  # AC3: nothing finished, no line
++        for s in others:
++            s.end()
++        until(lambda: [s["state"] for s in w.sessions()] == ["turn"] + ["finished"] * 3, "not finished")
++        w.expect(FINISHED, "Finished (3)")  # AC3
++        equal(in_sidebar(w), [1])
++        w.do(f'click "{FINISHED}"')  # AC4
++        until(lambda: in_sidebar(w) == [1, 2, 3, 4], f"not open: {in_sidebar(w)}")
++        w.expect("sidebar:sessions:2", "anchor")
++        w.quit()
++        w.start()
++        until(lambda: in_sidebar(w) == [1, 2, 3, 4], "not open after a restart")
++        # AC6: one of them, and never one that runs.
++        w.do('menu "sidebar:sessions:3"', "press context:cmd.removeSession")
++        until(lambda: [s["name"] for s in w.sessions()] == ["boat", "anchor", "crane"], f"wrong: {w.sessions()}")
++        w.says("sess.cleared.one")
++        w.do('menu "sidebar:sessions:1"')
++        equal("context:cmd.removeSession" in w.ids("context:"), False)
++        w.key("esc")
++        w.do(f'click "{FINISHED}"')
++        until(lambda: in_sidebar(w) == [1], "not folded")
++        w.do(f'menu "{FINISHED}"', "press context:cmd.clearFinished")  # AC5
++        until(lambda: [s["name"] for s in w.sessions()] == ["boat"], f"wrong: {w.sessions()}")
++        w.says("sess.cleared", n=2)
++        equal(FINISHED in w.ids(FINISHED), False)
++        w.quit()
++        w.start()
++        until(lambda: [s["name"] for s in w.sessions()] == ["boat"], f"back after a restart: {w.sessions()}")
++        runs.end()
++
++
++def us59_by_keyboard():
++    with Claude({"Documents/d.txt": ""}) as w:
++        for s in [w.outside("Documents", name=name) for name in ("anchor", "buoy")]:
++            until(lambda: "turn" in {x["state"] for x in w.sessions()} or w.sessions(), "none")
++            s.end()
++        until(lambda: [s["state"] for s in w.sessions()] == ["finished"] * 2, "not finished")
++        w.key("ctrl+cmd+up", "ctrl+cmd+up", "ctrl+cmd+up")
++        for _ in range(20):
++            if in_sidebar(w):
++                break
++            w.key("down", "right")
++        equal(in_sidebar(w), [1, 2])
++        w.key("down", "down", "left", "left")  # from the second one to the line above them, which then folds
++        until(lambda: in_sidebar(w) == [], "not folded")
++        w.key("return")
++        until(lambda: in_sidebar(w) == [1, 2], "not open")
++
++
++def us59_one_row_after_a_restart():
++    with Claude({"Documents/d.txt": ""}) as w:
++        w.claude()
++        until(lambda: [s["state"] for s in w.sessions()] == ["turn"], "not its turn")
++        for _ in range(2):
++            w.quit()
++            w.start()
++            until(lambda: w.sessions() and w.sessions()[0]["state"] == "turn", "does not go on")
++            time.sleep(0.5)
++            equal([s["state"] for s in w.sessions()], ["turn"])  # AC1
++
++
+ def us18_old_and_unreadable():
+     with Claude({}, {"now": "2026-12-25T12:00:00Z"}) as w:
+         s = w.outside("Documents", name="boat-shed")
+diff --git a/Tests/app/views.py b/Tests/app/views.py
+index af6d768..9ce4e9f 100644
+--- a/Tests/app/views.py
++++ b/Tests/app/views.py
+@@ -608,6 +608,8 @@ def us33_keyboard_only():
+         w.key("cmd+a", "down", "cmd+i")
+         until(lambda: w.state()["lower"]["shown"] and info(w)["path"], "no Info")
+         w.key("shift+cmd+p")
++        while not w.pane("left")["selected"][0].endswith(".md"):  # the area comes with the first file
++            w.key("down")
+         until(lambda: w.state()["preview"]["area"], "no preview area")
+         w.key("cmd+1", "cmd+3", "cmd+2", "shift+cmd+p", "cmd+j")
+         until(lambda: not w.state()["preview"]["area"] and view(w) == "list", "not back")
+diff --git a/Tests/stage/Steps.swift b/Tests/stage/Steps.swift
+index 7b8b80e..4840fda 100644
+--- a/Tests/stage/Steps.swift
++++ b/Tests/stage/Steps.swift
+@@ -487,6 +487,7 @@ nonisolated final class Steps: @unchecked Sendable {
+             for text in main({ (NSApp.orderedWindows + NSApp.windows.filter { !NSApp.orderedWindows.contains($0) }).map { "\($0.className) \($0.isVisible) \($0.canBecomeKey) \($0.isKeyWindow) \($0.frame) \($0.title)" } }) { print(text) }
+         case "picture": try main { try picture(one, to: two) }
+         case "compare": try main { try compare(one, with: two) }
++        case "closelook": main { QLPreviewPanel.shared()?.performClose(nil) }
+         case "sleep": usleep(UInt32((Double(one) ?? 0) * 1_000_000))
+         case "say": print(line.dropFirst(4))
+         case "drag", "hold", "optdrag", "cmddrag":
+diff --git a/Tests/stage/main.swift b/Tests/stage/main.swift
+index 5556278..e31cbaf 100644
+--- a/Tests/stage/main.swift
++++ b/Tests/stage/main.swift
+@@ -64,6 +64,16 @@ Clipboard.board = NSPasteboard(name: .init("werf-stage-\(getpid())"))
+ // SwiftUI makes its elements only when a screen reader asks for them.
+ program.accessibilitySetValue(true, forAttribute: .init(rawValue: "AXEnhancedUserInterface"))
+ StageDrag.install()
++// macOS has one Quick Look window for all apps: when another one opens it, this one closes. Several stages run at
++// the same time, and somebody may use Quick Look at this Mac, so a stage does not listen to the others.
++if let kind = NSClassFromString("QLPreviewPanelController"),
++    let method = class_getInstanceMethod(kind, NSSelectorFromString("sharedPreviewPanelWillOpen:"))
++{
++    let ignore: @convention(block) (AnyObject, AnyObject?) -> Void = { _, _ in }
++    method_setImplementation(method, imp_implementationWithBlock(ignore))
++} else {
++    FileHandle.standardError.write(Data("Quick Look of other apps can close the one of this stage\n".utf8))
++}
+ let steps = Steps()
+ Thread.detachNewThread { steps.readAll() }
+ withExtendedLifetime(director) { program.run() }
+diff --git a/docs/README.md b/docs/README.md
+index c0a27a3..4d257e9 100644
+--- a/docs/README.md
++++ b/docs/README.md
+@@ -67,7 +67,7 @@ plugins/rename-pattern/install.sh ~/Library/Application\ Support/Werf/plugins
+ 
+ - Open the tab Plugins in the settings. It says what a plugin sees and can do, and nothing starts before your yes.
+ - An action never changes a file itself. It shows ghost files, and your Enter makes them real. Cmd-Z takes everything back.
+-- After any change to a plugin Werf asks again. One that goes wrong three times in ten minutes is switched off.
++- When `plugin.json`, the program of a plugin or its runtime changes, Werf asks again. It does not look at other files in the folder of the plugin. One that goes wrong three times in ten minutes is switched off.
+ - [../plugins/README.md](../plugins/README.md) says how to write one.
+ 
+ ## Previews never connect

@@ -1,0 +1,1153 @@
+[
+ {
+  "description": [
+   "From the time lines of ARCHITECTURE 5.9, 95 percent of 20 runs. In the virtual Mac",
+   "they are an indication; the Mac of the owner decides. run.sh ui runs them."
+  ],
+  "elements": [
+   {
+    "keyword": "Scenario",
+    "location": "load/features/app_times.feature:6",
+    "name": "Launch to usable",
+    "status": "skipped",
+    "steps": [
+     {
+      "keyword": "Given",
+      "location": "load/features/app_times.feature:7",
+      "name": "a test folder whose two panes hold 1,000 items each",
+      "step_type": "given"
+     },
+     {
+      "keyword": "When",
+      "location": "load/features/app_times.feature:8",
+      "name": "the app is started 20 times",
+      "step_type": "when"
+     },
+     {
+      "keyword": "Then",
+      "location": "load/features/app_times.feature:9",
+      "name": "19 of the 20 \"ready\" times are at most 2000 ms",
+      "step_type": "then"
+     }
+    ],
+    "tags": [],
+    "type": "scenario"
+   },
+   {
+    "keyword": "Scenario",
+    "location": "load/features/app_times.feature:11",
+    "name": "Open a folder of 10,000 items",
+    "status": "skipped",
+    "steps": [
+     {
+      "keyword": "Given",
+      "location": "load/features/app_times.feature:12",
+      "name": "a test folder with a folder of 10,000 items",
+      "step_type": "given"
+     },
+     {
+      "keyword": "When",
+      "location": "load/features/app_times.feature:13",
+      "name": "the folder is opened 20 times",
+      "step_type": "when"
+     },
+     {
+      "keyword": "Then",
+      "location": "load/features/app_times.feature:14",
+      "name": "19 of the 20 \"folderShown\" times are at most 1000 ms",
+      "step_type": "then"
+     }
+    ],
+    "tags": [],
+    "type": "scenario"
+   },
+   {
+    "keyword": "Scenario",
+    "location": "load/features/app_times.feature:16",
+    "name": "The one bar filters 20,000 items",
+    "status": "skipped",
+    "steps": [
+     {
+      "keyword": "Given",
+      "location": "load/features/app_times.feature:17",
+      "name": "a test folder with a folder of 20,000 items",
+      "step_type": "given"
+     },
+     {
+      "keyword": "When",
+      "location": "load/features/app_times.feature:18",
+      "name": "one letter is typed in the one bar 20 times",
+      "step_type": "when"
+     },
+     {
+      "keyword": "Then",
+      "location": "load/features/app_times.feature:19",
+      "name": "19 of the 20 \"barShown\" times are at most 100 ms",
+      "step_type": "then"
+     },
+     {
+      "keyword": "And",
+      "location": "load/features/app_times.feature:20",
+      "name": "19 of the 20 \"filterShown\" times are at most 200 ms",
+      "step_type": "then"
+     }
+    ],
+    "tags": [],
+    "type": "scenario"
+   },
+   {
+    "keyword": "Scenario Outline",
+    "location": "load/features/app_times.feature:29",
+    "name": "Ghost files in the app for 10 items -- @1.1 ",
+    "status": "skipped",
+    "steps": [
+     {
+      "keyword": "Given",
+      "location": "load/features/app_times.feature:23",
+      "name": "a test folder with 10 files and one name clash in the target",
+      "step_type": "given"
+     },
+     {
+      "keyword": "When",
+      "location": "load/features/app_times.feature:24",
+      "name": "a copy of them is asked for 20 times",
+      "step_type": "when"
+     },
+     {
+      "keyword": "Then",
+      "location": "load/features/app_times.feature:25",
+      "name": "19 of the 20 \"ghostsShown\" times are at most 300 ms",
+      "step_type": "then"
+     }
+    ],
+    "tags": [],
+    "type": "scenario"
+   },
+   {
+    "keyword": "Scenario Outline",
+    "location": "load/features/app_times.feature:30",
+    "name": "Ghost files in the app for 2000 items -- @1.2 ",
+    "status": "skipped",
+    "steps": [
+     {
+      "keyword": "Given",
+      "location": "load/features/app_times.feature:23",
+      "name": "a test folder with 2000 files and one name clash in the target",
+      "step_type": "given"
+     },
+     {
+      "keyword": "When",
+      "location": "load/features/app_times.feature:24",
+      "name": "a copy of them is asked for 20 times",
+      "step_type": "when"
+     },
+     {
+      "keyword": "Then",
+      "location": "load/features/app_times.feature:25",
+      "name": "19 of the 20 \"ghostsShown\" times are at most 2000 ms",
+      "step_type": "then"
+     }
+    ],
+    "tags": [],
+    "type": "scenario"
+   },
+   {
+    "keyword": "Scenario",
+    "location": "load/features/app_times.feature:33",
+    "name": "Capacity of 20,000 items with a queue of 2,000",
+    "status": "skipped",
+    "steps": [
+     {
+      "keyword": "Given",
+      "location": "load/features/app_times.feature:34",
+      "name": "a test folder with a folder of 20,000 items and 2,000 runs in the queue",
+      "step_type": "given"
+     },
+     {
+      "keyword": "When",
+      "location": "load/features/app_times.feature:35",
+      "name": "the folder is opened and a row is clicked 20 times",
+      "step_type": "when"
+     },
+     {
+      "keyword": "Then",
+      "location": "load/features/app_times.feature:36",
+      "name": "19 of the 20 \"folderShown\" times are at most 3000 ms",
+      "step_type": "then"
+     },
+     {
+      "keyword": "And",
+      "location": "load/features/app_times.feature:37",
+      "name": "19 of the 20 \"selected\" times are at most 200 ms",
+      "step_type": "then"
+     }
+    ],
+    "tags": [
+     "WRF-R46"
+    ],
+    "type": "scenario"
+   },
+   {
+    "keyword": "Scenario",
+    "location": "load/features/app_times.feature:40",
+    "name": "A folder of 100,000 items does not crash the app",
+    "status": "skipped",
+    "steps": [
+     {
+      "keyword": "Given",
+      "location": "load/features/app_times.feature:41",
+      "name": "a test folder with a folder of 100,000 items",
+      "step_type": "given"
+     },
+     {
+      "keyword": "When",
+      "location": "load/features/app_times.feature:42",
+      "name": "the folder is opened",
+      "step_type": "when"
+     },
+     {
+      "keyword": "Then",
+      "location": "load/features/app_times.feature:43",
+      "name": "all 100,000 items are in the pane and the app still answers",
+      "step_type": "then"
+     }
+    ],
+    "tags": [
+     "WRF-R46"
+    ],
+    "type": "scenario"
+   },
+   {
+    "keyword": "Scenario",
+    "location": "load/features/app_times.feature:46",
+    "name": "Capacity with a stack of 200",
+    "status": "skipped",
+    "steps": [
+     {
+      "keyword": "Given",
+      "location": "load/features/app_times.feature:47",
+      "name": "a test folder with a folder of 20,000 items and 200 items on the boat",
+      "step_type": "given"
+     },
+     {
+      "keyword": "When",
+      "location": "load/features/app_times.feature:48",
+      "name": "the folder is opened and a row is clicked 20 times",
+      "step_type": "when"
+     },
+     {
+      "keyword": "Then",
+      "location": "load/features/app_times.feature:49",
+      "name": "19 of the 20 \"folderShown\" times are at most 3000 ms",
+      "step_type": "then"
+     },
+     {
+      "keyword": "And",
+      "location": "load/features/app_times.feature:50",
+      "name": "19 of the 20 \"selected\" times are at most 200 ms",
+      "step_type": "then"
+     }
+    ],
+    "tags": [
+     "WRF-R46"
+    ],
+    "type": "scenario"
+   },
+   {
+    "keyword": "Scenario",
+    "location": "load/features/app_times.feature:53",
+    "name": "The delay Werf adds before a command of Claude",
+    "status": "skipped",
+    "steps": [
+     {
+      "keyword": "Given",
+      "location": "load/features/app_times.feature:54",
+      "name": "a session in a folder of 20,000 items, with the stand-in for Claude Code",
+      "step_type": "given"
+     },
+     {
+      "keyword": "When",
+      "location": "load/features/app_times.feature:55",
+      "name": "the hook before a command is timed 20 times",
+      "step_type": "when"
+     },
+     {
+      "keyword": "Then",
+      "location": "load/features/app_times.feature:56",
+      "name": "19 of the 20 delays are at most 1000 ms, and none is above 2000 ms",
+      "step_type": "then"
+     }
+    ],
+    "tags": [
+     "WRF-R84",
+     "AC_US-21_AC23"
+    ],
+    "type": "scenario"
+   },
+   {
+    "keyword": "Scenario Outline",
+    "location": "load/features/app_times.feature:66",
+    "name": "The first preview of a photo of 5 MB -- @1.1 ",
+    "status": "skipped",
+    "steps": [
+     {
+      "keyword": "Given",
+      "location": "load/features/app_times.feature:60",
+      "name": "a test folder with a local \"photo of 5 MB\"",
+      "step_type": "given"
+     },
+     {
+      "keyword": "When",
+      "location": "load/features/app_times.feature:61",
+      "name": "it is selected 20 times, the first one right after the start",
+      "step_type": "when"
+     },
+     {
+      "keyword": "Then",
+      "location": "load/features/app_times.feature:62",
+      "name": "19 of the 20 \"previewShown\" times are at most 500 ms",
+      "step_type": "then"
+     }
+    ],
+    "tags": [
+     "WRF-R45",
+     "AC_US-24_AC14"
+    ],
+    "type": "scenario"
+   },
+   {
+    "keyword": "Scenario Outline",
+    "location": "load/features/app_times.feature:67",
+    "name": "The first preview of a Markdown file of 100 KB -- @1.2 ",
+    "status": "skipped",
+    "steps": [
+     {
+      "keyword": "Given",
+      "location": "load/features/app_times.feature:60",
+      "name": "a test folder with a local \"Markdown file of 100 KB\"",
+      "step_type": "given"
+     },
+     {
+      "keyword": "When",
+      "location": "load/features/app_times.feature:61",
+      "name": "it is selected 20 times, the first one right after the start",
+      "step_type": "when"
+     },
+     {
+      "keyword": "Then",
+      "location": "load/features/app_times.feature:62",
+      "name": "19 of the 20 \"previewShown\" times are at most 500 ms",
+      "step_type": "then"
+     }
+    ],
+    "tags": [
+     "WRF-R45",
+     "AC_US-24_AC14"
+    ],
+    "type": "scenario"
+   },
+   {
+    "keyword": "Scenario Outline",
+    "location": "load/features/app_times.feature:77",
+    "name": "Switch a folder of 10,000 items to icons -- @1.1 ",
+    "status": "skipped",
+    "steps": [
+     {
+      "keyword": "Given",
+      "location": "load/features/app_times.feature:71",
+      "name": "a test folder with a folder of 10,000 items",
+      "step_type": "given"
+     },
+     {
+      "keyword": "When",
+      "location": "load/features/app_times.feature:72",
+      "name": "the view is switched to \"icons\" 20 times",
+      "step_type": "when"
+     },
+     {
+      "keyword": "Then",
+      "location": "load/features/app_times.feature:73",
+      "name": "19 of the 20 \"viewShown\" times are at most 500 ms",
+      "step_type": "then"
+     }
+    ],
+    "tags": [
+     "WRF-R46",
+     "A12",
+     "AC_US-29_AC17"
+    ],
+    "type": "scenario"
+   },
+   {
+    "keyword": "Scenario Outline",
+    "location": "load/features/app_times.feature:78",
+    "name": "Switch a folder of 10,000 items to list -- @1.2 ",
+    "status": "skipped",
+    "steps": [
+     {
+      "keyword": "Given",
+      "location": "load/features/app_times.feature:71",
+      "name": "a test folder with a folder of 10,000 items",
+      "step_type": "given"
+     },
+     {
+      "keyword": "When",
+      "location": "load/features/app_times.feature:72",
+      "name": "the view is switched to \"list\" 20 times",
+      "step_type": "when"
+     },
+     {
+      "keyword": "Then",
+      "location": "load/features/app_times.feature:73",
+      "name": "19 of the 20 \"viewShown\" times are at most 500 ms",
+      "step_type": "then"
+     }
+    ],
+    "tags": [
+     "WRF-R46",
+     "A12",
+     "AC_US-29_AC17"
+    ],
+    "type": "scenario"
+   },
+   {
+    "keyword": "Scenario Outline",
+    "location": "load/features/app_times.feature:79",
+    "name": "Switch a folder of 10,000 items to columns -- @1.3 ",
+    "status": "skipped",
+    "steps": [
+     {
+      "keyword": "Given",
+      "location": "load/features/app_times.feature:71",
+      "name": "a test folder with a folder of 10,000 items",
+      "step_type": "given"
+     },
+     {
+      "keyword": "When",
+      "location": "load/features/app_times.feature:72",
+      "name": "the view is switched to \"columns\" 20 times",
+      "step_type": "when"
+     },
+     {
+      "keyword": "Then",
+      "location": "load/features/app_times.feature:73",
+      "name": "19 of the 20 \"viewShown\" times are at most 500 ms",
+      "step_type": "then"
+     }
+    ],
+    "tags": [
+     "WRF-R46",
+     "A12",
+     "AC_US-29_AC17"
+    ],
+    "type": "scenario"
+   },
+   {
+    "keyword": "Scenario",
+    "location": "load/features/app_times.feature:82",
+    "name": "Arrange a folder of 20,000 items by date",
+    "status": "skipped",
+    "steps": [
+     {
+      "keyword": "Given",
+      "location": "load/features/app_times.feature:83",
+      "name": "a test folder with a folder of 20,000 items",
+      "step_type": "given"
+     },
+     {
+      "keyword": "When",
+      "location": "load/features/app_times.feature:84",
+      "name": "the folder is arranged by date 20 times",
+      "step_type": "when"
+     },
+     {
+      "keyword": "Then",
+      "location": "load/features/app_times.feature:85",
+      "name": "19 of the 20 \"grouped\" times are at most 1000 ms",
+      "step_type": "then"
+     }
+    ],
+    "tags": [
+     "WRF-R46",
+     "AC_US-30_AC10"
+    ],
+    "type": "scenario"
+   },
+   {
+    "keyword": "Scenario",
+    "location": "load/features/app_times.feature:88",
+    "name": "Holding the down arrow in a folder of 1,000 photos",
+    "status": "skipped",
+    "steps": [
+     {
+      "keyword": "Given",
+      "location": "load/features/app_times.feature:89",
+      "name": "a test folder with a folder of 1,000 photos, and the preview is open",
+      "step_type": "given"
+     },
+     {
+      "keyword": "When",
+      "location": "load/features/app_times.feature:90",
+      "name": "the down arrow is held for 5 seconds and let go, 20 times",
+      "step_type": "when"
+     },
+     {
+      "keyword": "Then",
+      "location": "load/features/app_times.feature:91",
+      "name": "in all 20 holds the longest \"selected\" time is at most 200 ms",
+      "step_type": "then"
+     },
+     {
+      "keyword": "And",
+      "location": "load/features/app_times.feature:92",
+      "name": "in all 20 holds the \"previewShown\" time after letting go is at most 500 ms",
+      "step_type": "then"
+     }
+    ],
+    "tags": [
+     "WRF-R65",
+     "AC_US-24_AC21"
+    ],
+    "type": "scenario"
+   },
+   {
+    "keyword": "Scenario",
+    "location": "load/features/app_times.feature:95",
+    "name": "Scrolling 20,000 photos as icons",
+    "status": "skipped",
+    "steps": [
+     {
+      "keyword": "Given",
+      "location": "load/features/app_times.feature:96",
+      "name": "a test folder with a folder of 20,000 photos, shown as icons",
+      "step_type": "given"
+     },
+     {
+      "keyword": "When",
+      "location": "load/features/app_times.feature:97",
+      "name": "the pane is scrolled from top to bottom 20 times",
+      "step_type": "when"
+     },
+     {
+      "keyword": "Then",
+      "location": "load/features/app_times.feature:98",
+      "name": "the longest \"scrollGap\" time of the 20 scrolls is at most 200 ms",
+      "step_type": "then"
+     },
+     {
+      "keyword": "And",
+      "location": "load/features/app_times.feature:99",
+      "name": "the memory of Werf stays below 500 MB",
+      "step_type": "then"
+     }
+    ],
+    "tags": [
+     "WRF-R46",
+     "AC_US-29_AC19"
+    ],
+    "type": "scenario"
+   },
+   {
+    "keyword": "Scenario",
+    "location": "load/features/app_times.feature:102",
+    "name": "Capacity with a stack of 200 and a queue of 2,000 together",
+    "status": "skipped",
+    "steps": [
+     {
+      "keyword": "Given",
+      "location": "load/features/app_times.feature:103",
+      "name": "a test folder with a folder of 20,000 items, 200 items on the boat and 2,000 runs in the queue",
+      "step_type": "given"
+     },
+     {
+      "keyword": "When",
+      "location": "load/features/app_times.feature:104",
+      "name": "the folder is opened and a row is clicked 20 times",
+      "step_type": "when"
+     },
+     {
+      "keyword": "Then",
+      "location": "load/features/app_times.feature:105",
+      "name": "19 of the 20 \"folderShown\" times are at most 3000 ms",
+      "step_type": "then"
+     },
+     {
+      "keyword": "And",
+      "location": "load/features/app_times.feature:106",
+      "name": "19 of the 20 \"selected\" times are at most 200 ms",
+      "step_type": "then"
+     }
+    ],
+    "tags": [
+     "WRF-R46",
+     "WRF-R24"
+    ],
+    "type": "scenario"
+   },
+   {
+    "keyword": "Scenario",
+    "location": "load/features/app_times.feature:109",
+    "name": "Compare of two folders of 10,000 items",
+    "status": "skipped",
+    "steps": [
+     {
+      "keyword": "Given",
+      "location": "load/features/app_times.feature:110",
+      "name": "a test folder with two folders of 10,000 items each, with half of the names the same",
+      "step_type": "given"
+     },
+     {
+      "keyword": "When",
+      "location": "load/features/app_times.feature:111",
+      "name": "the two folders are compared 20 times",
+      "step_type": "when"
+     },
+     {
+      "keyword": "Then",
+      "location": "load/features/app_times.feature:112",
+      "name": "19 of the 20 \"compared\" times are at most 1000 ms",
+      "step_type": "then"
+     }
+    ],
+    "tags": [
+     "NAT-12",
+     "WRF-R74",
+     "AC_US-35_AC19"
+    ],
+    "type": "scenario"
+   },
+   {
+    "keyword": "Scenario",
+    "location": "load/features/app_times.feature:115",
+    "name": "A zip with 20,000 items shows its first items",
+    "status": "skipped",
+    "steps": [
+     {
+      "keyword": "Given",
+      "location": "load/features/app_times.feature:116",
+      "name": "a test folder with a zip of 20,000 items",
+      "step_type": "given"
+     },
+     {
+      "keyword": "When",
+      "location": "load/features/app_times.feature:117",
+      "name": "the zip is opened in a pane 20 times",
+      "step_type": "when"
+     },
+     {
+      "keyword": "Then",
+      "location": "load/features/app_times.feature:118",
+      "name": "19 of the 20 \"zipShown\" times are at most 1000 ms",
+      "step_type": "then"
+     }
+    ],
+    "tags": [
+     "NAT-12",
+     "WRF-R46",
+     "AC_US-37_AC15"
+    ],
+    "type": "scenario"
+   }
+  ],
+  "keyword": "Feature",
+  "location": "load/features/app_times.feature:2",
+  "name": "Times of the app in run 2 (decision Q2)",
+  "status": "skipped",
+  "tags": [
+   "ui",
+   "NAT-12",
+   "Q2",
+   "WRF-R45"
+  ]
+ },
+ {
+  "description": [
+   "The plan with ghost files, start of the program included, 95 percent of 20 runs."
+  ],
+  "elements": [
+   {
+    "keyword": "Scenario Outline",
+    "location": "load/features/load.feature:13",
+    "name": "Plan with ghost files for 10 items -- @1.1 ",
+    "status": "passed",
+    "steps": [
+     {
+      "keyword": "Given",
+      "location": "load/features/load.feature:6",
+      "match": {
+       "arguments": [
+        {
+         "name": "count",
+         "original": "10",
+         "value": 10
+        }
+       ],
+       "location": "load/features/steps/load_steps.py:13"
+      },
+      "name": "10 made-up files of 1 KB with one name clash in the target",
+      "result": {
+       "duration": 0.0010819435119628906,
+       "status": "passed"
+      },
+      "step_type": "given"
+     },
+     {
+      "keyword": "When",
+      "location": "load/features/load.feature:7",
+      "match": {
+       "arguments": [],
+       "location": "load/features/steps/load_steps.py:24"
+      },
+      "name": "the plan is made 20 times",
+      "result": {
+       "duration": 0.30066919326782227,
+       "status": "passed"
+      },
+      "step_type": "when"
+     },
+     {
+      "keyword": "Then",
+      "location": "load/features/load.feature:8",
+      "match": {
+       "arguments": [
+        {
+         "name": "count",
+         "original": "10",
+         "value": 10
+        }
+       ],
+       "location": "load/features/steps/load_steps.py:35"
+      },
+      "name": "ghost files are needed and every plan lists 10 steps",
+      "result": {
+       "duration": 0.0001010894775390625,
+       "status": "passed"
+      },
+      "step_type": "then"
+     },
+     {
+      "keyword": "And",
+      "location": "load/features/load.feature:9",
+      "match": {
+       "arguments": [
+        {
+         "name": "limit",
+         "original": "300",
+         "value": 300
+        }
+       ],
+       "location": "load/features/steps/load_steps.py:41"
+      },
+      "name": "19 of the 20 runs take at most 300 ms",
+      "result": {
+       "duration": 0.00028705596923828125,
+       "status": "passed"
+      },
+      "step_type": "then"
+     }
+    ],
+    "tags": [],
+    "type": "scenario"
+   },
+   {
+    "keyword": "Scenario Outline",
+    "location": "load/features/load.feature:14",
+    "name": "Plan with ghost files for 2000 items -- @1.2 ",
+    "status": "passed",
+    "steps": [
+     {
+      "keyword": "Given",
+      "location": "load/features/load.feature:6",
+      "match": {
+       "arguments": [
+        {
+         "name": "count",
+         "original": "2000",
+         "value": 2000
+        }
+       ],
+       "location": "load/features/steps/load_steps.py:13"
+      },
+      "name": "2000 made-up files of 1 KB with one name clash in the target",
+      "result": {
+       "duration": 0.13987183570861816,
+       "status": "passed"
+      },
+      "step_type": "given"
+     },
+     {
+      "keyword": "When",
+      "location": "load/features/load.feature:7",
+      "match": {
+       "arguments": [],
+       "location": "load/features/steps/load_steps.py:24"
+      },
+      "name": "the plan is made 20 times",
+      "result": {
+       "duration": 1.0082941055297852,
+       "status": "passed"
+      },
+      "step_type": "when"
+     },
+     {
+      "keyword": "Then",
+      "location": "load/features/load.feature:8",
+      "match": {
+       "arguments": [
+        {
+         "name": "count",
+         "original": "2000",
+         "value": 2000
+        }
+       ],
+       "location": "load/features/steps/load_steps.py:35"
+      },
+      "name": "ghost files are needed and every plan lists 2000 steps",
+      "result": {
+       "duration": 0.0001780986785888672,
+       "status": "passed"
+      },
+      "step_type": "then"
+     },
+     {
+      "keyword": "And",
+      "location": "load/features/load.feature:9",
+      "match": {
+       "arguments": [
+        {
+         "name": "limit",
+         "original": "2000",
+         "value": 2000
+        }
+       ],
+       "location": "load/features/steps/load_steps.py:41"
+      },
+      "name": "19 of the 20 runs take at most 2000 ms",
+      "result": {
+       "duration": 0.0003190040588378906,
+       "status": "passed"
+      },
+      "step_type": "then"
+     }
+    ],
+    "tags": [],
+    "type": "scenario"
+   }
+  ],
+  "keyword": "Feature",
+  "location": "load/features/load.feature:2",
+  "name": "Times of run 1 (decision Q1)",
+  "status": "passed",
+  "tags": [
+   "NAT-12",
+   "Q1",
+   "WRF-R45"
+  ],
+  "times": [
+   {
+    "items": 10,
+    "limit_ms": 300,
+    "p95_ms": 11.7,
+    "max_ms": 11.8,
+    "times_ms": [
+     11.5,
+     11.2,
+     11.4,
+     11.8,
+     11.7,
+     11.3,
+     11.5,
+     11.2,
+     11.3,
+     11.4,
+     11.4,
+     11.1,
+     11.3,
+     11.0,
+     11.0,
+     11.1,
+     11.3,
+     11.4,
+     11.1,
+     10.9
+    ]
+   },
+   {
+    "items": 2000,
+    "limit_ms": 2000,
+    "p95_ms": 51.0,
+    "max_ms": 52.4,
+    "times_ms": [
+     46.7,
+     48.9,
+     49.7,
+     46.8,
+     47.1,
+     47.1,
+     49.3,
+     46.5,
+     46.5,
+     46.3,
+     48.4,
+     51.0,
+     47.2,
+     47.3,
+     47.6,
+     47.8,
+     47.1,
+     48.0,
+     52.4,
+     47.9
+    ]
+   },
+   {
+    "what": "compare 2 x 10000",
+    "times_ms": [
+     119.9,
+     112.4,
+     111.2,
+     112.6,
+     115.6
+    ]
+   },
+   {
+    "what": "zip of 20000",
+    "plan_ms": 29.0,
+    "run_ms": 2625.5
+   }
+  ]
+ },
+ {
+  "description": [
+   "The criteria time the screen (app_times.feature). Here the same volumes go through the core; the times are",
+   "written to reports/load.json. Only the results are asserted: no document gives the test program a time target."
+  ],
+  "elements": [
+   {
+    "keyword": "Scenario",
+    "location": "load/features/phase4.feature:7",
+    "name": "Compare of two folders of 10,000 items with half of the names the same",
+    "status": "passed",
+    "steps": [
+     {
+      "keyword": "Given",
+      "location": "load/features/phase4.feature:8",
+      "match": {
+       "arguments": [
+        {
+         "name": "count",
+         "original": "10000",
+         "value": 10000
+        }
+       ],
+       "location": "load/features/steps/zz_load_run5.py:19"
+      },
+      "name": "two folders of 10000 files with half of the names the same",
+      "result": {
+       "duration": 1.261925220489502,
+       "status": "passed"
+      },
+      "step_type": "given"
+     },
+     {
+      "keyword": "When",
+      "location": "load/features/phase4.feature:9",
+      "match": {
+       "arguments": [
+        {
+         "name": "runs",
+         "original": "5",
+         "value": 5
+        }
+       ],
+       "location": "load/features/steps/zz_load_run5.py:30"
+      },
+      "name": "the two folders are compared by the test program 5 times",
+      "result": {
+       "duration": 0.5722520351409912,
+       "status": "passed"
+      },
+      "step_type": "when"
+     },
+     {
+      "keyword": "Then",
+      "location": "load/features/phase4.feature:10",
+      "match": {
+       "arguments": [
+        {
+         "name": "a",
+         "original": "5000",
+         "value": 5000
+        },
+        {
+         "name": "b",
+         "original": "5000",
+         "value": 5000
+        }
+       ],
+       "location": "load/features/steps/zz_load_run5.py:40"
+      },
+      "name": "each compare names 5000 items only left and 5000 only right",
+      "result": {
+       "duration": 0.0036339759826660156,
+       "status": "passed"
+      },
+      "step_type": "then"
+     }
+    ],
+    "tags": [
+     "WRF-R46",
+     "AC_US-35_AC19"
+    ],
+    "type": "scenario"
+   },
+   {
+    "keyword": "Scenario",
+    "location": "load/features/phase4.feature:13",
+    "name": "A zip with 20,000 items is unzipped",
+    "status": "passed",
+    "steps": [
+     {
+      "keyword": "Given",
+      "location": "load/features/phase4.feature:14",
+      "match": {
+       "arguments": [
+        {
+         "name": "count",
+         "original": "20000",
+         "value": 20000
+        }
+       ],
+       "location": "load/features/steps/zz_load_run5.py:48"
+      },
+      "name": "a zip with 20000 small items",
+      "result": {
+       "duration": 0.18127083778381348,
+       "status": "passed"
+      },
+      "step_type": "given"
+     },
+     {
+      "keyword": "When",
+      "location": "load/features/phase4.feature:15",
+      "match": {
+       "arguments": [],
+       "location": "load/features/steps/zz_load_run5.py:56"
+      },
+      "name": "the zip is planned and unzipped once",
+      "result": {
+       "duration": 2.6549649238586426,
+       "status": "passed"
+      },
+      "step_type": "when"
+     },
+     {
+      "keyword": "Then",
+      "location": "load/features/phase4.feature:16",
+      "match": {
+       "arguments": [
+        {
+         "name": "count",
+         "original": "20000",
+         "value": 20000
+        }
+       ],
+       "location": "load/features/steps/zz_load_run5.py:69"
+      },
+      "name": "the new folder holds 20000 files",
+      "result": {
+       "duration": 0.010212898254394531,
+       "status": "passed"
+      },
+      "step_type": "then"
+     }
+    ],
+    "tags": [
+     "WRF-R46",
+     "AC_US-37_AC15"
+    ],
+    "type": "scenario"
+   }
+  ],
+  "keyword": "Feature",
+  "location": "load/features/phase4.feature:2",
+  "name": "Run 5: the data volumes of US-35/AC19 and US-37/AC15 through werfcore-test",
+  "status": "passed",
+  "tags": [
+   "load"
+  ],
+  "times": [
+   {
+    "items": 10,
+    "limit_ms": 300,
+    "p95_ms": 11.7,
+    "max_ms": 11.8,
+    "times_ms": [
+     11.5,
+     11.2,
+     11.4,
+     11.8,
+     11.7,
+     11.3,
+     11.5,
+     11.2,
+     11.3,
+     11.4,
+     11.4,
+     11.1,
+     11.3,
+     11.0,
+     11.0,
+     11.1,
+     11.3,
+     11.4,
+     11.1,
+     10.9
+    ]
+   },
+   {
+    "items": 2000,
+    "limit_ms": 2000,
+    "p95_ms": 51.0,
+    "max_ms": 52.4,
+    "times_ms": [
+     46.7,
+     48.9,
+     49.7,
+     46.8,
+     47.1,
+     47.1,
+     49.3,
+     46.5,
+     46.5,
+     46.3,
+     48.4,
+     51.0,
+     47.2,
+     47.3,
+     47.6,
+     47.8,
+     47.1,
+     48.0,
+     52.4,
+     47.9
+    ]
+   },
+   {
+    "what": "compare 2 x 10000",
+    "times_ms": [
+     119.9,
+     112.4,
+     111.2,
+     112.6,
+     115.6
+    ]
+   },
+   {
+    "what": "zip of 20000",
+    "plan_ms": 29.0,
+    "run_ms": 2625.5
+   }
+  ]
+ }
+]

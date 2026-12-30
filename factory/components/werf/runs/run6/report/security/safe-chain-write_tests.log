@@ -1,0 +1,18 @@
+{"timestamp":"2026-12-29T18:26:12.863Z","level":"info","message":"Log started, command: python3 -c import sys;print(sys.executable,sys.base_prefix)"}
+{"timestamp":"2026-12-29T18:26:12.863Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -c import sys;print(sys.executable,sys.base_prefix)"}
+{"timestamp":"2026-12-29T18:26:12.875Z","level":"verbose","message":"python3 -c import sys;print(sys.executable,sys.base_prefix) exited with status 0"}
+{"timestamp":"2026-12-29T18:26:59.945Z","level":"info","message":"Log started, command: python3 -c import json,sys; d=json.load(sys.stdin); print(str(d)[:600])"}
+{"timestamp":"2026-12-29T18:26:59.945Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -c import json,sys; d=json.load(sys.stdin); print(str(d)[:600])"}
+{"timestamp":"2026-12-29T18:26:59.963Z","level":"verbose","message":"python3 -c import json,sys; d=json.load(sys.stdin); print(str(d)[:600]) exited with status 0"}
+{"timestamp":"2026-12-29T18:28:46.769Z","level":"info","message":"Log started, command: python3 -"}
+{"timestamp":"2026-12-29T18:28:46.769Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -"}
+{"timestamp":"2026-12-29T18:28:46.781Z","level":"verbose","message":"python3 - exited with status 0"}
+{"timestamp":"2026-12-29T18:30:31.230Z","level":"info","message":"Log started, command: python3 -"}
+{"timestamp":"2026-12-29T18:30:31.230Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -"}
+{"timestamp":"2026-12-29T18:30:31.243Z","level":"verbose","message":"python3 - exited with status 0"}
+{"timestamp":"2026-12-29T18:33:36.982Z","level":"info","message":"Log started, command: python3 -c import datetime;print(int(datetime.datetime(2026,12,29,12,tzinfo=datetime.timezone.utc).timestamp()))"}
+{"timestamp":"2026-12-29T18:33:36.982Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -c import datetime;print(int(datetime.datetime(2026,12,29,12,tzinfo=datetime.timezone.utc).timestamp()))"}
+{"timestamp":"2026-12-29T18:33:36.996Z","level":"verbose","message":"python3 -c import datetime;print(int(datetime.datetime(2026,12,29,12,tzinfo=datetime.timezone.utc).timestamp())) exited with status 0"}
+{"timestamp":"2026-12-29T18:41:08.001Z","level":"info","message":"Log started, command: python3 -m venv .venv"}
+{"timestamp":"2026-12-29T18:41:08.001Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -m venv .venv"}
+{"timestamp":"2026-12-29T18:41:09.127Z","level":"verbose","message":"python3 -m venv .venv exited with status 0"}

@@ -1000,6 +1000,7 @@
   "plug.ok.once": "This yes is for this version only. When the plugin changes, Werf asks again.",
   "plug.ok.go": "Approve",
   "plug.ok.notReal": "Nothing was approved: that click came from another program. Click it yourself at the Mac.",
+  "plug.unread": "Werf cannot read its list of plugins: {reason}. No approval and no data of a plugin is removed.",
   "plug.changed": "{name} has changed since your yes, so it does not run.",
   "plug.changed.go": "Open Settings",
   "plug.suspended": "{name} is switched off after 3 faults in 10 minutes. The last one: {fault}.",

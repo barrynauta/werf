@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "werf.plugin 1: preview.call",
+  "type": "object",
+  "properties": {
+    "item": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "pattern": "^/"
+        },
+        "name": {
+          "type": "string"
+        },
+        "size": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "modified": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "kind": {
+          "enum": [
+            "file",
+            "folder",
+            "link"
+          ]
+        }
+      },
+      "required": [
+        "path",
+        "name",
+        "size",
+        "modified",
+        "kind"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "item"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,15 @@
+{"timestamp":"2026-12-29T21:28:30.641Z","level":"info","message":"Log started, command: python3 -I -c \nimport json;d=json.load(open('input/ids.json'));print(str(d)[:3000])"}
+{"timestamp":"2026-12-29T21:28:30.641Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -I -c \nimport json;d=json.load(open('input/ids.json'));print(str(d)[:3000])"}
+{"timestamp":"2026-12-29T21:28:30.660Z","level":"verbose","message":"python3 -I -c \nimport json;d=json.load(open('input/ids.json'));print(str(d)[:3000]) exited with status 0"}
+{"timestamp":"2026-12-29T21:28:55.272Z","level":"info","message":"Log started, command: python3 -I -"}
+{"timestamp":"2026-12-29T21:28:55.273Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -I -"}
+{"timestamp":"2026-12-29T21:28:55.298Z","level":"verbose","message":"python3 -I - exited with status 0"}
+{"timestamp":"2026-12-29T21:29:00.278Z","level":"info","message":"Log started, command: python3 -I -"}
+{"timestamp":"2026-12-29T21:29:00.278Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -I -"}
+{"timestamp":"2026-12-29T21:29:00.293Z","level":"verbose","message":"python3 -I - exited with status 0"}
+{"timestamp":"2026-12-29T21:29:10.077Z","level":"info","message":"Log started, command: python3 -c import behave"}
+{"timestamp":"2026-12-29T21:29:10.078Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -c import behave"}
+{"timestamp":"2026-12-29T21:29:10.095Z","level":"verbose","message":"python3 -c import behave exited with status 1"}
+{"timestamp":"2026-12-29T21:33:16.412Z","level":"info","message":"Log started, command: python3 -I -"}
+{"timestamp":"2026-12-29T21:33:16.412Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -I -"}
+{"timestamp":"2026-12-29T21:33:16.426Z","level":"verbose","message":"python3 -I - exited with status 0"}

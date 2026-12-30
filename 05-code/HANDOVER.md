@@ -94,3 +94,23 @@ Start: `werf-p4.sh extend werf run4b run5`, then `werf-p4.sh run werf run5 --fro
 ## Runs 5 and 5b, result (29 Dec 2026)
 
 Run 5 is good enough: 705 of 710 criteria, one failed scenario that is a mistake in the test, about 130 USD in API prices. Run 5b repairs one security fault: git could start a program from a crafted repository. Run 5b is the build to use: `factory/components/werf/runs/run5b/build`. See the [run journal](../factory/components/werf/RUN-JOURNAL.md).
+
+## Run 5c, result (29 Dec 2026)
+
+Run 5c is the security repair of run 5b by hand (US-44, US-45, S23). It is the build to use and the base of run 6: `factory/components/werf/runs/run5c/build`.
+
+## Run 6, build phase 6: the plugin system (approved 29 Dec 2026)
+
+| Item | State |
+|---|---|
+| Steps | 1 to 4 approved for phase 6 with D33; the owner answered S26 to S35. Q40 to Q49 and A18 to A21 are followed as proposed, as the stories say |
+| Scope | US-46 to US-53: 122 criteria, of which 117 are tested by the suite. By a person: US-51 AC1, AC2, AC8 and AC9, and US-53 AC7 (the real qmd). Also by a person, before the first real use, and not a criterion: the check of the contained level (S32) |
+| Base | run 5c |
+| Build | the plugin host, built once and knowing no plugin: PluginBook in WerfCore, PluginHost in WerfSystem, the app parts, the `plugin` commands of werfcore-test, the additions of the test build (5.9). Then the four first plugins, each in its own folder `plugins/<id>/` with its own build and tests against the protocol and the test host, installed into the plugins folder, never in the app bundle (D33) |
+| Also | the whole suite of phases 1 to 4 and of the security repair runs again |
+| Expected cost | about 100 USD in API prices (85 to 120). The owner runs it on his Claude subscription |
+| Expected time | 12 to 18 hours on the owner's Mac |
+| Largest risks | a sandbox profile that is looser than the trial's, or a rule of 6.14 without a test that fails without it; a plugin process that stays behind (fork, process group); a plugin that slows the panes; new configuration files for agents in the run folder (the guard) |
+| Needed from the owner | given: steps 1 to 4, the start. Still: the exception of the guard for run 6 (same four paths and content as run 5c), and the Mac on and awake |
+
+Start: `werf-p6.sh extend werf run5c run6`, then `werf-p6.sh run werf run6 --from write`.

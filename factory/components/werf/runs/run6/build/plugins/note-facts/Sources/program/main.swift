@@ -1,0 +1,3 @@
+import NoteFacts
+
+plugin.run()

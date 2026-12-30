@@ -79,3 +79,20 @@ What that means:
 - What changed while I was away is marked for a moment: US-41.
 - The duck stands where there is nothing else: US-42.
 - What is off costs nothing: US-43.
+
+# Build phase 6, plugins (draft, 29 Dec 2026)
+
+**As a** user,
+**I want** small jobs added to Werf as separate programs that I approve one by one,
+**so that** Werf does more without getting heavier, and nothing changes behind my back.
+
+What that means:
+
+- I put a plugin in place and say yes to it, knowing what it may do: US-46.
+- I can switch any plugin off, and a bad one is stopped: US-47.
+- An action of a plugin changes files only after my Enter, with undo: US-48.
+- A plugin can add a column, a preview or a section of the sidebar: US-49.
+- A contained plugin reaches only what I gave it: US-50.
+- What I do not use costs nothing: US-51.
+- The plugins of Werf's repository rename by a pattern, merge and split PDFs, and show facts of notes: US-52.
+- qmd can be searched from the sidebar, as a plugin outside Werf: US-53.
