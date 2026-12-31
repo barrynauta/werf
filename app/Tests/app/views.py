@@ -319,7 +319,7 @@ def us30_groups():
         equal([n for _, n in groups(w)][1:], [["big.txt"], ["b.txt"], ["a.txt", "p.png"]])
         w.quit()  # AC6
         w.start()
-        equal(w.pane("left")["group"], "size")
+        until(lambda: w.pane("left")["group"] == "size", "the grouping does not come back")
         w.do('double "left:row:D"')
         until(lambda: w.pane("left")["rows"] == 6, "not there")
         equal(w.pane("left")["group"], "none")

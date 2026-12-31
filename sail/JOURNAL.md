@@ -281,3 +281,4 @@ One entry per event, newest last. Entries are never rewritten; a correction is a
 - 30 Dec 2026: a workspace also brings back its terminals and Claude sessions, and a key opens it (D49, US-62), built by hand in run 6j. The story waits for the approval of the owner.
 - 31 Dec 2026: the owner tried run 6j. A Claude tab in which nothing was typed came back with an error of Claude Code, and that error could not be copied; both are repaired by hand in run 6k (D50, US-57/AC6 and AC7). US-62 is approved.
 - 31 Dec 2026: the repair of run 6k did not work with the real Claude Code, as the owner found; repaired in run 6l, with a stand-in that behaves like the real one (D50, US-57/AC6).
+- 31 Dec 2026: Werf runs from macOS 26 (D51, ADR-003), tried on virtual Macs with macOS 15, 26 and 27 (`docs/older-macos-20261231.md`). Only version numbers, one line in `stack.sh` and one own test changed; no run folder was made.
