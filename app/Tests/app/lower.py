@@ -337,7 +337,28 @@ def us17_stop_and_continue():
         (w.folder / "unknown").write_text("after-clear")
         w.do('click "lower:left:tab:1"')
         w.key("return")
+        # US-57/AC6: Claude Code no longer knows it, so a new one begins under the same id, and the tab says so.
+        w.expect("lower:left:quiet", "a new one began")
+        s = Session(w, until(lambda: tabs(w)[0]["pid"], "no new one"))
+        equal(s.start["words"][:2], ["--session-id", "after-clear"])
+        until(lambda: tabs(w)[0]["state"] == "turn", "not its turn")
+        # Another refusal still asks the user.
+        s.end()
+        w.expect("lower:left:quiet", "This session has ended")
+        (w.folder / "unknown").unlink()
+        (w.folder / "broken").write_text("")
+        w.do('click "lower:left:tab:1"')
+        w.key("return")
         w.expect("lower:left:quiet", "cannot be continued")
+        # US-17: what it wrote can be copied.
+        w.do('click "lower:left:content"')
+        w.key("cmd+a")
+        w.key("cmd+c")
+        w.key("cmd+t")
+        until(lambda: len(tabs(w)) == 2, "no terminal")
+        shell(w, index=1)
+        w.key("cmd+v")
+        until(lambda: "it broke" in "".join(tabs(w)[1]["screen"]), "the error is not copied")
 
 
 def us57_old_tabs_go_on_when_seen():

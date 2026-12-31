@@ -436,4 +436,13 @@ Run 6i is not the build to use: see run 6j.
 
 **Open:** the owner's approval of US-62; one try with real projects; and what run 6i left open.
 
-Run 6j is the build to use.
+Run 6j is not the build to use: see run 6k.
+
+## 31 Dec 2026: run 6k, an empty session comes back
+
+- Built by hand, after the owner's first use of run 6j (D50, US-57/AC6 and AC7). `runs/run6k/run6k.patch` goes on run 6j and has the build log; `runs/run6k/tests.patch` goes on the suite of run 6j. `app/` and `tests/` hold run 6k.
+- 605 unit tests, 259 app scenarios on the stage and 454 command line scenarios passed (the 3 known faults of the suite remain). In a clean virtual Mac all 24 screen scenarios of US-17 and US-62 passed. The 85 reference pictures are the same. With the real Claude Code, going on with a session in which nothing was typed gives the error, and starting it under the same id works.
+
+**Open:** what run 6j left open, without the approval of US-62.
+
+Run 6k is the build to use.

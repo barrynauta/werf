@@ -685,6 +685,7 @@ The same 1065 texts as [texts.json](texts.json), with the place where each one i
 | `low.programCopied.one` | {program} runs here. The path is copied. | message |
 | `low.imageOnlyClaude` | An image can be pasted only where Claude runs. | message |
 | `low.ended` | This session has ended. | quiet line in a Claude tab |
+| `low.newConversation` | Claude Code had no conversation for this tab, so a new one began. | quiet line in a Claude tab, US-57 |
 | `low.cannotContinue` | This conversation cannot be continued: Claude Code no longer has it. | quiet line in a Claude tab |
 | `low.claudeTab.asks.aria` | Claude: {folder}, asks you | VoiceOver, a tab with the yellow dot |
 | `low.claudeTab.ready.aria` | Claude: {folder}, your turn | VoiceOver, tab |

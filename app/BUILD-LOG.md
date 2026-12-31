@@ -1,5 +1,14 @@
 # Build log
 
+## Run 6k, an empty session comes back, by hand (31 December 2026)
+
+A copy of run 6j, after the owner's first use of it (D50, US-57/AC6 and AC7).
+
+- Claude Code keeps no conversation in which nothing was typed, so going on with it failed with "No conversation found". When Claude Code says those words, the tab starts anew under the same id and says so. Another failure still asks the user.
+- Cmd-C and Cmd-A work on the text of a program that has ended. They did nothing, so an error could not be copied.
+
+605 unit tests, 259 app scenarios on the stage and 454 command line scenarios passed (the 3 known faults of the suite remain). In a clean virtual Mac all 24 screen scenarios of US-17 and US-62 passed. The 85 reference pictures are the same. With the real Claude Code, going on with a session in which nothing was typed gives the error, and starting it under the same id works.
+
 ## Run 6j, a workspace brings terminals and sessions back, by hand (30 December 2026)
 
 A copy of run 6i (D49, US-62).

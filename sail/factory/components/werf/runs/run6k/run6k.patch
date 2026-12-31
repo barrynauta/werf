@@ -1,0 +1,154 @@
+diff --git a/BUILD-LOG.md b/BUILD-LOG.md
+index 4eb88ca..f6f148e 100644
+--- a/BUILD-LOG.md
++++ b/BUILD-LOG.md
+@@ -1,5 +1,14 @@
+ # Build log
+ 
++## Run 6k, an empty session comes back, by hand (31 December 2026)
++
++A copy of run 6j, after the owner's first use of it (D50, US-57/AC6 and AC7).
++
++- Claude Code keeps no conversation in which nothing was typed, so going on with it failed with "No conversation found". When Claude Code says those words, the tab starts anew under the same id and says so. Another failure still asks the user.
++- Cmd-C and Cmd-A work on the text of a program that has ended. They did nothing, so an error could not be copied.
++
++605 unit tests, 259 app scenarios on the stage and 454 command line scenarios passed (the 3 known faults of the suite remain). In a clean virtual Mac all 24 screen scenarios of US-17 and US-62 passed. The 85 reference pictures are the same. With the real Claude Code, going on with a session in which nothing was typed gives the error, and starting it under the same id works.
++
+ ## Run 6j, a workspace brings terminals and sessions back, by hand (30 December 2026)
+ 
+ A copy of run 6i (D49, US-62).
+diff --git a/Sources/Werf/Model/Keyboard.swift b/Sources/Werf/Model/Keyboard.swift
+index c547013..7245098 100644
+--- a/Sources/Werf/Model/Keyboard.swift
++++ b/Sources/Werf/Model/Keyboard.swift
+@@ -403,6 +403,11 @@ extension AppModel {
+         if tab.kind == .preview { return takeInPreview(key) }
+         if tab.kind == .info { return takeInInfo(key) }
+         guard tab.isLive, let screen = tab.screen else {
++            // The text that a program left can still be copied, such as an error.
++            if let screen = tab.screen, key == Shortcut("c", .command) || key == Shortcut("a", .command) {
++                key.key == "c" ? screen.copyText() : screen.selectAll(nil)
++                return true
++            }
+             // Nothing runs, so Enter presses the button that starts it again.
+             switch (key.key, key.modifiers) {
+             case ("return", []), ("space", []): showsHand && hand > 0 ? pressHand() : pressQuietLine(tab)
+diff --git a/Sources/Werf/Model/Lower.swift b/Sources/Werf/Model/Lower.swift
+index 665bdb2..37289b1 100644
+--- a/Sources/Werf/Model/Lower.swift
++++ b/Sources/Werf/Model/Lower.swift
+@@ -7,7 +7,7 @@ import WerfSystem
+ 
+ /// A line at the top of a tab, small and with at most one button.
+ struct QuietLine: Equatable {
+-    enum Kind: Equatable { case stopped, ended, cannotContinue, noFollow, otherFolder, sees, noKeep }
++    enum Kind: Equatable { case stopped, ended, cannotContinue, newConversation, noFollow, otherFolder, sees, noKeep }
+     var kind: Kind
+     var message: Message
+     var button: Message?
+@@ -338,7 +338,9 @@ extension AppModel {
+         if isEnding { return }
+         guard tab.kind == .claude else { return remove(tab) }
+         // Claude Code that knows no such conversation ends at once, before it has a session.
+-        tab.life = code != 0 && !tab.hadSession && tab.wasContinued ? .cannotContinue : .ended
++        let isRefused = code != 0 && !tab.hadSession && tab.wasContinued
++        if isRefused, tab.screen?.saysNoConversation == true { return beginAnew(tab) }
++        tab.life = isRefused ? .cannotContinue : .ended
+         tab.hasEnded = true
+         windowChanged()
+         if let pending = tab.pending {
+@@ -380,6 +382,18 @@ extension AppModel {
+         }
+     }
+ 
++    /// Claude Code keeps no conversation in which nothing was typed. The tab then starts it anew, under the same id,
++    /// and says so, for the conversation can also be one that Claude Code removed (US-57/AC6).
++    private func beginAnew(_ tab: TermTab) {
++        tab.life = .ended
++        Task {
++            guard let program = await world.claude(), !tab.isLive, !isEnding, lower.place(of: tab) != nil else { return }
++            tab.screen?.wipe()
++            startClaude(tab, program, continues: false)
++            tab.say(QuietLine(kind: .newConversation, message: Message("low.newConversation")))
++        }
++    }
++
+     private func startClaude(_ tab: TermTab, _ program: String, continues: Bool) {
+         let conversation = tab.conversation ?? UUID().uuidString.lowercased()
+         let isOld = continues && tab.conversation != nil
+diff --git a/Sources/Werf/Resources/texts.json b/Sources/Werf/Resources/texts.json
+index e30af65..d5272cd 100644
+--- a/Sources/Werf/Resources/texts.json
++++ b/Sources/Werf/Resources/texts.json
+@@ -545,6 +545,7 @@
+   "low.programCopied": "{program} runs here. {n} paths are copied.",
+   "low.programCopied.one": "{program} runs here. The path is copied.",
+   "low.ended": "This session has ended.",
++  "low.newConversation": "Claude Code had no conversation for this tab, so a new one began.",
+   "low.cannotContinue": "This conversation cannot be continued: Claude Code no longer has it.",
+   "low.claudeTab.asks.aria": "Claude: {folder}, asks you",
+   "low.claudeTab.ready.aria": "Claude: {folder}, your turn",
+diff --git a/Sources/Werf/Views/TerminalScreen.swift b/Sources/Werf/Views/TerminalScreen.swift
+index 8ab4206..269e8df 100644
+--- a/Sources/Werf/Views/TerminalScreen.swift
++++ b/Sources/Werf/Views/TerminalScreen.swift
+@@ -46,6 +46,12 @@ final class TerminalScreen: TerminalView {
+ 
+     func keep(_ lines: Int) { changeScrollback(lines) }
+ 
++    /// Claude Code's own words when it cannot find what it has to go on with.
++    var saysNoConversation: Bool { lastText(5).contains("No conversation found") }
++
++    /// Takes away what an earlier program wrote.
++    func wipe() { feed(Array("\u{1b}[H\u{1b}[2J\u{1b}[3J".utf8)[...], mayAnswer: false) }
++
+     /// The copied text goes where all that Werf copies goes.
+     func copyText() { if let text = getSelection(), !text.isEmpty { Clipboard.write(text: text) } }
+ 
+diff --git a/Tests/app/lower.py b/Tests/app/lower.py
+index 0c90485..e3f08bd 100644
+--- a/Tests/app/lower.py
++++ b/Tests/app/lower.py
+@@ -337,7 +337,28 @@ def us17_stop_and_continue():
+         (w.folder / "unknown").write_text("after-clear")
+         w.do('click "lower:left:tab:1"')
+         w.key("return")
++        # US-57/AC6: Claude Code no longer knows it, so a new one begins under the same id, and the tab says so.
++        w.expect("lower:left:quiet", "a new one began")
++        s = Session(w, until(lambda: tabs(w)[0]["pid"], "no new one"))
++        equal(s.start["words"][:2], ["--session-id", "after-clear"])
++        until(lambda: tabs(w)[0]["state"] == "turn", "not its turn")
++        # Another refusal still asks the user.
++        s.end()
++        w.expect("lower:left:quiet", "This session has ended")
++        (w.folder / "unknown").unlink()
++        (w.folder / "broken").write_text("")
++        w.do('click "lower:left:tab:1"')
++        w.key("return")
+         w.expect("lower:left:quiet", "cannot be continued")
++        # US-17: what it wrote can be copied.
++        w.do('click "lower:left:content"')
++        w.key("cmd+a")
++        w.key("cmd+c")
++        w.key("cmd+t")
++        until(lambda: len(tabs(w)) == 2, "no terminal")
++        shell(w, index=1)
++        w.key("cmd+v")
++        until(lambda: "it broke" in "".join(tabs(w)[1]["screen"]), "the error is not copied")
+ 
+ 
+ def us57_old_tabs_go_on_when_seen():
+diff --git a/Tests/app/standin/claude b/Tests/app/standin/claude
+index 796fe29..8607bed 100755
+--- a/Tests/app/standin/claude
++++ b/Tests/app/standin/claude
+@@ -27,6 +27,9 @@ resumed = option("--resume")
+ if resumed in (root / "unknown").read_text().split() if (root / "unknown").exists() else False:
+     print("No conversation found with session ID", resumed)
+     sys.exit(1)
++if resumed and (root / "broken").exists():
++    print("it broke")
++    sys.exit(1)
+ now = {"sessionId": resumed or option("--session-id") or f"s-{pid}", "status": "idle"}
+ if os.environ.get("CLAUDE_TEST_NAME"):
+     now["name"] = os.environ["CLAUDE_TEST_NAME"]

@@ -403,6 +403,11 @@ extension AppModel {
         if tab.kind == .preview { return takeInPreview(key) }
         if tab.kind == .info { return takeInInfo(key) }
         guard tab.isLive, let screen = tab.screen else {
+            // The text that a program left can still be copied, such as an error.
+            if let screen = tab.screen, key == Shortcut("c", .command) || key == Shortcut("a", .command) {
+                key.key == "c" ? screen.copyText() : screen.selectAll(nil)
+                return true
+            }
             // Nothing runs, so Enter presses the button that starts it again.
             switch (key.key, key.modifiers) {
             case ("return", []), ("space", []): showsHand && hand > 0 ? pressHand() : pressQuietLine(tab)
