@@ -364,6 +364,7 @@ final class AppModel {
     }
 
     func saveWindow() {
+        keepPinnedTabs()
         saving?.cancel()
         for side in Side.allCases {
             let pane = panes[side]!

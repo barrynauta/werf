@@ -232,6 +232,34 @@ extension AppModel {
         windowChanged()
     }
 
+    /// The tabs of a workspace (US-62). One that is open comes to the front, and nothing closes. The first in each
+    /// part is in view; a Claude session behind it goes on when the user opens it, as after a restart.
+    func openTabs(_ wanted: [(tab: LowerTab, half: Int)]) {
+        guard !wanted.isEmpty else { return }
+        if !lower.area.wasUsed, lower.tabs.isEmpty {
+            lower.area.wasUsed = true
+            lower.halves = [LowerHalf(), LowerHalf([TermTab(LowerTab(kind: .preview)), TermTab(LowerTab(kind: .info))])]
+        }
+        var fronts: Set<Int> = []
+        for (saved, half) in wanted {
+            if let there = lower.tabs.first(where: { $0.id == saved.id }), let place = lower.place(of: there) {
+                if fronts.insert(place.half).inserted { lower.halves[place.half].front = place.index }
+                continue
+            }
+            let tab = TermTab(saved)
+            // A terminal of another folder than the pane shows must not go along with the pane at once.
+            if tab.kind == .terminal, tab.folder != self.tab.holder { tab.stays = true }
+            let number = min(half, lower.halves.count - 1)
+            let place = lower.halves[number]
+            place.tabs.append(tab)
+            if fronts.insert(number).inserted { place.front = place.tabs.count - 1 }
+            noteUse(tab)
+        }
+        lower.area.isShown = true
+        startShells()
+        windowChanged()
+    }
+
     /// Terminals that came back from the last time have no shell yet.
     func startShells() {
         guard lower.area.isShown else { return }
@@ -361,7 +389,7 @@ extension AppModel {
         tab.hasEnded = false
         tab.lines = []
         let plugin = world.resources.appending(path: "claude/werf").path
-        let words = ["exec", PathText.quoted(program), isOld ? "--resume" : "--session-id", conversation, "--plugin-dir", PathText.quoted(plugin)]
+        let words = ["exec", PathText.quoted(program), isOld ? "--resume" : "--session-id", PathText.quoted(conversation), "--plugin-dir", PathText.quoted(plugin)]
         run([world.shell, "-l", "-i", "-c", words.joined(separator: " ")], world.environment, in: tab)
         offerSession(tab)
         windowChanged()
@@ -604,6 +632,7 @@ extension AppModel {
 
     private func remove(_ tab: TermTab) {
         guard let place = lower.place(of: tab) else { return }
+        keepPinnedTabs()
         let half = lower.halves[place.half]
         half.tabs.remove(at: place.index)
         if place.index < half.front || half.front == half.tabs.count { half.front = max(half.front - 1, 0) }

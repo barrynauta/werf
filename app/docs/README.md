@@ -39,6 +39,7 @@ Werf opens with your home folder at the left and Downloads at the right. It asks
 | ⌘I | the Info tab |
 | ⌘↓ | open; a zip opens like a folder |
 | ⌥1, ⌥2, ⌥3 held | the lenses Size, Age and Git |
+| ⌃⌘1 to ⌃⌘9 | open a workspace, with its folders, terminals and Claude sessions |
 | ⌘J | the lower area with a terminal |
 | ⌥⌘J | a new Claude tab |
 | ⌥⌘Z | recent moves |

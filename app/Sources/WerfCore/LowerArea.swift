@@ -2,7 +2,7 @@ import Foundation
 
 // The lower area with its parts and their tabs, as it comes back after a restart (US-16, SC11).
 
-public struct LowerTab: Equatable, Sendable, Identifiable {
+public struct LowerTab: Hashable, Sendable, Identifiable {
     public enum Kind: String, Sendable {
         case terminal, claude, preview, info
         /// Whether a program runs in it.

@@ -276,6 +276,15 @@ final class HalfView: NSView, NSDraggingSource {
         if tab.kind == .terminal {
             menu.add(app.title(.stayHere), "context:cmd.stayHere") { app.toggleStay(tab) }.state = tab.stays ? .on : .off
         }
+        if tab.kind.hasProgram, !app.workspaces.isEmpty {
+            menu.addLine()
+            for (index, workspace) in app.workspaces.enumerated() {
+                let isKept = app.isKept(tab, in: workspace)
+                menu.add(app.texts["low.keepIn", ["name": ItemName.visible(workspace.name)]], "context:low.keepIn:\(index + 1)") {
+                    isKept ? app.letGo(tab, from: workspace) : app.keep(tab, in: workspace)
+                }.state = isKept ? .on : .off
+            }
+        }
         return menu
     }
 

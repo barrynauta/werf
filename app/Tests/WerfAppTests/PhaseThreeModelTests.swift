@@ -118,4 +118,19 @@ struct PhaseThreeModelTests {
         try await Task.sleep(for: .milliseconds(200))
         #expect(!opened())
     }
+
+    @Test("US-62/AC8: a tab that another program put in the file starts only after a yes")
+    func foreignTab() async throws {
+        let rig = try await Rig(["home/Downloads/", "home/a.txt"])
+        defer { rig.end() }
+        let app = rig.app
+        app.change(.workspaces) { document, now in
+            let tab = PinnedItem(LowerTab(id: "t", kind: .terminal, folder: rig.path("home")), half: 0)!
+            document.set(Workspace(id: "w", name: "Boat", left: rig.path("home"), right: nil, items: [tab]), now: now)
+        }
+        try await rig.wait("the workspace") { app.workspaces.count == 1 }
+        app.open(app.workspaces[0])
+        try await rig.wait("the question") { app.openAlert?.titleKey == "ws.notYours" }
+        #expect(!app.lower.tabs.contains { $0.id == "t" } && !app.lower.area.isShown)
+    }
 }

@@ -240,6 +240,8 @@ enum Theme {
         case tag
         case workspace = "square.stack.3d.up"
         case webPage = "globe"
+        case terminal
+        case conversation = "text.bubble"
         case app = "app"
         case file = "doc"
         case unfolded = "chevron.down"

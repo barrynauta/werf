@@ -895,7 +895,10 @@ The tab `info.tab`. Large at the top the size, then the rows `info.created` to `
 
 | Action | Next |
 |---|---|
-| Plus, `cmd.saveWorkspace` | D12; `ws.saved` or `ws.savedOne` |
+| Plus, `cmd.saveWorkspace` | D12; `ws.saved` or `ws.savedOne`. The terminals and Claude tabs in one of the folders go along: `ws.saved.tabs` (US-62). Of the home folder only those in the folder itself |
+| Click on a workspace that keeps tabs | the lower area shows with them; the first of each part is in front. One that is open already only comes to the front. The keyboard stays where it was |
+| Click on a kept tab | that tab opens or comes to the front |
+| Right-click on a terminal or Claude tab, `low.keepIn` | one line per workspace with a tick; picking it keeps the tab or lets it go, and the tab stays open |
 | Click on a workspace | the tab in front of each pane goes to its folder, so Back returns. A hidden second pane comes back when there are two folders. `ws.folderGone` |
 | Drop items on a workspace, `cmd.pinSelected` | `ws.pinned`, `ws.already` |
 | Click on a pinned item | a folder opens in the active pane; a file or app is shown there, selected; a web page opens in the browser |
@@ -949,6 +952,7 @@ In D12 and D13 Enter saves and Esc cancels. In D14 and D15 Enter presses Cancel 
 | US-32 | 8.6, THEME.md |
 | US-33 | all of them; no screen of its own |
 | US-34 | 8.5 workspaces, D12 to D14, SC4 |
+| US-62 | 8.5 workspaces, SC11 |
 
 ## 9. Build phase 4: compare, zip, git, lenses, marks and the duck
 

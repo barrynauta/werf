@@ -1,5 +1,18 @@
 # Build log
 
+## Run 6j, a workspace brings terminals and sessions back, by hand (30 December 2026)
+
+A copy of run 6i (D49, US-62).
+
+- A terminal or Claude tab is one more kind of pinned item, `.tab`, under the id of the tab itself. So the sidebar, the notes, the order, "Open All" and the question about items of another program work for it as for a file.
+- "Save as Workspace" takes the tabs along that are in one of its folders; of the home folder only those in the folder itself. "Keep in ..." on a tab does it by hand.
+- Opening a workspace opens its tabs or brings them to the front, and closes nothing. Sessions behind another tab wait until they are seen, as after a restart.
+- A new conversation, name or place of a kept tab goes along to the workspace; its folder stays.
+- A conversation from the file must be a UUID, and it is quoted in the command, because any program can write in that file.
+- Ctrl-Cmd-1 to 9 open the first nine workspaces.
+
+605 unit tests, 258 app scenarios on the stage and 454 command line scenarios passed (the 3 known faults of the suite remain). In a clean virtual Mac 62 screen scenarios of US-14, US-24, US-34 and US-62 passed; five are left out by their own tags. One stage scenario, about the Quick Look panel of macOS, needs an unlocked screen, and the screen was locked: it fails in the same way on run 6i, and its story passed in the virtual Mac. The 85 reference pictures are the same. After that only the picture of a session in the sidebar changed, and the scenarios about workspaces and the pictures were run again.
+
 ## Run 6i, a first start that needs no explanation, by hand (30 December 2026)
 
 A copy of run 6h, after an install test on a clean Mac (D48, US-61).

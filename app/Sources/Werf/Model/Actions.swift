@@ -96,6 +96,7 @@ extension AppModel {
             return tab.selection.isEmpty ? Message("msg.selectFirst") : nil
         case .saveWorkspace, .openAll, .useFolders, .addUrl, .pinSelected, .renameWorkspace, .removeWorkspace, .editNote, .unpin:
             return workspaceObstacle(command)
+        case _ where command.workspace != nil: return workspaces.indices.contains(command.workspace!) ? nil : none
         default: return nil
         }
     }
@@ -114,6 +115,7 @@ extension AppModel {
         case .eject:
             texts["cmd.eject", ["disk": diskToEject?.name ?? ""]].trimmingCharacters(in: .whitespaces)
         case .openIn: texts["cmd.openIn", ["app": preferences.terminalApp]]
+        case _ where command.workspace.map(workspaces.indices.contains) == true: ItemName.visible(workspaces[command.workspace!].name)
         default: texts[command.textKey]
         }
     }
@@ -165,7 +167,8 @@ extension AppModel {
 
     func commands(matching text: String) -> [BarCommand] {
         var all: [BarCommand] = []
-        for command in Command.allCases where !command.isSecondKey {
+        // A workspace has a line of its own in the bar.
+        for command in Command.allCases where !command.isSecondKey && command.workspace == nil {
             func add(_ title: String, _ part: BarCommand.Part?) {
                 guard WordMatch.matches(text, title) else { return }
                 let reason = obstacle(command)
@@ -321,6 +324,8 @@ extension AppModel {
         case .newInfoTab: openLowerTab(.info, takesKeyboard: true)
         case .saveWorkspace: saveWorkspace()
         case .openAll: if let one = workspaceInHand { openAll(one) }
+        case .workspace1, .workspace2, .workspace3, .workspace4, .workspace5, .workspace6, .workspace7, .workspace8, .workspace9:
+            if let place = command.workspace, workspaces.indices.contains(place) { open(workspaces[place]) }
         case .useFolders: if let one = workspaceInHand { useFolders(one) }
         case .addUrl: if let one = workspaceInHand { addUrl(to: one) }
         case .pinSelected: if let one = workspaceInHand { pin(tab.selectedPaths, to: one) }

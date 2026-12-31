@@ -411,7 +411,7 @@ final class MainMenu: NSObject, NSMenuDelegate {
         [.back, .forward, .up], [.goToFolder, .goTrash, .recentMoves, .changes],
         [.switchPane, .nextArea, .previousArea, .nextTab, .previousTab],
         [.removePlace, .removeFavorite, .earlier, .later],
-        [.saveWorkspace, .openAll, .pinSelected, .addUrl, .useFolders, .renameWorkspace, .removeWorkspace], [.editNote, .unpin],
+        Command.toWorkspace, [.saveWorkspace, .openAll, .pinSelected, .addUrl, .useFolders, .renameWorkspace, .removeWorkspace], [.editNote, .unpin],
     ]
 
     private static let terminal: [[Command]] = [
@@ -499,6 +499,7 @@ final class MainMenu: NSObject, NSMenuDelegate {
             Menus.dress(line, command, app)
             if Command.ofText.contains(command), app.isEditingText { line.isEnabled = true }
             if app.isInPreview, [.copy, .selectAll].contains(command) { line.isEnabled = true }
+            if command.workspace != nil { line.isHidden = app.obstacle(command) != nil }
             if command == .trash { line.isHidden = !app.selectionHasTrash }
         }
         fill(columns, Menus.columns(app, app.active), "menu")

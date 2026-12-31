@@ -427,4 +427,13 @@ Run 6h is not the build to use: see run 6i.
 
 **Open:** notarization, which needs a paid developer account; "Open Anyway" with a real password, tried by a person; and what run 6b left open.
 
-Run 6i is the build to use.
+Run 6i is not the build to use: see run 6j.
+
+## 30 Dec 2026: run 6j, a workspace brings terminals and sessions back
+
+- Built by hand, after the owner asked for workspaces and to go on without questions (D49, US-62). `runs/run6j/run6j.patch` goes on run 6i and has the build log; `runs/run6j/tests.patch` goes on the suite of run 6i. `app/` and `tests/` hold run 6j.
+- 605 unit tests, 258 app scenarios on the stage and 454 command line scenarios passed (the 3 known faults of the suite remain). In a clean virtual Mac 62 screen scenarios of US-14, US-24, US-34 and US-62 passed; five are left out by their own tags. One stage scenario, about the Quick Look panel of macOS, needs an unlocked screen, and the screen was locked: it fails in the same way on run 6i, and its story passed in the virtual Mac. The 85 reference pictures are the same. After that only the picture of a session in the sidebar changed, and the scenarios about workspaces and the pictures were run again.
+
+**Open:** the owner's approval of US-62; one try with real projects; and what run 6i left open.
+
+Run 6j is the build to use.

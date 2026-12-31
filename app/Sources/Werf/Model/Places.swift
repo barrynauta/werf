@@ -293,6 +293,7 @@ extension AppModel {
     }
 
     private static func icon(of pin: PinnedItem) -> Theme.Icon {
+        if let tab = pin.tab { return tab.kind == .claude ? .conversation : .terminal }
         guard case .item(let path) = pin.target else { return .webPage }
         return path.name.lowercased().hasSuffix(".app") ? .app : .file
     }

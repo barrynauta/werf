@@ -79,7 +79,7 @@ In the log a call has the kind `plugin`, with `plugin` (the id) and `pluginKind`
 | `favorites.json` | a favorite of the user's own | `name`, `folder`, `after`: the folder of the line before it, or `top` |
 | `folders.json` | a folder, the last visited one at the end, at most 5,000 | `columns`, `sort`, `ascending`, `view`, `group`, `lastVisit`, and `visited` for older versions. `seen` is there instead of `lastVisit` for a folder that Werf opened itself. `own` lists what Werf changed since that time, each with `name` and `date`, so that it is not marked as news |
 | `stack.json` | an item on the boat | `path`, `addedBy` (`user` or `claude`) |
-| `workspaces.json` | a workspace | `name`, `left`, `right`, and `items`, each with `id`, `path` or `url`, and `note` |
+| `workspaces.json` | a workspace | `name`, `left`, `right`, and `items`, each with `id`, `path` or `url`, and `note`. A terminal or Claude session has `tab`, `folder`, `half`, `stays`, `conversation` and `name` in place of the path |
 | `permissions.json` | a folder that is always allowed | `kind` (`alwaysFolder`), `folder` |
 | `window.json` | a tab, or the entry `window` | tab: `pane`, `order`, `folder`, `front`, `columnsFrom`, `selected`. window: `leftShare`, `sidebarWidth`, `sidebar`, `places`, `secondPane`, `hiddenFiles`, `active`, `hiddenSections`, `showsTags`, `folded`, `unfolded`, `preview`, `previewWidth`, `width`, `height`. A tab of the lower area also has `kind`, `half`, `conversation`, `stays`; the entry `lower` has `shown`, `height`, `halves` |
 
