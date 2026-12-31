@@ -355,7 +355,7 @@ Approved by Barry (product owner), 29 Dec 2026. From the [security review of 29 
 
 ## Names of tabs, and pasting
 
-Asked for by Barry (product owner), 29 to 31 Dec 2026 (D36, D37, D39, D40, D45, D48, D49, D50), and built by hand in runs 5e, 5f, 5h, 5j, 6e, 6i, 6j and 6k. The rules for main and corner criteria are those of phase 1.
+Asked for by Barry (product owner), 29 to 31 Dec 2026 (D36, D37, D39, D40, D45, D48, D49, D50), and built by hand in runs 5e, 5f, 5h, 5j, 6e, 6i, 6j, 6k and 6l. The rules for main and corner criteria are those of phase 1.
 
 | Story | Group | Title | Priority | Main | Corner |
 |---|---|---|---|---|---|
