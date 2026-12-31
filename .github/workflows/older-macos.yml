@@ -1,0 +1,79 @@
+# Temporary: on which older macOS does Werf run? Only on the branch try/older-macos.
+name: older macOS
+on: { push: { branches: [try/older-macos], paths: [".github/workflows/older-macos.yml"] } }
+permissions: { contents: read, actions: read }
+jobs:
+  build:
+    runs-on: xcode-27
+    timeout-minutes: 60
+    env: { DEVELOPER_DIR: /Applications/Xcode_27.3.app/Contents/Developer }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sign without a certificate
+        working-directory: app
+        run: sed -i '' 's/^identity=.*/identity="-"/' stack.sh; git diff | cat
+      - name: Build the apps
+        working-directory: app
+        run: |
+          set -o pipefail
+          ./stack.sh up 2>&1 | tee up.log | grep -E 'error|only available|Placed|ok:|FAIL|Compiling|Build' | tail -60
+      - name: What stands in the way
+        if: failure()
+        working-directory: app
+        run: grep -E 'error:|FAIL' up.log | sort | uniq -c | sort -rn | head -60; tail -30 up.log
+      - name: Build the test helpers
+        working-directory: app
+        run: |
+          swift build -c release --product werf-drive 2>&1 | tail -3
+          swift build --product werf-stage 2>&1 | tail -3; swift build --product WerfLinkTest 2>&1 | tail -1
+          swift build --product made-up-plugin 2>&1 | tail -3 || true
+          for b in build/Werf.app/Contents/MacOS/Werf build/WerfTest.app/Contents/Helpers/WerfLink; do xcrun vtool -show-build "$b" | grep -E 'minos|sdk'; done
+          ls .build .build/out .build/out/Products; du -sh .build/out/*
+          cd .. && COPYFILE_DISABLE=1 tar --exclude 'app/.build/out/Intermediates*' --exclude 'app/.build/checkouts' --exclude 'app/.build/repositories' --exclude ModuleCache -czf /tmp/werf.tgz app && ls -lh /tmp/werf.tgz && tar tzf /tmp/werf.tgz | grep -E 'Release/werf-drive$|Debug/(werf-stage|WerfLinkTest)$'
+      - uses: actions/upload-artifact@v4
+        with: { name: werf, path: /tmp/werf.tgz, retention-days: 1, compression-level: 0 }
+  run:
+    needs: build
+    strategy: { fail-fast: false, matrix: { os: [macos-26, xcode-27] } }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 120
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: werf }
+      - run: defaults write -g AppleLocale en_GB; defaults write -g AppleICUForce24HourTime -bool true; sw_vers; tar xzf werf.tgz; mkdir -p shots
+      - name: The app itself starts
+        working-directory: app
+        run: |
+          open -n build/Werf.app; sleep 15
+          pgrep -lx Werf || { echo 'Werf did not start'; ls ~/Library/Logs/DiagnosticReports; cat ~/Library/Logs/DiagnosticReports/Werf* | head -60; exit 1; }
+          echo 'tree "" 3' | .build/out/Products/Release/werf-drive $(pgrep -x Werf) | head -60 || true
+          screencapture -x ../shots/werf.png && sips -Z 1000 -s format jpeg -s formatOptions 45 ../shots/werf.png --out ../shots/w.jpg >/dev/null && { echo PICTURE-START; base64 -i ../shots/w.jpg | fold -w 200; echo PICTURE-END; } || true
+          pkill -x Werf || true
+      - name: Smoke test
+        if: always()
+        working-directory: app
+        run: ./smoke.sh
+      - name: App scenarios
+        if: always()
+        working-directory: app
+        run: |
+          r=0; WERF_STAGE=1 python3 -B Tests/app/run.py > ../shots/scenarios.log 2>&1 || r=$?
+          grep -vE '^ok' ../shots/scenarios.log | tail -300; echo "PASSED $(grep -c '^ok' ../shots/scenarios.log)"; exit $r
+      - name: Again
+        if: always()
+        working-directory: app
+        run: for i in 1 2 3; do WERF_STAGE=1 python3 -B Tests/app/run.py us30_groups us35_many us24_nothing us21_twenty us15_collect us26_info us14_release 2>&1 | grep -E '^(ok|FAIL|      )' | cut -c1-200 | sed "s/^/AGAIN$i /"; done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "seen-${{ matrix.os }}", path: shots, retention-days: 1 }
+  fifteen:
+    runs-on: macos-15
+    timeout-minutes: 40
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: werf, run-id: 52965101163, github-token: "${{ github.token }}" }
+      - run: tar xzf werf.tgz; sw_vers
+      - name: Again
+        if: always()
+        working-directory: app
+        run: for i in 1 2 3; do WERF_STAGE=1 python3 -B Tests/app/run.py us30_groups us35_many us24_nothing us21_twenty us15_collect us26_info us14_release 2>&1 | grep -E '^(ok|FAIL|      )' | cut -c1-200 | sed "s/^/AGAIN$i /"; done
