@@ -1272,7 +1272,7 @@ Quick Look gives previews and thumbnails. Before any call Werf checks the cloud 
 | NAT-09 | one `Clock` in the core. Dates are moments in UTC; only the display uses the time zone. Fades and marks store their end time. Working time of the queue does not count sleep |
 | NAT-10 | outside the sandbox, hardened runtime on, no entitlement in the first build; each one that a test shows to be needed is listed here with its reason |
 | NAT-11 | Werf holds no secret of its own; Claude Code keeps its own login. macOS logging with privacy marks, plus the log folder of 5.3, which "Share log" exports |
-| NAT-17 | macOS 27.0 or later; signed on this Mac with one fixed local certificate, so that Full Disk Access should survive a rebuild |
+| NAT-17 | macOS 26.0 or later (D51); signed on this Mac with one fixed local certificate, so that Full Disk Access should survive a rebuild |
 | NAT-18 | everything from sessions, answers, git, Spotlight and file names is checked data; control and direction characters in names are shown visibly |
 | NAT-19 | a theme is one set of design tokens (step 4) |
 | Notifications (WRF-R30) | through macOS, on this Mac only: the number of items, no names or paths. macOS asks the user the first time a long run starts; after a no, Werf stays silent and the settings say so |
@@ -1477,7 +1477,7 @@ Measured on Barry's Mac (Apple M5 Max, 64 GB, macOS 27.2.1; the report names it 
 | sessions (WRF-R85) | change of state shown | 5 s | 10 sessions | test with made-up session files |
 | security (WRF-R52) | OWASP Top 10 and section 6.10 | no open high finding | every build | review; each row of 6.10 is a test |
 | privacy (WRF-R53) | network connections of Werf and of the macOS processes that draw its previews | 0 | 1 hour of use without a Claude or share action | connection monitor, and review |
-| compatibility (WRF-R54) | minimum version, signature | 27.0, valid local signature | build | build check, a person |
+| compatibility (WRF-R54) | minimum version, signature | 26.0, valid local signature | build | build check, a person |
 | usability (WRF-R55) | main tasks without a manual | all | list from step 3 | a person |
 | accessibility (WRF-R56, WRF-R79) | labels; contrast | every control; 4.5 to 1 | four themes, dimmed pane, own picture | UI test and contrast check (NFR-10) |
 | maintainability (WRF-R57) | line coverage; mutation score; concurrency errors | 80%; 80%; 0 | WerfCore | factory steps |

@@ -5,7 +5,7 @@ import PackageDescription
 // Werf does not use it.
 let package = Package(
     name: "protocol",
-    platforms: [.macOS("27.0")],
+    platforms: [.macOS("26.0")],
     products: [.library(name: "PluginKit", targets: ["PluginKit"]), .library(name: "PluginSchema", targets: ["PluginSchema"])],
     targets: [
         .target(name: "PluginKit", swiftSettings: [.swiftLanguageMode(.v6)]),

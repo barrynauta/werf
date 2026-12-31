@@ -1,6 +1,6 @@
 # Werf
 
-[![License](https://img.shields.io/github/license/barrynauta/werf)](LICENSE) ![Platform](https://img.shields.io/badge/platform-macOS%2027%2B-lightgrey?logo=apple) ![Swift](https://img.shields.io/badge/Swift-6-F05138?logo=swift&logoColor=white)
+[![License](https://img.shields.io/github/license/barrynauta/werf)](LICENSE) ![Platform](https://img.shields.io/badge/platform-macOS%2026%2B-lightgrey?logo=apple) ![Swift](https://img.shields.io/badge/Swift-6-F05138?logo=swift&logoColor=white)
 
 <p align="center"><img src="docs/logo.png" alt="Werf logo: a yellow duckling with a safety helmet next to a wooden boat that carries two blue folders" width="320"></p>
 
@@ -55,11 +55,11 @@ Claude Code is optional. Without it the rest works the same.
 
 ## Install it
 
-There is no download yet. When you have a Werf from someone, the [guide](docs/GUIDE.md) leads you through the first start, also past the warning of macOS.
+Werf runs on a Mac with Apple silicon and macOS 26 or later. There is no download yet. When you have a Werf from someone, the [guide](docs/GUIDE.md) leads you through the first start, also past the warning of macOS.
 
 ## Build it
 
-You need macOS 27, Xcode 27.3 and a code signing certificate in your Keychain.
+You need Xcode 27.3, which is what Werf is built with, and a code signing certificate in your Keychain. An older Xcode does not work: 26.6 stops on the code. The app that you build runs from macOS 26.
 
 ```sh
 cd app

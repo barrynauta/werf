@@ -53,10 +53,10 @@ def w_properties(context):
                      for k, a in context.apps.items()}
 
 
-@then("the minimum version is macOS 27.0, and it has a valid local signature")
+@then("the minimum version is macOS 26.0, and it has a valid local signature")
 def t_properties(context):
     for name, (plist, verify, details) in context.props.items():
-        assert plist.get("LSMinimumSystemVersion") == "27.0", (name, plist.get("LSMinimumSystemVersion"))
+        assert plist.get("LSMinimumSystemVersion") == "26.0", (name, plist.get("LSMinimumSystemVersion"))
         assert verify.returncode == 0, (name, verify.stderr.decode())
         assert "Authority=Barry Local Code Signing" in details, (name, details)
 

@@ -16,7 +16,7 @@ The inner ring for a native macOS app, adapted from Quadrant's approved baseline
 | STD-10 | Policy | Which data goes to which model: specs and code are personal but not sensitive; real files of Barry never go to a model during a run, test data only | all | Factory AI risk check | approved | Barry | |
 | STD-11 | Policy | Dependency licences compatible with publishing under the MIT licence; prefer Apple frameworks over third-party packages | 5 | Dependency scan. Also NAT-14 | approved | Barry | |
 | STD-12 | Method | Test quality: line coverage and mutation score each at least 80 % on the core logic (file operations, queue, undo, stack, settings); every test traces to an acceptance criterion | 5, 6 | Factory test review | approved | Barry | |
-| STD-13 | Policy | Minimum macOS version 27.0 | 2, 5 | Build setting check. Also NAT-17 | approved | Barry | |
+| STD-13 | Policy | Minimum macOS version 26.0 | 2, 5 | Build setting check. Also NAT-17 | approved | Barry | ADR-003 |
 | STD-14 | Principle | Safe file handling: no file operation loses data silently; destructive actions are undoable or confirmed | 1 to 6 | Requirements, security and test reviewers | approved | Barry | |
 
 Status values: `approved`, `proposed`, `deprecated`, `retired`.

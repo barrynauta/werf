@@ -39,7 +39,7 @@ scope:
     - The earlier notes of runs 1 to 5c still hold where they are not changed here (the keyboard rules of NAVIGATION.md section 5, previews that never connect, the rules against lost files written once, git options in one place)
 stack:
   language: Swift 6.4 (Swift 6 language mode, complete concurrency checking, NAT-03); AppKit for lists, SwiftUI for the rest (AD-02)
-  toolchain: Xcode 27.3, Swift 6.4.4, on macOS 27.2 (Apple M5 Max), minimum macOS 27.0
+  toolchain: Xcode 27.3, Swift 6.4.4, on macOS 27.2 (Apple M5 Max), minimum macOS 26.0
   build_system: Swift Package Manager for the core, the test program and the app; `stack.sh up` assembles both app bundles, no Xcode project needed
   app: Werf.app, outside the App Sandbox with the hardened runtime (ADR-001)
   signing: the local certificate "Barry Local Code Signing" for both bundles

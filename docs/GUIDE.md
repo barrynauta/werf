@@ -6,7 +6,7 @@ How to install Werf and take the first steps. For the keys, the settings and whe
 
 ## What you need
 
-- A Mac with Apple silicon and macOS 27 or later.
+- A Mac with Apple silicon and macOS 26 or later.
 - Claude Code and Git are optional. Without them the rest works the same.
 
 ## Install

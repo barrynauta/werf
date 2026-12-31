@@ -1418,7 +1418,7 @@ Specified criteria: automated 109, `@ui` 145, `@ui @wip @manual` 8, `@wip` 1.
 | Outside change shown in 2 s | US-3/AC13, AC22 (`@ui`, manual) |
 | Times within 1 s after sleep, zone, DST | US-14/AC12, US-7/AC14 (`@ui`), clock scenarios |
 | Privacy: 0 connections; no names in the log | US-2/AC6, AC16, US-14/AC10 (`@ui`); AC7 by hand |
-| Compatibility: macOS 27.0, local signature | US-14/AC11 (automated) |
+| Compatibility: macOS 26.0, local signature | US-14/AC11 (automated) |
 | Coverage, mutation score, concurrency | build step, not in this suite |
 
 ## Limits of what a scenario proves

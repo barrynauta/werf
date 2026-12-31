@@ -3,6 +3,9 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 identity="Barry Local Code Signing"
+# Runs from macOS 26, and is noted as made for macOS 27. Without this line the package manager notes the lowest
+# version for both, and macOS 27 can then treat the app as an older one (ADR-003).
+versions=(-Xlinker -platform_version -Xlinker macos -Xlinker 26.0 -Xlinker 27.0)
 
 plist() { # name, bundle id
     cat <<XML
@@ -19,7 +22,7 @@ plist() { # name, bundle id
     <key>CFBundleVersion</key><string>7</string>
     <key>CFBundleIconFile</key><string>AppIcon</string>
     <key>CFBundleDevelopmentRegion</key><string>en</string>
-    <key>LSMinimumSystemVersion</key><string>27.0</string>
+    <key>LSMinimumSystemVersion</key><string>26.0</string>
     <key>LSApplicationCategoryType</key><string>public.app-category.utilities</string>
     <key>NSHighResolutionCapable</key><true/>
     <key>NSQuitAlwaysKeepsWindows</key><false/>
@@ -108,7 +111,7 @@ tool() {
 
 case "${1:-}" in
 up)
-    for product in werfcore-test WerfLink WerfLinkTest Werf WerfTest; do swift build -c release --product "$product"; done
+    for product in werfcore-test WerfLink WerfLinkTest Werf WerfTest; do swift build -c release "${versions[@]}" --product "$product"; done
     binaries=$(swift build -c release --show-bin-path)
     mkdir -p build
     tool

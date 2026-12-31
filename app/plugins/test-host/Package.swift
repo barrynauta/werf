@@ -4,7 +4,7 @@ import PackageDescription
 // Starts a plugin as Werf does, without Werf.
 let package = Package(
     name: "test-host",
-    platforms: [.macOS("27.0")],
+    platforms: [.macOS("26.0")],
     products: [.library(name: "PluginTestHost", targets: ["PluginTestHost"]), .executable(name: "plugin-test-host", targets: ["plugin-test-host"])],
     dependencies: [.package(path: "../protocol")],
     targets: [

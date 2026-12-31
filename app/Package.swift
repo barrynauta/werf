@@ -19,7 +19,7 @@ let parts: [Target.Dependency] = [
 
 let package = Package(
     name: "Werf",
-    platforms: [.macOS("27.0")],
+    platforms: [.macOS("26.0")],
     products: [
         .library(name: "WerfCore", targets: ["WerfCore"]),
         .library(name: "WerfSystem", targets: ["WerfSystem"]),
