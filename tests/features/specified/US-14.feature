@@ -82,7 +82,7 @@ Feature: US-14 [macOS] My settings, my data and an app I can rely on
   Scenario: US-14 AC11 (main)
     Given a built app
     When a person checks its properties
-    Then the minimum version is macOS 27.0, and it has a valid local signature
+    Then the minimum version is macOS 26.0, and it has a valid local signature
 
   @ui
   @AC_US-14_AC12 @main @WRF-R51

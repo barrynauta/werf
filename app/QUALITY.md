@@ -211,7 +211,7 @@ A target counts as met here on this fast Mac only. These are not numbers for a s
 | Time (WRF-R51) | All times come from one clock. Tests set it. Sleep is left out of the working time. A real sleep was not tested. |
 | Security (WRF-R52) | Paths cannot leave the root, by their type and by the real place of links. Plans from outside are checked again. State files are for the user only (0700, 0600). |
 | Privacy (WRF-R53, WRF-R58) | No network code. The log gets error codes, never a name or a path. |
-| Compatibility (WRF-R54) | Minimum macOS 27.0 in `Package.swift`. |
+| Compatibility (WRF-R54) | Minimum macOS 26.0 in `Package.swift`. |
 | Usability of the program (NAT-15) | `--help` on every command, errors on stderr, exit codes in docs/CLI.md. |
 
 | VoiceOver (NAT-15) | Every control has an identifier and a label, tested in `us14_labels`. A person has not listened to it. |

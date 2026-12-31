@@ -3,7 +3,7 @@ import PackageDescription
 
 let package = Package(
     name: "qmd-search",
-    platforms: [.macOS("27.0")],
+    platforms: [.macOS("26.0")],
     dependencies: [.package(path: "../protocol"), .package(path: "../test-host")],
     targets: [
         .target(name: "QmdSearch", dependencies: [.product(name: "PluginKit", package: "protocol")], swiftSettings: [.swiftLanguageMode(.v6)]),

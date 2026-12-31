@@ -247,5 +247,5 @@ def us14_labels():
 def us14_release():
     from werf import WORK
     info = subprocess.run(["plutil", "-p", WORK / "build/Werf.app/Contents/Info.plist"], capture_output=True, text=True).stdout
-    assert '"LSMinimumSystemVersion" => "27.0"' in info, info
+    assert '"LSMinimumSystemVersion" => "26.0"' in info, info
     subprocess.run(["codesign", "--verify", "--strict", WORK / "build/Werf.app"], check=True)

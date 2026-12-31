@@ -3,7 +3,7 @@ import PackageDescription
 
 let package = Package(
     name: "pdf-merge-split",
-    platforms: [.macOS("27.0")],
+    platforms: [.macOS("26.0")],
     dependencies: [.package(path: "../protocol"), .package(path: "../test-host")],
     targets: [
         .target(name: "PDFMergeSplit", dependencies: [.product(name: "PluginKit", package: "protocol")], swiftSettings: [.swiftLanguageMode(.v6)]),

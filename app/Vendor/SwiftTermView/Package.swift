@@ -5,6 +5,6 @@ import PackageDescription
 // Everything else is the source of the release, unchanged; `Tests/tools/check-vendor.sh` compares it.
 let package = Package(
     name: "SwiftTermView",
-    platforms: [.macOS("27.0")],
+    platforms: [.macOS("26.0")],
     products: [.library(name: "SwiftTermView", targets: ["SwiftTermView"])],
     targets: [.target(name: "SwiftTermView", swiftSettings: [.swiftLanguageMode(.v5)])])

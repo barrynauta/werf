@@ -4,7 +4,7 @@ Werf is a file manager for the Mac with two panes. Under them are a terminal and
 
 ## Start
 
-You need macOS 27 and Xcode 27.3 (Swift 6.4), and the certificate "Barry Local Code Signing" in the Keychain.
+Werf runs from macOS 26. To build it you need Xcode 27.3 (Swift 6.4; Xcode 26.6 does not build it), and the certificate "Barry Local Code Signing" in the Keychain.
 
 ```sh
 ./stack.sh up      # builds, signs and places everything in build/

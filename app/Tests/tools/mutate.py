@@ -138,7 +138,7 @@ STATEMENT = re.compile(r"^\s+(try |await |_ = |[a-z]\w*\.(append|insert|remove)|
 PACKAGE = """// swift-tools-version: 6.2
 import PackageDescription
 let settings: [SwiftSetting] = [.swiftLanguageMode(.v6), .enableUpcomingFeature("NonisolatedNonsendingByDefault")]
-let package = Package(name: "Mutants", platforms: [.macOS("27.0")], targets: [
+let package = Package(name: "Mutants", platforms: [.macOS("26.0")], targets: [
     .target(name: "WerfCore", swiftSettings: settings),
     .testTarget(name: "WerfCoreTests", dependencies: ["WerfCore"], swiftSettings: settings)])
 """
