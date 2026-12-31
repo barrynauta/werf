@@ -1,0 +1,86 @@
+diff --git a/BUILD-LOG.md b/BUILD-LOG.md
+index f6f148e..7957f80 100644
+--- a/BUILD-LOG.md
++++ b/BUILD-LOG.md
+@@ -1,5 +1,14 @@
+ # Build log
+ 
++## Run 6l, an empty session really comes back, by hand (31 December 2026)
++
++A copy of run 6k, whose repair did not work with the real Claude Code (D50, US-57/AC6).
++
++- Claude Code writes a session file just before it says "No conversation found". Werf took that for a session that had run, and only said that it had ended. Now the words count, with the id of the conversation of the tab, and not whether there was a session.
++- The stand-in for Claude Code in the tests left that file out, so the test of run 6k passed. It now does as the real one.
++
++605 unit tests, 259 app scenarios on the stage and 454 command line scenarios passed (the 3 known faults of the suite remain). In a clean virtual Mac all 24 screen scenarios of US-17 and US-62 passed. The 85 reference pictures are the same. The corrected scenario fails on run 6k, with the words that the owner saw. With the real Claude Code in the test build, a kept tab in which nothing was typed starts a new conversation and says so.
++
+ ## Run 6k, an empty session comes back, by hand (31 December 2026)
+ 
+ A copy of run 6j, after the owner's first use of it (D50, US-57/AC6 and AC7).
+diff --git a/Sources/Werf/Model/Lower.swift b/Sources/Werf/Model/Lower.swift
+index 37289b1..fcccae8 100644
+--- a/Sources/Werf/Model/Lower.swift
++++ b/Sources/Werf/Model/Lower.swift
+@@ -337,10 +337,13 @@ extension AppModel {
+         linkDesk?.use(callerCheck)
+         if isEnding { return }
+         guard tab.kind == .claude else { return remove(tab) }
+-        // Claude Code that knows no such conversation ends at once, before it has a session.
+-        let isRefused = code != 0 && !tab.hadSession && tab.wasContinued
+-        if isRefused, tab.screen?.saysNoConversation == true { return beginAnew(tab) }
+-        tab.life = isRefused ? .cannotContinue : .ended
++        if code != 0, tab.wasContinued {
++            // Claude Code writes a session file just before it says this, so whether there was a session does not count.
++            if let old = tab.conversation, tab.screen?.saysNoConversation(old) == true { return beginAnew(tab) }
++            tab.life = tab.hadSession ? .ended : .cannotContinue
++        } else {
++            tab.life = .ended
++        }
+         tab.hasEnded = true
+         windowChanged()
+         if let pending = tab.pending {
+diff --git a/Sources/Werf/Views/TerminalScreen.swift b/Sources/Werf/Views/TerminalScreen.swift
+index 269e8df..afd68c8 100644
+--- a/Sources/Werf/Views/TerminalScreen.swift
++++ b/Sources/Werf/Views/TerminalScreen.swift
+@@ -47,7 +47,10 @@ final class TerminalScreen: TerminalView {
+     func keep(_ lines: Int) { changeScrollback(lines) }
+ 
+     /// Claude Code's own words when it cannot find what it has to go on with.
+-    var saysNoConversation: Bool { lastText(5).contains("No conversation found") }
++    func saysNoConversation(_ id: String) -> Bool {
++        let text = lastText(8).replacing("\n", with: "")
++        return text.contains("No conversation found") && text.contains(id)
++    }
+ 
+     /// Takes away what an earlier program wrote.
+     func wipe() { feed(Array("\u{1b}[H\u{1b}[2J\u{1b}[3J".utf8)[...], mayAnswer: false) }
+diff --git a/Tests/app/standin/claude b/Tests/app/standin/claude
+index 8607bed..7ee47a6 100755
+--- a/Tests/app/standin/claude
++++ b/Tests/app/standin/claude
+@@ -24,9 +24,6 @@ pid = os.getpid()
+ place = root / f"claude/{pid}"
+ place.mkdir(parents=True)
+ resumed = option("--resume")
+-if resumed in (root / "unknown").read_text().split() if (root / "unknown").exists() else False:
+-    print("No conversation found with session ID", resumed)
+-    sys.exit(1)
+ if resumed and (root / "broken").exists():
+     print("it broke")
+     sys.exit(1)
+@@ -53,6 +50,14 @@ def session_file():
+     new.rename(sessions / f"{pid}.json")
+ 
+ 
++if resumed in (root / "unknown").read_text().split() if (root / "unknown").exists() else False:
++    # As the real one: there is a session file for a moment.
++    session_file()
++    time.sleep(0.6)
++    print("No conversation found with session ID:", resumed)
++    sys.exit(1)
++
++
+ def hook(event, **more):
+     report = {"hook_event_name": event, "session_id": now["sessionId"], "cwd": folder, **more}
+     start = time.time()

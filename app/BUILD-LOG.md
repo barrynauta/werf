@@ -1,5 +1,14 @@
 # Build log
 
+## Run 6l, an empty session really comes back, by hand (31 December 2026)
+
+A copy of run 6k, whose repair did not work with the real Claude Code (D50, US-57/AC6).
+
+- Claude Code writes a session file just before it says "No conversation found". Werf took that for a session that had run, and only said that it had ended. Now the words count, with the id of the conversation of the tab, and not whether there was a session.
+- The stand-in for Claude Code in the tests left that file out, so the test of run 6k passed. It now does as the real one.
+
+605 unit tests, 259 app scenarios on the stage and 454 command line scenarios passed (the 3 known faults of the suite remain). In a clean virtual Mac all 24 screen scenarios of US-17 and US-62 passed. The 85 reference pictures are the same. The corrected scenario fails on run 6k, with the words that the owner saw. With the real Claude Code in the test build, a kept tab in which nothing was typed starts a new conversation and says so.
+
 ## Run 6k, an empty session comes back, by hand (31 December 2026)
 
 A copy of run 6j, after the owner's first use of it (D50, US-57/AC6 and AC7).

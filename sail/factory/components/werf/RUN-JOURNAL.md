@@ -445,4 +445,13 @@ Run 6j is not the build to use: see run 6k.
 
 **Open:** what run 6j left open, without the approval of US-62.
 
-Run 6k is the build to use.
+Run 6k is not the build to use: see run 6l.
+
+## 31 Dec 2026: run 6l, an empty session really comes back
+
+- Built by hand, after the owner tried run 6k (D50, US-57/AC6). `runs/run6l/run6l.patch` goes on run 6k and has the build log. The acceptance suite did not change. `app/` holds run 6l.
+- 605 unit tests, 259 app scenarios on the stage and 454 command line scenarios passed (the 3 known faults of the suite remain). In a clean virtual Mac all 24 screen scenarios of US-17 and US-62 passed. The 85 reference pictures are the same. The corrected scenario fails on run 6k, with the words that the owner saw. With the real Claude Code in the test build, a kept tab in which nothing was typed starts a new conversation and says so.
+
+**Open:** what run 6k left open.
+
+Run 6l is the build to use.

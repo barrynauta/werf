@@ -24,9 +24,6 @@ pid = os.getpid()
 place = root / f"claude/{pid}"
 place.mkdir(parents=True)
 resumed = option("--resume")
-if resumed in (root / "unknown").read_text().split() if (root / "unknown").exists() else False:
-    print("No conversation found with session ID", resumed)
-    sys.exit(1)
 if resumed and (root / "broken").exists():
     print("it broke")
     sys.exit(1)
@@ -51,6 +48,14 @@ def session_file():
     fields = {"pid": pid, "cwd": folder, "kind": "interactive", "updatedAt": int(time.time() * 1000), **now}
     new.write_text(json.dumps(fields))
     new.rename(sessions / f"{pid}.json")
+
+
+if resumed in (root / "unknown").read_text().split() if (root / "unknown").exists() else False:
+    # As the real one: there is a session file for a moment.
+    session_file()
+    time.sleep(0.6)
+    print("No conversation found with session ID:", resumed)
+    sys.exit(1)
 
 
 def hook(event, **more):

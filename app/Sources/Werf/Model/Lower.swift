@@ -337,10 +337,13 @@ extension AppModel {
         linkDesk?.use(callerCheck)
         if isEnding { return }
         guard tab.kind == .claude else { return remove(tab) }
-        // Claude Code that knows no such conversation ends at once, before it has a session.
-        let isRefused = code != 0 && !tab.hadSession && tab.wasContinued
-        if isRefused, tab.screen?.saysNoConversation == true { return beginAnew(tab) }
-        tab.life = isRefused ? .cannotContinue : .ended
+        if code != 0, tab.wasContinued {
+            // Claude Code writes a session file just before it says this, so whether there was a session does not count.
+            if let old = tab.conversation, tab.screen?.saysNoConversation(old) == true { return beginAnew(tab) }
+            tab.life = tab.hadSession ? .ended : .cannotContinue
+        } else {
+            tab.life = .ended
+        }
         tab.hasEnded = true
         windowChanged()
         if let pending = tab.pending {

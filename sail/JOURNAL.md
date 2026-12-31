@@ -280,3 +280,4 @@ One entry per event, newest last. Entries are never rewritten; a correction is a
 - 30 Dec 2026: the first start needs no explanation (D48, US-61), built by hand in run 6i: folders open with a click and are remembered, About Werf, and a guide for friends in `docs/GUIDE.md`.
 - 30 Dec 2026: a workspace also brings back its terminals and Claude sessions, and a key opens it (D49, US-62), built by hand in run 6j. The story waits for the approval of the owner.
 - 31 Dec 2026: the owner tried run 6j. A Claude tab in which nothing was typed came back with an error of Claude Code, and that error could not be copied; both are repaired by hand in run 6k (D50, US-57/AC6 and AC7). US-62 is approved.
+- 31 Dec 2026: the repair of run 6k did not work with the real Claude Code, as the owner found; repaired in run 6l, with a stand-in that behaves like the real one (D50, US-57/AC6).
