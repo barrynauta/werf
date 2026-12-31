@@ -34,3 +34,15 @@ Feature: US-57 [macOS] Go on with my sessions after a restart
     Given the lower area was hidden when Werf was quit
     When the user opens Werf again
     Then no session starts until the area is shown
+
+  @AC_US-57_AC6 @corner @WRF-R88
+  Scenario: US-57 AC6 (corner)
+    Given a Claude tab in which nothing was typed, kept by a workspace or open when Werf was quit
+    When the tab comes back
+    Then a new conversation begins in it, and the tab says so
+
+  @AC_US-57_AC7 @corner @WRF-R88 @WRF-R36
+  Scenario: US-57 AC7 (corner)
+    Given a session has ended and its text is still in the tab
+    When the user selects text there and presses Cmd-C
+    Then the text is on the clipboard

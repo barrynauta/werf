@@ -27,6 +27,9 @@ resumed = option("--resume")
 if resumed in (root / "unknown").read_text().split() if (root / "unknown").exists() else False:
     print("No conversation found with session ID", resumed)
     sys.exit(1)
+if resumed and (root / "broken").exists():
+    print("it broke")
+    sys.exit(1)
 now = {"sessionId": resumed or option("--session-id") or f"s-{pid}", "status": "idle"}
 if os.environ.get("CLAUDE_TEST_NAME"):
     now["name"] = os.environ["CLAUDE_TEST_NAME"]

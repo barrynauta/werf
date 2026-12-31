@@ -635,7 +635,8 @@ VoiceOver names the panes `low.left.aria`, `low.right.aria` and `low.third.aria`
 | Opened the first time | one terminal in the folder of the active pane | |
 | Later starts | the same tabs, halves and sizes. Terminals have a new shell; Claude tabs stand still until the user continues | `low.stopped`, `low.continue` |
 | Claude has ended in its tab, by itself or by an error | the tab stays with all its text | `low.ended`, `low.continue` |
-| The conversation is gone | the tab stays | `low.cannotContinue`, `low.newSession` |
+| Claude Code has no conversation for the tab | a new one begins in it | `low.newConversation` |
+| Going on fails in another way | the tab stays | `low.cannotContinue`, `low.newSession` |
 | Which folder | every terminal without a pin follows, also one that is not in front. A new tab starts in the folder of the active pane. The Trash is not followed; a new tab then starts in Home | |
 | Another shell than zsh | works, does not follow | `low.noFollow` |
 | The active pane shows another folder than the Claude tab | nothing changes; an offer | `low.otherFolder`, `low.newSession` |

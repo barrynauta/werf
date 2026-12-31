@@ -46,6 +46,12 @@ final class TerminalScreen: TerminalView {
 
     func keep(_ lines: Int) { changeScrollback(lines) }
 
+    /// Claude Code's own words when it cannot find what it has to go on with.
+    var saysNoConversation: Bool { lastText(5).contains("No conversation found") }
+
+    /// Takes away what an earlier program wrote.
+    func wipe() { feed(Array("\u{1b}[H\u{1b}[2J\u{1b}[3J".utf8)[...], mayAnswer: false) }
+
     /// The copied text goes where all that Werf copies goes.
     func copyText() { if let text = getSelection(), !text.isEmpty { Clipboard.write(text: text) } }
 

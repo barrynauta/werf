@@ -1,0 +1,12 @@
+diff --git a/lib/texts.json b/lib/texts.json
+index 36012af..748952d 100644
+--- a/lib/texts.json
++++ b/lib/texts.json
+@@ -541,6 +541,7 @@
+   "low.programCopied": "{program} runs here. {n} paths are copied.",
+   "low.programCopied.one": "{program} runs here. The path is copied.",
+   "low.ended": "This session has ended.",
++  "low.newConversation": "Claude Code had no conversation for this tab, so a new one began.",
+   "low.cannotContinue": "This conversation cannot be continued: Claude Code no longer has it.",
+   "low.claudeTab.asks.aria": "Claude: {folder}, asks you",
+   "cmd.continue": "Continue Claude",

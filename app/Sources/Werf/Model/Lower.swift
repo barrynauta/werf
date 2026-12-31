@@ -7,7 +7,7 @@ import WerfSystem
 
 /// A line at the top of a tab, small and with at most one button.
 struct QuietLine: Equatable {
-    enum Kind: Equatable { case stopped, ended, cannotContinue, noFollow, otherFolder, sees, noKeep }
+    enum Kind: Equatable { case stopped, ended, cannotContinue, newConversation, noFollow, otherFolder, sees, noKeep }
     var kind: Kind
     var message: Message
     var button: Message?
@@ -338,7 +338,9 @@ extension AppModel {
         if isEnding { return }
         guard tab.kind == .claude else { return remove(tab) }
         // Claude Code that knows no such conversation ends at once, before it has a session.
-        tab.life = code != 0 && !tab.hadSession && tab.wasContinued ? .cannotContinue : .ended
+        let isRefused = code != 0 && !tab.hadSession && tab.wasContinued
+        if isRefused, tab.screen?.saysNoConversation == true { return beginAnew(tab) }
+        tab.life = isRefused ? .cannotContinue : .ended
         tab.hasEnded = true
         windowChanged()
         if let pending = tab.pending {
@@ -377,6 +379,18 @@ extension AppModel {
             }
             guard !tab.isLive, !isEnding, lower.place(of: tab) != nil else { return }
             startClaude(tab, program, continues: true)
+        }
+    }
+
+    /// Claude Code keeps no conversation in which nothing was typed. The tab then starts it anew, under the same id,
+    /// and says so, for the conversation can also be one that Claude Code removed (US-57/AC6).
+    private func beginAnew(_ tab: TermTab) {
+        tab.life = .ended
+        Task {
+            guard let program = await world.claude(), !tab.isLive, !isEnding, lower.place(of: tab) != nil else { return }
+            tab.screen?.wipe()
+            startClaude(tab, program, continues: false)
+            tab.say(QuietLine(kind: .newConversation, message: Message("low.newConversation")))
         }
     }
 
