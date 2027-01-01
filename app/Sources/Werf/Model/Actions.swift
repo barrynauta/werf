@@ -50,7 +50,11 @@ extension AppModel {
         case .duplicate, .trash:
             if isTrash { return Message("trash.noNew") }
             return tab.selection.isEmpty ? Message("msg.selectFirst") : nil
-        case .newFolder, .newTextFile, .newMarkdownFile: return isTrash ? Message("trash.noNew") : nil
+        case .newFolder, .newTextFile, .newMarkdownFile:
+            if isTrash { return Message("trash.noNew") }
+            // A new folder would not be in the list, and a new file could stand anywhere between the others.
+            return tab.isFlat ? Message("flat.noNew") : nil
+        case .flatten: return tab.isFlat ? nil : flatObstacle
         case .paste:
             if isTrash { return Message("trash.noNew") }
             return Clipboard.files().isEmpty && Clipboard.zipItems() == nil ? Message("msg.nothingToPaste") : nil
@@ -127,6 +131,8 @@ extension AppModel {
         case .sidebar: window.showsSidebar
         case .placesRow: window.showsPlaces
         case .secondPane: window.showsSecondPane
+        case .flatten: tab.isFlat
+        case .paneFollows: leading != nil
         case .lowerArea: lower.area.isShown
         case .stayHere: terminalInHand?.stays ?? false
         case .thirdPart: lower.area.isShown && lower.halves.count == LowerArea.mostHalves
@@ -262,6 +268,8 @@ extension AppModel {
         case .sidebar: toggle(\.showsSidebar, .sidebar)
         case .placesRow: toggle(\.showsPlaces, .places)
         case .secondPane: toggleSecondPane()
+        case .flatten: toggleFlat()
+        case .paneFollows: toggleFollow()
         case .equalPanes:
             window.layout.leftShare = 0.5
             windowChanged()

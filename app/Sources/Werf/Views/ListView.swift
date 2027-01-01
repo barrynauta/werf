@@ -430,8 +430,10 @@ final class ListView: NSView, NSDraggingSource {
 
     /// The words behind a name: what a lens says when no column has it, and who writes in the file now.
     private func behind(_ entry: FolderEntry, _ facts: RowFacts, _ columns: PaneColumns, _ dim: NSColor) -> [(String, NSColor)] {
-        guard column == nil, entry.place == nil || tab.isTrash else { return [] }
-        var words: [(String, NSColor)] = []
+        // In the list of all subfolders the folder of the file says which one it is (US-63).
+        let folder = tab.showsFlat ? entry.place.flatMap { FlatList.words($0, in: tab.folder) } : nil
+        guard column == nil, entry.place == nil || tab.isTrash || tab.showsFlat else { return [] }
+        var words: [(String, NSColor)] = folder.map { [($0, dim)] } ?? []
         if let git = facts.git { words.append((app.texts[git.textKey], color(git, dim))) }
         if let age = facts.age, !columns.shown.contains(.changed) { words.append((age, dim)) }
         if facts.isCounting, !columns.shown.contains(.size) { words.append((app.texts["item.counting"], dim)) }
@@ -657,7 +659,8 @@ final class ListView: NSView, NSDraggingSource {
         guard let index = pointerRow, rows.indices.contains(index) else { return nil }
         let entry = rows[index].entry
         let tags = entry.tags.isEmpty ? nil : entry.tags.map(\.name).joined(separator: ", ")
-        return [markTip(entry), ItemName.visible(entry.name), entry.changed.map { app.texts.fullDate($0) }, tags].compactMap { $0 }.joined(separator: "\n")
+        let folder = tab.showsFlat ? entry.place.flatMap { FlatList.words($0, in: tab.folder) } : nil
+        return [markTip(entry), ItemName.visible(entry.name), folder, entry.changed.map { app.texts.fullDate($0) }, tags].compactMap { $0 }.joined(separator: "\n")
     }
 
     private func markTip(_ entry: FolderEntry) -> String? {

@@ -544,3 +544,67 @@ struct AskedFoldersTests {
         #expect(AskedFolders(isAsking: false, home: home, mounts: [], clouds: []).mayReadAll(of: .root))
     }
 }
+
+@Suite("The files of all subfolders in one list")
+struct FlatListTests {
+    private let top = ItemPath.root.appending("Top")
+
+    /// The folders by their path; a name that ends in `/` is a folder.
+    private func browse(_ folders: [String: [String]]) -> (ItemPath) throws -> [FolderEntry] {
+        { folder in
+            guard let names = folders[folder.text] else { throw WerfError(.noAccess, path: folder) }
+            return names.map { name in
+                var entry = FolderEntry(name: name.hasSuffix("/") ? String(name.dropLast()) : name, kind: name.hasSuffix("/") ? .folder : .file)
+                entry.isPackage = name.hasSuffix(".app/")
+                return entry
+            }
+        }
+    }
+
+    @Test("US-63/AC1, AC2: every file once, the nearest first, and files with one name stay two items")
+    func all() throws {
+        let list = try FlatList(
+            top, showsHidden: false, browse: browse(["Top": ["a.txt", "B/", "Tool.app/"], "Top/B": ["a.txt", "C/"], "Top/B/C": ["c.txt"]]))
+        #expect(list.entries.map(\.id) == ["Top/a.txt", "Top/Tool.app", "Top/B/a.txt", "Top/B/C/c.txt"])
+        #expect(!list.isCut && list.unread == 0)
+        #expect(list.entries.map { FlatList.words($0.place!, in: top) } == [nil, nil, "B", "B / C"])
+    }
+
+    @Test("US-63/AC6, AC7: a folder that cannot be read, may not be read or is only online is counted, and the rest is there")
+    func unread() throws {
+        let read = browse(["Top": ["Closed/", "Asked/", "Cloud/", "D/"], "Top/Asked": ["x"], "Top/Cloud": ["y"], "Top/D": ["d.txt"]])
+        let list = try FlatList(top, showsHidden: false, mayRead: { $0.name != "Asked" }) { folder in
+            try read(folder).map { entry in
+                var entry = entry
+                entry.hasOnlineList = entry.name == "Cloud"
+                return entry
+            }
+        }
+        #expect(list.entries.map(\.name) == ["d.txt"] && list.unread == 3)
+        #expect(throws: WerfError.self) { try FlatList(top, showsHidden: false, browse: browse([:])) }
+    }
+
+    @Test("US-63/AC5: hidden folders only when hidden files are shown")
+    func hidden() throws {
+        let read = browse(["Top": [".git/", ".env", "a"], "Top/.git": ["config"]])
+        #expect(try FlatList(top, showsHidden: false, browse: read).entries.map(\.name) == [".env", "a"])
+        #expect(try FlatList(top, showsHidden: true, browse: read).entries.map(\.name) == [".env", "a", "config"])
+    }
+
+    @Test("US-63/AC8: the list stops at its limit and says so")
+    func limit() throws {
+        let read = browse(["Top": ["a", "b", "C/"], "Top/C": ["c"]])
+        #expect(try FlatList(top, most: 3, showsHidden: false, browse: read).isCut == false)
+        let cut = try FlatList(top, most: 2, showsHidden: false, browse: read)
+        #expect(cut.isCut && cut.entries.map(\.name) == ["a", "b"])
+    }
+
+    @Test("A link is not followed, so a circle of folders ends")
+    func links() throws {
+        let list = try FlatList(top, showsHidden: false) { folder in
+            #expect(folder == top)
+            return [FolderEntry(name: "back", kind: .link)]
+        }
+        #expect(list.entries.map(\.name) == ["back"])
+    }
+}

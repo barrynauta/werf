@@ -143,7 +143,10 @@ extension AppModel {
         // Events have the real place. That is known from the pane, so the disk is not asked for it.
         let tab = tab
         let folders = info.known.filter { $0.size == nil && $0.entry.kind == .folder }.map { item in
-            (item.path == tab.folder ? tab.real : tab.real.appending(item.entry.name)).absolute
+            (item.path == tab.folder
+                ? tab.real
+                : tab.showsFlat && item.path.isInside(tab.folder)
+                    ? tab.real.appending(parts: Array(item.path.parts.dropFirst(tab.folder.parts.count))) : tab.real.appending(item.entry.name)).absolute
         }
         guard info.recounting == nil,
             folders.contains(where: { folder in changed.contains { $0 == folder || $0.hasPrefix(folder + "/") } })

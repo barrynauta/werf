@@ -61,6 +61,7 @@ The same 1065 texts as [texts.json](texts.json), with the place where each one i
 | `cmd.findInFiles` | Find in Files… | Edit |
 | `cmd.hiddenFiles` | Show or Hide Hidden Files | View, toolbar |
 | `cmd.folderSizes` | Show or Hide Folder Sizes | View |
+| `cmd.flatten` | Show All Files in Subfolders | View, right-click on empty space |
 | `cmd.columns` | Columns | View, right-click on the column headers |
 | `cmd.sortBy` | Sort By | View |
 | `cmd.reverseSort` | Reverse Order | View |
@@ -68,6 +69,7 @@ The same 1065 texts as [texts.json](texts.json), with the place where each one i
 | `cmd.sections` | Sidebar Sections | View, right-click on a section title or the empty sidebar |
 | `cmd.placesRow` | Show or Hide Places | View, toolbar |
 | `cmd.secondPane` | Show or Hide Second Pane | View, toolbar |
+| `cmd.paneFollows` | Let the Other Pane Follow the Selection | View |
 | `cmd.equalPanes` | Make Both Panes Equally Wide | View |
 | `cmd.widerPane` | Make Active Pane Wider | View |
 | `cmd.narrowerPane` | Make Active Pane Narrower | View |
@@ -1007,6 +1009,14 @@ The same 1065 texts as [texts.json](texts.json), with the place where each one i
 | `arrange.size` | Size | Arrange |
 | `arrange.tag` | Tag | Arrange |
 | `arrange.notColumns` | Columns cannot be arranged. Pick icons or list. | grey button |
+| `flat.notHere` | Only a normal folder in icons or a list can show the files of its subfolders. | grey line |
+| `flat.noCompare` | Two folders cannot be compared while one shows the files of its subfolders. | grey line |
+| `flat.noNew` | New items need the folder itself. Turn off "Show All Files in Subfolders" first. | grey line, or said after a key |
+| `flat.cut` | {folder} has more than fits in one list. Only the first {n} files are shown. | notice |
+| `flat.unread` | {n} folders in {folder} are left out: Werf cannot read them, or they are only online. | notice |
+| `flat.unread.one` | 1 folder in {folder} is left out: Werf cannot read it, or it is only online. | notice |
+| `status.flat` | All files in subfolders | status line |
+| `status.flatCut` | Only the first {n} files in subfolders | status line, in place of `status.flat` |
 | `group.folders` | Folders | title of a group |
 | `group.today` | Today | title of a group |
 | `group.yesterday` | Yesterday | title of a group |

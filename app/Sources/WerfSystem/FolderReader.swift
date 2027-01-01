@@ -112,6 +112,7 @@ extension RealFileSystem {
             let flags = take(UInt32.self)
             entry.isHidden = entry.isHidden || flags & UInt32(UF_HIDDEN) != 0
             entry.isOnlineOnly = entry.kind == .file && flags & UInt32(SF_DATALESS) != 0
+            entry.hasOnlineList = entry.kind == .folder && flags & UInt32(SF_DATALESS) != 0
         }
         if has.commonattr & Attribute.access != 0 { entry.isLocked = take(UInt32.self) & UInt32(R_OK) == 0 }
         // Older formats do not keep the date added; there the date created is the nearest.
