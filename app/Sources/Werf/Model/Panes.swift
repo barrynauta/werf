@@ -88,6 +88,8 @@ final class TabModel: Identifiable {
     @ObservationIgnored var openedVersion = 0
     /// The view that the user chose while a folder was opening.
     @ObservationIgnored var nextView: PaneViewKind?
+    /// The same for the list of all subfolders.
+    @ObservationIgnored var nextFlat = false
     /// The folders that are being counted now, and the sizes that are not shown yet.
     @ObservationIgnored var counts: [String: Task<Void, Never>] = [:]
     @ObservationIgnored var counted: [(String, Int64?)] = []
@@ -217,6 +219,10 @@ extension AppModel {
         if let view = tab.nextView {
             tab.nextView = nil
             setView(view, of: tab)
+        }
+        if tab.nextFlat {
+            tab.nextFlat = false
+            if !tab.isTrash, tab.zip == nil, tab.view != .columns, tab.state == .ready { setFlat(true, tab) }
         }
         if !tab.isReloading, tab.next != nil {
             tab.next = nil

@@ -1,8 +1,8 @@
 # Temporary: builds and tests this branch on a Mac of GitHub. Goes before the merge.
 name: try this branch
-on: { push: { branches: [feature/flatten-and-follow] } }
+on: { push: { branches: [feature/flatten-and-follow, feature/small-wins] } }
 permissions: { contents: read }
-concurrency: { group: try-branch, cancel-in-progress: true }
+concurrency: { group: "try-${{ github.ref }}", cancel-in-progress: true }
 env: { DEVELOPER_DIR: /Applications/Xcode_27.3.app/Contents/Developer }
 jobs:
   build:
@@ -20,14 +20,18 @@ jobs:
           echo RESULT-START; grep -E 'error:|warning: (var|imm|unused|unre)' /tmp/build.log | sort -u | head -60; tail -5 /tmp/build.log; echo "BUILD $r"; echo RESULT-END; exit $r
       - name: Unit tests
         run: |
-          r=0; swift test > /tmp/test.log 2>&1 || r=$?
-          echo RESULT-START; grep -E '✘|recorded an issue|error:|not in time' /tmp/test.log | head -80; tail -4 /tmp/test.log; echo "TEST $r"; echo RESULT-END; exit $r
+          r=0
+          swift test --filter 'WerfCoreTests|WerfAppTests' > /tmp/test.log 2>&1 || r=$?
+          # These start many processes and have short time limits, and this Mac has three cores.
+          swift test --no-parallel --filter WerfSystemTests >> /tmp/test.log 2>&1 || r=$?
+          echo RESULT-START; grep -E '✘|recorded an issue|error:|not in time' /tmp/test.log | head -80; grep 'Test run with' /tmp/test.log | sort -u; echo "TEST $r"; echo RESULT-END; exit $r
       - name: The apps
         if: success() || failure()
         run: |
           r=0; ./stack.sh up > /tmp/up.log 2>&1 || r=$?
           echo RESULT-START; grep -E 'error:|FAIL' /tmp/up.log | sort -u | head -40; tail -8 /tmp/up.log; echo "APPS $r"; echo RESULT-END; exit $r
       - name: App scenarios
+        if: success() || failure()
         run: |
           swift build -c release --product werf-drive 2>&1 | tail -1
           swift build --product werf-stage 2>&1 | tail -1; swift build --product WerfLinkTest 2>&1 | tail -1; swift build --product made-up-plugin 2>&1 | tail -1

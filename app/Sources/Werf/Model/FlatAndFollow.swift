@@ -15,7 +15,11 @@ extension AppModel {
     }
 
     /// It lasts until the user turns it off or opens another folder. The folder itself does not remember it.
-    func toggleFlat() { setFlat(!tab.isFlat, tab) }
+    func toggleFlat() {
+        // While another folder opens, the choice is for that folder.
+        if tab.openings > 0 { return tab.nextFlat.toggle() }
+        setFlat(!tab.isFlat, tab)
+    }
 
     func setFlat(_ isFlat: Bool, _ tab: TabModel) {
         guard tab.isFlat != isFlat else { return }

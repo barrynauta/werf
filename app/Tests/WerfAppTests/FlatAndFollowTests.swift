@@ -28,6 +28,16 @@ struct FlatTests {
         }
     }
 
+    @Test("US-63/AC1: the choice while a folder opens is for that folder")
+    func whileOpening() async throws {
+        try await withRig(files) { rig in
+            rig.app.go(to: rig.path("P"), in: .left)
+            rig.app.run(.flatten)
+            try await rig.wait("the flat list of P") { rig.app.tab.showsFlat && rig.app.tab.folder == rig.path("P") }
+            #expect(rig.rows(.left).count == 3)
+        }
+    }
+
     @Test("US-63/AC2: a change is for the file that is selected, not for the other one with its name")
     func rightFile() async throws {
         try await withRig(files) { rig in
