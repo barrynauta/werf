@@ -11,7 +11,7 @@ struct ListComfortAppTests {
     func longNames() async throws {
         let long = "A very long name of a file that says everything about what is in it.txt"
         try await withRig(["home/Downloads/", "S/a.txt", "L/a.txt", "L/\(long)"]) { rig in
-            func width(_ column: Column) -> CGFloat {
+            @MainActor func width(_ column: Column) -> CGFloat {
                 let columns = PaneColumns([.name, .size, .changed, .kind], width: 560, name: rig.app.tab.widestName)
                 return columns.frames(in: NSRect(x: 0, y: 0, width: 560, height: 20))[column]!.width
             }
@@ -39,7 +39,7 @@ struct ListComfortAppTests {
     @Test("US-67/AC1, AC6: the site stands on the file itself, and a broken note is no source")
     func source() async throws {
         try await withRig(["home/Downloads/", "P/a.pdf", "P/b.pdf", "P/c.pdf"]) { rig in
-            func note(_ data: Data, _ name: String) {
+            @MainActor func note(_ data: Data, _ name: String) {
                 let path = rig.path("P/\(name)").absolute
                 let done = data.withUnsafeBytes { setxattr(path, "com.apple.metadata:kMDItemWhereFroms", $0.baseAddress, data.count, 0, 0) }
                 #expect(done == 0)
