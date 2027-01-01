@@ -55,7 +55,18 @@ extension RealFileSystem {
         if isKnown, Self.keepsAttributesInFiles(disk) { entries = withoutHelpers(entries) }
         // Another computer answers for one file at a time, so its tags come after the list.
         guard isKnown, disk.f_flags & UInt32(MNT_LOCAL) != 0 else { return entries }
-        return withTags(entries, in: folder)
+        return withSources(withTags(entries, in: folder), in: folder)
+    }
+
+    /// Where each download came from (US-67). A folder on another computer does without.
+    private func withSources(_ entries: [FolderEntry], in folder: ItemPath) -> [FolderEntry] {
+        let place = full(folder)
+        let start = place.hasSuffix("/") ? place : place + "/"
+        var entries = entries
+        // An app is a folder to the disk, and can be a download too.
+        let items = entries.indices.filter { entries[$0].kind == .file || entries[$0].kind == .folder && entries[$0].isPackage }
+        for (index, site) in DownloadNotes.sites(items.map { start + entries[$0].name }) { entries[items[index]].source = site }
+        return entries
     }
 
     /// The tags of a folder of which `browse` did not read them; nothing when it did.

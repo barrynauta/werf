@@ -5,12 +5,12 @@ import Foundation
 public enum PaneViewKind: String, CaseIterable, Codable, Sendable { case icons, list, columns }
 
 public enum Grouping: Hashable, CaseIterable, Sendable {
-    case none, kind, date, size, tag
+    case none, kind, date, size, tag, source
     /// By the column of a plugin (US-49/AC8).
     case plugin(PluginPart)
 
     /// Those of Werf itself.
-    public static let allCases: [Grouping] = [.none, .kind, .date, .size, .tag]
+    public static let allCases: [Grouping] = [.none, .kind, .date, .size, .tag, .source]
     public var part: PluginPart? { if case .plugin(let part) = self { part } else { nil } }
 }
 
@@ -32,6 +32,7 @@ extension Grouping: RawRepresentable, Codable {
         case .date: "date"
         case .size: "size"
         case .tag: "tag"
+        case .source: "source"
         case .plugin(let part): part.key
         }
     }
@@ -107,6 +108,12 @@ public enum Groups {
             case .tag:
                 if item.tags.isEmpty { put(item, .last, texts["group.noTag"]) }
                 for tag in item.tags { put(item, .name(TextKey.plain(tag.name)), tag.name) }
+            case .source:
+                if let source = item.source {
+                    put(item, .name(source), ItemName.visible(source))
+                } else {
+                    put(item, .last, texts["group.noSource"])
+                }
             case .plugin:
                 switch values[item.id] {
                 case nil: put(item, .last, "…")

@@ -57,6 +57,7 @@ The same 1065 texts as [texts.json](texts.json), with the place where each one i
 | `cmd.paste` | Paste | Edit, right-click |
 | `cmd.copyPath` | Copy Path | Edit, right-click on an item |
 | `cmd.selectAll` | Select All | Edit |
+| `cmd.selectSame` | Select Same Kind | Edit |
 | `cmd.oneBar` | Find, Go To or Run… | Edit |
 | `cmd.findInFiles` | Find in Files… | Edit |
 | `cmd.hiddenFiles` | Show or Hide Hidden Files | View, toolbar |
@@ -1008,6 +1009,7 @@ The same 1065 texts as [texts.json](texts.json), with the place where each one i
 | `arrange.date` | Date | Arrange |
 | `arrange.size` | Size | Arrange |
 | `arrange.tag` | Tag | Arrange |
+| `arrange.source` | Came From | Arrange |
 | `arrange.notColumns` | Columns cannot be arranged. Pick icons or list. | grey button |
 | `flat.notHere` | Only a normal folder in icons or a list can show the files of its subfolders. | grey line |
 | `flat.noCompare` | Two folders cannot be compared while one shows the files of its subfolders. | grey line |
@@ -1026,6 +1028,7 @@ The same 1065 texts as [texts.json](texts.json), with the place where each one i
 | `group.sizeMiddle` | 1 MB to 1 GB | title of a group |
 | `group.sizeSmall` | Below 1 MB | title of a group |
 | `group.noTag` | No tag | title of a group |
+| `group.noSource` | No source noted | title of a group |
 | `columns.gone` | {folder} is gone. This is the nearest folder that is still there. | message |
 
 ## Phase 3: tags
@@ -1195,6 +1198,7 @@ The same 1065 texts as [texts.json](texts.json), with the place where each one i
 | Key | Text | Where |
 |---|---|---|
 | `col.git` | Git | column, off at the start |
+| `col.source` | Came From | column, off at the start |
 | `git.conflict` | Conflict | column, lens |
 | `git.changed` | Changed | column, lens |
 | `git.renamed` | Renamed | column, lens |

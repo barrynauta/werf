@@ -41,7 +41,7 @@ extension AppModel {
             if isTrash { return Message("trash.noNew") }
             if tab.selection.isEmpty { return Message("msg.selectFirst") }
             return tab.selected.allSatisfy { $0.kind == .file && ZipPlace.isZip($0.name) } ? nil : none
-        case .open, .quickLook, .copyAcross, .copyAcross2, .moveAcross, .moveAcross2, .cut, .copy, .copyPath, .share,
+        case .open, .quickLook, .selectSame, .copyAcross, .copyAcross2, .moveAcross, .moveAcross2, .cut, .copy, .copyPath, .share,
             .showInFinder, .deleteNow, .openWith:
             return tab.selection.isEmpty ? Message("msg.selectFirst") : nil
         case .rename:
@@ -258,6 +258,7 @@ extension AppModel {
         case .paste: paste()
         case .copyPath: copyPaths()
         case .selectAll: selectAll()
+        case .selectSame: selectSame()
         case .oneBar: openBar()
         case .findInFiles: openBar(tab.filter)
         case .goToFolder: openBar("/")

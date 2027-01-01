@@ -91,7 +91,7 @@ final class ListView: NSView, NSDraggingSource {
         (rows, groups) = displayed(tab)
         _ = Icons.shared.loaded
         _ = (tab.cells, tab.cellsWanted, app.plugins.columns)
-        _ = (tab.selection, tab.hand, tab.sizes, tab.counting, tab.columns, tab.state, tab.order, tab.dropRow)
+        _ = (tab.selection, tab.hand, tab.sizes, tab.counting, tab.columns, tab.state, tab.order, tab.dropRow, tab.widestName)
         _ = (app.lens, tab.marks, tab.git, app.world.reducesMotion)
         largest = app.lens.name == .size ? app.largest(tab) : 0
         barStart = app.lens.name == .size ? longestName : 0
@@ -307,7 +307,7 @@ final class ListView: NSView, NSDraggingSource {
             ink.drawLines(text, in: box)
         }
         if showsRows, !rows.isEmpty {
-            let columns = PaneColumns(app.shownColumns(tab), width: bounds.width)
+            let columns = PaneColumns(app.shownColumns(tab), width: bounds.width, name: tab.widestName)
             let leaving = app.leaving
             for number in groups.indices where !groups[number].title.isEmpty && places.title(number).intersects(dirtyRect) {
                 Ink.setStrength(strength)
@@ -585,6 +585,7 @@ final class ListView: NSView, NSDraggingSource {
         case .kind: return entry.kindName
         case .tags: return entry.tags.map(\.name).joined(separator: ", ")
         case .git: return app.gitWord(entry, in: tab).map { texts[$0.textKey] } ?? ""
+        case .source: return entry.source.map(ItemName.visible) ?? ""
         case .plugin(let part):
             let cell = app.cell(part, entry, in: tab)
             if case .value(.date(let day)?) = cell { return date(day) }
@@ -873,7 +874,7 @@ final class ListView: NSView, NSDraggingSource {
             box = nameBox(index)
             box.size.height = Theme.Size.row(.compact)
         } else {
-            let frames = column == nil ? PaneColumns(app.shownColumns(tab), width: bounds.width).frames(in: rect(index)) : [:]
+            let frames = column == nil ? PaneColumns(app.shownColumns(tab), width: bounds.width, name: tab.widestName).frames(in: rect(index)) : [:]
             box = frames[.name] ?? rect(index).insetBy(dx: Theme.Space.normal, dy: 0)
             box.origin.x += 20
             box.size.width -= 22
@@ -931,7 +932,7 @@ final class ListView: NSView, NSDraggingSource {
             children.append(part(key, text, NSRect(x: 20, y: emptyTop, width: bounds.width - 40, height: 40), self))
         }
         if showsRows, !rows.isEmpty {
-            let columns = PaneColumns(app.shownColumns(tab), width: bounds.width)
+            let columns = PaneColumns(app.shownColumns(tab), width: bounds.width, name: tab.widestName)
             for number in visibleRect.isEmpty ? 0..<0 : groups.indices {
                 let isOnTop = !sticky.isHidden && places.group(at: visibleRect.minY) == number
                 let box = isOnTop ? sticky.frame : places.title(number)
@@ -1239,7 +1240,17 @@ struct PaneColumns {
     var shown: [Column]
     private var widths: [Column: CGFloat]
 
-    init(_ chosen: [Column], width: CGFloat) {
+    /// What gives way to a long name, in this order. A date loses its time last. Sizes and git stay as they are.
+    private static let squeezing: [Column] = [.source, .tags, .kind, .created, .added, .changed]
+    private static func least(_ column: Column) -> CGFloat {
+        switch column {
+        case .changed, .added, .created: 100
+        default: 70
+        }
+    }
+
+    /// `name` is what the longest name of the list needs (US-65).
+    init(_ chosen: [Column], width: CGFloat, name: CGFloat = 0) {
         func need(_ column: Column) -> CGFloat {
             switch column {
             case .name: Theme.Size.columnName
@@ -1248,13 +1259,17 @@ struct PaneColumns {
             case .kind: Theme.Size.columnKind
             case .tags: Theme.Size.columnTags
             case .git: Theme.Size.columnGit
+            case .source: Theme.Size.columnSource
             case .plugin: Theme.Size.columnDate
             }
         }
         shown = Column.fitting(chosen, in: width - 2 * Theme.Space.normal) { need($0) }
-        let others = shown.filter { $0 != .name }.reduce(0) { $0 + need($1) }
-        widths = Dictionary(uniqueKeysWithValues: shown.map { ($0, need($0)) })
-        widths[.name] = width - 2 * Theme.Space.normal - others
+        let room = width - 2 * Theme.Space.normal
+        let asked = Dictionary(uniqueKeysWithValues: shown.filter { $0 != .name }.map { ($0, Double(need($0))) })
+        let lack = Double(name) - (Double(room) - asked.values.reduce(0, +))
+        let given = Column.squeezed(asked, by: lack, order: Self.squeezing) { Double(Self.least($0)) }
+        widths = given.mapValues { CGFloat($0).rounded() }
+        widths[.name] = room - widths.values.reduce(0, +)
     }
 
     func frames(in rect: NSRect) -> [Column: NSRect] {

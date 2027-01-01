@@ -24,6 +24,8 @@ public struct FolderEntry: Equatable, Sendable, Identifiable {
     /// A photo or another picture, by its name.
     public var isPicture = false
     public var tags: [FileTag] = []
+    /// The site that a download came from, or the sender of an attachment, as macOS noted it on the file.
+    public var source: String?
     /// Where the item is, when the list is not one folder: the Trash of all disks.
     public var place: ItemPath?
 
@@ -44,16 +46,16 @@ public struct FolderEntry: Equatable, Sendable, Identifiable {
 
 /// The columns, with the names of the `col.*` texts.
 public enum Column: Hashable, CaseIterable, Sendable {
-    case name, size, changed, kind, added, created, tags, git
+    case name, size, changed, kind, added, created, tags, git, source
     /// A column of a plugin (WRF-R109).
     case plugin(PluginPart)
 
     /// Those of Werf itself.
-    public static let allCases: [Column] = [.name, .size, .changed, .kind, .added, .created, .tags, .git]
+    public static let allCases: [Column] = [.name, .size, .changed, .kind, .added, .created, .tags, .git, .source]
     public var part: PluginPart? { if case .plugin(let part) = self { part } else { nil } }
 
     /// The columns give way in this order, the first one first. The name always stays.
-    static let givesWay: [Column] = [.created, .added, .kind, .tags, .git, .changed, .size]
+    static let givesWay: [Column] = [.source, .created, .added, .kind, .tags, .git, .changed, .size]
     public static let atStart: [Column] = [.name, .size, .changed, .kind]
 
     /// The columns that fit in a width, in the order of the list. Those of plugins stand after the rest, as
@@ -66,6 +68,20 @@ public enum Column: Hashable, CaseIterable, Sendable {
             shown.removeAll { $0 == column }
         }
         return shown
+    }
+
+    /// Makes columns narrower for a long name: the first of `order` first, and none below its least width.
+    /// `lack` is the width that the name still needs. No column goes away for it.
+    public static func squeezed(_ widths: [Column: Double], by lack: Double, order: [Column], least: (Column) -> Double) -> [Column: Double] {
+        var widths = widths
+        var lack = lack
+        for column in order where lack > 0 {
+            guard let width = widths[column] else { continue }
+            let given = min(max(width - least(column), 0), lack)
+            widths[column] = width - given
+            lack -= given
+        }
+        return widths
     }
 }
 
@@ -91,6 +107,7 @@ extension Column: RawRepresentable, Codable {
         case .created: "created"
         case .tags: "tags"
         case .git: "git"
+        case .source: "source"
         case .plugin(let part): part.key
         }
     }
@@ -165,12 +182,13 @@ public enum Listing {
                 case .changed: item.changed?.timeIntervalSinceReferenceDate ?? -.infinity
                 case .created: item.created?.timeIntervalSinceReferenceDate ?? -.infinity
                 case .added: item.added?.timeIntervalSinceReferenceDate ?? -.infinity
-                case .name, .kind, .tags, .git: 0
+                case .name, .kind, .tags, .git, .source: 0
                 }
             let words =
                 switch order.column {
                 case .kind: item.kindName
                 case .tags: item.tags.map(\.name).joined(separator: ", ")
+                case .source: item.source ?? ""
                 case .plugin: given?.words ?? ""
                 default: ""
                 }
@@ -192,9 +210,23 @@ public enum Listing {
 
     public static func filtered(_ items: [FolderEntry], text: String, showsHidden: Bool) -> [FolderEntry] {
         let wanted = TextKey.plain(text)
+        let words = wanted.split(separator: " ")
         return items.filter { item in
-            (showsHidden || !item.isHidden) && (wanted.isEmpty || TextKey.plain(item.name).contains(wanted))
+            guard showsHidden || !item.isHidden else { return false }
+            if wanted.isEmpty { return true }
+            let name = TextKey.plain(item.name)
+            if name.contains(wanted) { return true }
+            // "invoice amazon" also finds the invoice that came from amazon.com (US-67).
+            guard let source = item.source.map(TextKey.plain), !words.isEmpty else { return false }
+            return words.allSatisfy { name.contains($0) || source.contains($0) }
         }
+    }
+
+    /// The rows of the same kind as one of these. All folders are one kind.
+    public static func sameKind(_ rows: [FolderEntry], as ids: Set<String>) -> Set<String> {
+        func kind(_ item: FolderEntry) -> String { item.standsAbove ? "/" : item.kindName }
+        let wanted = Set(rows.lazy.filter { ids.contains($0.id) }.map(kind))
+        return Set(rows.lazy.filter { wanted.contains(kind($0)) }.map(\.id))
     }
 }
 

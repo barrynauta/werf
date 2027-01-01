@@ -401,7 +401,7 @@ final class MainMenu: NSObject, NSMenuDelegate {
         [.eject, .closeTab, .closeWindow],
     ]
     private static let edit: [[Command]] = [
-        [.undo], [.cut, .copy, .paste, .copyPath, .selectAll], [.oneBar, .findInFiles],
+        [.undo], [.cut, .copy, .paste, .copyPath, .selectAll, .selectSame], [.oneBar, .findInFiles],
     ]
     private static let view: [[Command]] = [
         [.viewIcons, .viewList, .viewColumns],
