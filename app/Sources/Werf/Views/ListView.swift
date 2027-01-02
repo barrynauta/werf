@@ -428,10 +428,15 @@ final class ListView: NSView, NSDraggingSource {
 
     private static let mostDots = 3
 
+    /// The folder of a file in the list of all subfolders, which says which one it is (US-63).
+    private func folderWords(_ entry: FolderEntry) -> String? {
+        tab.showsFlat ? entry.place.flatMap { FlatList.words($0, in: tab.folder) } : nil
+    }
+
     /// The words behind a name: what a lens says when no column has it, and who writes in the file now.
     private func behind(_ entry: FolderEntry, _ facts: RowFacts, _ columns: PaneColumns, _ dim: NSColor) -> [(String, NSColor)] {
-        guard column == nil, entry.place == nil || tab.isTrash else { return [] }
-        var words: [(String, NSColor)] = []
+        guard column == nil, entry.place == nil || tab.isTrash || tab.showsFlat else { return [] }
+        var words: [(String, NSColor)] = folderWords(entry).map { [($0, dim)] } ?? []
         if let git = facts.git { words.append((app.texts[git.textKey], color(git, dim))) }
         if let age = facts.age, !columns.shown.contains(.changed) { words.append((age, dim)) }
         if facts.isCounting, !columns.shown.contains(.size) { words.append((app.texts["item.counting"], dim)) }
@@ -657,7 +662,7 @@ final class ListView: NSView, NSDraggingSource {
         guard let index = pointerRow, rows.indices.contains(index) else { return nil }
         let entry = rows[index].entry
         let tags = entry.tags.isEmpty ? nil : entry.tags.map(\.name).joined(separator: ", ")
-        return [markTip(entry), ItemName.visible(entry.name), entry.changed.map { app.texts.fullDate($0) }, tags].compactMap { $0 }.joined(separator: "\n")
+        return [markTip(entry), ItemName.visible(entry.name), folderWords(entry), entry.changed.map { app.texts.fullDate($0) }, tags].compactMap { $0 }.joined(separator: "\n")
     }
 
     private func markTip(_ entry: FolderEntry) -> String? {
@@ -951,7 +956,8 @@ final class ListView: NSView, NSDraggingSource {
 
     private func spoken(_ entry: FolderEntry, _ facts: RowFacts) -> String? {
         let texts = app.texts
-        guard column == nil, !isIcons else { return nil }
+        // Icons have no parts, so there the folder of the file is said here.
+        guard column == nil, !isIcons else { return isIcons ? folderWords(entry) : nil }
         switch app.lens.name {
         case .size:
             if facts.isCounting { return texts["item.counting"] }
@@ -1039,6 +1045,7 @@ final class ListView: NSView, NSDraggingSource {
         }
         let markBox = NSRect(x: (frames[.name]?.maxX ?? 40) - 20, y: rect.minY, width: 18, height: rect.height)
         if row.ghost == nil, let mark = markText(entry) { parts.append(part("mark", mark, markBox, element)) }
+        if isRow, row.ghost == nil, let folder = folderWords(entry) { parts.append(part("flat.folder", folder, markBox, element)) }
         if let git = facts.git, !columns.shown.contains(.git) { parts.append(part("git", texts[git.textKey], markBox, element)) }
         if entry.isOnlineOnly { parts.append(part("onlineOnly", texts["item.onlineOnly.aria"], markBox, element)) }
         if isKept(entry) { parts.append(part("kept", texts["item.kept.aria"], markBox, element)) }

@@ -87,8 +87,8 @@ public enum Command: String, CaseIterable, Sendable {
     // Edit
     case undo, cut, copy, paste, copyPath, selectAll, oneBar, findInFiles
     // View
-    case hiddenFiles, folderSizes, columns, sortBy, reverseSort
-    case sidebar, sections, placesRow, secondPane, equalPanes, widerPane, narrowerPane, queue
+    case hiddenFiles, folderSizes, columns, sortBy, reverseSort, flatten
+    case sidebar, sections, placesRow, secondPane, paneFollows, equalPanes, widerPane, narrowerPane, queue
     // Terminal
     case lowerArea, newTerminal, newClaude, split, closeHalf, stayHere, renameTab
     case continueClaude = "continue"

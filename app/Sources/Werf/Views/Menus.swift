@@ -80,6 +80,8 @@ enum Menus {
             menu.addLine()
             for command in [Command.openIn, .newClaude] { add(command, to: menu, app) }
             menu.addLine()
+            add(.flatten, to: menu, app)
+            menu.addLine()
             menu.add(app.title(.getInfo), "context:cmd.getInfo") { app.getInfoOfFolder() }.show(app.keys[.getInfo])
         }
         return menu
@@ -404,8 +406,8 @@ final class MainMenu: NSObject, NSMenuDelegate {
     private static let view: [[Command]] = [
         [.viewIcons, .viewList, .viewColumns],
         [.compare, .makeSame], [.lensSize, .lensAge, .lensGit],
-        [.hiddenFiles, .folderSizes, .columns, .sortBy, .reverseSort, .arrangeBy],
-        [.sidebar, .sections, .placesRow, .secondPane, .thirdPart, .equalPanes, .widerPane, .narrowerPane], [.queue],
+        [.hiddenFiles, .folderSizes, .flatten, .columns, .sortBy, .reverseSort, .arrangeBy],
+        [.sidebar, .sections, .placesRow, .secondPane, .paneFollows, .thirdPart, .equalPanes, .widerPane, .narrowerPane], [.queue],
     ]
     private static let go: [[Command]] = [
         [.back, .forward, .up], [.goToFolder, .goTrash, .recentMoves, .changes],

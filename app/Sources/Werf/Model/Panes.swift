@@ -18,6 +18,12 @@ final class TabModel: Identifiable {
     var real: ItemPath
     /// The zip that the folder is in; `folder` is then the zip with the folders in it behind it (US-37).
     var zip: ItemPath?
+    /// The user wants the files of all subfolders in one list (US-63).
+    var isFlat = false
+    /// The rows are such a list now. While a folder is read this is behind `isFlat`.
+    var showsFlat = false
+    /// Not everything fits in that list.
+    var flatIsCut = false
     /// What to select when the folder of the last start is there.
     @ObservationIgnored var selectsAtStart: String?
     /// The disk of the folder, read together with it.
@@ -82,6 +88,8 @@ final class TabModel: Identifiable {
     @ObservationIgnored var openedVersion = 0
     /// The view that the user chose while a folder was opening.
     @ObservationIgnored var nextView: PaneViewKind?
+    /// The same for the list of all subfolders.
+    @ObservationIgnored var nextFlat = false
     /// The folders that are being counted now, and the sizes that are not shown yet.
     @ObservationIgnored var counts: [String: Task<Void, Never>] = [:]
     @ObservationIgnored var counted: [(String, Int64?)] = []
@@ -212,6 +220,10 @@ extension AppModel {
             tab.nextView = nil
             setView(view, of: tab)
         }
+        if tab.nextFlat {
+            tab.nextFlat = false
+            if !tab.isTrash, tab.zip == nil, tab.view != .columns, tab.state == .ready { setFlat(true, tab) }
+        }
         if !tab.isReloading, tab.next != nil {
             tab.next = nil
             reload(tab)
@@ -243,7 +255,11 @@ extension AppModel {
         if step == .reload { memory = FolderMemory(columns: tab.columns, order: tab.order) }
         let order = memory.order ?? startOrder(of: folder)
         let moment = FolderWatcher.moment
-        let result = await offMain { [files, trash = folder == .trashList ? trashFolders : []] in FolderContents.read(folder, files, trash: trash, order) }
+        // Another folder always opens as itself.
+        let flat = step == .reload && tab.isFlat ? FlatRule(showsHidden: window.showsHidden, asked: asked) : nil
+        let result = await offMain { [files, trash = folder == .trashList ? trashFolders : []] in
+            FolderContents.read(folder, files, trash: trash, order, flat: flat)
+        }
         var select = select
         if step == .restore, let one = tab.selectsAtStart {
             tab.selectsAtStart = nil
@@ -294,6 +310,10 @@ extension AppModel {
             tab.renaming = nil
             if tab === self.tab { bar?.folderChanged() }
         }
+        let isOtherList = tab.showsFlat != (contents.flat != nil)
+        if isNew { tab.isFlat = false }
+        tab.showsFlat = contents.flat != nil
+        tab.flatIsCut = contents.flat?.isCut ?? false
         // What the user chose during a reload stays.
         if isNew {
             chooseView(of: tab, folder, contents.entries, memory, step)
@@ -306,7 +326,12 @@ extension AppModel {
         if tab.disk != contents.disk { tab.disk = contents.disk }
         tab.state = .ready
         if let sizesOfZip { tab.sizes = sizesOfZip }
-        noteChanges(contents.entries, in: tab, isNew: isNew, memory)
+        // The marks go by the names of one folder. Going to or from the flat list is no change of the files.
+        if isNew || !isOtherList && !tab.showsFlat {
+            noteChanges(contents.entries, in: tab, isNew: isNew, memory)
+        } else if tab.marks != TabMarks() {
+            tab.marks = TabMarks()
+        }
         if isNew { cellsOpened(folder, tab) }
         let before = tab.entries
         tab.use(contents.entries, listRules)
@@ -316,6 +341,7 @@ extension AppModel {
         if !linkedFolders.isEmpty { linkedFolders = [:] }
         if !select.isEmpty { self.select(select, in: tab) }
         bringBackKept(tab)
+        if isOtherList, let flat = contents.flat { tellFlat(flat, folder) }
         gitChanged(tab)
         if isNew {
             tab.lastShown = folder
@@ -407,7 +433,8 @@ extension AppModel {
     func reload(where changed: Set<ItemPath>) async {
         for side in shownSides {
             let tab = panes[side]!.tab
-            if tab.isTrash || changed.contains(tab.realHolder) || changed.contains(tab.holder) {
+            let isBelow = tab.isFlat && changed.contains { $0.isInside(tab.real) || $0.isInside(tab.folder) }
+            if tab.isTrash || isBelow || changed.contains(tab.realHolder) || changed.contains(tab.holder) {
                 await load(tab, in: side, step: .reload)
             }
             for column in tab.columnTabs where column !== tab && (changed.contains(column.realHolder) || changed.contains(column.holder)) { read(column) }
@@ -534,7 +561,10 @@ extension AppModel {
     }
 
     func toggleSecondPane() {
-        if window.showsSecondPane { goBehind(panes[.right]!.tab) }
+        if window.showsSecondPane {
+            goBehind(panes[.right]!.tab)
+            leading = nil
+        }
         window.showsSecondPane.toggle()
         if window.showsSecondPane {
             let tab = panes[.right]!.tab
@@ -599,6 +629,8 @@ extension AppModel {
         window.showsHidden.toggle()
         for tab in allTabs.flatMap(\.columnTabs) where tab.state == .ready { tab.arrange(listRules) }
         for tab in frontTabs { countSizes(tab, onlyNew: true) }
+        // The hidden folders are not in the flat list, or should go from it.
+        for tab in frontTabs where tab.isFlat { reload(tab) }
         windowChanged()
     }
 
@@ -606,7 +638,10 @@ extension AppModel {
 
     func select(_ ids: [String], in tab: TabModel) {
         let wanted = Set(ids)
-        let rows = tab.rows.filter { wanted.contains($0.id) || wanted.contains($0.name) }
+        // A name is that of an item in the folder itself, also when the files of its subfolders stand in the list.
+        let rows = tab.rows.filter { row in
+            wanted.contains(row.id) || wanted.contains(row.name) && (!tab.showsFlat || tab.path(row).parent == tab.folder)
+        }
         tab.selection = Set(rows.map(\.id))
         tab.hand = rows.first?.id
         tab.anchor = tab.hand
@@ -797,6 +832,18 @@ extension AppModel {
     }
 }
 
+/// How the files of all subfolders are read (US-63).
+nonisolated struct FlatRule: Sendable {
+    var showsHidden: Bool
+    var asked: AskedFolders
+}
+
+/// What the user should know of such a list.
+nonisolated struct FlatFacts: Equatable, Sendable {
+    var isCut: Bool
+    var unread: Int
+}
+
 /// What a folder has in it: on the disk, in the Trash of all disks, or in a zip.
 nonisolated struct FolderContents: Sendable {
     var entries: [FolderEntry]
@@ -804,8 +851,12 @@ nonisolated struct FolderContents: Sendable {
     var disk: DiskFacts?
     var zip: ItemPath?
     var sizes: [String: Int64] = [:]
+    /// Only for the list of all subfolders; its items are in `entries`, in order.
+    var flat: FlatFacts?
 
-    static func read(_ folder: ItemPath, _ files: any AppFiles, trash: [ItemPath], _ order: SortOrder) -> Result<FolderContents, WerfError> {
+    static func read(
+        _ folder: ItemPath, _ files: any AppFiles, trash: [ItemPath], _ order: SortOrder, flat: FlatRule? = nil
+    ) -> Result<FolderContents, WerfError> {
         do {
             if folder != .trashList {
                 if let place = ZipPlace.find(folder, files) {
@@ -814,8 +865,15 @@ nonisolated struct FolderContents: Sendable {
                     let disk = (try? files.volume(place.zip.parent)).map(DiskFacts.init)
                     return .success(FolderContents(entries: Listing.sorted(list.entries, by: order), real: real, disk: disk, zip: place.zip, sizes: list.sizes))
                 }
-                let entries = Listing.sorted(try files.browse(folder), by: order)
                 let disk = (try? files.volume(folder)).map(DiskFacts.init)
+                if let flat {
+                    let list = try FlatList(folder, showsHidden: flat.showsHidden, mayRead: flat.asked.mayTouch) { try files.browse($0) }
+                    return .success(
+                        FolderContents(
+                            entries: Listing.sorted(list.entries, by: order), real: files.real(folder), disk: disk,
+                            flat: FlatFacts(isCut: list.isCut, unread: list.unread)))
+                }
+                let entries = Listing.sorted(try files.browse(folder), by: order)
                 return .success(FolderContents(entries: entries, real: files.real(folder), disk: disk))
             }
             var all: [FolderEntry] = []

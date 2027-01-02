@@ -14,6 +14,8 @@ public struct FolderEntry: Equatable, Sendable, Identifiable {
     public var added: Date?
     public var isHidden = false
     public var isOnlineOnly = false
+    /// A folder in a cloud drive of which even the list of items is not on this Mac.
+    public var hasOnlineList = false
     public var isLocked = false
     /// A folder that macOS shows as one file, such as an app.
     public var isPackage = false
@@ -294,5 +296,68 @@ public struct WindowLayout: Equatable, Sendable {
         let needed = showsBoth ? 2 * Self.paneMinimum + divider : Self.paneMinimum
         let most = max(Self.sidebarRange.lowerBound, min(Self.sidebarRange.upperBound, total - needed))
         sidebar = min(max(width, Self.sidebarRange.lowerBound), most)
+    }
+}
+
+/// The files of a folder and of all folders in it, as one list (US-63). Every item has its own place, so two
+/// files with the same name in two folders stay two items.
+public struct FlatList: Equatable, Sendable {
+    /// The largest folder that Werf is made for (WRF-R46). It bounds the files and the folders that are read.
+    public static let most = 20_000
+
+    public private(set) var entries: [FolderEntry] = []
+    /// There is more than fits in the list.
+    public private(set) var isCut = false
+    /// How many folders are left out: they could not be read, or are only online.
+    public private(set) var unread = 0
+
+    /// Folders are read from the top down, so what is near comes first. A link is an item and is not followed,
+    /// and an app is one file. A hidden folder is only read when hidden files are shown. `mayRead` says no to a
+    /// folder that macOS would ask the user about. Only the folder itself can fail.
+    public init(
+        _ folder: ItemPath, most: Int = FlatList.most, showsHidden: Bool, mayRead: (ItemPath) -> Bool = { _ in true },
+        browse: (ItemPath) throws -> [FolderEntry]
+    ) throws {
+        var waiting: [ItemPath] = []
+        var next = 0
+        var place = folder
+        var items = try browse(folder)
+        while true {
+            for item in items {
+                let path = item.place ?? place.appending(item.name)
+                if item.standsAbove {
+                    guard showsHidden || !item.isHidden else { continue }
+                    // Looking into a folder that is only online would download its list (WRF-R19).
+                    guard !item.hasOnlineList else {
+                        unread += 1
+                        continue
+                    }
+                    if waiting.count < most { waiting.append(path) } else { isCut = true }
+                    continue
+                }
+                guard entries.count < most else {
+                    isCut = true
+                    return
+                }
+                var item = item
+                item.place = path
+                entries.append(item)
+            }
+            items = []
+            guard next < waiting.count else { return }
+            place = waiting[next]
+            next += 1
+            guard mayRead(place) else {
+                unread += 1
+                continue
+            }
+            do { items = try browse(place) } catch { unread += 1 }
+        }
+    }
+
+    /// The folder of an item as it stands behind its name; nothing for an item of the folder itself.
+    public static func words(_ place: ItemPath, in folder: ItemPath) -> String? {
+        guard place.parent.isInside(folder) else { return nil }
+        return place.parent.parts.dropFirst(folder.parts.count).map(ItemName.visible).joined(separator: " / ")
     }
 }

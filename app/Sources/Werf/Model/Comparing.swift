@@ -46,6 +46,7 @@ extension AppModel {
         let tabs = Side.allCases.map { panes[$0]!.tab }
         if comparing != nil { return nil }
         if tabs.contains(where: \.isTrash) { return Message("trash.noNew") }
+        if tabs.contains(where: \.isFlat) { return Message("flat.noCompare") }
         return tabs.contains { $0.zip != nil } ? Message("zip.readOnly") : nil
     }
 
@@ -124,7 +125,7 @@ extension AppModel {
             guard let self else { return nil }
             let tabs = [panes[.left]!.tab, panes[.right]!.tab]
             let isOn = comparing != nil
-            guard window.showsSecondPane, tabs.allSatisfy({ $0.state == .ready && !$0.isTrash && $0.zip == nil }), tabs[0].real != tabs[1].real,
+            guard window.showsSecondPane, tabs.allSatisfy({ $0.state == .ready && !$0.isTrash && !$0.isFlat && !$0.showsFlat && $0.zip == nil }), tabs[0].real != tabs[1].real,
                 isOn || preferences.compareButton
             else { return (Answer(), tabs.map(\.folder)) }
             let (left, right, order) = (tabs[0].entries, tabs[1].entries, tabs[0].order)

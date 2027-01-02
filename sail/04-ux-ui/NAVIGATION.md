@@ -166,7 +166,7 @@ flowchart LR
 | As Icons, as List, as Columns | Cmd-1, Cmd-2, Cmd-3 | pane | Finder |
 | Open workspace 1 to 9, in the order of the sidebar | Ctrl-Cmd-1 to Ctrl-Cmd-9 | window | D49, US-62 |
 
-**Without a key at the start:** Arrange By, Tags, Keep Offline, Remove Download, everything of a workspace but opening it. All are in the menu bar and in the one bar. A command of a workspace works on the workspace or the pinned item in hand in the sidebar; else it is grey.
+**Without a key at the start:** Show All Files in Subfolders, Let the Other Pane Follow the Selection, Arrange By, Tags, Keep Offline, Remove Download, everything of a workspace but opening it. All are in the menu bar and in the one bar. A command of a workspace works on the workspace or the pinned item in hand in the sidebar; else it is grey.
 
 **Areas.** After the right pane come the two or three panes of the lower area, from left to right. Who walks past the right pane and a terminal on the way to the preview keeps the selection that it shows.
 

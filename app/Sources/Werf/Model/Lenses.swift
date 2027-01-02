@@ -129,7 +129,7 @@ extension AppModel {
 
     /// Only while someone looks at it (US-39/AC13).
     private func wantsGit(_ tab: TabModel) -> Bool {
-        tab.view == .list && tab.zip == nil && !tab.isTrash && tab.state == .ready && (tab.columns.contains(.git) || lens.name == .git)
+        tab.view == .list && tab.zip == nil && !tab.isTrash && !tab.isFlat && tab.state == .ready && (tab.columns.contains(.git) || lens.name == .git)
             && frontTabs.contains { $0 === tab }
     }
 
@@ -251,7 +251,7 @@ extension AppModel {
     }
 
     private func twin(of tab: TabModel) -> TabModel? {
-        frontTabs.first { $0 !== tab && $0.state == .ready && $0.real == tab.real && $0.zip == nil }
+        frontTabs.first { $0 !== tab && $0.state == .ready && $0.real == tab.real && $0.zip == nil && !$0.showsFlat }
     }
 
     /// Something happened below these folders of a list.

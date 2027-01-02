@@ -187,6 +187,15 @@ final class AppModel {
     /// Something to know for some seconds, in the status line.
     var statusNote: Toast?
 
+    // The other pane shows the selected folder (US-64).
+    /// The pane that leads; nothing when the panes are on their own.
+    var leading: Side?
+    @ObservationIgnored var toFollow: ItemPath?
+    /// The wait for the end of a walk through the list.
+    @ObservationIgnored var following: Task<Void, Never>?
+    /// The tab that follows and the folder that it got.
+    @ObservationIgnored var followed: (tab: String, folder: ItemPath)?
+
     var bar: BarModel?
     var ghosts: OpenPlan?
     var runs: [RunInfo] = []
@@ -293,6 +302,7 @@ final class AppModel {
         if isFirst, !hasFullAccess { notice("msg.firstStart", action: .openPrivacy, about: "access") }
         world.onChange = { [weak self] in self?.worldChanged($0) }
         for side in Side.allCases { follow { [weak self] in self?.followColumns(side) } }
+        follow { [weak self] in self?.followSelection() }
         follow { [weak self] in self?.updatePreview() }
         follow { [weak self] in self?.followCompare() }
         emptyPreviews()
@@ -609,6 +619,10 @@ final class AppModel {
                 continue
             }
             let real = tab.realHolder.absolute
+            if tab.isFlat {
+                if folders.contains(where: { $0 == real || $0.hasPrefix(real + "/") }) { rereadFlat(tab) }
+                continue
+            }
             if folders.contains(real) { reload(tab) }
             gitChanged(tab, folders)
             if tab.zip != nil { continue }

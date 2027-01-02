@@ -146,6 +146,7 @@ struct StatusView: View {
         if app.lens.name != nil || app.comparing != nil { return parts }
         let news = parts
         parts = []
+        if tab.showsFlat { parts.append(Message(tab.flatIsCut ? "status.flatCut" : "status.flat", ["n": texts.number(FlatList.most)])) }
         let count = ["n": texts.number(tab.count)]
         if tab.order == .newestFirst, !tab.columns.contains(.added) {
             parts.append(Message("status.sortedAdded", count))

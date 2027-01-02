@@ -442,6 +442,11 @@ nonisolated final class TestFileSystem: AppFiles {
         return entries.map { entry in
             guard let bytes = online[real.appending(entry.name)] else { return entry }
             var entry = entry
+            // Of a folder that is only online even the list is not here.
+            if entry.kind == .folder {
+                entry.hasOnlineList = true
+                return entry
+            }
             entry.isOnlineOnly = true
             entry.size = bytes
             return entry

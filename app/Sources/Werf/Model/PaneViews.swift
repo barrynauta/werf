@@ -65,6 +65,8 @@ extension AppModel {
         Probe.begin(.viewShown)
         #endif
         tab.view = view
+        // Columns go from folder to folder, so there the list of all subfolders ends.
+        if view == .columns { setFlat(false, tab) }
         tab.parents = []
         tab.child = nil
         tab.columnsFrom = view == .columns ? tab.folder : nil
