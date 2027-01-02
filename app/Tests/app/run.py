@@ -14,6 +14,7 @@ from werf import Failed, IS_STAGE, IS_VIRTUAL
 # every test counts. A test comes in this list only when its reason is known, never because it fails.
 WARNS_ON_VIRTUAL = {
     "us35_many": "measures time",
+    "us41_many": "measures time",
     "us51_a_column_that_hangs": "measures time",
 }
 
