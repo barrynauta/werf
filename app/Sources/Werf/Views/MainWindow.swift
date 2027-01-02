@@ -19,7 +19,8 @@ final class MainWindow: NSWindow, NSWindowDelegate {
     init(_ app: AppModel) {
         self.app = app
         root = RootView(app)
-        let most = Self.fitsScreen ? NSScreen.main?.visibleFrame.size ?? Theme.Size.window : app.window.size
+        let asked = NSSize(width: app.window.size.width, height: app.window.size.height)
+        let most = Self.fitsScreen ? NSScreen.main?.visibleFrame.size ?? Theme.Size.window : asked
         let least = Theme.Size.windowLeast
         let size = NSSize(
             width: max(min(app.window.size.width, most.width), least.width),
