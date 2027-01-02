@@ -54,6 +54,7 @@ if let helper = parts["WERF_STAGE_HELPER"], let resources = parts["WERF_STAGE_RE
     TestWorld.parts = (helper, URL(filePath: resources))
     Theme.resources = URL(filePath: resources)
 }
+MainWindow.fitsScreen = false
 let world = try TestWorld(folder: arguments[2])
 let texts = Texts(try JSONDecoder().decode([String: String].self, from: Data(contentsOf: URL(filePath: arguments[3]))))
 let model = try AppModel(world: world, texts: texts)

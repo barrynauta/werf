@@ -71,6 +71,7 @@ python3 -B Tests/app/run.py us06 us09   # by a part of the name
 - The terminal needs the Accessibility permission. Without it `werf-drive` ends with code 3 and says so.
 - The tests use the real keyboard and pointer. They start when nobody has touched this Mac for 30 seconds, and wait up to 50 minutes for that. They also wait while the screen is locked or macOS asks for a password. When somebody moves the pointer in the middle of a drag, the driver presses Esc first, and the scenario starts again.
 - `WERF_ALONE=1` skips that waiting. Use it only in a virtual Mac that nobody else uses.
+- `WERF_VIRTUAL=1` says that this is a virtual Mac, such as one of GitHub. Waiting may then take three times as long. The tests in `WARNS_ON_VIRTUAL` of `run.py` warn there and do not fail, each with its reason, and US-44/AC12 is a known issue there. On a real Mac every test counts.
 - A banner of macOS over the window takes clicks. The driver then says which app covers the element.
 - `WERF_PART=1/2` runs one half of the scenarios, so two virtual Macs, or parts on the stage, can share the work.
 - A banner such as "See what's new" in a new virtual Mac covers the right end of the toolbar. Close it there by hand, or with its action "Close" through the accessibility interface. `killall NotificationCenter` brings it back.
