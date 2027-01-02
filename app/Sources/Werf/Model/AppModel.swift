@@ -191,6 +191,8 @@ final class AppModel {
     /// The pane that leads; nothing when the panes are on their own.
     var leading: Side?
     @ObservationIgnored var toFollow: ItemPath?
+    /// The wait for the end of a walk through the list.
+    @ObservationIgnored var following: Task<Void, Never>?
     /// The tab that follows and the folder that it got.
     @ObservationIgnored var followed: (tab: String, folder: ItemPath)?
 

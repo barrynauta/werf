@@ -1,4 +1,4 @@
-# Generated from US-63.md. Do not edit: change the story and run gherkin.py again.
+# Generated from US-63.md by gherkin.py. Do not edit: change the story and run gherkin.py again.
 @US-63 @P2
 Feature: US-63 [macOS] All files of the subfolders in one list
   As a user with a project in many folders,

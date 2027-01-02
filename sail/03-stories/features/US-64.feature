@@ -1,4 +1,4 @@
-# Generated from US-64.md. Do not edit: change the story and run gherkin.py again.
+# Generated from US-64.md by gherkin.py. Do not edit: change the story and run gherkin.py again.
 @US-64 @P2
 Feature: US-64 [macOS] The other pane follows the selection
   As a user who looks through many folders,
