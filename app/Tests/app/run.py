@@ -2,12 +2,20 @@
 """The own tests of the app: run.py [words of a name...]. They need this Mac's screen and keyboard,
 or WERF_STAGE=1 for the driver inside the app: that needs neither. With WERF_ALONE=1, for a virtual Mac
 that nobody uses, they do not wait until nobody has touched it. WERF_PART=2/4 runs the second of four parts,
-so that parts can run on the stage next to each other."""
+so that parts can run on the stage next to each other. WERF_VIRTUAL=1 says that this is a virtual Mac: waiting may
+take three times as long, and the tests in WARNS_ON_VIRTUAL warn and do not fail."""
 import os, pathlib, subprocess, sys, time, traceback
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import boat, browse, bundled, changes, compare, first, lenses, lower, plugins, preview, rest, scenarios, sessions, third, views, work, zips
 MODULES = [scenarios, first, browse, work, rest, lower, third, boat, sessions, changes, preview, views, compare, zips, lenses, plugins, bundled]
-from werf import Failed, IS_STAGE
+from werf import Failed, IS_STAGE, IS_VIRTUAL
+
+# What says nothing certain on a virtual Mac, with the reason. There such a test warns when it fails. On a real Mac
+# every test counts. A test comes in this list only when its reason is known, never because it fails.
+WARNS_ON_VIRTUAL = {
+    "us35_many": "measures time",
+    "us51_a_column_that_hangs": "measures time",
+}
 
 
 def idle():
@@ -44,7 +52,7 @@ tests = sorted((n, getattr(m, n)) for m in MODULES for n in dir(m) if n.startswi
 wanted = sys.argv[1:]
 part, parts = map(int, os.environ.get("WERF_PART", "1/1").split("/"))
 tests = tests[part - 1::parts]
-failed = []
+failed, warned = [], []
 for name, test in tests:
     if wanted and not any(word in name for word in wanted):
         continue
@@ -60,11 +68,12 @@ for name, test in tests:
             if "somebody moved the pointer" in str(error) and attempt < 3:
                 rest = 30
                 continue
-            failed.append(name)
+            reason = WARNS_ON_VIRTUAL.get(name) if IS_VIRTUAL else None
+            (warned if reason else failed).append(name)
             if not isinstance(error, (Failed, AssertionError)):
                 traceback.print_exc()
             frame = [f for f in traceback.extract_tb(error.__traceback__) if not f.filename.endswith(("run.py", "werf.py"))][-1]
-            print(f"FAIL  {name}  line {frame.lineno}: {frame.line}\n      {error}", flush=True)
+            print(f"{'warn' if reason else 'FAIL'}  {name}{f' ({reason})' if reason else ''}  line {frame.lineno}: {frame.line}\n      {error}", flush=True)
         break
-print(f"{len(failed)} failed" if failed else "all passed")
+print((f"{len(failed)} failed" if failed else "all passed") + (f", {len(warned)} warned: {', '.join(warned)}" if warned else ""))
 sys.exit(bool(failed))

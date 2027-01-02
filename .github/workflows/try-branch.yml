@@ -3,7 +3,7 @@ name: try this branch
 on: { push: { branches: [fix/tests-on-github] } }
 permissions: { contents: read }
 concurrency: { group: "try-${{ github.ref }}", cancel-in-progress: true }
-env: { DEVELOPER_DIR: /Applications/Xcode_27.3.app/Contents/Developer, WERF_STAGE: 1, WERF_SLOW: 1 }
+env: { DEVELOPER_DIR: /Applications/Xcode_27.3.app/Contents/Developer, WERF_STAGE: 1, WERF_VIRTUAL: 1 }
 jobs:
   build:
     runs-on: xcode-27
@@ -24,28 +24,29 @@ jobs:
       - name: The seven, three times
         run: |
           r=0; echo RESULT-START
-          for i in 1 2 3; do python3 -B Tests/app/run.py us26_info us31_tags us37_names us39_words us49_column us51_a_column us56_a_tab || r=1; done 2>&1 | cut -c1-500
+          for i in 1 2 3; do python3 -B Tests/app/run.py us26_info us31_tags us37_names us39_words us49_column us51_a_column us35_many us56_a_tab || r=1; done 2>&1 | cut -c1-500
           echo RESULT-END
       - name: Probe of us26
         run: |
           echo RESULT-START
-          python3 -B - <<'P' 2>&1 | cut -c1-900
+          python3 -B - <<'P' 2>&1 | cut -c1-300
           import sys, time; sys.path.insert(0, "Tests/app")
           import werf, views
-          old, start, seen = views.until, werf.Werf.start, {}
-          def begin(self, *a, **k): seen["w"] = self; return start(self, *a, **k)
-          werf.Werf.start = begin
-          def until(test, why, seconds=5):
-              try: return old(test, why, seconds)
-              except werf.Failed:
-                  w = seen["w"]
-                  for i in range(8):
-                      print(i, w.state()["info"], {k: v for k, v in w.pane("left").items() if k in ("folder", "selected", "sizes", "columns")}, flush=True); time.sleep(1)
-                  w.write("F/again.bin", "x" * 7); time.sleep(3); print("after another change", w.state()["info"])
-                  print(*w.seen()[-25:], sep="\n"); print((w.folder / "log.txt").read_text()[-1500:])
-                  raise
-          views.until = until
-          try: views.us26_info(); print("PASSED")
-          except BaseException as e: print("FAILED", e)
+          from werf import until
+          def took(w, size):
+              start = time.time(); until(lambda: views.info(w)["size"] == size, f"not {size}", 20); return round(time.time() - start, 2)
+          for wait in (0, 0, 2, 6):
+              with werf.Werf({"F/one/x.bin": "x" * 5000, "F/y.bin": "x" * 100}) as w:
+                  w.do('menu "left:row:F"', "press context:cmd.getInfo"); took(w, 5100); time.sleep(wait)
+                  out = []
+                  for i in range(1, 5):
+                      w.write(f"F/z{i}.bin", "x" * 50); out.append(took(w, 5100 + 50 * i))
+                  w.write("F/one/deep.bin", "x" * 50); out.append(took(w, 5350))
+                  w.write("top.txt", "x"); t = time.time(); until(lambda: "top.txt" in w.rows(), "no row", 20); out.append(("row", round(time.time() - t, 2)))
+                  print("waited", wait, out, flush=True)
           P
           echo RESULT-END
+      - name: The access test
+        run: |
+          swift build --build-tests > /tmp/t.log 2>&1 || { grep error: /tmp/t.log; }
+          echo RESULT-START; swift test --no-parallel --filter SecurityRepair 2>&1 | grep -E '✘|known|Test run' | head; echo RESULT-END

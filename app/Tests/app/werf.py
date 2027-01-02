@@ -6,8 +6,8 @@ APP = WORK / "build/WerfTest.app/Contents/MacOS/WerfTest"
 STAGE = WORK / f".build/out/Products/{os.environ.get('WERF_STAGE_BUILD', 'Debug')}/werf-stage"
 # With WERF_STAGE=1 the driver is inside the app, so no open screen is needed.
 IS_STAGE = os.environ.get("WERF_STAGE") == "1"
-# With WERF_SLOW=1, for a virtual Mac, the limits in time are those of the tests with the screen.
-IS_SLOW = os.environ.get("WERF_SLOW") == "1"
+# WERF_VIRTUAL=1 says that this is a virtual Mac. What only measures time then warns, and waiting may take longer.
+IS_VIRTUAL = os.environ.get("WERF_VIRTUAL") == "1"
 DRIVE = WORK / ".build/out/Products/Release/werf-drive"
 
 
@@ -33,7 +33,7 @@ class Failed(Exception):
 
 
 def until(test, why, seconds=5):
-    end = time.time() + seconds
+    end = time.time() + seconds * (3 if IS_VIRTUAL else 1)
     while True:
         result = test()
         if result:

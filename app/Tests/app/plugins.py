@@ -2,7 +2,7 @@
 import base64, json, os, pathlib, shutil, signal, subprocess, time
 from things import Server, png
 import werf
-from werf import IS_SLOW, IS_STAGE, TEXTS, WORK, Failed, equal, until
+from werf import IS_STAGE, TEXTS, WORK, Failed, equal, until
 
 MADE_UP = WORK / ".build/out/Products" / ("Debug" if IS_STAGE else "Release") / "made-up-plugin"
 REAL = True  # every click of these tests comes from a program, so `test.json` has to call it the user's
@@ -614,7 +614,7 @@ def us51_a_column_that_hangs():
             start = time.time()
             w.do(f"press left:row:{name}")
             until(lambda: w.pane("left")["selected"] == [name], "not selected")
-            assert time.time() - start < (0.2 if IS_STAGE and not IS_SLOW else 1), time.time() - start
+            assert time.time() - start < (0.2 if IS_STAGE else 1), time.time() - start
 
 
 def us49_previews():
