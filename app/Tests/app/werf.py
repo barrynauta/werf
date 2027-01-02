@@ -6,6 +6,8 @@ APP = WORK / "build/WerfTest.app/Contents/MacOS/WerfTest"
 STAGE = WORK / f".build/out/Products/{os.environ.get('WERF_STAGE_BUILD', 'Debug')}/werf-stage"
 # With WERF_STAGE=1 the driver is inside the app, so no open screen is needed.
 IS_STAGE = os.environ.get("WERF_STAGE") == "1"
+# With WERF_SLOW=1, for a virtual Mac, the limits in time are those of the tests with the screen.
+IS_SLOW = os.environ.get("WERF_SLOW") == "1"
 DRIVE = WORK / ".build/out/Products/Release/werf-drive"
 
 
@@ -233,7 +235,8 @@ class Werf:
 
     def _facts(self):
         new = self.folder / "test.json.new"
-        new.write_text(json.dumps(self.facts))
+        # A virtual Mac may have Reduce Motion on, so a test that wants it says so.
+        new.write_text(json.dumps({"reduceMotion": False, **self.facts}))
         new.rename(self.folder / "test.json")
 
     def world(self, **facts):

@@ -1,5 +1,5 @@
 """US-37 and US-38: looking into a zip, copying out of it, Unzip and Zip."""
-import hashlib, json, os, pathlib, struct, subprocess, time, warnings, zipfile
+import hashlib, json, os, pathlib, re, struct, subprocess, time, warnings, zipfile
 from claude import Claude
 from compare import opens
 from preview import drive, downloads
@@ -249,7 +249,7 @@ def us37_names_clash_and_room():
         w.do('click "sidebar:devices:2"')
         until(lambda: w.pane("right")["folder"] == str(disk.path), "not on the disk")
         w.do('click "right:row:big.zip"', "press menu:cmd.unzip")  # AC14
-        w.says("zip.noRoom", disk="Stick", size="200,0 MB") if "," in w.do('row "right:row:big.zip"') else w.says("zip.noRoom", disk="Stick")
+        w.says("zip.noRoom", disk="Stick", size="200,0 MB") if re.search(r"\d,\d+ MB", w.do('row "right:row:big.zip"')) else w.says("zip.noRoom", disk="Stick")
         w.key("tab")
         enter(w, "big.zip", "big.bin")
         w.select("big.bin")

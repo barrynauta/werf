@@ -9,11 +9,17 @@ final class MainWindow: NSWindow, NSWindowDelegate {
     private let app: AppModel
     let root: RootView
     private(set) var settings: NSWindow?
+    /// The stage of the tests has no screen of its own, so there the window is as large as it is asked to be.
+    static var fitsScreen = true
+
+    override func constrainFrameRect(_ frameRect: NSRect, to screen: NSScreen?) -> NSRect {
+        Self.fitsScreen ? super.constrainFrameRect(frameRect, to: screen) : frameRect
+    }
 
     init(_ app: AppModel) {
         self.app = app
         root = RootView(app)
-        let most = NSScreen.main?.visibleFrame.size ?? Theme.Size.window
+        let most = Self.fitsScreen ? NSScreen.main?.visibleFrame.size ?? Theme.Size.window : app.window.size
         let least = Theme.Size.windowLeast
         let size = NSSize(
             width: max(min(app.window.size.width, most.width), least.width),

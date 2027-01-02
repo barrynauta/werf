@@ -1,0 +1,51 @@
+# Temporary: the scenarios that fail on a Mac of GitHub. Goes before the merge.
+name: try this branch
+on: { push: { branches: [fix/tests-on-github] } }
+permissions: { contents: read }
+concurrency: { group: "try-${{ github.ref }}", cancel-in-progress: true }
+env: { DEVELOPER_DIR: /Applications/Xcode_27.3.app/Contents/Developer, WERF_STAGE: 1, WERF_SLOW: 1 }
+jobs:
+  build:
+    runs-on: xcode-27
+    timeout-minutes: 60
+    defaults: { run: { working-directory: app } }
+    steps:
+      - uses: actions/checkout@v4
+      - run: defaults write -g AppleLocale en_GB; defaults write -g AppleICUForce24HourTime -bool true
+      - name: Compile
+        run: |
+          r=0; for p in werf-stage WerfLinkTest made-up-plugin; do swift build --product $p >> /tmp/b.log 2>&1 || r=$?; done
+          echo RESULT-START; grep 'error:' /tmp/b.log | sort -u | head -30; echo "BUILD $r"; echo RESULT-END; exit $r
+      - name: Facts
+        run: |
+          echo RESULT-START
+          osascript -l JavaScript -e 'ObjC.import("AppKit"); const f=$.NSScreen.mainScreen.visibleFrame; `screen ${f.size.width} x ${f.size.height}, reduce motion ${$.NSWorkspace.sharedWorkspace.accessibilityDisplayShouldReduceMotion}`'
+          echo RESULT-END
+      - name: The seven, three times
+        run: |
+          r=0; echo RESULT-START
+          for i in 1 2 3; do python3 -B Tests/app/run.py us26_info us31_tags us37_names us39_words us49_column us51_a_column us56_a_tab || r=1; done 2>&1 | cut -c1-500
+          echo RESULT-END
+      - name: Probe of us26
+        run: |
+          echo RESULT-START
+          python3 -B - <<'P' 2>&1 | cut -c1-900
+          import sys, time; sys.path.insert(0, "Tests/app")
+          import werf, views
+          old, start, seen = views.until, werf.Werf.start, {}
+          def begin(self, *a, **k): seen["w"] = self; return start(self, *a, **k)
+          werf.Werf.start = begin
+          def until(test, why, seconds=5):
+              try: return old(test, why, seconds)
+              except werf.Failed:
+                  w = seen["w"]
+                  for i in range(8):
+                      print(i, w.state()["info"], {k: v for k, v in w.pane("left").items() if k in ("folder", "selected", "sizes", "columns")}, flush=True); time.sleep(1)
+                  w.write("F/again.bin", "x" * 7); time.sleep(3); print("after another change", w.state()["info"])
+                  print(*w.seen()[-25:], sep="\n"); print((w.folder / "log.txt").read_text()[-1500:])
+                  raise
+          views.until = until
+          try: views.us26_info(); print("PASSED")
+          except BaseException as e: print("FAILED", e)
+          P
+          echo RESULT-END
