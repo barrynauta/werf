@@ -1,67 +1,40 @@
-# Temporary: the scenarios that fail on a Mac of GitHub. Goes before the merge.
+# Temporary: builds and tests this branch on a Mac of GitHub. Goes before the merge.
 name: try this branch
 on: { push: { branches: [fix/tests-on-github] } }
 permissions: { contents: read }
 concurrency: { group: "try-${{ github.ref }}", cancel-in-progress: true }
-env: { DEVELOPER_DIR: /Applications/Xcode_27.3.app/Contents/Developer, WERF_STAGE: 1, WERF_VIRTUAL: 1 }
+env: { DEVELOPER_DIR: /Applications/Xcode_27.3.app/Contents/Developer, WERF_VIRTUAL: 1 }
 jobs:
   build:
     runs-on: xcode-27
-    timeout-minutes: 60
+    timeout-minutes: 150
     defaults: { run: { working-directory: app } }
     steps:
       - uses: actions/checkout@v4
-      - run: defaults write -g AppleLocale en_GB; defaults write -g AppleICUForce24HourTime -bool true
+      - run: defaults write -g AppleLocale en_GB; defaults write -g AppleICUForce24HourTime -bool true; sw_vers; xcodebuild -version
+      - name: Sign without a certificate
+        run: sed -i '' 's/^identity=.*/identity="-"/' stack.sh
       - name: Compile
+        id: compile
         run: |
-          r=0; for p in werf-stage WerfLinkTest made-up-plugin; do swift build --product $p >> /tmp/b.log 2>&1 || r=$?; done
-          echo RESULT-START; grep 'error:' /tmp/b.log | sort -u | head -30; echo "BUILD $r"; echo RESULT-END; exit $r
-      - name: Facts
+          r=0; swift build --build-tests > /tmp/build.log 2>&1 || r=$?
+          echo RESULT-START; grep -E 'error:|warning: (var|imm|unused|unre)' /tmp/build.log | sort -u | head -60; tail -5 /tmp/build.log; echo "BUILD $r"; echo RESULT-END; exit $r
+      - name: Unit tests
         run: |
-          echo RESULT-START
-          osascript -l JavaScript -e 'ObjC.import("AppKit"); const f=$.NSScreen.mainScreen.visibleFrame; `screen ${f.size.width} x ${f.size.height}, reduce motion ${$.NSWorkspace.sharedWorkspace.accessibilityDisplayShouldReduceMotion}`'
-          echo RESULT-END
-      - name: Probe of us26
+          r=0
+          swift test --filter 'WerfCoreTests|WerfAppTests' > /tmp/test.log 2>&1 || r=$?
+          # These start many processes and have short time limits, and this Mac has three cores.
+          swift test --no-parallel --filter WerfSystemTests >> /tmp/test.log 2>&1 || r=$?
+          echo RESULT-START; grep -E '✘|recorded an issue|error:|not in time' /tmp/test.log | head -80; grep 'Test run with' /tmp/test.log | sort -u; echo "TEST $r"; echo RESULT-END; exit $r
+      - name: The apps
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
         run: |
-          echo RESULT-START
-          python3 -B - <<'P' 2>&1 | cut -c1-300
-          import sys, time; sys.path.insert(0, "Tests/app")
-          import werf, views
-          from werf import until
-          info = views.info
-          def variant(name, hold=True, three=True, change=True, meta=True, copy=True, pause=0):
-              files = {"a.txt": "x" * 1000, "b.txt": "x" * 2000, "c.txt": "x" * 3000, "F/one/x.bin": "x" * 5000, "F/y.bin": "x" * 100}
-              with werf.Werf(files, start=False) as w:
-                  if hold: w.facts = {"holdCounting": [str(w.home / "F")]}
-                  w._facts(); w.start()
-                  w.do('menu "left:row:a.txt"', "press context:cmd.getInfo")
-                  until(lambda: info(w)["size"] == 1000, "a")
-                  if copy:
-                      w.do("press info.copy:size", 'click "lower:left:content"', "sleep 1"); w.key("cmd+v"); time.sleep(0.5)
-                  if meta: w.do("press info.meta")
-                  if change:
-                      w.write("a.txt", "x" * 1500); until(lambda: info(w)["size"] == 1500, "old")
-                  if three:
-                      w.select("a.txt", "b.txt", "c.txt"); time.sleep(0.3)
-                  w.select("F")
-                  if hold:
-                      until(lambda: info(w)["counting"], "no mark"); w.world(holdCounting=[])
-                  until(lambda: info(w)["size"] == 5100 and not info(w)["counting"], "not counted")
-                  time.sleep(pause)
-                  out = []
-                  for i in range(1, 4):
-                      w.write(f"F/z{i}.bin", "x" * 50); t = time.time()
-                      until(lambda: info(w)["size"] == 5100 + 50 * i, "never", 20); out.append(round(time.time() - t, 2))
-                  print(f"{name:12}", out, flush=True)
-          for _ in range(2):
-              for name, less in [("all", {}), ("no hold", dict(hold=False)), ("no three", dict(three=False)), ("no change", dict(change=False)),
-                                 ("no meta", dict(meta=False)), ("no copy", dict(copy=False)), ("pause 3", dict(pause=3))]:
-                  try: variant(name, **less)
-                  except Exception as e: print(name, "failed:", e, flush=True)
-          P
-          echo RESULT-END
-      - name: The access test
+          r=0; ./stack.sh up > /tmp/up.log 2>&1 || r=$?
+          echo RESULT-START; grep -E 'error:|FAIL' /tmp/up.log | sort -u | head -40; tail -8 /tmp/up.log; echo "APPS $r"; echo RESULT-END; exit $r
+      - name: App scenarios
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
         run: |
-          swift build --build-tests > /tmp/t.log 2>&1 || { grep error: /tmp/t.log; }
-          r=0; swift test --no-parallel --filter shellWithoutAccess > /tmp/u.log 2>&1 || r=$?
-          echo RESULT-START; tail -12 /tmp/u.log; echo "ACCESS $r"; echo RESULT-END
+          swift build -c release --product werf-drive 2>&1 | tail -1
+          swift build --product werf-stage 2>&1 | tail -1; swift build --product WerfLinkTest 2>&1 | tail -1; swift build --product made-up-plugin 2>&1 | tail -1
+          r=0; WERF_STAGE=1 python3 -B Tests/app/run.py > /tmp/scenarios.log 2>&1 || r=$?
+          echo RESULT-START; grep -vE '^ok' /tmp/scenarios.log | cut -c1-400 | tail -200; echo "PASSED $(grep -c '^ok' /tmp/scenarios.log)  SCENARIOS $r"; echo RESULT-END; exit $r
