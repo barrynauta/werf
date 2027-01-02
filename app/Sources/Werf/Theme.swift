@@ -149,6 +149,7 @@ enum Theme {
         /// The same with the marks of "Compare" on it.
         static let dividerMarks: CGFloat = 28
         static let columnGit: CGFloat = 70
+        static let columnSource: CGFloat = 130
         /// The two pictures of the duck (US-42).
         static let duckInPane: CGFloat = 160
         static let duckAtCopy: CGFloat = 40

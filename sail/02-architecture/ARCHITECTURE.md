@@ -890,7 +890,7 @@ The object `preview` is about the area on the right; while it is hidden or not d
 | `places`, `places:<n>` | the row, and its buttons from 1 |
 | `sidebar`, `sidebar:<section>`, `sidebar:<section>:<n>`, `sidebar:<section>:<n>:eject` | sections are `favorites`, `cloud`, `devices`, `shared`, `sessions`, `recent`, `trash` |
 | `left:list`, `left:row:<name>`, `left:tab:<n>`, `left:path:<n>`, `left:back`, `left:forward`, `left:column:<name>` | a pane and its parts, also with `right`. `path:<n>` counts all parts of the path, also those behind "more", which are then not there |
-| `size`, `changed`, `created`, `added`, `kind`, `onlineOnly` | the parts inside a row |
+| `size`, `changed`, `created`, `added`, `kind`, `source`, `onlineOnly` | the parts inside a row |
 | `flat.folder` | the folder of a file, in a row of the list of all subfolders (US-63) |
 | `left:ghost:<name>` | a ghost file |
 | `divider`, `sidebar.edge` | the parts that are dragged |

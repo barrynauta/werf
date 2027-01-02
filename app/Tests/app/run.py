@@ -5,8 +5,8 @@ that nobody uses, they do not wait until nobody has touched it. WERF_PART=2/4 ru
 so that parts can run on the stage next to each other."""
 import os, pathlib, subprocess, sys, time, traceback
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
-import boat, browse, bundled, changes, compare, first, lenses, lower, plugins, preview, rest, scenarios, sessions, third, views, work, zips
-MODULES = [scenarios, first, browse, work, rest, lower, third, boat, sessions, changes, preview, views, compare, zips, lenses, plugins, bundled]
+import boat, browse, bundled, changes, compare, first, flat, lenses, lower, plugins, preview, rest, scenarios, sessions, third, views, work, zips
+MODULES = [scenarios, first, browse, work, rest, flat, lower, third, boat, sessions, changes, preview, views, compare, zips, lenses, plugins, bundled]
 from werf import Failed, IS_STAGE
 
 

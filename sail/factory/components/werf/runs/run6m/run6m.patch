@@ -1,0 +1,1802 @@
+diff --git a/BUILD-LOG.md b/BUILD-LOG.md
+index 7957f80..3ede66b 100644
+--- a/BUILD-LOG.md
++++ b/BUILD-LOG.md
+@@ -1,5 +1,19 @@
+ # Build log
+ 
++## Run 6m, one list of all subfolders, a pane that follows, and small comforts, by hand (1 and 2 January 2027)
++
++A copy of run 6l with macOS 26 (D52, D53, US-63 to US-67). Written away from the owner's Mac on 1 January, finished there on 2 January.
++
++- "Show All Files in Subfolders" gives every row the place of its own file, as in the Trash. It stops at 20,000 files.
++- The pane that follows waits 0.15 seconds. At first that wait started only once, so a longer walk with the arrow keys opened folders on the way. Now each step starts it again. `longWalk` in FollowTests failed before.
++- VoiceOver did not say the folder of a file in that list, so two files with one name sounded the same. It does now (`flat.folder`).
++- The longest name in view makes the other columns narrower; "Select Same Kind"; the column, group and filter Came From.
++- The test build can say that a folder is only online.
++
++504 unit tests, 123 system tests, 267 app scenarios on the stage and 454 command line scenarios passed (the 3 known faults of the suite remain). In clean virtual Macs all 30 screen scenarios of US-63 to US-67 passed, and 93 of US-3, US-12, US-13, US-29, US-30 and US-31; nine are left out by their own tags. Of the 85 reference pictures only the settings of the lists changed, by the new checkbox Came From. In a virtual Mac 17 others differ from the kept ones, and in the same way on main.
++
++The stage needs a screen, and the owner's Mac was closed, so its scenarios, the times and the pictures ran in virtual Macs. There, with main beside it: a folder of 10,000 items opens in 134 ms (main 96 ms), one of 20,000 in 261 ms (main 154 ms), 10,000 downloads in 196 ms, and 20,000 files of 200 folders stand in one list in 0.6 seconds. The limits are 1 and 3 seconds.
++
+ ## Run 6l, an empty session really comes back, by hand (31 December 2026)
+ 
+ A copy of run 6k, whose repair did not work with the real Claude Code (D50, US-57/AC6).
+diff --git a/Sources/Werf/Model/Actions.swift b/Sources/Werf/Model/Actions.swift
+index 4c14813..fb57446 100644
+--- a/Sources/Werf/Model/Actions.swift
++++ b/Sources/Werf/Model/Actions.swift
+@@ -41,7 +41,7 @@ extension AppModel {
+             if isTrash { return Message("trash.noNew") }
+             if tab.selection.isEmpty { return Message("msg.selectFirst") }
+             return tab.selected.allSatisfy { $0.kind == .file && ZipPlace.isZip($0.name) } ? nil : none
+-        case .open, .quickLook, .copyAcross, .copyAcross2, .moveAcross, .moveAcross2, .cut, .copy, .copyPath, .share,
++        case .open, .quickLook, .selectSame, .copyAcross, .copyAcross2, .moveAcross, .moveAcross2, .cut, .copy, .copyPath, .share,
+             .showInFinder, .deleteNow, .openWith:
+             return tab.selection.isEmpty ? Message("msg.selectFirst") : nil
+         case .rename:
+@@ -50,7 +50,11 @@ extension AppModel {
+         case .duplicate, .trash:
+             if isTrash { return Message("trash.noNew") }
+             return tab.selection.isEmpty ? Message("msg.selectFirst") : nil
+-        case .newFolder, .newTextFile, .newMarkdownFile: return isTrash ? Message("trash.noNew") : nil
++        case .newFolder, .newTextFile, .newMarkdownFile:
++            if isTrash { return Message("trash.noNew") }
++            // A new folder would not be in the list, and a new file could stand anywhere between the others.
++            return tab.isFlat ? Message("flat.noNew") : nil
++        case .flatten: return tab.isFlat ? nil : flatObstacle
+         case .paste:
+             if isTrash { return Message("trash.noNew") }
+             return Clipboard.files().isEmpty && Clipboard.zipItems() == nil ? Message("msg.nothingToPaste") : nil
+@@ -127,6 +131,8 @@ extension AppModel {
+         case .sidebar: window.showsSidebar
+         case .placesRow: window.showsPlaces
+         case .secondPane: window.showsSecondPane
++        case .flatten: tab.isFlat
++        case .paneFollows: leading != nil
+         case .lowerArea: lower.area.isShown
+         case .stayHere: terminalInHand?.stays ?? false
+         case .thirdPart: lower.area.isShown && lower.halves.count == LowerArea.mostHalves
+@@ -252,6 +258,7 @@ extension AppModel {
+         case .paste: paste()
+         case .copyPath: copyPaths()
+         case .selectAll: selectAll()
++        case .selectSame: selectSame()
+         case .oneBar: openBar()
+         case .findInFiles: openBar(tab.filter)
+         case .goToFolder: openBar("/")
+@@ -262,6 +269,8 @@ extension AppModel {
+         case .sidebar: toggle(\.showsSidebar, .sidebar)
+         case .placesRow: toggle(\.showsPlaces, .places)
+         case .secondPane: toggleSecondPane()
++        case .flatten: toggleFlat()
++        case .paneFollows: toggleFollow()
+         case .equalPanes:
+             window.layout.leftShare = 0.5
+             windowChanged()
+diff --git a/Sources/Werf/Model/AppModel.swift b/Sources/Werf/Model/AppModel.swift
+index 8705878..af86c00 100644
+--- a/Sources/Werf/Model/AppModel.swift
++++ b/Sources/Werf/Model/AppModel.swift
+@@ -187,6 +187,15 @@ final class AppModel {
+     /// Something to know for some seconds, in the status line.
+     var statusNote: Toast?
+ 
++    // The other pane shows the selected folder (US-64).
++    /// The pane that leads; nothing when the panes are on their own.
++    var leading: Side?
++    @ObservationIgnored var toFollow: ItemPath?
++    /// The wait for the end of a walk through the list.
++    @ObservationIgnored var following: Task<Void, Never>?
++    /// The tab that follows and the folder that it got.
++    @ObservationIgnored var followed: (tab: String, folder: ItemPath)?
++
+     var bar: BarModel?
+     var ghosts: OpenPlan?
+     var runs: [RunInfo] = []
+@@ -293,6 +302,7 @@ final class AppModel {
+         if isFirst, !hasFullAccess { notice("msg.firstStart", action: .openPrivacy, about: "access") }
+         world.onChange = { [weak self] in self?.worldChanged($0) }
+         for side in Side.allCases { follow { [weak self] in self?.followColumns(side) } }
++        follow { [weak self] in self?.followSelection() }
+         follow { [weak self] in self?.updatePreview() }
+         follow { [weak self] in self?.followCompare() }
+         emptyPreviews()
+@@ -609,6 +619,10 @@ final class AppModel {
+                 continue
+             }
+             let real = tab.realHolder.absolute
++            if tab.isFlat {
++                if folders.contains(where: { $0 == real || $0.hasPrefix(real + "/") }) { rereadFlat(tab) }
++                continue
++            }
+             if folders.contains(real) { reload(tab) }
+             gitChanged(tab, folders)
+             if tab.zip != nil { continue }
+diff --git a/Sources/Werf/Model/Comparing.swift b/Sources/Werf/Model/Comparing.swift
+index 7e32d11..9090f69 100644
+--- a/Sources/Werf/Model/Comparing.swift
++++ b/Sources/Werf/Model/Comparing.swift
+@@ -46,6 +46,7 @@ extension AppModel {
+         let tabs = Side.allCases.map { panes[$0]!.tab }
+         if comparing != nil { return nil }
+         if tabs.contains(where: \.isTrash) { return Message("trash.noNew") }
++        if tabs.contains(where: \.isFlat) { return Message("flat.noCompare") }
+         return tabs.contains { $0.zip != nil } ? Message("zip.readOnly") : nil
+     }
+ 
+@@ -124,7 +125,7 @@ extension AppModel {
+             guard let self else { return nil }
+             let tabs = [panes[.left]!.tab, panes[.right]!.tab]
+             let isOn = comparing != nil
+-            guard window.showsSecondPane, tabs.allSatisfy({ $0.state == .ready && !$0.isTrash && $0.zip == nil }), tabs[0].real != tabs[1].real,
++            guard window.showsSecondPane, tabs.allSatisfy({ $0.state == .ready && !$0.isTrash && !$0.isFlat && !$0.showsFlat && $0.zip == nil }), tabs[0].real != tabs[1].real,
+                 isOn || preferences.compareButton
+             else { return (Answer(), tabs.map(\.folder)) }
+             let (left, right, order) = (tabs[0].entries, tabs[1].entries, tabs[0].order)
+diff --git a/Sources/Werf/Model/FlatAndFollow.swift b/Sources/Werf/Model/FlatAndFollow.swift
+new file mode 100644
+index 0000000..4ccab3c
+--- /dev/null
++++ b/Sources/Werf/Model/FlatAndFollow.swift
+@@ -0,0 +1,94 @@
++import WerfCore
++import WerfSystem
++
++// All files in the subfolders as one list (US-63), and the other pane that shows the selected folder (US-64).
++
++extension AppModel {
++    // MARK: One list of all subfolders
++
++    /// Nothing when the folder in view can be shown as one list.
++    var flatObstacle: Message? {
++        let tab = tab
++        if tab.isTrash || tab.zip != nil || tab.view == .columns { return Message("flat.notHere") }
++        if comparing != nil { return Message("flat.noCompare") }
++        return tab.state == .ready ? nil : Message("")
++    }
++
++    /// It lasts until the user turns it off or opens another folder. The folder itself does not remember it.
++    func toggleFlat() {
++        // While another folder opens, the choice is for that folder.
++        if tab.openings > 0 { return tab.nextFlat.toggle() }
++        setFlat(!tab.isFlat, tab)
++    }
++
++    func setFlat(_ isFlat: Bool, _ tab: TabModel) {
++        guard tab.isFlat != isFlat else { return }
++        tab.isFlat = isFlat
++        // The same file has another id in the other list, so nothing stays selected by accident.
++        tab.selection = []
++        tab.hand = nil
++        tab.anchor = nil
++        tab.renaming = nil
++        reload(tab)
++    }
++
++    /// Said once, when the list comes; the line at the bottom keeps saying that it is not everything.
++    func tellFlat(_ flat: FlatFacts, _ folder: ItemPath) {
++        if flat.isCut {
++            notice("flat.cut", ["n": texts.number(FlatList.most), "folder": name(of: folder)], about: "flat-\(folder.text)")
++        } else if flat.unread > 0 {
++            notice(
++                texts.key("flat.unread", flat.unread), ["n": texts.number(flat.unread), "folder": name(of: folder)],
++                about: "flat-\(folder.text)")
++        }
++    }
++
++    /// Something changed somewhere below. Changes that come close together are one read.
++    func rereadFlat(_ tab: TabModel) {
++        lanes["flat \(tab.id)"].run { try? await Task.sleep(for: .seconds(1)) } then: { [weak self, weak tab] _ in
++            guard let self, let tab, tab.isFlat, frontTabs.contains(where: { $0 === tab }) else { return }
++            reload(tab)
++        }
++    }
++
++    // MARK: The other pane follows
++
++    /// The pane that is active now leads; a hidden second pane comes back.
++    func toggleFollow() {
++        if leading != nil { return leading = nil }
++        if !window.showsSecondPane { toggleSecondPane() }
++        toFollow = nil
++        followed = nil
++        leading = active
++    }
++
++    /// Looks only at the pane that leads, so the user can go elsewhere in the other one. That one comes along
++    /// again when another folder is selected.
++    func followSelection() {
++        guard let leading, let tab = panes[leading]?.tab else { return toFollow = nil }
++        let id = tab.selection.count == 1 ? tab.selection.first : nil
++        let folder = id.flatMap { id in tab.entries.first { $0.id == id } }.flatMap { $0.standsAbove ? tab.path($0) : nil }
++        guard toFollow != folder else { return }
++        toFollow = folder
++        guard folder != nil else { return }
++        // Who walks through a list with the arrow keys opens only the folder where the walk ends.
++        // Every step starts the wait again; a lane would open a folder halfway a longer walk.
++        following?.cancel()
++        following = Task { [weak self] in
++            try? await Task.sleep(for: .milliseconds(150))
++            if !Task.isCancelled { self?.openFollowed() }
++        }
++    }
++
++    private func openFollowed() {
++        guard let leading, let folder = toFollow, window.showsSecondPane, comparing == nil, ghosts == nil else { return }
++        // A selection never makes macOS ask something, and never waits for a disk that is gone.
++        guard asked.mayTouch(folder), !isOnMissingDisk(folder) else { return }
++        let other = panes[leading.other]!.tab
++        guard other.folder != folder, other.renaming == nil else { return }
++        // The folder of the user stays one step Back, however many folders were followed.
++        let goesOn = followed.map { $0.tab == other.id && $0.folder == other.folder } ?? false
++        followed = (other.id, folder)
++        go(to: folder, in: leading.other, step: goesOn ? .restore : .open)
++    }
++}
+diff --git a/Sources/Werf/Model/Info.swift b/Sources/Werf/Model/Info.swift
+index 734060c..1f77f11 100644
+--- a/Sources/Werf/Model/Info.swift
++++ b/Sources/Werf/Model/Info.swift
+@@ -143,7 +143,10 @@ extension AppModel {
+         // Events have the real place. That is known from the pane, so the disk is not asked for it.
+         let tab = tab
+         let folders = info.known.filter { $0.size == nil && $0.entry.kind == .folder }.map { item in
+-            (item.path == tab.folder ? tab.real : tab.real.appending(item.entry.name)).absolute
++            (item.path == tab.folder
++                ? tab.real
++                : tab.showsFlat && item.path.isInside(tab.folder)
++                    ? tab.real.appending(parts: Array(item.path.parts.dropFirst(tab.folder.parts.count))) : tab.real.appending(item.entry.name)).absolute
+         }
+         guard info.recounting == nil,
+             folders.contains(where: { folder in changed.contains { $0 == folder || $0.hasPrefix(folder + "/") } })
+diff --git a/Sources/Werf/Model/Lenses.swift b/Sources/Werf/Model/Lenses.swift
+index a5d5cf0..1ce9e9b 100644
+--- a/Sources/Werf/Model/Lenses.swift
++++ b/Sources/Werf/Model/Lenses.swift
+@@ -129,7 +129,7 @@ extension AppModel {
+ 
+     /// Only while someone looks at it (US-39/AC13).
+     private func wantsGit(_ tab: TabModel) -> Bool {
+-        tab.view == .list && tab.zip == nil && !tab.isTrash && tab.state == .ready && (tab.columns.contains(.git) || lens.name == .git)
++        tab.view == .list && tab.zip == nil && !tab.isTrash && !tab.isFlat && tab.state == .ready && (tab.columns.contains(.git) || lens.name == .git)
+             && frontTabs.contains { $0 === tab }
+     }
+ 
+@@ -251,7 +251,7 @@ extension AppModel {
+     }
+ 
+     private func twin(of tab: TabModel) -> TabModel? {
+-        frontTabs.first { $0 !== tab && $0.state == .ready && $0.real == tab.real && $0.zip == nil }
++        frontTabs.first { $0 !== tab && $0.state == .ready && $0.real == tab.real && $0.zip == nil && !$0.showsFlat }
+     }
+ 
+     /// Something happened below these folders of a list.
+diff --git a/Sources/Werf/Model/PaneViews.swift b/Sources/Werf/Model/PaneViews.swift
+index e33440e..c35a3b8 100644
+--- a/Sources/Werf/Model/PaneViews.swift
++++ b/Sources/Werf/Model/PaneViews.swift
+@@ -65,6 +65,8 @@ extension AppModel {
+         Probe.begin(.viewShown)
+         #endif
+         tab.view = view
++        // Columns go from folder to folder, so there the list of all subfolders ends.
++        if view == .columns { setFlat(false, tab) }
+         tab.parents = []
+         tab.child = nil
+         tab.columnsFrom = view == .columns ? tab.folder : nil
+diff --git a/Sources/Werf/Model/Panes.swift b/Sources/Werf/Model/Panes.swift
+index ce50e30..7fa989a 100644
+--- a/Sources/Werf/Model/Panes.swift
++++ b/Sources/Werf/Model/Panes.swift
+@@ -18,6 +18,12 @@ final class TabModel: Identifiable {
+     var real: ItemPath
+     /// The zip that the folder is in; `folder` is then the zip with the folders in it behind it (US-37).
+     var zip: ItemPath?
++    /// The user wants the files of all subfolders in one list (US-63).
++    var isFlat = false
++    /// The rows are such a list now. While a folder is read this is behind `isFlat`.
++    var showsFlat = false
++    /// Not everything fits in that list.
++    var flatIsCut = false
+     /// What to select when the folder of the last start is there.
+     @ObservationIgnored var selectsAtStart: String?
+     /// The disk of the folder, read together with it.
+@@ -26,6 +32,8 @@ final class TabModel: Identifiable {
+     /// The items in order, without those that a filter or the setting hides. An item with two tags
+     /// stands twice in it when the items are arranged by tag.
+     var rows: [FolderEntry] = []
++    /// The width that the longest name of the rows needs in a list (US-65).
++    var widestName: CGFloat = 0
+     var view = PaneViewKind.list
+     var group = Grouping.none
+     /// The titles between the rows, when the items are arranged (US-30).
+@@ -82,6 +90,8 @@ final class TabModel: Identifiable {
+     @ObservationIgnored var openedVersion = 0
+     /// The view that the user chose while a folder was opening.
+     @ObservationIgnored var nextView: PaneViewKind?
++    /// The same for the list of all subfolders.
++    @ObservationIgnored var nextFlat = false
+     /// The folders that are being counted now, and the sizes that are not shown yet.
+     @ObservationIgnored var counts: [String: Task<Void, Never>] = [:]
+     @ObservationIgnored var counted: [(String, Int64?)] = []
+@@ -153,6 +163,22 @@ final class TabModel: Identifiable {
+         return cells.compactMapValues { if case .value(let value) = $0 { value } else { nil } }
+     }
+ 
++    /// Only the names with the most letters are measured, for a folder can have 20,000. In the list of all
++    /// subfolders the folder behind the name counts too.
++    private static func widest(_ rows: [FolderEntry], in folder: ItemPath?) -> CGFloat {
++        func words(_ entry: FolderEntry) -> String? { folder.flatMap { folder in entry.place.flatMap { FlatList.words($0, in: folder) } } }
++        let letters = rows.map { $0.name.utf16.count + (words($0)?.utf16.count ?? 0) }
++        guard let most = letters.max() else { return 0 }
++        let (name, small) = (Ink(font: Theme.body, color: Theme.text), Ink(font: Theme.small, color: Theme.textDim))
++        let long = rows.indices.lazy.filter { letters[$0] * 5 >= most * 4 }.prefix(24)
++        let width = long.map { index in
++            let dots = TagDots.width(min(rows[index].tags.count, 3))
++            return name.width(ItemName.visible(rows[index].name)) + (words(rows[index]).map { small.width($0) + Theme.Space.normal } ?? 0) + dots
++        }.max() ?? 0
++        // The icon stands before the name.
++        return width + 20 + 2 * Theme.Space.normal
++    }
++
+     /// Shows the items that are sorted already. What is not shown leaves the selection (WRF-R34).
+     func use(_ sorted: [FolderEntry], _ rules: Rules) {
+         entries = sorted
+@@ -161,6 +187,8 @@ final class TabModel: Identifiable {
+         let arranged = Groups.make(visible, by: view == .columns ? .none : group, order: order, sizes: sizes, values: values(group.part), now: rules.now, rules.texts)
+         rows = arranged.rows
+         if groups != arranged.groups { groups = arranged.groups }
++        let widest = view == .list ? Self.widest(rows, in: showsFlat ? folder : nil) : 0
++        if widestName != widest { widestName = widest }
+         let showsHidden = rules.showsHidden
+         folders = Set(sorted.lazy.filter { $0.kind == .folder && (showsHidden || !$0.isHidden) }.map(\.id))
+         if selection.isEmpty, hand == nil { return }
+@@ -212,6 +240,10 @@ extension AppModel {
+             tab.nextView = nil
+             setView(view, of: tab)
+         }
++        if tab.nextFlat {
++            tab.nextFlat = false
++            if !tab.isTrash, tab.zip == nil, tab.view != .columns, tab.state == .ready { setFlat(true, tab) }
++        }
+         if !tab.isReloading, tab.next != nil {
+             tab.next = nil
+             reload(tab)
+@@ -243,7 +275,11 @@ extension AppModel {
+         if step == .reload { memory = FolderMemory(columns: tab.columns, order: tab.order) }
+         let order = memory.order ?? startOrder(of: folder)
+         let moment = FolderWatcher.moment
+-        let result = await offMain { [files, trash = folder == .trashList ? trashFolders : []] in FolderContents.read(folder, files, trash: trash, order) }
++        // Another folder always opens as itself.
++        let flat = step == .reload && tab.isFlat ? FlatRule(showsHidden: window.showsHidden, asked: asked) : nil
++        let result = await offMain { [files, trash = folder == .trashList ? trashFolders : []] in
++            FolderContents.read(folder, files, trash: trash, order, flat: flat)
++        }
+         var select = select
+         if step == .restore, let one = tab.selectsAtStart {
+             tab.selectsAtStart = nil
+@@ -294,6 +330,10 @@ extension AppModel {
+             tab.renaming = nil
+             if tab === self.tab { bar?.folderChanged() }
+         }
++        let isOtherList = tab.showsFlat != (contents.flat != nil)
++        if isNew { tab.isFlat = false }
++        tab.showsFlat = contents.flat != nil
++        tab.flatIsCut = contents.flat?.isCut ?? false
+         // What the user chose during a reload stays.
+         if isNew {
+             chooseView(of: tab, folder, contents.entries, memory, step)
+@@ -306,7 +346,12 @@ extension AppModel {
+         if tab.disk != contents.disk { tab.disk = contents.disk }
+         tab.state = .ready
+         if let sizesOfZip { tab.sizes = sizesOfZip }
+-        noteChanges(contents.entries, in: tab, isNew: isNew, memory)
++        // The marks go by the names of one folder. Going to or from the flat list is no change of the files.
++        if isNew || !isOtherList && !tab.showsFlat {
++            noteChanges(contents.entries, in: tab, isNew: isNew, memory)
++        } else if tab.marks != TabMarks() {
++            tab.marks = TabMarks()
++        }
+         if isNew { cellsOpened(folder, tab) }
+         let before = tab.entries
+         tab.use(contents.entries, listRules)
+@@ -316,6 +361,7 @@ extension AppModel {
+         if !linkedFolders.isEmpty { linkedFolders = [:] }
+         if !select.isEmpty { self.select(select, in: tab) }
+         bringBackKept(tab)
++        if isOtherList, let flat = contents.flat { tellFlat(flat, folder) }
+         gitChanged(tab)
+         if isNew {
+             tab.lastShown = folder
+@@ -407,7 +453,8 @@ extension AppModel {
+     func reload(where changed: Set<ItemPath>) async {
+         for side in shownSides {
+             let tab = panes[side]!.tab
+-            if tab.isTrash || changed.contains(tab.realHolder) || changed.contains(tab.holder) {
++            let isBelow = tab.isFlat && changed.contains { $0.isInside(tab.real) || $0.isInside(tab.folder) }
++            if tab.isTrash || isBelow || changed.contains(tab.realHolder) || changed.contains(tab.holder) {
+                 await load(tab, in: side, step: .reload)
+             }
+             for column in tab.columnTabs where column !== tab && (changed.contains(column.realHolder) || changed.contains(column.holder)) { read(column) }
+@@ -534,7 +581,10 @@ extension AppModel {
+     }
+ 
+     func toggleSecondPane() {
+-        if window.showsSecondPane { goBehind(panes[.right]!.tab) }
++        if window.showsSecondPane {
++            goBehind(panes[.right]!.tab)
++            leading = nil
++        }
+         window.showsSecondPane.toggle()
+         if window.showsSecondPane {
+             let tab = panes[.right]!.tab
+@@ -599,6 +649,8 @@ extension AppModel {
+         window.showsHidden.toggle()
+         for tab in allTabs.flatMap(\.columnTabs) where tab.state == .ready { tab.arrange(listRules) }
+         for tab in frontTabs { countSizes(tab, onlyNew: true) }
++        // The hidden folders are not in the flat list, or should go from it.
++        for tab in frontTabs where tab.isFlat { reload(tab) }
+         windowChanged()
+     }
+ 
+@@ -606,7 +658,10 @@ extension AppModel {
+ 
+     func select(_ ids: [String], in tab: TabModel) {
+         let wanted = Set(ids)
+-        let rows = tab.rows.filter { wanted.contains($0.id) || wanted.contains($0.name) }
++        // A name is that of an item in the folder itself, also when the files of its subfolders stand in the list.
++        let rows = tab.rows.filter { row in
++            wanted.contains(row.id) || wanted.contains(row.name) && (!tab.showsFlat || tab.path(row).parent == tab.folder)
++        }
+         tab.selection = Set(rows.map(\.id))
+         tab.hand = rows.first?.id
+         tab.anchor = tab.hand
+@@ -619,6 +674,9 @@ extension AppModel {
+         tab.hand = tab.hand ?? tab.rows.first?.id
+     }
+ 
++    /// Everything in view of the same kind as what is selected (US-66).
++    func selectSame() { tab.selection = Listing.sameKind(tab.rows, as: tab.selection) }
++
+     /// Up and Down: `extends` selects more, `onlyHand` moves the outline alone.
+     func moveHand(_ distance: Int, extends: Bool = false, onlyHand: Bool = false) {
+         let tab = tab
+@@ -797,6 +855,18 @@ extension AppModel {
+     }
+ }
+ 
++/// How the files of all subfolders are read (US-63).
++nonisolated struct FlatRule: Sendable {
++    var showsHidden: Bool
++    var asked: AskedFolders
++}
++
++/// What the user should know of such a list.
++nonisolated struct FlatFacts: Equatable, Sendable {
++    var isCut: Bool
++    var unread: Int
++}
++
+ /// What a folder has in it: on the disk, in the Trash of all disks, or in a zip.
+ nonisolated struct FolderContents: Sendable {
+     var entries: [FolderEntry]
+@@ -804,8 +874,12 @@ nonisolated struct FolderContents: Sendable {
+     var disk: DiskFacts?
+     var zip: ItemPath?
+     var sizes: [String: Int64] = [:]
++    /// Only for the list of all subfolders; its items are in `entries`, in order.
++    var flat: FlatFacts?
+ 
+-    static func read(_ folder: ItemPath, _ files: any AppFiles, trash: [ItemPath], _ order: SortOrder) -> Result<FolderContents, WerfError> {
++    static func read(
++        _ folder: ItemPath, _ files: any AppFiles, trash: [ItemPath], _ order: SortOrder, flat: FlatRule? = nil
++    ) -> Result<FolderContents, WerfError> {
+         do {
+             if folder != .trashList {
+                 if let place = ZipPlace.find(folder, files) {
+@@ -814,8 +888,15 @@ nonisolated struct FolderContents: Sendable {
+                     let disk = (try? files.volume(place.zip.parent)).map(DiskFacts.init)
+                     return .success(FolderContents(entries: Listing.sorted(list.entries, by: order), real: real, disk: disk, zip: place.zip, sizes: list.sizes))
+                 }
+-                let entries = Listing.sorted(try files.browse(folder), by: order)
+                 let disk = (try? files.volume(folder)).map(DiskFacts.init)
++                if let flat {
++                    let list = try FlatList(folder, showsHidden: flat.showsHidden, mayRead: flat.asked.mayTouch) { try files.browse($0) }
++                    return .success(
++                        FolderContents(
++                            entries: Listing.sorted(list.entries, by: order), real: files.real(folder), disk: disk,
++                            flat: FlatFacts(isCut: list.isCut, unread: list.unread)))
++                }
++                let entries = Listing.sorted(try files.browse(folder), by: order)
+                 return .success(FolderContents(entries: entries, real: files.real(folder), disk: disk))
+             }
+             var all: [FolderEntry] = []
+diff --git a/Sources/Werf/Resources/texts.json b/Sources/Werf/Resources/texts.json
+index d5272cd..23c7800 100644
+--- a/Sources/Werf/Resources/texts.json
++++ b/Sources/Werf/Resources/texts.json
+@@ -39,10 +39,12 @@
+   "cmd.paste": "Paste",
+   "cmd.copyPath": "Copy Path",
+   "cmd.selectAll": "Select All",
++  "cmd.selectSame": "Select Same Kind",
+   "cmd.oneBar": "Find, Go To or Run…",
+   "cmd.findInFiles": "Find in Files…",
+   "cmd.hiddenFiles": "Show or Hide Hidden Files",
+   "cmd.folderSizes": "Show or Hide Folder Sizes",
++  "cmd.flatten": "Show All Files in Subfolders",
+   "cmd.columns": "Columns",
+   "cmd.sortBy": "Sort By",
+   "cmd.reverseSort": "Reverse Order",
+@@ -50,6 +52,7 @@
+   "cmd.sections": "Sidebar Sections",
+   "cmd.placesRow": "Show or Hide Places",
+   "cmd.secondPane": "Show or Hide Second Pane",
++  "cmd.paneFollows": "Let the Other Pane Follow the Selection",
+   "cmd.equalPanes": "Make Both Panes Equally Wide",
+   "cmd.widerPane": "Make Active Pane Wider",
+   "cmd.narrowerPane": "Make Active Pane Narrower",
+@@ -787,7 +790,16 @@
+   "arrange.date": "Date",
+   "arrange.size": "Size",
+   "arrange.tag": "Tag",
++  "arrange.source": "Came From",
+   "arrange.notColumns": "Columns cannot be arranged. Pick icons or list.",
++  "flat.notHere": "Only a normal folder in icons or a list can show the files of its subfolders.",
++  "flat.noCompare": "Two folders cannot be compared while one shows the files of its subfolders.",
++  "flat.noNew": "New items need the folder itself. Turn off \"Show All Files in Subfolders\" first.",
++  "flat.cut": "{folder} has more than fits in one list. Only the first {n} files are shown.",
++  "flat.unread": "{n} folders in {folder} are left out: Werf cannot read them, or they are only online.",
++  "flat.unread.one": "1 folder in {folder} is left out: Werf cannot read it, or it is only online.",
++  "status.flat": "All files in subfolders",
++  "status.flatCut": "Only the first {n} files in subfolders",
+   "group.folders": "Folders",
+   "group.today": "Today",
+   "group.yesterday": "Yesterday",
+@@ -797,6 +809,7 @@
+   "group.sizeMiddle": "1 MB to 1 GB",
+   "group.sizeSmall": "Below 1 MB",
+   "group.noTag": "No tag",
++  "group.noSource": "No source noted",
+   "columns.gone": "{folder} is gone. This is the nearest folder that is still there.",
+   "side.tags": "Tags",
+   "col.tags": "Tags",
+@@ -935,6 +948,7 @@
+   "boat.zip": "Zip Here",
+   "boat.check.zip": "Zip {n}",
+   "col.git": "Git",
++  "col.source": "Came From",
+   "git.conflict": "Conflict",
+   "git.changed": "Changed",
+   "git.renamed": "Renamed",
+diff --git a/Sources/Werf/TestWorld.swift b/Sources/Werf/TestWorld.swift
+index 8f863ef..82927bc 100644
+--- a/Sources/Werf/TestWorld.swift
++++ b/Sources/Werf/TestWorld.swift
+@@ -442,6 +442,11 @@ nonisolated final class TestFileSystem: AppFiles {
+         return entries.map { entry in
+             guard let bytes = online[real.appending(entry.name)] else { return entry }
+             var entry = entry
++            // Of a folder that is only online even the list is not here.
++            if entry.kind == .folder {
++                entry.hasOnlineList = true
++                return entry
++            }
+             entry.isOnlineOnly = true
+             entry.size = bytes
+             return entry
+diff --git a/Sources/Werf/Theme.swift b/Sources/Werf/Theme.swift
+index 704ed23..e170a00 100644
+--- a/Sources/Werf/Theme.swift
++++ b/Sources/Werf/Theme.swift
+@@ -149,6 +149,7 @@ enum Theme {
+         /// The same with the marks of "Compare" on it.
+         static let dividerMarks: CGFloat = 28
+         static let columnGit: CGFloat = 70
++        static let columnSource: CGFloat = 130
+         /// The two pictures of the duck (US-42).
+         static let duckInPane: CGFloat = 160
+         static let duckAtCopy: CGFloat = 40
+diff --git a/Sources/Werf/Views/BottomView.swift b/Sources/Werf/Views/BottomView.swift
+index 79b364d..6e39407 100644
+--- a/Sources/Werf/Views/BottomView.swift
++++ b/Sources/Werf/Views/BottomView.swift
+@@ -146,6 +146,7 @@ struct StatusView: View {
+         if app.lens.name != nil || app.comparing != nil { return parts }
+         let news = parts
+         parts = []
++        if tab.showsFlat { parts.append(Message(tab.flatIsCut ? "status.flatCut" : "status.flat", ["n": texts.number(FlatList.most)])) }
+         let count = ["n": texts.number(tab.count)]
+         if tab.order == .newestFirst, !tab.columns.contains(.added) {
+             parts.append(Message("status.sortedAdded", count))
+diff --git a/Sources/Werf/Views/ListView.swift b/Sources/Werf/Views/ListView.swift
+index deee5e5..7a8de95 100644
+--- a/Sources/Werf/Views/ListView.swift
++++ b/Sources/Werf/Views/ListView.swift
+@@ -91,7 +91,7 @@ final class ListView: NSView, NSDraggingSource {
+         (rows, groups) = displayed(tab)
+         _ = Icons.shared.loaded
+         _ = (tab.cells, tab.cellsWanted, app.plugins.columns)
+-        _ = (tab.selection, tab.hand, tab.sizes, tab.counting, tab.columns, tab.state, tab.order, tab.dropRow)
++        _ = (tab.selection, tab.hand, tab.sizes, tab.counting, tab.columns, tab.state, tab.order, tab.dropRow, tab.widestName)
+         _ = (app.lens, tab.marks, tab.git, app.world.reducesMotion)
+         largest = app.lens.name == .size ? app.largest(tab) : 0
+         barStart = app.lens.name == .size ? longestName : 0
+@@ -307,7 +307,7 @@ final class ListView: NSView, NSDraggingSource {
+             ink.drawLines(text, in: box)
+         }
+         if showsRows, !rows.isEmpty {
+-            let columns = PaneColumns(app.shownColumns(tab), width: bounds.width)
++            let columns = PaneColumns(app.shownColumns(tab), width: bounds.width, name: tab.widestName)
+             let leaving = app.leaving
+             for number in groups.indices where !groups[number].title.isEmpty && places.title(number).intersects(dirtyRect) {
+                 Ink.setStrength(strength)
+@@ -428,10 +428,15 @@ final class ListView: NSView, NSDraggingSource {
+ 
+     private static let mostDots = 3
+ 
++    /// The folder of a file in the list of all subfolders, which says which one it is (US-63).
++    private func folderWords(_ entry: FolderEntry) -> String? {
++        tab.showsFlat ? entry.place.flatMap { FlatList.words($0, in: tab.folder) } : nil
++    }
++
+     /// The words behind a name: what a lens says when no column has it, and who writes in the file now.
+     private func behind(_ entry: FolderEntry, _ facts: RowFacts, _ columns: PaneColumns, _ dim: NSColor) -> [(String, NSColor)] {
+-        guard column == nil, entry.place == nil || tab.isTrash else { return [] }
+-        var words: [(String, NSColor)] = []
++        guard column == nil, entry.place == nil || tab.isTrash || tab.showsFlat else { return [] }
++        var words: [(String, NSColor)] = folderWords(entry).map { [($0, dim)] } ?? []
+         if let git = facts.git { words.append((app.texts[git.textKey], color(git, dim))) }
+         if let age = facts.age, !columns.shown.contains(.changed) { words.append((age, dim)) }
+         if facts.isCounting, !columns.shown.contains(.size) { words.append((app.texts["item.counting"], dim)) }
+@@ -583,6 +588,7 @@ final class ListView: NSView, NSDraggingSource {
+         case .kind: return entry.kindName
+         case .tags: return entry.tags.map(\.name).joined(separator: ", ")
+         case .git: return app.gitWord(entry, in: tab).map { texts[$0.textKey] } ?? ""
++        case .source: return entry.source.map(ItemName.visible) ?? ""
+         case .plugin(let part):
+             let cell = app.cell(part, entry, in: tab)
+             if case .value(.date(let day)?) = cell { return date(day) }
+@@ -657,7 +663,7 @@ final class ListView: NSView, NSDraggingSource {
+         guard let index = pointerRow, rows.indices.contains(index) else { return nil }
+         let entry = rows[index].entry
+         let tags = entry.tags.isEmpty ? nil : entry.tags.map(\.name).joined(separator: ", ")
+-        return [markTip(entry), ItemName.visible(entry.name), entry.changed.map { app.texts.fullDate($0) }, tags].compactMap { $0 }.joined(separator: "\n")
++        return [markTip(entry), ItemName.visible(entry.name), folderWords(entry), entry.changed.map { app.texts.fullDate($0) }, tags].compactMap { $0 }.joined(separator: "\n")
+     }
+ 
+     private func markTip(_ entry: FolderEntry) -> String? {
+@@ -870,7 +876,7 @@ final class ListView: NSView, NSDraggingSource {
+             box = nameBox(index)
+             box.size.height = Theme.Size.row(.compact)
+         } else {
+-            let frames = column == nil ? PaneColumns(app.shownColumns(tab), width: bounds.width).frames(in: rect(index)) : [:]
++            let frames = column == nil ? PaneColumns(app.shownColumns(tab), width: bounds.width, name: tab.widestName).frames(in: rect(index)) : [:]
+             box = frames[.name] ?? rect(index).insetBy(dx: Theme.Space.normal, dy: 0)
+             box.origin.x += 20
+             box.size.width -= 22
+@@ -928,7 +934,7 @@ final class ListView: NSView, NSDraggingSource {
+             children.append(part(key, text, NSRect(x: 20, y: emptyTop, width: bounds.width - 40, height: 40), self))
+         }
+         if showsRows, !rows.isEmpty {
+-            let columns = PaneColumns(app.shownColumns(tab), width: bounds.width)
++            let columns = PaneColumns(app.shownColumns(tab), width: bounds.width, name: tab.widestName)
+             for number in visibleRect.isEmpty ? 0..<0 : groups.indices {
+                 let isOnTop = !sticky.isHidden && places.group(at: visibleRect.minY) == number
+                 let box = isOnTop ? sticky.frame : places.title(number)
+@@ -951,7 +957,8 @@ final class ListView: NSView, NSDraggingSource {
+ 
+     private func spoken(_ entry: FolderEntry, _ facts: RowFacts) -> String? {
+         let texts = app.texts
+-        guard column == nil, !isIcons else { return nil }
++        // Icons have no parts, so there the folder of the file is said here.
++        guard column == nil, !isIcons else { return isIcons ? folderWords(entry) : nil }
+         switch app.lens.name {
+         case .size:
+             if facts.isCounting { return texts["item.counting"] }
+@@ -1039,6 +1046,7 @@ final class ListView: NSView, NSDraggingSource {
+         }
+         let markBox = NSRect(x: (frames[.name]?.maxX ?? 40) - 20, y: rect.minY, width: 18, height: rect.height)
+         if row.ghost == nil, let mark = markText(entry) { parts.append(part("mark", mark, markBox, element)) }
++        if isRow, row.ghost == nil, let folder = folderWords(entry) { parts.append(part("flat.folder", folder, markBox, element)) }
+         if let git = facts.git, !columns.shown.contains(.git) { parts.append(part("git", texts[git.textKey], markBox, element)) }
+         if entry.isOnlineOnly { parts.append(part("onlineOnly", texts["item.onlineOnly.aria"], markBox, element)) }
+         if isKept(entry) { parts.append(part("kept", texts["item.kept.aria"], markBox, element)) }
+@@ -1236,7 +1244,17 @@ struct PaneColumns {
+     var shown: [Column]
+     private var widths: [Column: CGFloat]
+ 
+-    init(_ chosen: [Column], width: CGFloat) {
++    /// What gives way to a long name, in this order. A date loses its time last. Sizes and git stay as they are.
++    private static let squeezing: [Column] = [.source, .tags, .kind, .created, .added, .changed]
++    private static func least(_ column: Column) -> CGFloat {
++        switch column {
++        case .changed, .added, .created: 100
++        default: 70
++        }
++    }
++
++    /// `name` is what the longest name of the list needs (US-65).
++    init(_ chosen: [Column], width: CGFloat, name: CGFloat = 0) {
+         func need(_ column: Column) -> CGFloat {
+             switch column {
+             case .name: Theme.Size.columnName
+@@ -1245,13 +1263,17 @@ struct PaneColumns {
+             case .kind: Theme.Size.columnKind
+             case .tags: Theme.Size.columnTags
+             case .git: Theme.Size.columnGit
++            case .source: Theme.Size.columnSource
+             case .plugin: Theme.Size.columnDate
+             }
+         }
+         shown = Column.fitting(chosen, in: width - 2 * Theme.Space.normal) { need($0) }
+-        let others = shown.filter { $0 != .name }.reduce(0) { $0 + need($1) }
+-        widths = Dictionary(uniqueKeysWithValues: shown.map { ($0, need($0)) })
+-        widths[.name] = width - 2 * Theme.Space.normal - others
++        let room = width - 2 * Theme.Space.normal
++        let asked = Dictionary(uniqueKeysWithValues: shown.filter { $0 != .name }.map { ($0, Double(need($0))) })
++        let lack = Double(name) - (Double(room) - asked.values.reduce(0, +))
++        let given = Column.squeezed(asked, by: lack, order: Self.squeezing) { Double(Self.least($0)) }
++        widths = given.mapValues { CGFloat($0).rounded() }
++        widths[.name] = room - widths.values.reduce(0, +)
+     }
+ 
+     func frames(in rect: NSRect) -> [Column: NSRect] {
+diff --git a/Sources/Werf/Views/Menus.swift b/Sources/Werf/Views/Menus.swift
+index 09c3669..c06d00d 100644
+--- a/Sources/Werf/Views/Menus.swift
++++ b/Sources/Werf/Views/Menus.swift
+@@ -80,6 +80,8 @@ enum Menus {
+             menu.addLine()
+             for command in [Command.openIn, .newClaude] { add(command, to: menu, app) }
+             menu.addLine()
++            add(.flatten, to: menu, app)
++            menu.addLine()
+             menu.add(app.title(.getInfo), "context:cmd.getInfo") { app.getInfoOfFolder() }.show(app.keys[.getInfo])
+         }
+         return menu
+@@ -399,13 +401,13 @@ final class MainMenu: NSObject, NSMenuDelegate {
+         [.eject, .closeTab, .closeWindow],
+     ]
+     private static let edit: [[Command]] = [
+-        [.undo], [.cut, .copy, .paste, .copyPath, .selectAll], [.oneBar, .findInFiles],
++        [.undo], [.cut, .copy, .paste, .copyPath, .selectAll, .selectSame], [.oneBar, .findInFiles],
+     ]
+     private static let view: [[Command]] = [
+         [.viewIcons, .viewList, .viewColumns],
+         [.compare, .makeSame], [.lensSize, .lensAge, .lensGit],
+-        [.hiddenFiles, .folderSizes, .columns, .sortBy, .reverseSort, .arrangeBy],
+-        [.sidebar, .sections, .placesRow, .secondPane, .thirdPart, .equalPanes, .widerPane, .narrowerPane], [.queue],
++        [.hiddenFiles, .folderSizes, .flatten, .columns, .sortBy, .reverseSort, .arrangeBy],
++        [.sidebar, .sections, .placesRow, .secondPane, .paneFollows, .thirdPart, .equalPanes, .widerPane, .narrowerPane], [.queue],
+     ]
+     private static let go: [[Command]] = [
+         [.back, .forward, .up], [.goToFolder, .goTrash, .recentMoves, .changes],
+diff --git a/Sources/Werf/Views/PaneView.swift b/Sources/Werf/Views/PaneView.swift
+index f5b10b5..87756e5 100644
+--- a/Sources/Werf/Views/PaneView.swift
++++ b/Sources/Werf/Views/PaneView.swift
+@@ -92,6 +92,8 @@ final class PaneView: NSView, NSDraggingSource {
+         chip.isHidden = tab.filter.isEmpty
+         clearChip.isHidden = tab.filter.isEmpty
+         updateHeaders(tab)
++        // The titles go along when a longer name comes.
++        _ = tab.widestName
+         needsLayout = true
+         needsDisplay = true
+     }
+@@ -238,7 +240,7 @@ final class PaneView: NSView, NSDraggingSource {
+         y += line
+         // Only a list has columns with a title.
+         let hasHeaders = pane.tab.view == .list
+-        let line2 = PaneColumns(app.shownColumns(pane.tab), width: bounds.width)
++        let line2 = PaneColumns(app.shownColumns(pane.tab), width: bounds.width, name: pane.tab.widestName)
+         let frames = hasHeaders ? line2.frames(in: NSRect(x: 0, y: y, width: bounds.width, height: Theme.Size.headerLine)) : [:]
+         for (column, header) in headers {
+             header.isHidden = frames[column] == nil
+diff --git a/Sources/WerfCore/Browsing.swift b/Sources/WerfCore/Browsing.swift
+index 19eef3e..d3b55be 100644
+--- a/Sources/WerfCore/Browsing.swift
++++ b/Sources/WerfCore/Browsing.swift
+@@ -14,6 +14,8 @@ public struct FolderEntry: Equatable, Sendable, Identifiable {
+     public var added: Date?
+     public var isHidden = false
+     public var isOnlineOnly = false
++    /// A folder in a cloud drive of which even the list of items is not on this Mac.
++    public var hasOnlineList = false
+     public var isLocked = false
+     /// A folder that macOS shows as one file, such as an app.
+     public var isPackage = false
+@@ -22,6 +24,8 @@ public struct FolderEntry: Equatable, Sendable, Identifiable {
+     /// A photo or another picture, by its name.
+     public var isPicture = false
+     public var tags: [FileTag] = []
++    /// The site that a download came from, or the sender of an attachment, as macOS noted it on the file.
++    public var source: String?
+     /// Where the item is, when the list is not one folder: the Trash of all disks.
+     public var place: ItemPath?
+ 
+@@ -42,16 +46,16 @@ public struct FolderEntry: Equatable, Sendable, Identifiable {
+ 
+ /// The columns, with the names of the `col.*` texts.
+ public enum Column: Hashable, CaseIterable, Sendable {
+-    case name, size, changed, kind, added, created, tags, git
++    case name, size, changed, kind, added, created, tags, git, source
+     /// A column of a plugin (WRF-R109).
+     case plugin(PluginPart)
+ 
+     /// Those of Werf itself.
+-    public static let allCases: [Column] = [.name, .size, .changed, .kind, .added, .created, .tags, .git]
++    public static let allCases: [Column] = [.name, .size, .changed, .kind, .added, .created, .tags, .git, .source]
+     public var part: PluginPart? { if case .plugin(let part) = self { part } else { nil } }
+ 
+     /// The columns give way in this order, the first one first. The name always stays.
+-    static let givesWay: [Column] = [.created, .added, .kind, .tags, .git, .changed, .size]
++    static let givesWay: [Column] = [.source, .created, .added, .kind, .tags, .git, .changed, .size]
+     public static let atStart: [Column] = [.name, .size, .changed, .kind]
+ 
+     /// The columns that fit in a width, in the order of the list. Those of plugins stand after the rest, as
+@@ -65,6 +69,20 @@ public enum Column: Hashable, CaseIterable, Sendable {
+         }
+         return shown
+     }
++
++    /// Makes columns narrower for a long name: the first of `order` first, and none below its least width.
++    /// `lack` is the width that the name still needs. No column goes away for it.
++    public static func squeezed(_ widths: [Column: Double], by lack: Double, order: [Column], least: (Column) -> Double) -> [Column: Double] {
++        var widths = widths
++        var lack = lack
++        for column in order where lack > 0 {
++            guard let width = widths[column] else { continue }
++            let given = min(max(width - least(column), 0), lack)
++            widths[column] = width - given
++            lack -= given
++        }
++        return widths
++    }
+ }
+ 
+ /// Its name in the files, in the state of the test build and in the identifiers.
+@@ -89,6 +107,7 @@ extension Column: RawRepresentable, Codable {
+         case .created: "created"
+         case .tags: "tags"
+         case .git: "git"
++        case .source: "source"
+         case .plugin(let part): part.key
+         }
+     }
+@@ -163,12 +182,13 @@ public enum Listing {
+                 case .changed: item.changed?.timeIntervalSinceReferenceDate ?? -.infinity
+                 case .created: item.created?.timeIntervalSinceReferenceDate ?? -.infinity
+                 case .added: item.added?.timeIntervalSinceReferenceDate ?? -.infinity
+-                case .name, .kind, .tags, .git: 0
++                case .name, .kind, .tags, .git, .source: 0
+                 }
+             let words =
+                 switch order.column {
+                 case .kind: item.kindName
+                 case .tags: item.tags.map(\.name).joined(separator: ", ")
++                case .source: item.source ?? ""
+                 case .plugin: given?.words ?? ""
+                 default: ""
+                 }
+@@ -190,10 +210,24 @@ public enum Listing {
+ 
+     public static func filtered(_ items: [FolderEntry], text: String, showsHidden: Bool) -> [FolderEntry] {
+         let wanted = TextKey.plain(text)
++        let words = wanted.split(separator: " ")
+         return items.filter { item in
+-            (showsHidden || !item.isHidden) && (wanted.isEmpty || TextKey.plain(item.name).contains(wanted))
++            guard showsHidden || !item.isHidden else { return false }
++            if wanted.isEmpty { return true }
++            let name = TextKey.plain(item.name)
++            if name.contains(wanted) { return true }
++            // "invoice amazon" also finds the invoice that came from amazon.com (US-67).
++            guard let source = item.source.map(TextKey.plain), !words.isEmpty else { return false }
++            return words.allSatisfy { name.contains($0) || source.contains($0) }
+         }
+     }
++
++    /// The rows of the same kind as one of these. All folders are one kind.
++    public static func sameKind(_ rows: [FolderEntry], as ids: Set<String>) -> Set<String> {
++        func kind(_ item: FolderEntry) -> String { item.standsAbove ? "/" : item.kindName }
++        let wanted = Set(rows.lazy.filter { ids.contains($0.id) }.map(kind))
++        return Set(rows.lazy.filter { wanted.contains(kind($0)) }.map(\.id))
++    }
+ }
+ 
+ /// The folders that one tab went through (WRF-R70).
+@@ -296,3 +330,66 @@ public struct WindowLayout: Equatable, Sendable {
+         sidebar = min(max(width, Self.sidebarRange.lowerBound), most)
+     }
+ }
++
++/// The files of a folder and of all folders in it, as one list (US-63). Every item has its own place, so two
++/// files with the same name in two folders stay two items.
++public struct FlatList: Equatable, Sendable {
++    /// The largest folder that Werf is made for (WRF-R46). It bounds the files and the folders that are read.
++    public static let most = 20_000
++
++    public private(set) var entries: [FolderEntry] = []
++    /// There is more than fits in the list.
++    public private(set) var isCut = false
++    /// How many folders are left out: they could not be read, or are only online.
++    public private(set) var unread = 0
++
++    /// Folders are read from the top down, so what is near comes first. A link is an item and is not followed,
++    /// and an app is one file. A hidden folder is only read when hidden files are shown. `mayRead` says no to a
++    /// folder that macOS would ask the user about. Only the folder itself can fail.
++    public init(
++        _ folder: ItemPath, most: Int = FlatList.most, showsHidden: Bool, mayRead: (ItemPath) -> Bool = { _ in true },
++        browse: (ItemPath) throws -> [FolderEntry]
++    ) throws {
++        var waiting: [ItemPath] = []
++        var next = 0
++        var place = folder
++        var items = try browse(folder)
++        while true {
++            for item in items {
++                let path = item.place ?? place.appending(item.name)
++                if item.standsAbove {
++                    guard showsHidden || !item.isHidden else { continue }
++                    // Looking into a folder that is only online would download its list (WRF-R19).
++                    guard !item.hasOnlineList else {
++                        unread += 1
++                        continue
++                    }
++                    if waiting.count < most { waiting.append(path) } else { isCut = true }
++                    continue
++                }
++                guard entries.count < most else {
++                    isCut = true
++                    return
++                }
++                var item = item
++                item.place = path
++                entries.append(item)
++            }
++            items = []
++            guard next < waiting.count else { return }
++            place = waiting[next]
++            next += 1
++            guard mayRead(place) else {
++                unread += 1
++                continue
++            }
++            do { items = try browse(place) } catch { unread += 1 }
++        }
++    }
++
++    /// The folder of an item as it stands behind its name; nothing for an item of the folder itself.
++    public static func words(_ place: ItemPath, in folder: ItemPath) -> String? {
++        guard place.parent.isInside(folder) else { return nil }
++        return place.parent.parts.dropFirst(folder.parts.count).map(ItemName.visible).joined(separator: " / ")
++    }
++}
+diff --git a/Sources/WerfCore/Commands.swift b/Sources/WerfCore/Commands.swift
+index 4ce4d07..bcfdb65 100644
+--- a/Sources/WerfCore/Commands.swift
++++ b/Sources/WerfCore/Commands.swift
+@@ -85,10 +85,10 @@ public enum Command: String, CaseIterable, Sendable {
+     case addPlace, addFavorite, share, putOnBoat, openIn
+     case trash, deleteNow, emptyTrash, eject, closeTab, closeWindow
+     // Edit
+-    case undo, cut, copy, paste, copyPath, selectAll, oneBar, findInFiles
++    case undo, cut, copy, paste, copyPath, selectAll, selectSame, oneBar, findInFiles
+     // View
+-    case hiddenFiles, folderSizes, columns, sortBy, reverseSort
+-    case sidebar, sections, placesRow, secondPane, equalPanes, widerPane, narrowerPane, queue
++    case hiddenFiles, folderSizes, columns, sortBy, reverseSort, flatten
++    case sidebar, sections, placesRow, secondPane, paneFollows, equalPanes, widerPane, narrowerPane, queue
+     // Terminal
+     case lowerArea, newTerminal, newClaude, split, closeHalf, stayHere, renameTab
+     case continueClaude = "continue"
+@@ -143,7 +143,7 @@ public enum Command: String, CaseIterable, Sendable {
+     public var scope: Scope {
+         switch self {
+         case .switchPane, .copyAcross, .copyAcross2, .moveAcross, .moveAcross2, .open, .openWith, .openNewTab,
+-            .openOtherPane, .rename, .quickLook, .selectAll, .copy, .cut, .paste, .copyPath, .duplicate, .trash,
++            .openOtherPane, .rename, .quickLook, .selectAll, .selectSame, .copy, .cut, .paste, .copyPath, .duplicate, .trash,
+             .deleteNow, .newFolder, .newTextFile, .newMarkdownFile, .addFavorite, .addPlace, .up, .share, .showInFinder,
+             .putOnBoat, .getInfo, .viewIcons, .viewList, .viewColumns, .arrangeBy, .keepOffline, .stopKeeping, .removeDownload,
+             .tags, .zip, .unzip:
+diff --git a/Sources/WerfCore/DownloadSite.swift b/Sources/WerfCore/DownloadSite.swift
+new file mode 100644
+index 0000000..93f1174
+--- /dev/null
++++ b/Sources/WerfCore/DownloadSite.swift
+@@ -0,0 +1,31 @@
++import Foundation
++
++/// Where a download came from, in one word (US-67). macOS keeps the address of the file and that of the page
++/// around it, and for an attachment the sender.
++public enum DownloadSite {
++    private static let mostLetters = 253
++
++    /// The page says more than the file, which often comes from a store of many sites.
++    public static func name(_ noted: [String]) -> String? {
++        let noted = noted.prefix(4)
++        if let site = noted.dropFirst().lazy.compactMap(host).first ?? noted.first.flatMap(host) { return site }
++        return noted.first.flatMap(sender)
++    }
++
++    private static func host(_ text: String) -> String? {
++        guard let address = URLComponents(string: text), ["http", "https"].contains(address.scheme?.lowercased()),
++            let host = address.host?.lowercased(), !host.isEmpty, host.utf8.count <= mostLetters
++        else { return nil }
++        return host.hasPrefix("www.") ? String(host.dropFirst(4)) : host
++    }
++
++    /// "Ada <ada@example.org>" or the address alone.
++    private static func sender(_ text: String) -> String? {
++        let inside = text.split(separator: "<").last.map { $0.prefix { $0 != ">" } } ?? ""
++        let address = inside.trimmingCharacters(in: .whitespaces).lowercased()
++        guard address.utf8.count <= mostLetters, address.split(separator: "@", omittingEmptySubsequences: false).count == 2,
++            !address.hasPrefix("@"), !address.hasSuffix("@"), !address.contains(where: \.isWhitespace)
++        else { return nil }
++        return address
++    }
++}
+diff --git a/Sources/WerfCore/PaneViews.swift b/Sources/WerfCore/PaneViews.swift
+index 475ec42..ea5df41 100644
+--- a/Sources/WerfCore/PaneViews.swift
++++ b/Sources/WerfCore/PaneViews.swift
+@@ -5,12 +5,12 @@ import Foundation
+ public enum PaneViewKind: String, CaseIterable, Codable, Sendable { case icons, list, columns }
+ 
+ public enum Grouping: Hashable, CaseIterable, Sendable {
+-    case none, kind, date, size, tag
++    case none, kind, date, size, tag, source
+     /// By the column of a plugin (US-49/AC8).
+     case plugin(PluginPart)
+ 
+     /// Those of Werf itself.
+-    public static let allCases: [Grouping] = [.none, .kind, .date, .size, .tag]
++    public static let allCases: [Grouping] = [.none, .kind, .date, .size, .tag, .source]
+     public var part: PluginPart? { if case .plugin(let part) = self { part } else { nil } }
+ }
+ 
+@@ -32,6 +32,7 @@ extension Grouping: RawRepresentable, Codable {
+         case .date: "date"
+         case .size: "size"
+         case .tag: "tag"
++        case .source: "source"
+         case .plugin(let part): part.key
+         }
+     }
+@@ -107,6 +108,12 @@ public enum Groups {
+             case .tag:
+                 if item.tags.isEmpty { put(item, .last, texts["group.noTag"]) }
+                 for tag in item.tags { put(item, .name(TextKey.plain(tag.name)), tag.name) }
++            case .source:
++                if let source = item.source {
++                    put(item, .name(source), ItemName.visible(source))
++                } else {
++                    put(item, .last, texts["group.noSource"])
++                }
+             case .plugin:
+                 switch values[item.id] {
+                 case nil: put(item, .last, "…")
+diff --git a/Sources/WerfSystem/DownloadNotes.swift b/Sources/WerfSystem/DownloadNotes.swift
+new file mode 100644
+index 0000000..8bdd3ba
+--- /dev/null
++++ b/Sources/WerfSystem/DownloadNotes.swift
+@@ -0,0 +1,31 @@
++import Foundation
++import Synchronization
++import WerfCore
++
++/// What macOS noted on a file about its download. Only that note is read, never the file, and nothing connects.
++enum DownloadNotes {
++    static let attribute = "com.apple.metadata:kMDItemWhereFroms"
++    private static let mostBytes = 65_536
++
++    static func read(_ path: String) -> [String] {
++        let size = getxattr(path, attribute, nil, 0, 0, XATTR_NOFOLLOW)
++        // Most files have none, and a larger one than this is no note of macOS.
++        guard size > 0, size <= mostBytes else { return [] }
++        var data = Data(count: size)
++        let read = data.withUnsafeMutableBytes { getxattr(path, attribute, $0.baseAddress, size, 0, XATTR_NOFOLLOW) }
++        guard read > 0 else { return [] }
++        return (try? PropertyListSerialization.propertyList(from: data.prefix(read), format: nil)) as? [String] ?? []
++    }
++
++    /// The sites of many files at once, by their place in the list.
++    static func sites(_ paths: [String]) -> [Int: String] {
++        let size = 256
++        let found = Mutex<[Int: String]>([:])
++        DispatchQueue.concurrentPerform(iterations: (paths.count + size - 1) / size) { part in
++            for index in part * size..<min((part + 1) * size, paths.count) {
++                if let site = DownloadSite.name(read(paths[index])) { found.withLock { $0[index] = site } }
++            }
++        }
++        return found.withLock { $0 }
++    }
++}
+diff --git a/Sources/WerfSystem/FolderReader.swift b/Sources/WerfSystem/FolderReader.swift
+index 24eeb66..b447d71 100644
+--- a/Sources/WerfSystem/FolderReader.swift
++++ b/Sources/WerfSystem/FolderReader.swift
+@@ -55,7 +55,18 @@ extension RealFileSystem {
+         if isKnown, Self.keepsAttributesInFiles(disk) { entries = withoutHelpers(entries) }
+         // Another computer answers for one file at a time, so its tags come after the list.
+         guard isKnown, disk.f_flags & UInt32(MNT_LOCAL) != 0 else { return entries }
+-        return withTags(entries, in: folder)
++        return withSources(withTags(entries, in: folder), in: folder)
++    }
++
++    /// Where each download came from (US-67). A folder on another computer does without.
++    private func withSources(_ entries: [FolderEntry], in folder: ItemPath) -> [FolderEntry] {
++        let place = full(folder)
++        let start = place.hasSuffix("/") ? place : place + "/"
++        var entries = entries
++        // An app is a folder to the disk, and can be a download too.
++        let items = entries.indices.filter { entries[$0].kind == .file || entries[$0].kind == .folder && entries[$0].isPackage }
++        for (index, site) in DownloadNotes.sites(items.map { start + entries[$0].name }) { entries[items[index]].source = site }
++        return entries
+     }
+ 
+     /// The tags of a folder of which `browse` did not read them; nothing when it did.
+@@ -112,6 +123,7 @@ extension RealFileSystem {
+             let flags = take(UInt32.self)
+             entry.isHidden = entry.isHidden || flags & UInt32(UF_HIDDEN) != 0
+             entry.isOnlineOnly = entry.kind == .file && flags & UInt32(SF_DATALESS) != 0
++            entry.hasOnlineList = entry.kind == .folder && flags & UInt32(SF_DATALESS) != 0
+         }
+         if has.commonattr & Attribute.access != 0 { entry.isLocked = take(UInt32.self) & UInt32(R_OK) == 0 }
+         // Older formats do not keep the date added; there the date created is the nearest.
+diff --git a/TRACEABILITY.md b/TRACEABILITY.md
+index 096234b..674522d 100644
+--- a/TRACEABILITY.md
++++ b/TRACEABILITY.md
+@@ -1,6 +1,6 @@
+ # Traceability
+ 
+-All 263 criteria of US-1 to US-14, all 153 of US-15 to US-22, all 155 of US-24 to US-34 all 161 of US-35 to US-43, all 24 of US-44 and US-45 and all 122 of US-46 to US-53. Code is in `Sources/`: a name without `.swift` is a file of the app (`Sources/Werf/Model` or `Sources/Werf/Views`).
++All 263 criteria of US-1 to US-14, all 153 of US-15 to US-22, all 155 of US-24 to US-34 all 161 of US-35 to US-43, all 24 of US-44 and US-45, all 122 of US-46 to US-53 and all 30 of US-63 to US-67. US-54 to US-62, built by hand in the runs 5d to 6l, are not in this file: their tests carry the number of the story. Code is in `Sources/`: a name without `.swift` is a file of the app (`Sources/Werf/Model` or `Sources/Werf/Views`).
+ 
+ Tests of the core are in `Tests/WerfCoreTests` and `Tests/WerfSystemTests` (FileSystemContract, ToolTests, LinkTests, TerminalTests), and the model of the app in `Tests/WerfAppTests` (ChangeTests, WindowTests, SessionModelTests). Names with `us` are scenarios in `Tests/app`; they use the app as a person does. `docs/TESTING.md` says how to run them.
+ 
+@@ -924,6 +924,41 @@ Run 5c left these out of this file.
+ | US-45/AC9 | PreviewReader | SecurityRepairAppTests: a named pipe has no preview |  |  |
+ | US-45/AC10 | FinderTags.swift | SecurityRepairSystemTests: a tag attribute larger than 64 kB is not read |  | The size limit is tested, not 1,000 such files. |
+ 
++## Criteria of run 6m, lists
++
++| Criterion | Code | Tests of the core | Tests of the app | Note |
++|---|---|---|---|---|
++| US-63/AC1 | FlatList in Browsing.swift, FlatAndFollow, ListView `folderWords` | ViewDataTests: every file once | us63_on_and_off; FlatTests: on, off |  |
++| US-63/AC2 | FlatAndFollow, Panes | ViewDataTests: files with one name stay two items | us63_right_file; FlatTests: rightFile |  |
++| US-63/AC3 | FlatAndFollow `setFlat` |  | us63_on_and_off; FlatTests: on, off |  |
++| US-63/AC4 | Panes |  | us63_on_and_off; FlatTests: on, off |  |
++| US-63/AC5 | FlatList | ViewDataTests: hidden folders | us63_on_and_off |  |
++| US-63/AC6 | FlatList, `tellFlat` | ViewDataTests: a folder that cannot be read | us63_left_out |  |
++| US-63/AC7 | FlatList, FolderReader.swift `hasOnlineList` | ViewDataTests: a folder that cannot be read | us63_left_out | The test build says which folder is only online. A real cloud drive is for a person. |
++| US-63/AC8 | FlatList `most` | ViewDataTests: the list stops at its limit | us63_limit |  |
++| US-63/AC9 | AppModel, `rereadFlat` |  | us63_on_and_off; FlatTests: changes |  |
++| US-63/AC10 | Actions |  | us63_on_and_off; FlatTests: refusals |  |
++| US-64/AC1 | FlatAndFollow `followSelection` |  | us64_follows; FollowTests: follows |  |
++| US-64/AC2 | FlatAndFollow |  | us64_follows; FollowTests: follows |  |
++| US-64/AC3 | FlatAndFollow `openFollowed` |  | us64_follows; FollowTests: follows |  |
++| US-64/AC4 | FlatAndFollow `following` |  | us64_walk_and_ask; FollowTests: walking, longWalk |  |
++| US-64/AC5 | FlatAndFollow |  | us64_follows; FollowTests: ownWay |  |
++| US-64/AC6 | Panes `toggleSecondPane` |  | us64_follows; FollowTests: ends |  |
++| US-64/AC7 | FlatAndFollow, AskedFolders.swift |  | us64_walk_and_ask |  |
++| US-65/AC1 | Browsing.swift `squeezed`, ListView `PaneColumns` | ViewDataTests: a long name takes the room of others | ListComfortAppTests: longNames | The scenarios are in the acceptance suite. |
++| US-65/AC2 | As above | ViewDataTests: a long name takes the room of others | ListComfortAppTests: longNames |  |
++| US-65/AC3 | As above | ViewDataTests: a long name takes the room of others |  | That the name is shortened in the middle is drawn: a person looks at it. |
++| US-65/AC4 | Panes `widestName` |  | ListComfortAppTests: longNames |  |
++| US-66/AC1 | Browsing.swift `sameKind`, Panes | ViewDataTests: the same kind | us66_same_kind; ListComfortAppTests: sameKind |  |
++| US-66/AC2 | As above | ViewDataTests: the same kind | us66_same_kind |  |
++| US-66/AC3 | As above |  | us66_same_kind; ListComfortAppTests: sameKind |  |
++| US-67/AC1 | DownloadSite.swift, DownloadNotes.swift, ListView | ViewDataTests: one word for where a file came from | us67_came_from; ListComfortAppTests: source |  |
++| US-67/AC2 | DownloadSite.swift | ViewDataTests: one word for where a file came from | us67_came_from |  |
++| US-67/AC3 | Browsing.swift `filtered` | ViewDataTests | us67_came_from |  |
++| US-67/AC4 | PaneViews.swift | ViewDataTests | us67_came_from |  |
++| US-67/AC5 | DownloadNotes.swift |  | us67_came_from | Only the note is read, never the file. A real cloud drive is for a person. |
++| US-67/AC6 | DownloadNotes.swift |  | us67_came_from; ListComfortAppTests: source |  |
++
+ ## Safety rules of run 6
+ 
+ Each has a test that fails without it. `python3 Tests/tools/mutate.py safety` takes away the 32 that stand in the core, one by one.
+diff --git a/Tests/WerfAppTests/FlatAndFollowTests.swift b/Tests/WerfAppTests/FlatAndFollowTests.swift
+new file mode 100644
+index 0000000..be23d6c
+--- /dev/null
++++ b/Tests/WerfAppTests/FlatAndFollowTests.swift
+@@ -0,0 +1,158 @@
++import Foundation
++import Testing
++import WerfCore
++
++@testable import WerfTest
++
++@Suite("All subfolders in one list", .serialized)
++struct FlatTests {
++    private let files = ["home/Downloads/", "P/a.txt", "P/Sub/a.txt", "P/Sub/Deep/c.txt"]
++
++    private func flat(_ rig: Rig) async throws {
++        try await rig.go(.left, "P")
++        rig.app.run(.flatten)
++        try await rig.wait("the flat list") { rig.app.tab.showsFlat }
++    }
++
++    @Test("US-63/AC1, AC3, AC4: on, off, and another folder opens as itself")
++    func onAndOff() async throws {
++        try await withRig(files) { rig in
++            try await flat(rig)
++            #expect(rig.rows(.left).sorted() == ["a.txt", "a.txt", "c.txt"] && rig.app.isOn(.flatten) == true)
++            rig.app.run(.flatten)
++            try await rig.wait("the folder") { !rig.app.tab.showsFlat }
++            #expect(rig.rows(.left) == ["Sub", "a.txt"] && rig.app.tab.marks.isEmpty)
++            try await flat(rig)
++            try await rig.go(.left, "P/Sub")
++            #expect(!rig.app.tab.isFlat && rig.rows(.left) == ["Deep", "a.txt"])
++        }
++    }
++
++    @Test("US-63/AC1: the choice while a folder opens is for that folder")
++    func whileOpening() async throws {
++        try await withRig(files) { rig in
++            rig.app.go(to: rig.path("P"), in: .left)
++            rig.app.run(.flatten)
++            try await rig.wait("the flat list of P") { rig.app.tab.showsFlat && rig.app.tab.folder == rig.path("P") }
++            #expect(rig.rows(.left).count == 3)
++        }
++    }
++
++    @Test("US-63/AC2: a change is for the file that is selected, not for the other one with its name")
++    func rightFile() async throws {
++        try await withRig(files) { rig in
++            try await flat(rig)
++            let tab = rig.app.tab
++            let deep = try #require(tab.rows.first { tab.path($0) == rig.path("P/Sub/a.txt") })
++            rig.app.select([deep.id], in: tab)
++            #expect(tab.selectedPaths == [rig.path("P/Sub/a.txt")])
++            rig.app.run(.trash)
++            try await rig.wait("gone") { !rig.has("P/Sub/a.txt") }
++            try await rig.idle()
++            #expect(rig.has("P/a.txt"))
++            try await rig.wait("the list follows") { rig.rows(.left).sorted() == ["a.txt", "c.txt"] }
++        }
++    }
++
++    @Test("US-63/AC9: a file that comes deep in the folder comes in the list")
++    func changes() async throws {
++        try await withRig(files) { rig in
++            try await flat(rig)
++            try Rig.make("\(rig.folder)/P/Sub/Deep/new.txt", "new")
++            try await rig.wait("the new file") { rig.rows(.left).contains("new.txt") }
++        }
++    }
++
++    @Test("US-63/AC10: what does not fit this list says why")
++    func refusals() async throws {
++        try await withRig(files) { rig in
++            try await flat(rig)
++            #expect(rig.app.obstacle(.newFolder)?.key == "flat.noNew" && rig.app.obstacle(.compare)?.key == "flat.noCompare")
++            rig.app.run(.viewColumns)
++            try await rig.wait("columns of the folder") { !rig.app.tab.showsFlat && rig.app.tab.view == .columns }
++            #expect(rig.app.obstacle(.flatten)?.key == "flat.notHere")
++        }
++    }
++}
++
++@Suite("The other pane follows", .serialized)
++struct FollowTests {
++    private let files = ["home/Downloads/", "P/A/a.txt", "P/B/b.txt", "P/f.txt", "Q/q.txt"]
++
++    private func start(_ rig: Rig) async throws {
++        try await rig.go(.right, "Q")
++        try await rig.go(.left, "P")
++        rig.app.activate(.left)
++        rig.app.run(.paneFollows)
++    }
++    private func right(_ rig: Rig) -> TabModel { rig.app.panes[.right]!.tab }
++
++    @Test("US-64/AC1, AC2, AC3: a folder is shown, a file changes nothing, and Back goes to the user's own folder")
++    func follows() async throws {
++        try await withRig(files) { rig in
++            try await start(rig)
++            try await rig.select("A")
++            try await rig.wait("A at the right") { right(rig).folder == rig.path("P/A") && right(rig).state == .ready }
++            try await rig.select("f.txt")
++            try await Task.sleep(for: .milliseconds(400))
++            #expect(right(rig).folder == rig.path("P/A") && rig.app.active == .left)
++            try await rig.select("B")
++            try await rig.wait("B at the right") { right(rig).folder == rig.path("P/B") }
++            #expect(right(rig).history.back.last == rig.path("Q"))
++        }
++    }
++
++    @Test("US-64/AC4: who walks past folders opens only the last one")
++    func walking() async throws {
++        try await withRig(files) { rig in
++            try await start(rig)
++            try await rig.select("A")
++            try await rig.select("B")
++            try await rig.wait("B at the right") { right(rig).folder == rig.path("P/B") }
++            #expect(right(rig).history.back.last == rig.path("Q") && !right(rig).history.back.contains(rig.path("P/A")))
++        }
++    }
++
++    @Test("US-64/AC4: also a walk that takes longer than the wait opens nothing on the way")
++    func longWalk() async throws {
++        let names = (0..<8).map { "F\($0)" }
++        try await withRig(names.map { "P/\($0)/x.txt" } + ["home/Downloads/", "Q/q.txt"]) { rig in
++            try await start(rig)
++            for name in names {
++                #expect(right(rig).folder == rig.path("Q"))
++                try await rig.select(name)
++                try await Task.sleep(for: .milliseconds(50))
++            }
++            try await rig.wait("the last one at the right") { right(rig).folder == rig.path("P/F7") }
++            #expect(right(rig).history.back.last == rig.path("Q"))
++        }
++    }
++
++    @Test("US-64/AC5: the other pane can go its own way")
++    func ownWay() async throws {
++        try await withRig(files) { rig in
++            try await start(rig)
++            try await rig.select("A")
++            try await rig.wait("A at the right") { right(rig).folder == rig.path("P/A") }
++            try await rig.go(.right, "Q")
++            try await Task.sleep(for: .milliseconds(400))
++            #expect(right(rig).folder == rig.path("Q"))
++            try await rig.select("B")
++            try await rig.wait("B at the right") { right(rig).folder == rig.path("P/B") }
++        }
++    }
++
++    @Test("US-64/AC6: off again, also by hiding the second pane")
++    func ends() async throws {
++        try await withRig(files) { rig in
++            try await start(rig)
++            rig.app.run(.paneFollows)
++            try await rig.select("A")
++            try await Task.sleep(for: .milliseconds(400))
++            #expect(right(rig).folder == rig.path("Q") && rig.app.isOn(.paneFollows) == false)
++            rig.app.run(.paneFollows)
++            rig.app.run(.secondPane)
++            #expect(rig.app.leading == nil)
++        }
++    }
++}
+diff --git a/Tests/WerfAppTests/ListComfortAppTests.swift b/Tests/WerfAppTests/ListComfortAppTests.swift
+new file mode 100644
+index 0000000..b4a62d4
+--- /dev/null
++++ b/Tests/WerfAppTests/ListComfortAppTests.swift
+@@ -0,0 +1,55 @@
++import AppKit
++import Foundation
++import Testing
++import WerfCore
++
++@testable import WerfTest
++
++@Suite("Small comforts of the list, in the model", .serialized)
++struct ListComfortAppTests {
++    @Test("US-65/AC1, AC4: a long name makes the other columns narrower, a short one does not")
++    func longNames() async throws {
++        let long = "A very long name of a file that says everything about what is in it.txt"
++        try await withRig(["home/Downloads/", "S/a.txt", "L/a.txt", "L/\(long)"]) { rig in
++            @MainActor func width(_ column: Column) -> CGFloat {
++                let columns = PaneColumns([.name, .size, .changed, .kind], width: 560, name: rig.app.tab.widestName)
++                return columns.frames(in: NSRect(x: 0, y: 0, width: 560, height: 20))[column]!.width
++            }
++            try await rig.go(.left, "S")
++            let (name, kind) = (width(.name), width(.kind))
++            try await rig.go(.left, "L")
++            #expect(width(.name) > name && width(.kind) < kind && width(.size) == Theme.Size.columnSize)
++            rig.app.tab.filter = "a.txt"
++            rig.app.arrange(rig.app.tab)
++            #expect(width(.kind) == kind)
++        }
++    }
++
++    @Test("US-66/AC1, AC3: the command selects what is in view, and needs something selected")
++    func sameKind() async throws {
++        try await withRig(["home/Downloads/", "P/a.txt", "P/b.txt", "P/c.pdf", "P/.hidden.txt"]) { rig in
++            try await rig.go(.left, "P")
++            #expect(rig.app.obstacle(.selectSame)?.key == "msg.selectFirst")
++            try await rig.select("a.txt")
++            rig.app.run(.selectSame)
++            #expect(Set(rig.app.tab.selected.map(\.name)) == ["a.txt", "b.txt"])
++        }
++    }
++
++    @Test("US-67/AC1, AC6: the site stands on the file itself, and a broken note is no source")
++    func source() async throws {
++        try await withRig(["home/Downloads/", "P/a.pdf", "P/b.pdf", "P/c.pdf"]) { rig in
++            @MainActor func note(_ data: Data, _ name: String) {
++                let path = rig.path("P/\(name)").absolute
++                let done = data.withUnsafeBytes { setxattr(path, "com.apple.metadata:kMDItemWhereFroms", $0.baseAddress, data.count, 0, 0) }
++                #expect(done == 0)
++            }
++            let noted = ["https://files.example.net/a.pdf", "https://www.example.org/page"]
++            note(try PropertyListSerialization.data(fromPropertyList: noted, format: .binary, options: 0), "a.pdf")
++            note(Data("no list".utf8), "b.pdf")
++            try await rig.go(.left, "P")
++            let found = Dictionary(uniqueKeysWithValues: rig.app.tab.entries.map { ($0.name, $0.source) })
++            #expect(found["a.pdf"] == "example.org" && found["b.pdf"] == .some(nil) && found["c.pdf"] == .some(nil))
++        }
++    }
++}
+diff --git a/Tests/WerfCoreTests/ViewDataTests.swift b/Tests/WerfCoreTests/ViewDataTests.swift
+index 748c9b4..4c42a21 100644
+--- a/Tests/WerfCoreTests/ViewDataTests.swift
++++ b/Tests/WerfCoreTests/ViewDataTests.swift
+@@ -21,7 +21,7 @@ struct BrowsingTests {
+             switch column {
+             case .name: ["a.txt", "c.txt"]
+             case .size, .changed, .added, .created: ["c.txt", "a.txt"]
+-            case .kind, .tags, .git, .plugin: nil
++            case .kind, .tags, .git, .source, .plugin: nil
+             }
+         if let expected { #expect(Array(names.suffix(2)) == (ascending ? expected : expected.reversed())) }
+     }
+@@ -544,3 +544,115 @@ struct AskedFoldersTests {
+         #expect(AskedFolders(isAsking: false, home: home, mounts: [], clouds: []).mayReadAll(of: .root))
+     }
+ }
++
++@Suite("The files of all subfolders in one list")
++struct FlatListTests {
++    private let top = ItemPath.root.appending("Top")
++
++    /// The folders by their path; a name that ends in `/` is a folder.
++    private func browse(_ folders: [String: [String]]) -> (ItemPath) throws -> [FolderEntry] {
++        { folder in
++            guard let names = folders[folder.text] else { throw WerfError(.noAccess, path: folder) }
++            return names.map { name in
++                var entry = FolderEntry(name: name.hasSuffix("/") ? String(name.dropLast()) : name, kind: name.hasSuffix("/") ? .folder : .file)
++                entry.isPackage = name.hasSuffix(".app/")
++                return entry
++            }
++        }
++    }
++
++    @Test("US-63/AC1, AC2: every file once, the nearest first, and files with one name stay two items")
++    func all() throws {
++        let list = try FlatList(
++            top, showsHidden: false, browse: browse(["Top": ["a.txt", "B/", "Tool.app/"], "Top/B": ["a.txt", "C/"], "Top/B/C": ["c.txt"]]))
++        #expect(list.entries.map(\.id) == ["Top/a.txt", "Top/Tool.app", "Top/B/a.txt", "Top/B/C/c.txt"])
++        #expect(!list.isCut && list.unread == 0)
++        #expect(list.entries.map { FlatList.words($0.place!, in: top) } == [nil, nil, "B", "B / C"])
++    }
++
++    @Test("US-63/AC6, AC7: a folder that cannot be read, may not be read or is only online is counted, and the rest is there")
++    func unread() throws {
++        let read = browse(["Top": ["Closed/", "Asked/", "Cloud/", "D/"], "Top/Asked": ["x"], "Top/Cloud": ["y"], "Top/D": ["d.txt"]])
++        let list = try FlatList(top, showsHidden: false, mayRead: { $0.name != "Asked" }) { folder in
++            try read(folder).map { entry in
++                var entry = entry
++                entry.hasOnlineList = entry.name == "Cloud"
++                return entry
++            }
++        }
++        #expect(list.entries.map(\.name) == ["d.txt"] && list.unread == 3)
++        #expect(throws: WerfError.self) { try FlatList(top, showsHidden: false, browse: browse([:])) }
++    }
++
++    @Test("US-63/AC5: hidden folders only when hidden files are shown")
++    func hidden() throws {
++        let read = browse(["Top": [".git/", ".env", "a"], "Top/.git": ["config"]])
++        #expect(try FlatList(top, showsHidden: false, browse: read).entries.map(\.name) == [".env", "a"])
++        #expect(try FlatList(top, showsHidden: true, browse: read).entries.map(\.name) == [".env", "a", "config"])
++    }
++
++    @Test("US-63/AC8: the list stops at its limit and says so")
++    func limit() throws {
++        let read = browse(["Top": ["a", "b", "C/"], "Top/C": ["c"]])
++        #expect(try FlatList(top, most: 3, showsHidden: false, browse: read).isCut == false)
++        let cut = try FlatList(top, most: 2, showsHidden: false, browse: read)
++        #expect(cut.isCut && cut.entries.map(\.name) == ["a", "b"])
++    }
++
++    @Test("A link is not followed, so a circle of folders ends")
++    func links() throws {
++        let list = try FlatList(top, showsHidden: false) { folder in
++            #expect(folder == top)
++            return [FolderEntry(name: "back", kind: .link)]
++        }
++        #expect(list.entries.map(\.name) == ["back"])
++    }
++}
++
++@Suite("Small comforts of the list")
++struct ListComfortTests {
++    private func item(_ name: String, kind: String = "", source: String? = nil) -> FolderEntry {
++        var entry = FolderEntry(name: name, kind: .file)
++        (entry.kindName, entry.source) = (kind, source)
++        return entry
++    }
++
++    @Test("US-65/AC1, AC2, AC3: a long name takes the room of others in order, and never more than there is")
++    func squeeze() {
++        func widths(_ lack: Double) -> [Column: Double] {
++            Column.squeezed([.kind: 110, .changed: 132, .size: 74], by: lack, order: [.tags, .kind, .changed]) { $0 == .kind ? 70 : 100 }
++        }
++        #expect(widths(-10) == [.kind: 110, .changed: 132, .size: 74])
++        #expect(widths(30) == [.kind: 80, .changed: 132, .size: 74])
++        #expect(widths(50) == [.kind: 70, .changed: 122, .size: 74])
++        #expect(widths(900) == [.kind: 70, .changed: 100, .size: 74])
++    }
++
++    @Test("US-66/AC1, AC2: the same kind, all folders as one, and two kinds when two are selected")
++    func sameKind() {
++        let rows = [item("a", kind: "PDF"), item("b", kind: "PDF"), item("c", kind: "Text"), FolderEntry(name: "D", kind: .folder), FolderEntry(name: "E", kind: .folder)]
++        #expect(Listing.sameKind(rows, as: ["a"]) == ["a", "b"])
++        #expect(Listing.sameKind(rows, as: ["D"]) == ["D", "E"])
++        #expect(Listing.sameKind(rows, as: ["a", "c"]) == ["a", "b", "c"] && Listing.sameKind(rows, as: []).isEmpty)
++    }
++
++    @Test(
++        "US-67/AC1, AC2: one word for where a file came from",
++        arguments: [
++            (["https://cdn.store.net/x.pdf", "https://www.Amazon.com/orders"], "amazon.com"), (["https://example.org/a.zip"], "example.org"),
++            (["https://example.org/a.zip", ""], "example.org"), (["Ada <ada@example.org>", "Hello", "message://x"], "ada@example.org"),
++            (["file:///etc/passwd"], nil), (["nonsense"], nil), ([], nil),
++        ] as [([String], String?)])
++    func site(_ noted: [String], _ expected: String?) { #expect(DownloadSite.name(noted) == expected) }
++
++    @Test("US-67/AC3, AC4: the filter finds the site, and the groups go by it")
++    func sources() {
++        let items = [item("Invoice 1.pdf", source: "amazon.com"), item("Invoice 2.pdf", source: "bol.com"), item("amazon notes.txt")]
++        func names(_ text: String) -> [String] { Listing.filtered(items, text: text, showsHidden: false).map(\.name) }
++        #expect(names("invoice amazon") == ["Invoice 1.pdf"])
++        #expect(names("amazon") == ["Invoice 1.pdf", "amazon notes.txt"] && names("invoice") == ["Invoice 1.pdf", "Invoice 2.pdf"])
++        #expect(names("invoice ebay").isEmpty)
++        let groups = Groups.make(items, by: .source, order: SortOrder(), now: now, Texts([:])).groups
++        #expect(groups.map(\.rows.count) == [1, 1, 1] && groups.prefix(2).map(\.title) == ["amazon.com", "bol.com"])
++    }
++}
+diff --git a/Tests/app/flat.py b/Tests/app/flat.py
+new file mode 100644
+index 0000000..2d60332
+--- /dev/null
++++ b/Tests/app/flat.py
+@@ -0,0 +1,168 @@
++"""US-63 to US-67: one list of all subfolders, the pane that follows, and the small comforts of a list."""
++import plistlib, subprocess, time
++from werf import TEXTS, Werf, equal, until
++
++P = {"P/a.txt": "one", "P/Sub/a.txt": "two", "P/Sub/Deep/c.txt": "three", "P/.hid/h.txt": "", "Q/q.txt": ""}
++
++
++def flat(w, folder="P", rows=3):
++    w.do(f'double "left:row:{folder}"')
++    until(lambda: w.pane("left")["folder"] == str(w.path(folder)), "another folder")
++    w.do("press menu:cmd.flatten")
++    until(lambda: w.pane("left")["rows"] == rows, "not the files of all folders")
++
++
++def note(path, *addresses, data=None):
++    """What macOS notes on a download."""
++    data = data or plistlib.dumps(list(addresses), fmt=plistlib.FMT_BINARY)
++    subprocess.run(["/usr/bin/xattr", "-wx", "com.apple.metadata:kMDItemWhereFroms", data.hex(), str(path)], check=True)
++
++
++def us63_on_and_off():
++    """AC1, AC3, AC4, AC5, AC9, AC10."""
++    with Werf(P) as w:
++        flat(w)
++        equal(sorted(set(w.rows())), ["a.txt", "c.txt"])
++        w.expect("flat.folder", "Sub")
++        w.expect("left:row:c.txt", "c.txt")
++        w.write("P/Sub/Deep/new.txt", "new")  # AC9
++        until(lambda: w.pane("left")["rows"] == 4, "the new file does not come")
++        w.key("shift+cmd+n")  # AC10
++        w.says("flat.noNew")
++        equal(sorted(i.name for i in w.path("P").iterdir()), [".hid", "Sub", "a.txt"])
++        w.do("press menu:cmd.flatten")  # AC3
++        until(lambda: w.rows() == ["Sub", "a.txt"], "not the folder itself")
++        w.missing("flat.folder", 0)
++        w.do("press menu:cmd.flatten")
++        until(lambda: w.pane("left")["rows"] == 4, "not on again")
++        w.key("cmd+up")  # AC4
++        until(lambda: {"P", "Q"} <= set(w.rows()), "not the folder above")
++        w.do('double "left:row:P"')
++        until(lambda: w.rows() == ["Sub", "a.txt"], "P is still one list")
++
++
++def us63_right_file():
++    """AC2: of two files with one name only the selected one goes."""
++    with Werf(P) as w:
++        flat(w)
++        w.do('click "left:column:size"')
++        before = {name: w.path(name).exists() for name in ("P/a.txt", "P/Sub/a.txt")}
++        equal(before, {"P/a.txt": True, "P/Sub/a.txt": True})
++        w.do('click "left:row:a.txt"')
++        until(lambda: w.pane("left")["selected"] == ["a.txt"], "both are selected")
++        w.key("cmd+delete")
++        until(lambda: w.pane("left")["rows"] == 2, "nothing went")
++        equal(w.path("P/a.txt").exists() + w.path("P/Sub/a.txt").exists(), 1)
++
++
++def us63_left_out():
++    """AC6, AC7: a folder that cannot be read or is only online is left out, and nothing is downloaded."""
++    with Werf({**P, "Cloud/here.txt": "", "Cloud/Far/f.txt": ""}, start=False) as w:
++        w.facts = {"unreadable": [str(w.path("P/Sub/Deep"))],
++                   "cloud": [{"name": "C", "folder": str(w.path("Cloud")), "onlineOnly": [{"path": str(w.path("Cloud/Far")), "bytes": 0}]}]}
++        w._facts()
++        w.start()
++        flat(w, rows=2)
++        w.says("flat.unread.one", folder="P")
++        w.key("cmd+up")
++        w.do('wait "left:row:Cloud"')
++        flat(w, "Cloud", rows=1)
++        w.says("flat.unread.one", folder="C")
++        time.sleep(0.5)
++        equal(w.seen("download"), [])
++
++
++def us63_limit():
++    """AC8: 20,000 files and a word about the rest."""
++    with Werf(start=False) as w:
++        for part in range(3):
++            place = w.path(f"Many/{part}")
++            place.mkdir(parents=True)
++            for n in range(7000):
++                (place / f"f{n:05}").touch()
++        w.start()
++        flat(w, "Many", rows=20_000)
++        # The number is written as this Mac does it.
++        until(lambda: any(words.startswith("Many has more than fits in one list.") for name, words in w.ids("").items() if name.startswith(("message", "notice:"))), "nothing about the rest")
++
++
++def us64_follows():
++    """AC1, AC2, AC3, AC5, AC6."""
++    files = {"P/A/a.txt": "", "P/B/b.txt": "", "P/f.txt": "", "Q/q.txt": ""}
++    with Werf(files) as w:
++        right = lambda: w.pane("right").get("folder")
++        shows = lambda name: until(lambda: right() == str(w.path(name)), f"not {name} at the right")
++        w.do('double "left:row:P"', "wait left:row:f.txt")
++        own = right()
++        w.do("press menu:cmd.paneFollows", 'click "left:row:A"')
++        shows("P/A")
++        equal(w.pane("left")["active"], True)
++        w.do('click "left:row:f.txt"', "sleep 0.5")
++        shows("P/A")
++        w.do('click "left:row:B"')
++        shows("P/B")
++        w.do('click "right:row:b.txt"')
++        w.key("cmd+[")
++        until(lambda: right() == own, "Back goes elsewhere")
++        time.sleep(0.5)
++        equal(right(), own)  # AC5: it stays there
++        w.do('click "left:row:A"')
++        shows("P/A")
++        w.do("press menu:cmd.secondPane", "press menu:cmd.secondPane")  # AC6
++        until(lambda: w.pane("right").get("shown"), "no second pane")
++        stays = right()
++        w.do('click "left:row:B"', "sleep 0.6")
++        equal(right(), stays)
++
++
++def us64_walk_and_ask():
++    """AC4, AC7."""
++    with Werf({**{f"P/{n}/x{n}.txt": "" for n in range(6)}, "Documents/d.txt": ""}, {"asks": True}) as w:
++        until(lambda: w.pane("right")["shown"], "no second pane")
++        own = w.pane("right")["folder"]
++        w.do("press menu:cmd.paneFollows", 'click "left:row:Documents"', "sleep 0.6")
++        equal(w.pane("right")["folder"], own)
++        w.do("press menu:cmd.paneFollows", 'double "left:row:P"', 'click "left:row:0"', "press menu:cmd.paneFollows", "sleep 0.5")
++        before = len(w.seen("time", what="folderShown"))
++        w.key("down", "down", "down", "down", "down")
++        until(lambda: w.pane("right")["folder"] == str(w.path("P/5")), "not the last folder")
++        assert len(w.seen("time", what="folderShown")) - before < 5, "every folder was opened"
++
++
++def us66_same_kind():
++    with Werf({"a.pdf": "", "b.pdf": "", "c.pdf": "", ".d.pdf": "", "x.txt": "", "y.txt": "", "z.csv": ""}) as w:
++        w.expect("menu:cmd.selectSame", "(grey)")
++        w.select("a.pdf")
++        w.do("press menu:cmd.selectSame")  # AC1, AC3
++        until(lambda: sorted(w.pane("left")["selected"]) == ["a.pdf", "b.pdf", "c.pdf"], "not the PDF files")
++        w.select("a.pdf", "x.txt")
++        w.do("press menu:cmd.selectSame")  # AC2
++        until(lambda: sorted(w.pane("left")["selected"]) == ["a.pdf", "b.pdf", "c.pdf", "x.txt", "y.txt"], "not both kinds")
++
++
++def us67_came_from():
++    with Werf(start=False) as w:
++        for name in ("invoice 1.pdf", "invoice 2.pdf", "mail.pdf", "broken.pdf", "own.pdf", "far.pdf"):
++            w.write(f"G/{name}")
++        note(w.path("G/invoice 1.pdf"), "https://cdn.example.net/1", "https://www.harbour.example/orders")
++        note(w.path("G/invoice 2.pdf"), "https://tide.example/2")
++        note(w.path("G/mail.pdf"), "Ada <ada@example.org>", "Tides", "message:1")
++        note(w.path("G/far.pdf"), "https://tide.example/3")
++        note(w.path("G/broken.pdf"), data=b"no list")
++        w.facts = {"cloud": [{"name": "C", "folder": str(w.path("G")), "onlineOnly": [{"path": str(w.path("G/far.pdf")), "bytes": 3000}]}]}
++        w._facts()
++        w.start()
++        w.do('double "left:row:G"', 'wait "left:row:own.pdf"')
++        equal(w.pane("left")["rows"], 6)  # AC6
++        assert "source" not in w.pane("left")["columns"], "on at the start"
++        w.do('menu "left:column:name"', "press col.source")
++        w.do("press menu:cmd.secondPane")
++        until(lambda: "source" in w.pane("left")["columns"], "no column")
++        w.do("click left:arrange", "press arrange.source")  # AC4
++        until(lambda: w.pane("left")["group"] == "source", "not arranged")
++        groups = [(g["title"], sorted(g["names"])) for g in w.pane("left")["groups"]]
++        equal(groups, [("ada@example.org", ["mail.pdf"]), ("harbour.example", ["invoice 1.pdf"]),
++                       ("tide.example", ["far.pdf", "invoice 2.pdf"]), (TEXTS["group.noSource"], ["broken.pdf", "own.pdf"])])
++        equal(w.seen("download"), [])  # AC5
++        w.do('type "invoice harbour"')  # AC3
++        until(lambda: w.rows() == ["invoice 1.pdf"], "not the one invoice")
+diff --git a/Tests/app/measure.py b/Tests/app/measure.py
+index 3e0ae40..473a275 100644
+--- a/Tests/app/measure.py
++++ b/Tests/app/measure.py
+@@ -101,6 +101,42 @@ def switching():
+         line("Another view of 10,000 items (US-29/AC17)", times(w, "viewShown", lambda n: w.key(["cmd+1", "cmd+3", "cmd+2"][n % 3])), 500)
+ 
+ 
++def noted():
++    """US-67: a folder in which every file has the note of a download, and US-63: the list of all subfolders."""
++    import plistlib
++    with Werf(start=False) as w:
++        many(w, "D", 10_000)
++        data = plistlib.dumps(["https://cdn.example.net/file", "https://www.example.org/page"], fmt=plistlib.FMT_BINARY).hex()
++        files = [str(file) for file in w.path("D").iterdir()]
++        for start in range(0, len(files), 1000):
++            subprocess.run(["/usr/bin/xattr", "-wx", "com.apple.metadata:kMDItemWhereFroms", data, *files[start:start + 1000]], check=True)
++        for part in range(200):
++            place = w.path(f"F/{part:03}")
++            place.mkdir(parents=True)
++            for n in range(100):
++                (place / f"f{n:03}.txt").touch()
++        w.start()
++        found = []
++        for n in range(RUNS):
++            w.do('click "places:1"', 'wait "left:row:D"')
++            time.sleep(0.1)
++            before = len(w.seen("time", what="folderShown"))
++            w.do('double "left:row:D"')
++            until(lambda: len(w.seen("time", what="folderShown")) > before, "not shown")
++            found.append(w.seen("time", what="folderShown")[-1]["ms"])
++        line("Open a folder of 10,000 downloads", found, 1000)
++        w.do('click "places:1"', 'wait "left:row:F"', 'double "left:row:F"', 'wait "left:row:000"')
++        found = []
++        for n in range(10):
++            start = time.time()
++            w.do("press menu:cmd.flatten")
++            until(lambda: w.pane("left")["rows"] == 20_000, "not all files", 20)
++            found.append((time.time() - start) * 1000)
++            w.do("press menu:cmd.flatten")
++            until(lambda: w.pane("left")["rows"] == 200, "not the folder", 20)
++        line("20,000 files of 200 folders in one list, with the time of the test itself", found, 3000)
++
++
+ def grouping():
+     with Werf(start=False) as w:
+         many(w, "P", 20_000)
+@@ -295,7 +331,7 @@ def plugged():
+         line("A call of an action, the first with the start of its process", found, 1000)
+ 
+ 
+-TESTS = [previews, arrow, switching, grouping, scrolling, looking, folders, starting, idle, comparing, zipped, changing, quiet, plugged]
++TESTS = [previews, arrow, switching, noted, grouping, scrolling, looking, folders, starting, idle, comparing, zipped, changing, quiet, plugged]
+ if __name__ == "__main__":
+     wanted = sys.argv[1:]
+     for test in TESTS:
+diff --git a/Tests/app/run.py b/Tests/app/run.py
+index ac84140..ec75290 100644
+--- a/Tests/app/run.py
++++ b/Tests/app/run.py
+@@ -5,8 +5,8 @@ that nobody uses, they do not wait until nobody has touched it. WERF_PART=2/4 ru
+ so that parts can run on the stage next to each other."""
+ import os, pathlib, subprocess, sys, time, traceback
+ sys.path.insert(0, str(pathlib.Path(__file__).parent))
+-import boat, browse, bundled, changes, compare, first, lenses, lower, plugins, preview, rest, scenarios, sessions, third, views, work, zips
+-MODULES = [scenarios, first, browse, work, rest, lower, third, boat, sessions, changes, preview, views, compare, zips, lenses, plugins, bundled]
++import boat, browse, bundled, changes, compare, first, flat, lenses, lower, plugins, preview, rest, scenarios, sessions, third, views, work, zips
++MODULES = [scenarios, first, browse, work, rest, flat, lower, third, boat, sessions, changes, preview, views, compare, zips, lenses, plugins, bundled]
+ from werf import Failed, IS_STAGE
+ 
+ 

@@ -21,7 +21,7 @@ struct BrowsingTests {
             switch column {
             case .name: ["a.txt", "c.txt"]
             case .size, .changed, .added, .created: ["c.txt", "a.txt"]
-            case .kind, .tags, .git, .plugin: nil
+            case .kind, .tags, .git, .source, .plugin: nil
             }
         if let expected { #expect(Array(names.suffix(2)) == (ascending ? expected : expected.reversed())) }
     }
@@ -606,5 +606,53 @@ struct FlatListTests {
             return [FolderEntry(name: "back", kind: .link)]
         }
         #expect(list.entries.map(\.name) == ["back"])
+    }
+}
+
+@Suite("Small comforts of the list")
+struct ListComfortTests {
+    private func item(_ name: String, kind: String = "", source: String? = nil) -> FolderEntry {
+        var entry = FolderEntry(name: name, kind: .file)
+        (entry.kindName, entry.source) = (kind, source)
+        return entry
+    }
+
+    @Test("US-65/AC1, AC2, AC3: a long name takes the room of others in order, and never more than there is")
+    func squeeze() {
+        func widths(_ lack: Double) -> [Column: Double] {
+            Column.squeezed([.kind: 110, .changed: 132, .size: 74], by: lack, order: [.tags, .kind, .changed]) { $0 == .kind ? 70 : 100 }
+        }
+        #expect(widths(-10) == [.kind: 110, .changed: 132, .size: 74])
+        #expect(widths(30) == [.kind: 80, .changed: 132, .size: 74])
+        #expect(widths(50) == [.kind: 70, .changed: 122, .size: 74])
+        #expect(widths(900) == [.kind: 70, .changed: 100, .size: 74])
+    }
+
+    @Test("US-66/AC1, AC2: the same kind, all folders as one, and two kinds when two are selected")
+    func sameKind() {
+        let rows = [item("a", kind: "PDF"), item("b", kind: "PDF"), item("c", kind: "Text"), FolderEntry(name: "D", kind: .folder), FolderEntry(name: "E", kind: .folder)]
+        #expect(Listing.sameKind(rows, as: ["a"]) == ["a", "b"])
+        #expect(Listing.sameKind(rows, as: ["D"]) == ["D", "E"])
+        #expect(Listing.sameKind(rows, as: ["a", "c"]) == ["a", "b", "c"] && Listing.sameKind(rows, as: []).isEmpty)
+    }
+
+    @Test(
+        "US-67/AC1, AC2: one word for where a file came from",
+        arguments: [
+            (["https://cdn.store.net/x.pdf", "https://www.Amazon.com/orders"], "amazon.com"), (["https://example.org/a.zip"], "example.org"),
+            (["https://example.org/a.zip", ""], "example.org"), (["Ada <ada@example.org>", "Hello", "message://x"], "ada@example.org"),
+            (["file:///etc/passwd"], nil), (["nonsense"], nil), ([], nil),
+        ] as [([String], String?)])
+    func site(_ noted: [String], _ expected: String?) { #expect(DownloadSite.name(noted) == expected) }
+
+    @Test("US-67/AC3, AC4: the filter finds the site, and the groups go by it")
+    func sources() {
+        let items = [item("Invoice 1.pdf", source: "amazon.com"), item("Invoice 2.pdf", source: "bol.com"), item("amazon notes.txt")]
+        func names(_ text: String) -> [String] { Listing.filtered(items, text: text, showsHidden: false).map(\.name) }
+        #expect(names("invoice amazon") == ["Invoice 1.pdf"])
+        #expect(names("amazon") == ["Invoice 1.pdf", "amazon notes.txt"] && names("invoice") == ["Invoice 1.pdf", "Invoice 2.pdf"])
+        #expect(names("invoice ebay").isEmpty)
+        let groups = Groups.make(items, by: .source, order: SortOrder(), now: now, Texts([:])).groups
+        #expect(groups.map(\.rows.count) == [1, 1, 1] && groups.prefix(2).map(\.title) == ["amazon.com", "bol.com"])
     }
 }

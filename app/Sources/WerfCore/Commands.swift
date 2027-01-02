@@ -85,7 +85,7 @@ public enum Command: String, CaseIterable, Sendable {
     case addPlace, addFavorite, share, putOnBoat, openIn
     case trash, deleteNow, emptyTrash, eject, closeTab, closeWindow
     // Edit
-    case undo, cut, copy, paste, copyPath, selectAll, oneBar, findInFiles
+    case undo, cut, copy, paste, copyPath, selectAll, selectSame, oneBar, findInFiles
     // View
     case hiddenFiles, folderSizes, columns, sortBy, reverseSort, flatten
     case sidebar, sections, placesRow, secondPane, paneFollows, equalPanes, widerPane, narrowerPane, queue
@@ -143,7 +143,7 @@ public enum Command: String, CaseIterable, Sendable {
     public var scope: Scope {
         switch self {
         case .switchPane, .copyAcross, .copyAcross2, .moveAcross, .moveAcross2, .open, .openWith, .openNewTab,
-            .openOtherPane, .rename, .quickLook, .selectAll, .copy, .cut, .paste, .copyPath, .duplicate, .trash,
+            .openOtherPane, .rename, .quickLook, .selectAll, .selectSame, .copy, .cut, .paste, .copyPath, .duplicate, .trash,
             .deleteNow, .newFolder, .newTextFile, .newMarkdownFile, .addFavorite, .addPlace, .up, .share, .showInFinder,
             .putOnBoat, .getInfo, .viewIcons, .viewList, .viewColumns, .arrangeBy, .keepOffline, .stopKeeping, .removeDownload,
             .tags, .zip, .unzip:

@@ -92,6 +92,8 @@ final class PaneView: NSView, NSDraggingSource {
         chip.isHidden = tab.filter.isEmpty
         clearChip.isHidden = tab.filter.isEmpty
         updateHeaders(tab)
+        // The titles go along when a longer name comes.
+        _ = tab.widestName
         needsLayout = true
         needsDisplay = true
     }
@@ -238,7 +240,7 @@ final class PaneView: NSView, NSDraggingSource {
         y += line
         // Only a list has columns with a title.
         let hasHeaders = pane.tab.view == .list
-        let line2 = PaneColumns(app.shownColumns(pane.tab), width: bounds.width)
+        let line2 = PaneColumns(app.shownColumns(pane.tab), width: bounds.width, name: pane.tab.widestName)
         let frames = hasHeaders ? line2.frames(in: NSRect(x: 0, y: y, width: bounds.width, height: Theme.Size.headerLine)) : [:]
         for (column, header) in headers {
             header.isHidden = frames[column] == nil

@@ -954,6 +954,11 @@ In D12 and D13 Enter saves and Esc cancels. In D14 and D15 Enter presses Cancel 
 | US-33 | all of them; no screen of its own |
 | US-34 | 8.5 workspaces, D12 to D14, SC4 |
 | US-62 | 8.5 workspaces, SC11 |
+| US-63 | SC2: the folder stands dim behind the name, `status.flat` or `status.flatCut` at the bottom, and a notice for what is left out. VoiceOver reads the folder too |
+| US-64 | SC2, the other pane |
+| US-65 | SC2, the widths of the columns |
+| US-66 | SC2, menu Edit, SC4 |
+| US-67 | SC2: the column `col.source`, off at the start; `arrange.source`; the filter of SC4 |
 
 ## 9. Build phase 4: compare, zip, git, lenses, marks and the duck
 

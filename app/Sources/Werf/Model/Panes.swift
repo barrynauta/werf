@@ -32,6 +32,8 @@ final class TabModel: Identifiable {
     /// The items in order, without those that a filter or the setting hides. An item with two tags
     /// stands twice in it when the items are arranged by tag.
     var rows: [FolderEntry] = []
+    /// The width that the longest name of the rows needs in a list (US-65).
+    var widestName: CGFloat = 0
     var view = PaneViewKind.list
     var group = Grouping.none
     /// The titles between the rows, when the items are arranged (US-30).
@@ -161,6 +163,22 @@ final class TabModel: Identifiable {
         return cells.compactMapValues { if case .value(let value) = $0 { value } else { nil } }
     }
 
+    /// Only the names with the most letters are measured, for a folder can have 20,000. In the list of all
+    /// subfolders the folder behind the name counts too.
+    private static func widest(_ rows: [FolderEntry], in folder: ItemPath?) -> CGFloat {
+        func words(_ entry: FolderEntry) -> String? { folder.flatMap { folder in entry.place.flatMap { FlatList.words($0, in: folder) } } }
+        let letters = rows.map { $0.name.utf16.count + (words($0)?.utf16.count ?? 0) }
+        guard let most = letters.max() else { return 0 }
+        let (name, small) = (Ink(font: Theme.body, color: Theme.text), Ink(font: Theme.small, color: Theme.textDim))
+        let long = rows.indices.lazy.filter { letters[$0] * 5 >= most * 4 }.prefix(24)
+        let width = long.map { index in
+            let dots = TagDots.width(min(rows[index].tags.count, 3))
+            return name.width(ItemName.visible(rows[index].name)) + (words(rows[index]).map { small.width($0) + Theme.Space.normal } ?? 0) + dots
+        }.max() ?? 0
+        // The icon stands before the name.
+        return width + 20 + 2 * Theme.Space.normal
+    }
+
     /// Shows the items that are sorted already. What is not shown leaves the selection (WRF-R34).
     func use(_ sorted: [FolderEntry], _ rules: Rules) {
         entries = sorted
@@ -169,6 +187,8 @@ final class TabModel: Identifiable {
         let arranged = Groups.make(visible, by: view == .columns ? .none : group, order: order, sizes: sizes, values: values(group.part), now: rules.now, rules.texts)
         rows = arranged.rows
         if groups != arranged.groups { groups = arranged.groups }
+        let widest = view == .list ? Self.widest(rows, in: showsFlat ? folder : nil) : 0
+        if widestName != widest { widestName = widest }
         let showsHidden = rules.showsHidden
         folders = Set(sorted.lazy.filter { $0.kind == .folder && (showsHidden || !$0.isHidden) }.map(\.id))
         if selection.isEmpty, hand == nil { return }
@@ -653,6 +673,9 @@ extension AppModel {
         tab.selection = Set(tab.rows.map(\.id))
         tab.hand = tab.hand ?? tab.rows.first?.id
     }
+
+    /// Everything in view of the same kind as what is selected (US-66).
+    func selectSame() { tab.selection = Listing.sameKind(tab.rows, as: tab.selection) }
 
     /// Up and Down: `extends` selects more, `onlyHand` moves the outline alone.
     func moveHand(_ distance: Int, extends: Bool = false, onlyHand: Bool = false) {

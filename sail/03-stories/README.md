@@ -409,6 +409,27 @@ Asked for by Barry (product owner), 1 Jan 2027 (D52). Drafts: they wait for his 
 | WRF-R126 | US-63 (AC1, AC2, AC3, AC4, AC5, AC6, AC7, AC8, AC9, AC10) |
 | WRF-R127 | US-64 (AC1, AC2, AC3, AC4, AC5, AC6, AC7) |
 
+## Three small comforts
+
+Asked for by Barry (product owner), 1 Jan 2027 (D53). Drafts: they wait for his approval.
+
+| Story | Group | Title | Priority | Main | Corner |
+|---|---|---|---|---|---|
+| [US-65](US-65.md) | Browsing and the window | Long names get the room they need | P2 | 2 | 2 |
+| [US-66](US-66.md) | Working fast | Select everything of the same kind | P2 | 2 | 1 |
+| [US-67](US-67.md) | See more in the list | See where a download came from | P2 | 4 | 2 |
+| 3 stories | | | | 8 | 5 |
+
+| Requirement | Criteria |
+|---|---|
+| WRF-R19 | US-67 (AC5) |
+| WRF-R34 | US-67 (AC3) |
+| WRF-R60 | US-67 (AC1) |
+| WRF-R68 | US-67 (AC4) |
+| WRF-R128 | US-65 (AC1, AC2, AC3, AC4) |
+| WRF-R129 | US-66 (AC1, AC2, AC3) |
+| WRF-R130 | US-67 (AC1, AC2, AC3, AC4, AC5, AC6) |
+
 ## Build phase 6
 
 Approved by Barry (product owner), 29 Dec 2026, with D33: plugins (ARCHITECTURE.md 8.1, 5.10 and 6.14), from [docs/proposal-plugins.md](../docs/proposal-plugins.md) and step 1, section 9 (WRF-R100 to WRF-R117, FLOW.20). The rules for main and corner criteria are those of phase 1. D4 is lifted for this phase, and S26 to S35 are accepted (D33, 29 Dec 2026). The findings of the second reader are worked in ([validation/06-r1](../validation/06-r1/worked-in.md)).
