@@ -10,7 +10,7 @@ A copy of run 6l with macOS 26 (D52, D53, US-63 to US-67). Written away from the
 - The longest name in view makes the other columns narrower; "Select Same Kind"; the column, group and filter Came From.
 - The test build can say that a folder is only online.
 
-504 unit tests, 123 system tests, 267 app scenarios on the stage and 454 command line scenarios passed (the 3 known faults of the suite remain). In clean virtual Macs all 30 screen scenarios of US-63 to US-67 passed, and 93 of US-3, US-12, US-13, US-29, US-30 and US-31; nine are left out by their own tags. Of the 85 reference pictures only the settings of the lists changed, by the new checkbox Came From.
+504 unit tests, 123 system tests, 267 app scenarios on the stage and 454 command line scenarios passed (the 3 known faults of the suite remain). In clean virtual Macs all 30 screen scenarios of US-63 to US-67 passed, and 93 of US-3, US-12, US-13, US-29, US-30 and US-31; nine are left out by their own tags. Of the 85 reference pictures only the settings of the lists changed, by the new checkbox Came From. In a virtual Mac 17 others differ from the kept ones, and in the same way on main.
 
 The stage needs a screen, and the owner's Mac was closed, so its scenarios, the times and the pictures ran in virtual Macs. There, with main beside it: a folder of 10,000 items opens in 134 ms (main 96 ms), one of 20,000 in 261 ms (main 154 ms), 10,000 downloads in 196 ms, and 20,000 files of 200 folders stand in one list in 0.6 seconds. The limits are 1 and 3 seconds.
 
