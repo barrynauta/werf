@@ -5,7 +5,7 @@ Feature: US-63 [macOS] All files of the subfolders in one list
   I want to see the files of a folder and of all its subfolders as one list,
   so that I find what is large, old or new without opening every folder.
 
-  # no steps yet: the code was not built when this was written
+  # no steps yet: see the unit tests
   @wip @ui
   @AC_US-63_AC1 @main @WRF-R126
   Scenario: US-63 AC1 (main)
@@ -13,7 +13,7 @@ Feature: US-63 [macOS] All files of the subfolders in one list
     When the user picks "Show All Files in Subfolders"
     Then the three files stand in one list, and behind the name of each file in a subfolder stands that folder
 
-  # no steps yet: the code was not built when this was written
+  # no steps yet: see the unit tests
   @wip @ui
   @AC_US-63_AC2 @main @WRF-R126
   Scenario: US-63 AC2 (main)
@@ -21,7 +21,7 @@ Feature: US-63 [macOS] All files of the subfolders in one list
     When the user moves it to the Trash
     Then only the selected file is in the Trash
 
-  # no steps yet: the code was not built when this was written
+  # no steps yet: see the unit tests
   @wip @ui
   @AC_US-63_AC3 @main @WRF-R126
   Scenario: US-63 AC3 (main)
@@ -29,7 +29,7 @@ Feature: US-63 [macOS] All files of the subfolders in one list
     When the user picks the command again
     Then the folder shows its own items as before
 
-  # no steps yet: the code was not built when this was written
+  # no steps yet: see the unit tests
   @wip @ui
   @AC_US-63_AC4 @main @WRF-R126
   Scenario: US-63 AC4 (main)
@@ -37,7 +37,7 @@ Feature: US-63 [macOS] All files of the subfolders in one list
     When the user opens another folder
     Then that folder shows its own items
 
-  # no steps yet: the code was not built when this was written
+  # no steps yet: see the unit tests
   @wip @ui
   @AC_US-63_AC5 @main @WRF-R126
   Scenario: US-63 AC5 (main)
@@ -45,7 +45,7 @@ Feature: US-63 [macOS] All files of the subfolders in one list
     When the user picks "Show All Files in Subfolders"
     Then the files of the hidden folder are not in the list
 
-  # no steps yet: the code was not built when this was written
+  # no steps yet: see the unit tests
   @wip @ui
   @AC_US-63_AC6 @corner @WRF-R126
   Scenario: US-63 AC6 (corner)
@@ -53,7 +53,7 @@ Feature: US-63 [macOS] All files of the subfolders in one list
     When the user picks "Show All Files in Subfolders"
     Then the other files are shown, and Werf says that one folder is left out
 
-  # no steps yet: the code was not built when this was written
+  # no steps yet: see the unit tests
   @wip @ui
   @AC_US-63_AC7 @corner @WRF-R126 @WRF-R19
   Scenario: US-63 AC7 (corner)
@@ -61,7 +61,7 @@ Feature: US-63 [macOS] All files of the subfolders in one list
     When the user picks "Show All Files in Subfolders"
     Then nothing is downloaded, and Werf says that one folder is left out
 
-  # no steps yet: the code was not built when this was written
+  # no steps yet: see the unit tests
   @wip @ui
   @AC_US-63_AC8 @corner @WRF-R126 @WRF-R46
   Scenario: US-63 AC8 (corner)
@@ -69,7 +69,7 @@ Feature: US-63 [macOS] All files of the subfolders in one list
     When the user picks "Show All Files in Subfolders"
     Then the first 20,000 are shown, and Werf says that it is not everything
 
-  # no steps yet: the code was not built when this was written
+  # no steps yet: see the unit tests
   @wip @ui
   @AC_US-63_AC9 @corner @WRF-R126
   Scenario: US-63 AC9 (corner)
@@ -77,7 +77,7 @@ Feature: US-63 [macOS] All files of the subfolders in one list
     When another program makes a file deep in the folder
     Then the file comes in the list within 5 seconds
 
-  # no steps yet: the code was not built when this was written
+  # no steps yet: see the unit tests
   @wip @ui
   @AC_US-63_AC10 @corner @WRF-R126
   Scenario: US-63 AC10 (corner)
