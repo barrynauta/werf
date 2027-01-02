@@ -39,7 +39,7 @@ The files in these pictures are made up.
 
 <img src="docs/workspaces.png" alt="Workspaces icon: a wooden desk with a lamp, a plant, a desk pad and a letter tray, on a sandy base" width="110" align="right">
 
-- **Two panes** with tabs, a sidebar, folder sizes, and a view as icons, list or columns. One bar filters, goes to a folder or runs a command.
+- **Two panes** with tabs, a sidebar, folder sizes, and a view as icons, list or columns. A folder can show the files of all its subfolders in one list, and the second pane can follow your selection. One bar filters, goes to a folder or runs a command.
 - **The boat**: collect files from several folders on it, then move or copy them together.
 - **Safe changes**: copying, moving, renaming and the Trash can be undone, and Werf picks up unfinished work after a crash.
 - **Previews** of pictures, PDF, Markdown, code, web pages and mail. A preview never loads anything from the internet.

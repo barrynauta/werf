@@ -749,7 +749,7 @@ The suite drives a second app, `WerfTest.app`, made from the same source with th
 | `timeZone` | such as `Europe/Brussels` | the zone of the Mac |
 | `network` | `online` or `offline`; `offline` makes every download fail at once | `online` |
 | `finder` | `{"readable": true, "favorites": [paths], "recent": [paths]}`, in place of Finder's own lists | readable, both lists empty |
-| `cloud` | `[{"name", "folder", "available": true, "onlineOnly": [{"path", "bytes"}], "downloadSpeed": null}]`. A file in `onlineOnly` is reported as online only with that size, whatever is on disk. A copy to another disk and `dragOut` download it; `downloadSpeed` is in bytes per second, `0` holds it, `null` is at once. When it is done the file counts as on the Mac | none |
+| `cloud` | `[{"name", "folder", "available": true, "onlineOnly": [{"path", "bytes"}], "downloadSpeed": null}]`. A file in `onlineOnly` is reported as online only with that size, whatever is on disk. A folder in it has no list on this Mac, so the list of all subfolders leaves it out (US-63). A copy to another disk and `dragOut` download it; `downloadSpeed` is in bytes per second, `0` holds it, `null` is at once. When it is done the file counts as on the Mac | none |
 | `disks` | `[{"name", "path", "kind", "indexed": true, "trash": true, "safeRename": true, "cannotKeep": [], "usedBy": null}]`. `path` is the mount point of a disk image that is really mounted, and macOS says which disk an item is on; the other fields go before what macOS reports. `kind` is `external` (section Devices), `shared` or `network` (both in section Shared; `network` gives no file events). `usedBy` names a program that keeps the disk from ejecting. Taking a disk out of the list is the same as ejecting it from outside. A disk that is not in the list is not shown | the start disk only |
 | `search` | `{"mode": "fixed", "files": [{"path", "text"}]}`, `{"mode": "silent"}` (no answer) or `{"mode": "real"}` (Spotlight). `fixed` looks for the typed words in the text and the name of these files; name, kind and date come from the disk, and "the whole Mac" is all of these files. A search for a tag gives those of `files` that have the tag on disk; `words` is then the name of the tag | `fixed`, no files |
 | `protected` | folders that answer as macOS does without Full Disk Access | none |
@@ -890,7 +890,8 @@ The object `preview` is about the area on the right; while it is hidden or not d
 | `places`, `places:<n>` | the row, and its buttons from 1 |
 | `sidebar`, `sidebar:<section>`, `sidebar:<section>:<n>`, `sidebar:<section>:<n>:eject` | sections are `favorites`, `cloud`, `devices`, `shared`, `sessions`, `recent`, `trash` |
 | `left:list`, `left:row:<name>`, `left:tab:<n>`, `left:path:<n>`, `left:back`, `left:forward`, `left:column:<name>` | a pane and its parts, also with `right`. `path:<n>` counts all parts of the path, also those behind "more", which are then not there |
-| `size`, `changed`, `created`, `added`, `kind`, `onlineOnly` | the parts inside a row |
+| `size`, `changed`, `created`, `added`, `kind`, `source`, `onlineOnly` | the parts inside a row |
+| `flat.folder` | the folder of a file, in a row of the list of all subfolders (US-63) |
 | `left:ghost:<name>` | a ghost file |
 | `divider`, `sidebar.edge` | the parts that are dragged |
 | `bar.field`, `bar.line:<n>`, `bar.scope`, `bar.kind`, `bar.date`, `bar.result:<n>` | the one bar: its field, its lines, the switch, the two menus, the results |

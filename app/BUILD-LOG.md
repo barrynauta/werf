@@ -1,5 +1,19 @@
 # Build log
 
+## Run 6m, one list of all subfolders, a pane that follows, and small comforts, by hand (1 and 2 January 2027)
+
+A copy of run 6l with macOS 26 (D52, D53, US-63 to US-67). Written away from the owner's Mac on 1 January, finished there on 2 January.
+
+- "Show All Files in Subfolders" gives every row the place of its own file, as in the Trash. It stops at 20,000 files.
+- The pane that follows waits 0.15 seconds. At first that wait started only once, so a longer walk with the arrow keys opened folders on the way. Now each step starts it again. `longWalk` in FollowTests failed before.
+- VoiceOver did not say the folder of a file in that list, so two files with one name sounded the same. It does now (`flat.folder`).
+- The longest name in view makes the other columns narrower; "Select Same Kind"; the column, group and filter Came From.
+- The test build can say that a folder is only online.
+
+504 unit tests, 123 system tests, 267 app scenarios on the stage and 454 command line scenarios passed (the 3 known faults of the suite remain). In clean virtual Macs all 30 screen scenarios of US-63 to US-67 passed, and 93 of US-3, US-12, US-13, US-29, US-30 and US-31; nine are left out by their own tags. Of the 85 reference pictures only the settings of the lists changed, by the new checkbox Came From.
+
+The stage needs a screen, and the owner's Mac was closed, so its scenarios, the times and the pictures ran in virtual Macs. There, with main beside it: a folder of 10,000 items opens in 134 ms (main 96 ms), one of 20,000 in 261 ms (main 154 ms), 10,000 downloads in 196 ms, and 20,000 files of 200 folders stand in one list in 0.6 seconds. The limits are 1 and 3 seconds.
+
 ## Run 6l, an empty session really comes back, by hand (31 December 2026)
 
 A copy of run 6k, whose repair did not work with the real Claude Code (D50, US-57/AC6).

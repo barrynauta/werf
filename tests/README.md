@@ -2,6 +2,8 @@
 
 From this folder, after `./stack.sh up` in [app/](../app/docs/README.md): `APP_CLI=../app/build/werfcore-test APP_BUNDLE=../app/build/WerfTest.app ./run.sh api`. The `git` for the virtual Mac (`support/fixtures/git-bin/git`) is a copy from Xcode and is not in the repository.
 
+Run 6m adds US-63 to US-67; their screen steps are in `features/steps/zz_ui_z_run6m_lists.py`.
+
 Run 6 adds the plugin system: `features/specified/US-44` to `US-53`, `corner_run6.feature` (`steps/run6.py`,
 `lib/plugins.py`, the made-up plugin in `support/fixtures/`). Its core scenarios run in `api` and start real plugin
 processes under `sandbox-exec`, only inside their own test folder. `api` also needs `swiftc`. Optional variables:

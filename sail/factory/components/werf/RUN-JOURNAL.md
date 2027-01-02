@@ -454,4 +454,13 @@ Run 6k is not the build to use: see run 6l.
 
 **Open:** what run 6k left open.
 
-Run 6l is the build to use.
+Run 6l is the build to use, until the owner has tried run 6m.
+
+## 2 Jan 2027: run 6m, one list of all subfolders, a pane that follows, and small comforts
+
+- Built by hand (D52, D53, US-63 to US-67): written on 1 Jan away from the owner's Mac, finished on 2 Jan. `runs/run6m/run6m.patch` goes on run 6l with macOS 26 and has the build log; `runs/run6m/tests.patch` goes on its suite. `app/` and `tests/` hold run 6m.
+- 504 unit tests, 123 system tests, 267 app scenarios on the stage and 454 command line scenarios passed (the 3 known faults of the suite remain). In clean virtual Macs all 30 screen scenarios of US-63 to US-67 passed, and 93 of US-3, US-12, US-13, US-29, US-30 and US-31; nine are left out by their own tags. Of the 85 reference pictures only the settings of the lists changed, by the new checkbox Came From.
+- US-44/AC12, which fails on a Mac of GitHub, passes on the owner's Mac, on this branch and on main.
+- Two faults were found and repaired: a longer walk opened folders on the way (US-64/AC4), and VoiceOver did not say the folder of a file in the flat list (US-63/AC1).
+
+**Open:** the owner tries it on his own Mac, with real downloads and a real cloud folder; his word on the details of D52 and D53; and what run 6l left open.

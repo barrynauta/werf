@@ -855,7 +855,6 @@ extension AppModel {
     }
 }
 
-/// What a folder has in it: on the disk, in the Trash of all disks, or in a zip.
 /// How the files of all subfolders are read (US-63).
 nonisolated struct FlatRule: Sendable {
     var showsHidden: Bool
@@ -868,6 +867,7 @@ nonisolated struct FlatFacts: Equatable, Sendable {
     var unread: Int
 }
 
+/// What a folder has in it: on the disk, in the Trash of all disks, or in a zip.
 nonisolated struct FolderContents: Sendable {
     var entries: [FolderEntry]
     var real: ItemPath

@@ -101,6 +101,42 @@ def switching():
         line("Another view of 10,000 items (US-29/AC17)", times(w, "viewShown", lambda n: w.key(["cmd+1", "cmd+3", "cmd+2"][n % 3])), 500)
 
 
+def noted():
+    """US-67: a folder in which every file has the note of a download, and US-63: the list of all subfolders."""
+    import plistlib
+    with Werf(start=False) as w:
+        many(w, "D", 10_000)
+        data = plistlib.dumps(["https://cdn.example.net/file", "https://www.example.org/page"], fmt=plistlib.FMT_BINARY).hex()
+        files = [str(file) for file in w.path("D").iterdir()]
+        for start in range(0, len(files), 1000):
+            subprocess.run(["/usr/bin/xattr", "-wx", "com.apple.metadata:kMDItemWhereFroms", data, *files[start:start + 1000]], check=True)
+        for part in range(200):
+            place = w.path(f"F/{part:03}")
+            place.mkdir(parents=True)
+            for n in range(100):
+                (place / f"f{n:03}.txt").touch()
+        w.start()
+        found = []
+        for n in range(RUNS):
+            w.do('click "places:1"', 'wait "left:row:D"')
+            time.sleep(0.1)
+            before = len(w.seen("time", what="folderShown"))
+            w.do('double "left:row:D"')
+            until(lambda: len(w.seen("time", what="folderShown")) > before, "not shown")
+            found.append(w.seen("time", what="folderShown")[-1]["ms"])
+        line("Open a folder of 10,000 downloads", found, 1000)
+        w.do('click "places:1"', 'wait "left:row:F"', 'double "left:row:F"', 'wait "left:row:000"')
+        found = []
+        for n in range(10):
+            start = time.time()
+            w.do("press menu:cmd.flatten")
+            until(lambda: w.pane("left")["rows"] == 20_000, "not all files", 20)
+            found.append((time.time() - start) * 1000)
+            w.do("press menu:cmd.flatten")
+            until(lambda: w.pane("left")["rows"] == 200, "not the folder", 20)
+        line("20,000 files of 200 folders in one list, with the time of the test itself", found, 3000)
+
+
 def grouping():
     with Werf(start=False) as w:
         many(w, "P", 20_000)
@@ -295,7 +331,7 @@ def plugged():
         line("A call of an action, the first with the start of its process", found, 1000)
 
 
-TESTS = [previews, arrow, switching, grouping, scrolling, looking, folders, starting, idle, comparing, zipped, changing, quiet, plugged]
+TESTS = [previews, arrow, switching, noted, grouping, scrolling, looking, folders, starting, idle, comparing, zipped, changing, quiet, plugged]
 if __name__ == "__main__":
     wanted = sys.argv[1:]
     for test in TESTS:

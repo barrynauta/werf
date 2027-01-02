@@ -1,6 +1,6 @@
 # Traceability
 
-All 263 criteria of US-1 to US-14, all 153 of US-15 to US-22, all 155 of US-24 to US-34 all 161 of US-35 to US-43, all 24 of US-44 and US-45 and all 122 of US-46 to US-53. Code is in `Sources/`: a name without `.swift` is a file of the app (`Sources/Werf/Model` or `Sources/Werf/Views`).
+All 263 criteria of US-1 to US-14, all 153 of US-15 to US-22, all 155 of US-24 to US-34 all 161 of US-35 to US-43, all 24 of US-44 and US-45, all 122 of US-46 to US-53 and all 30 of US-63 to US-67. US-54 to US-62, built by hand in the runs 5d to 6l, are not in this file: their tests carry the number of the story. Code is in `Sources/`: a name without `.swift` is a file of the app (`Sources/Werf/Model` or `Sources/Werf/Views`).
 
 Tests of the core are in `Tests/WerfCoreTests` and `Tests/WerfSystemTests` (FileSystemContract, ToolTests, LinkTests, TerminalTests), and the model of the app in `Tests/WerfAppTests` (ChangeTests, WindowTests, SessionModelTests). Names with `us` are scenarios in `Tests/app`; they use the app as a person does. `docs/TESTING.md` says how to run them.
 
@@ -923,6 +923,41 @@ Run 5c left these out of this file.
 | US-45/AC8 | ItemPath.swift `visible` | SecurityRepairTests: an ordinary space is not |  |  |
 | US-45/AC9 | PreviewReader | SecurityRepairAppTests: a named pipe has no preview |  |  |
 | US-45/AC10 | FinderTags.swift | SecurityRepairSystemTests: a tag attribute larger than 64 kB is not read |  | The size limit is tested, not 1,000 such files. |
+
+## Criteria of run 6m, lists
+
+| Criterion | Code | Tests of the core | Tests of the app | Note |
+|---|---|---|---|---|
+| US-63/AC1 | FlatList in Browsing.swift, FlatAndFollow, ListView `folderWords` | ViewDataTests: every file once | us63_on_and_off; FlatTests: on, off |  |
+| US-63/AC2 | FlatAndFollow, Panes | ViewDataTests: files with one name stay two items | us63_right_file; FlatTests: rightFile |  |
+| US-63/AC3 | FlatAndFollow `setFlat` |  | us63_on_and_off; FlatTests: on, off |  |
+| US-63/AC4 | Panes |  | us63_on_and_off; FlatTests: on, off |  |
+| US-63/AC5 | FlatList | ViewDataTests: hidden folders | us63_on_and_off |  |
+| US-63/AC6 | FlatList, `tellFlat` | ViewDataTests: a folder that cannot be read | us63_left_out |  |
+| US-63/AC7 | FlatList, FolderReader.swift `hasOnlineList` | ViewDataTests: a folder that cannot be read | us63_left_out | The test build says which folder is only online. A real cloud drive is for a person. |
+| US-63/AC8 | FlatList `most` | ViewDataTests: the list stops at its limit | us63_limit |  |
+| US-63/AC9 | AppModel, `rereadFlat` |  | us63_on_and_off; FlatTests: changes |  |
+| US-63/AC10 | Actions |  | us63_on_and_off; FlatTests: refusals |  |
+| US-64/AC1 | FlatAndFollow `followSelection` |  | us64_follows; FollowTests: follows |  |
+| US-64/AC2 | FlatAndFollow |  | us64_follows; FollowTests: follows |  |
+| US-64/AC3 | FlatAndFollow `openFollowed` |  | us64_follows; FollowTests: follows |  |
+| US-64/AC4 | FlatAndFollow `following` |  | us64_walk_and_ask; FollowTests: walking, longWalk |  |
+| US-64/AC5 | FlatAndFollow |  | us64_follows; FollowTests: ownWay |  |
+| US-64/AC6 | Panes `toggleSecondPane` |  | us64_follows; FollowTests: ends |  |
+| US-64/AC7 | FlatAndFollow, AskedFolders.swift |  | us64_walk_and_ask |  |
+| US-65/AC1 | Browsing.swift `squeezed`, ListView `PaneColumns` | ViewDataTests: a long name takes the room of others | ListComfortAppTests: longNames | The scenarios are in the acceptance suite. |
+| US-65/AC2 | As above | ViewDataTests: a long name takes the room of others | ListComfortAppTests: longNames |  |
+| US-65/AC3 | As above | ViewDataTests: a long name takes the room of others |  | That the name is shortened in the middle is drawn: a person looks at it. |
+| US-65/AC4 | Panes `widestName` |  | ListComfortAppTests: longNames |  |
+| US-66/AC1 | Browsing.swift `sameKind`, Panes | ViewDataTests: the same kind | us66_same_kind; ListComfortAppTests: sameKind |  |
+| US-66/AC2 | As above | ViewDataTests: the same kind | us66_same_kind |  |
+| US-66/AC3 | As above |  | us66_same_kind; ListComfortAppTests: sameKind |  |
+| US-67/AC1 | DownloadSite.swift, DownloadNotes.swift, ListView | ViewDataTests: one word for where a file came from | us67_came_from; ListComfortAppTests: source |  |
+| US-67/AC2 | DownloadSite.swift | ViewDataTests: one word for where a file came from | us67_came_from |  |
+| US-67/AC3 | Browsing.swift `filtered` | ViewDataTests | us67_came_from |  |
+| US-67/AC4 | PaneViews.swift | ViewDataTests | us67_came_from |  |
+| US-67/AC5 | DownloadNotes.swift |  | us67_came_from | Only the note is read, never the file. A real cloud drive is for a person. |
+| US-67/AC6 | DownloadNotes.swift |  | us67_came_from; ListComfortAppTests: source |  |
 
 ## Safety rules of run 6
 

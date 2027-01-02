@@ -1,4 +1,4 @@
-# Generated from US-65.md. Do not edit: change the story and run gherkin.py again.
+# Generated from US-65.md by gherkin.py. Do not edit: change the story and run gherkin.py again.
 @US-65 @P2
 Feature: US-65 [macOS] Long names get the room they need
   As a user with long file names,

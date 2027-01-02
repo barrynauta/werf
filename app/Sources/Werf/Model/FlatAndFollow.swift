@@ -72,7 +72,12 @@ extension AppModel {
         toFollow = folder
         guard folder != nil else { return }
         // Who walks through a list with the arrow keys opens only the folder where the walk ends.
-        lanes["follow"].run { try? await Task.sleep(for: .milliseconds(150)) } then: { [weak self] _ in self?.openFollowed() }
+        // Every step starts the wait again; a lane would open a folder halfway a longer walk.
+        following?.cancel()
+        following = Task { [weak self] in
+            try? await Task.sleep(for: .milliseconds(150))
+            if !Task.isCancelled { self?.openFollowed() }
+        }
     }
 
     private func openFollowed() {

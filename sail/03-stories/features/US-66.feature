@@ -1,4 +1,4 @@
-# Generated from US-66.md. Do not edit: change the story and run gherkin.py again.
+# Generated from US-66.md by gherkin.py. Do not edit: change the story and run gherkin.py again.
 @US-66 @P2
 Feature: US-66 [macOS] Select everything of the same kind
   As a user who cleans up a mixed folder,

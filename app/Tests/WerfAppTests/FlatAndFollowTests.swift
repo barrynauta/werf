@@ -113,6 +113,21 @@ struct FollowTests {
         }
     }
 
+    @Test("US-64/AC4: also a walk that takes longer than the wait opens nothing on the way")
+    func longWalk() async throws {
+        let names = (0..<8).map { "F\($0)" }
+        try await withRig(names.map { "P/\($0)/x.txt" } + ["home/Downloads/", "Q/q.txt"]) { rig in
+            try await start(rig)
+            for name in names {
+                #expect(right(rig).folder == rig.path("Q"))
+                try await rig.select(name)
+                try await Task.sleep(for: .milliseconds(50))
+            }
+            try await rig.wait("the last one at the right") { right(rig).folder == rig.path("P/F7") }
+            #expect(right(rig).history.back.last == rig.path("Q"))
+        }
+    }
+
     @Test("US-64/AC5: the other pane can go its own way")
     func ownWay() async throws {
         try await withRig(files) { rig in

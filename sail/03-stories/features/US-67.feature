@@ -1,4 +1,4 @@
-# Generated from US-67.md. Do not edit: change the story and run gherkin.py again.
+# Generated from US-67.md by gherkin.py. Do not edit: change the story and run gherkin.py again.
 @US-67 @P2
 Feature: US-67 [macOS] See where a download came from
   As a user who downloads many files,
